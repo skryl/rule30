@@ -1,9 +1,10 @@
 # Age-dependent dispatch and binary substitutions
 
-A single binary slot now selects either of two arbitrary future queues
-by changing the number of sweeps spent in phase four. Separately, we
-can decode a nested pair of equal-population words, and we know one
-necessary condition on every exact two-symbol substitution decoder.
+A single binary slot selects one of two arbitrary continuations and
+rewrites a separate binary register in 52 source sweeps. Both branches
+return to the same cursor in the original data format. We also have a
+decoder for a nested pair of equal-population words, and a necessary
+condition on every exact two-symbol substitution decoder.
 
 These results concern the original five-appendant cyclic-tag source.
 The dispatcher consumes its bank. Regenerating the program indefinitely
@@ -62,6 +63,50 @@ One optional high after the bank selects age zero or one. The common
 trigger vanishes and the selected output becomes the entire queue at
 cursor zero. The higher ages above illustrate the bank under prescribed
 histories. Only the short phases are needed for this trigger.
+
+## Rewriting an independent word
+
+The selector can also act on an arbitrary binary word stored between the
+bank and the final timing packet. Write each data zero as a high at
+residue 2 and each one at residue 1. Neither the bank nor the timer
+depends on the data or their length. One [short version](../../../Rule30/BobbinLogicReturnSubstRampData.lean)
+emits `243` and `2` for the two letters on the first branch, or `42` and
+`4` on the second. In each code, the final residue identifies the letter.
+[Lean verifies](../../../Rule30/BobbinLogicReturnSubstRampCode.lean)
+that no two words collide.
+
+The [synchronized version](../../../Rule30/BobbinLogicReturnSubstRampStep.lean)
+uses a different timer. The selected continuation contains a final
+phase sequence for the data. This returns them to the original format
+and leaves the user-supplied command directly ahead of them at cursor 0.
+
+| Selector | Sweeps to selection | Intermediate residues for 0, 1 | Further sweeps | New data for 0, 1 |
+|---|---:|---|---:|---|
+| 0 | 8 | `4024`, `40` | 44 | `001`, `0` |
+| 1 | 11 | `240`, `2` | 41 | `01`, `0` |
+
+The two substitutions remember their order. With x zeros and y ones,
+selector 0 gives counts (2x+y, x) and selector 1 gives (x+y, x).
+Starting with `001`, the first count always exceeds the second and both
+are positive. The quotient of the new counts therefore gives 2 or 1
+according to the most recent selector, and the remainder gives the
+previous second count. [The history theorem](../../../Rule30/BobbinLogicReturnSubstRampHistory.lean)
+proves that even the final pair of counts distinguishes every finite
+directive list. This counting argument proves injectivity. Decoding
+the counts by division is a separate calculation outside the source.
+
+A finite sequence of further updates can be included in the initial
+command. Each costs 52 more source sweeps. The first selection reads
+a single literal slot. The additional updates follow the supplied
+sequence. No claim of indefinite self-issued updates follows.
+
+[The simulator](bobbin_logic_return_subst_step.py) shares repeated
+binary strings to avoid expanding a large installation. For data
+`001` and continuations `032` and `43`, the two 57,776,499-bit inputs
+differ in exactly one position. The first gives `0010010` after
+306,966,329 commands, the second `01010` after 555,079,635 commands.
+The sweep count is identical. The number of bits processed per sweep
+depends on the evolving queue.
 
 ## Which binary substitutions can be reversed?
 
@@ -126,7 +171,8 @@ the eleven phases n times decodes it. This is a contraction on a known
 encoding. A matching self-renewing expansion is still missing.
 
 ```sh
-lake build Rule30.BobbinLogicReturnSubstRibbonExact Rule30.BobbinLogicReturnSubstBalanced Rule30.BobbinLogicTailResonanceLaunch
+lake build Rule30.BobbinLogicReturnSubstRibbonExact Rule30.BobbinLogicReturnSubstBalanced Rule30.BobbinLogicReturnSubstRampHistory
 python -m research.bobbin.logic_return.bobbin_logic_return_subst 3021 434
-python -m unittest tests.python.bobbin.test_bobbin_logic_return_subst
+python -m research.bobbin.logic_return.bobbin_logic_return_subst_step 001 032 43
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_subst tests.python.bobbin.test_bobbin_logic_return_subst_step
 ```

@@ -6632,3 +6632,39 @@ import Rule30.GridRevisitVisitDispatchReturn
 import Rule30.GridRevisitVisitDispatchStock
 import Rule30.GridRevisitVisitDispatchCycle
 import Rule30.GridRevisitVisitDispatchReuse
+
+import Rule30.BobbinLogicReturnSubstRampHistory
+
+import Rule30.GridRevisitVisitDispatchIdle
+import Rule30.GridRevisitVisitDispatchFlag
+import Rule30.GridRevisitVisitDispatchFlagCheck
+import Rule30.GridRevisitVisitDispatchSignal
+
+import Rule30.GridRevisitVisitDuetBoard
+import Rule30.GridRevisitVisitDuetData
+import Rule30.GridRevisitVisitDuetEffects
+import Rule30.GridRevisitVisitDuetLinks0
+import Rule30.GridRevisitVisitDuetLinks1
+import Rule30.GridRevisitVisitDuetLinks10
+import Rule30.GridRevisitVisitDuetLinks2
+import Rule30.GridRevisitVisitDuetLinks3
+import Rule30.GridRevisitVisitDuetLinks4
+import Rule30.GridRevisitVisitDuetLinks5
+import Rule30.GridRevisitVisitDuetLinks6
+import Rule30.GridRevisitVisitDuetLinks7
+import Rule30.GridRevisitVisitDuetLinks8
+import Rule30.GridRevisitVisitDuetLinks9
+import Rule30.GridRevisitVisitDuetReread
+import Rule30.GridRevisitVisitDuetRoutes
+import Rule30.GridRevisitVisitDuetRun
+import Rule30.GridRevisitVisitDuetState
+
+import Rule30.BobbinLogicTailResonanceQuotient
+
+import Rule30.TrackSpoolSpindleAxleDialMeterFold
+import Rule30.TrackSpoolSpindleAxleDialMeterFoldRun
+import Rule30.TrackSpoolSpindleAxleDialMeterFoldGate
+import Rule30.TrackSpoolSpindleAxleDialMeterFoldScale
+import Rule30.TrackSpoolSpindleAxleDialMeterFoldBoard
+import Rule30.BobbinLogicReturnRebase
+import Rule30.BobbinLogicReturnRebaseScale

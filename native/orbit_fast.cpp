@@ -161,12 +161,13 @@ int main(int argc, char **argv) try {
     if (argc == 4 && (std::string(argv[2]) == "--west" || std::string(argv[2]) == "--west-driven"))
         return rewind_strip(argv[1],natural(argv[3]),std::string(argv[2]) == "--west-driven");
     const bool temporal = argc >= 4 && std::string(argv[2]) == "--column";
-    const bool scan = temporal || (argc >= 4 && std::string(argv[2]) == "--first");
+    const bool rays = argc >= 4 && std::string(argv[2]) == "--rays";
+    const bool scan = temporal || rays || (argc >= 4 && std::string(argv[2]) == "--first");
     const bool wires = argc == 3 && std::string(argv[2]) == "--wires";
     const bool ports = argc >= 3 && std::string(argv[2]) == "--ports";
     int pos_arg = ports ? 5 : (wires ? 3 : (scan ? 4 : 2));
     if (argc < pos_arg || (argc-pos_arg)%3 != 0)
-        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word | --ports count word] [--flip tick ray]... or backend (--west|--west-driven) width or backend --wires");
+        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word | --rays word | --ports count word] [--flip tick ray]... or backend (--west|--west-driven) width or backend --wires");
     struct Edit { U tick, ray; };
     std::vector<Edit> changes;
     for (int i = pos_arg; i < argc; i += 3) {
@@ -229,9 +230,22 @@ int main(int argc, char **argv) try {
         const U span = temporal ? 1 : n;
         if (n == 0 || n > 64 || span > width || (width-span)%2 ||
                 target.find_first_not_of("01") != std::string::npos)
-            throw std::invalid_argument("expected 1 to 64 bits and an exact stationary cone");
+            throw std::invalid_argument(rays ? "expected 1 to 64 bits and an exact ray cone" :
+                                         "expected 1 to 64 bits and an exact stationary cone");
         U mask = none >> (64-n), wanted = 0;
         for (U i = 0; i < n; ++i) wanted |= U(target[i]-'0') << i;
+        if (rays) {
+            // The cone's leftmost n cells at tick t begin at site left+t.
+            // Report every match, including overlaps and both endpoints.
+            for (U through = (width-n)/2;;) {
+                if ((row[0] & mask) == wanted) std::cout << time << '\n';
+                if (time == through) break;
+                edit();
+                update(row.data(), last, width-2*time, 1);
+                ++time;
+            }
+            return 0;
+        }
         U history = 0;
         for (U j = (width-span)/2;; --j) {
             U field = row[j/64] >> (j%64);

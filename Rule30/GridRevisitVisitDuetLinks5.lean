@@ -1,0 +1,135 @@
+import Rule30.GridRevisitVisitDuetData
+
+namespace Rule30.Grid.Revisit.Visit.Duet
+open RingScan Carry
+open ForwardLoom.Bobbin.Relay
+open Rail Profile Fifteen Branch Pick Short Twin Stage Growth
+open Shadow.Control Counter
+open TwentyThree.ArrayBit.Parallel Field Saturate
+open TwentyThree.ArrayBit.Parallel.Ripple (history)
+set_option maxHeartbeats 22000000
+set_option maxRecDepth 13000
+set_option Elab.async false
+set_option exponentiation.threshold 2048
+
+theorem link200 : Works (digits "200212200") (digits "200212200") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link201 : Works (digits "200212200") (digits "20020") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link202 : Works (digits "20020") (digits "20020") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link203 : Works (digits "1220") (digits "20021220002020") [false] 0 :=
+  Field.single (by decide +kernel)
+
+theorem link204 : Works (digits "20021220002020") (digits "200202012221") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link205 : Works (digits "200202012221") (digits "2002020001220200") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link206 : Works (digits "2002020001220200") (digits "20020200012201221") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link207 : Works (digits "122021221212122012121212002") (digits "12221212222012120200121212121") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link208 : Works (digits "12221212222012120200121212121") (digits "12221212212020012200020201222121") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link209 : Works (digits "12221212212020012200020201222121") (digits "122212122120200202020021220122001220") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link210 : Works (digits "122212122120200202020021220122001220") (digits "2002122000202020122000212212002122020212002122") [false] 0 :=
+  Field.single (by decide +kernel)
+
+theorem link211 : Works (digits "2002122000202020122000212212002122020212002122") (digits "2002020122212122012121212202020212212121220") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link212 : Works (digits "2002020122212122012121212202020212212121220") (digits "20020200012202002020202020212222012120200121") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link213 : Works (digits "20020200012202002020202020212222012120200121") (digits "2021212121202002120021221212121212012121202") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link214 : Works (digits "2021212121202002120021221212121212012121202") (digits "2002122212012202021212212122120002020021220012201") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link215 : Works (digits "2002122212012202021212212122120002020021220012201") (digits "200202020212200122012201212212121212121212201220") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link216 : Works (digits "200202020212200122012201212212121212121212201220") (digits "200202000202122121220012201220212201212120000020202") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link217 : Works (digits "200202000202122121220012201220212201212120000020202") (digits "20020200012121201212120202121222021212120002020001220") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link218 : Works (digits "20020200012121201212120202121222021212120002020001220") (digits "20212121220121221212121200021221201220200202020202") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link219 : Works (digits "20212121220121221212121200021221201220200202020202") (digits "2002122212012201222121221202020202012212002122120021221") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link220 : Works (digits "2002122212012201222121221202020202012212002122120021221") (digits "200202020212202020202020122212122012121200212002120121") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link221 : Works (digits "200202020212202020202020122212122012121200212002120121") (digits "200202000202122222120021202020202002121212020002020201220") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link222 : Works (digits "200202000202122222120021202020202002121212020002020201220") (digits "202121220122012222202120122201212121212121212212020020") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link223 : Works (digits "20021220002020202122002120202021201212121") (digits "20020201222121220002020122222021212121") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link224 : Works (digits "20020201222121220002020122222021212121") (digits "20020200012202002020202021212200122012201") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link225 : Works (digits "20020200012202002020202021212200122012201") (digits "200202000122012212122020212212012120202121221") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link226 : Works (digits "200202000122012212122020212212012120202121221") (digits "20020200012201221200202121212121221212201220200") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link227 : Works (digits "20020200012201221200202121212121221212201220200") (digits "20020200012201221201220202020200122012202021221200") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link228 : Works (digits "20020200012201221201220202020200122012202021221200") (digits "20212121212121212122120122120020201220121202001") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link229 : Works (digits "20212121212121212122120122120020201220121202001") (digits "2002122212012202021201220122002120121200202121212121") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link230 : Works (digits "2002122212012202021201220122002120121200202121212121") (digits "20020202021220012200021221202020212200121200021221") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link231 : Works (digits "20020202021220012200021221202020212200121200021221") (digits "2002020002021221212200212020002020122002121212120200121") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link232 : Works (digits "2002020002021221212200212020002020122002121212120200121") (digits "20212122012201220202020200020200122020202012220200121") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link233 : Works (digits "20212122012201220202020200020200122020202012220200121") (digits "1220002020202020202020202120021221212002020201222121") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link234 : Works (digits "1220002020202020202020202120021221212002020201222121") (digits "2002122000202012221212221212220122012201220121212002122121202") [false] 0 :=
+  Field.single (by decide +kernel)
+
+theorem link235 : Works (digits "2002122000202012221212221212220122012201220121212002122121202") (digits "2002020122212122201220121212121212122120021221202020202120") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link236 : Works (digits "2002020122212122201220121212121212122120021221202020202120") (digits "2021212122012120200121212122202020200020202020012122120") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link237 : Works (digits "2021212122012120200121212122202020200020202020012122120") (digits "200212221201220122120200121202020212121212122202122120121") [true] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link238 : Works (digits "200212221201220122120200121202020212121212122202122120121") (digits "2002020202122020212122202121222121220002020012201220121") [false] 1 :=
+  Field.single (by decide +kernel)
+
+theorem link239 : Works (digits "2002020202122020212122202121222121220002020012201220121") (digits "20020200020212222221212120002122120122012121202001212122") [true] 1 :=
+  Field.single (by decide +kernel)
+
+end Rule30.Grid.Revisit.Visit.Duet

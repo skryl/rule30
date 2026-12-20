@@ -166,3 +166,31 @@ def ports(row, word, through, count, backend="auto", *, site=0, flip=None, flips
     if not (0 <= tick <= through and 0 <= offset < count):
         raise RuntimeError("invalid first port match from orbit_fast")
     return name, (tick, site+offset)
+
+
+def rays(row, word, through, backend="auto", *, site=0, flip=None, flips=()):
+    """List every tick with word beginning at site+t, inclusive of both endpoints.
+
+    The word is in increasing physical site order. A diagnostic edit is
+    applied after any match at its tick, just as in sample().
+    """
+    if not 1 <= len(word) <= 64 or set(word) - {"0", "1"} or through < 0:
+        raise ValueError("expected one to 64 bits and a nonnegative horizon")
+    stop = site+len(word)+2*through
+    changes = [(t, x) for t, x in _changes(flip, flips, through)
+               if site <= x-t and x+t < stop]
+    if backend == "python" or (backend == "auto" and not EXE.is_file()):
+        from research.general.channel.channel import observe
+        windows = ((t, site+t, len(word)) for t in range(through+1))
+        trace = observe(row, windows, flips=changes)
+        return "python", [t for t, bits in enumerate(trace) if bits == word]
+    args = [EXE, backend, "--rays", word]
+    for tick, x in changes:
+        args.extend(("--flip", str(tick), str(x-tick-site)))
+    proc = run(args, input=cone(row, site, stop)+"\n", text=True, capture_output=True, check=True)
+    name, *output = proc.stdout.splitlines()
+    times = list(map(int, output))
+    if times and (times[0] < 0 or times[-1] > through or
+                  any(t >= u for t, u in zip(times, times[1:]))):
+        raise RuntimeError("invalid ray matches from orbit_fast")
+    return name, times
