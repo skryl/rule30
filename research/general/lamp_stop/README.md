@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[Division and a half-adder](HALF.md) use an unbounded pulse delay to
+generate a remainder bit, then combine it with two more digits while
+preserving the remaining quotient in the arrival time.
+
 [Timeout and recharge](TIMEOUT.md) tests an unbounded pulse delay,
 conditionally reads fresh operands and forwards the new count to
 the next test with an all-time stationary detector.
