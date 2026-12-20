@@ -1,5 +1,8 @@
 # A cyclic tag queue in two base-five stacks
 
+The [unframed version](Direct.md) handles data and an empty stack in
+one call and reduces the number of controller pairs per phase to three.
+
 A fixed **finite controller check** would suffice for unbounded cyclic
 tag execution on Bobbin's [five binary rules](../../forward_loom_bobbin/fifo/README.md).
 [The implication is proved](../../../Rule30/BobbinLogicTailResult.lean).
