@@ -137916,3 +137916,62 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Triple.step
 #print axioms Rule30.LampStop.Borrow.Triple.reduced
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Triple.circuit
+#print axioms Rule30.LampStop.Borrow.Triple.terminal
+#print axioms Rule30.LampStop.Borrow.Triple.follow
+#print axioms Rule30.LampStop.Borrow.Triple.trimmed
+#print axioms Rule30.LampStop.Borrow.Triple.partial_line
+#print axioms Rule30.LampStop.Borrow.Triple.Ready.next
+#print axioms Rule30.LampStop.Borrow.Triple.low_line
+#print axioms Rule30.LampStop.Borrow.Triple.tap
+#print axioms Rule30.LampStop.Borrow.Triple.Ready.head
+#print axioms Rule30.LampStop.Borrow.Triple.Ready.read
+#print axioms Rule30.LampStop.Borrow.Triple.Ready.boundary
+#print axioms Rule30.LampStop.Borrow.Triple.Ready.final
+#print axioms Rule30.LampStop.Borrow.Triple.Ready.flags
+#print axioms Rule30.LampStop.Borrow.Triple.size
+#print axioms Rule30.LampStop.Borrow.Triple.form
+#print axioms Rule30.LampStop.Borrow.Triple.same
+#print axioms Rule30.LampStop.Borrow.Triple.installed
+#print axioms Rule30.LampStop.Borrow.Triple.limits
+#print axioms Rule30.LampStop.Borrow.Triple.finite
+#print axioms Rule30.LampStop.Borrow.Triple.western
+#print axioms Rule30.LampStop.Borrow.Triple.loaded
+#print axioms Rule30.LampStop.Borrow.Drum.period
+#print axioms Rule30.LampStop.Borrow.Drum.turn
+#print axioms Rule30.LampStop.Borrow.Drum.recover_stage
+#print axioms Rule30.LampStop.Borrow.Drum.shifts
+#print axioms Rule30.LampStop.Borrow.Drum.agree
+#print axioms Rule30.LampStop.Borrow.Drum.start
+#print axioms Rule30.LampStop.Borrow.Drum.absorb
+#print axioms Rule30.LampStop.Borrow.Drum.converge
+#print axioms Rule30.LampStop.Borrow.Drum.follows
+#print axioms Rule30.LampStop.Borrow.Drum.west_read
+#print axioms Rule30.LampStop.Borrow.Drum.read
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Drum.port
+#print axioms Rule30.LampStop.Borrow.Drum.replace
+#print axioms Rule30.LampStop.Borrow.Drum.east
+#print axioms Rule30.LampStop.Borrow.Drum.pair
+#print axioms Rule30.LampStop.Borrow.Drum.recurring
+#print axioms Rule30.LampStop.Borrow.Drum.far
+#print axioms Rule30.LampStop.Borrow.Drum.repeat_west
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Front.checked
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Front.detail
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Front.active
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Front.bits
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Front.stagger
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.check
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.ready
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.one
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.tests
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.live
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.edit
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.redirect
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.written
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Three.diagnostic
+}
