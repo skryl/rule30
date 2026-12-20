@@ -137117,3 +137117,43 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Table.arbitrary
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Table.right
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.nextRow
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.must
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.reset
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.survives
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.fails
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.escapes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.usable'
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.necessary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.four
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.minimum
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.echo
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Clock.Escape.literal
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Table.Logic.first
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Table.Logic.starts
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Table.Logic.pulse
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Table.Logic.pins
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Table.Logic.encoded
+#print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Table.Logic.compute
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.pins
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.live
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.contact
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.ordinary
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.window
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.after_one
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.restored
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.boot
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.exactFront
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.iterate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.probe
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.diagnostic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.signal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.firstFive
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.across
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.AndWave.literal
+}

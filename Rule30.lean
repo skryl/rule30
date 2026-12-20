@@ -5145,3 +5145,12 @@ import Rule30.GridRevisitPhaseForkWakeTableCheck
 import Rule30.GridRevisitPhaseForkWakeTableMask
 import Rule30.GridRevisitPhaseForkWakeTable
 import Rule30.GridRevisitPhaseForkWakeTableInput
+
+import Rule30.BobbinLogicTailEscape
+import Rule30.BobbinLogicTailReturn
+import Rule30.BobbinLogicTailFive
+import Rule30.GridRevisitPhaseForkWakeTableLogic
+
+import Rule30.BobbinRelayRailTwinStageAndWave
+import Rule30.BobbinRelayRailTwinStageAndWaveRun
+import Rule30.BobbinRelayRailTwinStageAndWavePeriod
