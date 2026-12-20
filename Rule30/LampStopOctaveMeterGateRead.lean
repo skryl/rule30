@@ -52,7 +52,7 @@ theorem exchanged (d : Bool) (g : Nat) (z : Int) (h : - (↑g:Int)≤z) (l : z�
     show duration true=9226 by rfl,ticks,penalty,length]
   exact ⟨by omega,rfl⟩
 
-theorem margin (g : Nat) (z : Int) (l : z≤↑g) : 6052*g+68≤penalty g z := by
+theorem margin (g : Nat) (z : Int) (l : z≤↑g) : 3060*g+68≤penalty g z := by
   unfold penalty length
   omega
 

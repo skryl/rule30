@@ -16,18 +16,20 @@ def Ready (z : Row) (j : Int) (q b : Bool) (w : Row) :=
 
 variable {z w : Row} {j : Int} {q b : Bool}
 
-theorem operands (h : Ready z j q b w) : z j=q ∧ z (j-19)=b := by
-  constructor
-  · cases q
-    · have e := h.1.2.1 0 (by decide)
-      change Ruler.frame z 0 _=_ at e
-      rw [Ruler.origin,Int.natCast_zero,Int.add_zero] at e
-      exact e.trans (by decide)
-    obtain ⟨a,r,v⟩ := (h.1.1 0 (by decide)).small
-    have e := r 0 (by decide)
+theorem control (h : Edge z j .b (incoming q)) : z j=q := by
+  cases q
+  · have e := h.2.1 0 (by decide)
+    change Ruler.frame z 0 _=_ at e
     rw [Ruler.origin,Int.natCast_zero,Int.add_zero] at e
-    exact e.trans ((by decide : ∀a : Fin 4,eff a.val=HiddenFollow.Phase.pair 30 →
-      a.val.testBit 0=true) a v)
+    exact e.trans (by decide)
+  obtain ⟨a,r,v⟩ := (h.1 0 (by decide)).small
+  have e := r 0 (by decide)
+  rw [Ruler.origin,Int.natCast_zero,Int.add_zero] at e
+  exact e.trans ((by decide : ∀a : Fin 4,eff a.val=HiddenFollow.Phase.pair 30 →
+    a.val.testBit 0=true) a v)
+
+theorem operands (h : Ready z j q b w) : z j=q ∧ z (j-19)=b := by
+  refine ⟨control h.1,?_⟩
   rw [h.2 _ (by omega),supply,load,if_neg (by omega),
     show (j-19-(j-1194)).toNat=1175 by omega]
   cases b <;> decide +kernel

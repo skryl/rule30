@@ -15,8 +15,8 @@ open Lookup (repeatBlock cycle)
 
 def line (n : Nat) := repeatBlock (cycle true) n
 def tip : List Cmd := [.bare,.op .invert,.bare,.op .hold]
-def length (g : Nat) := 90*g+1
-def turn (g : Nat) := line (90*g)++tip
+def length (g : Nat) := 46*g+1
+def turn (g : Nat) := line (46*g)++tip
 def ramp (g : Nat) := clear++turn g
 def endRail (g k : Nat) := field k++line (length g)
 def gate (g : Nat) := ramp g++endRail g g
@@ -53,8 +53,8 @@ theorem field_more (m n : Nat) : field (m+n)=field m++field n := by
 theorem turn_cost (d : Bool) (g : Nat) :
     space (turn g)=12354*length g ∧ time d (turn g)=duration d*length g ∧
     value d (turn g)=(!d) := by
-  obtain ⟨a,_,b,t,_⟩ := Wander.algebra d (line (90*g)) tip
-  obtain ⟨p,q,y⟩ := line_cost d (90*g)
+  obtain ⟨a,_,b,t,_⟩ := Wander.algebra d (line (46*g)) tip
+  obtain ⟨p,q,y⟩ := line_cost d (46*g)
   rw [turn,a,t,b,p,q,y,show space tip=12354 by rfl,
     show time d tip=duration d by cases d <;> rfl,length]
   exact ⟨by omega,by rw [Nat.mul_succ],by cases d <;> rfl⟩
@@ -100,8 +100,8 @@ theorem divide (g : Nat) (z : Int) (h : - (↑g:Int)≤z) (l : z≤↑g) :
         rw [←field_more,show (-z).toNat+(g-(-z).toNat)=g by omega]]
     simp only [List.append_assoc]
   rw [if_neg (by simp [sign,e]),if_neg (by simp [sign,e]),gate,ramp,turn,low,
-    show line (90*g)=line (length g-z.toNat)++line (z.toNat-1) by
-      rw [←line_more,show length g-z.toNat+(z.toNat-1)=90*g by unfold length;omega]]
+    show line (46*g)=line (length g-z.toNat)++line (z.toNat-1) by
+      rw [←line_more,show length g-z.toNat+(z.toNat-1)=46*g by unfold length;omega]]
   simp only [List.append_assoc]
 
 theorem starts (g : Nat) (z : Int) : ∃q,finalPart g z=.bare::q := by

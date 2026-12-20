@@ -126,3 +126,7 @@ silent. Flipping the generated bit at tick 8,044 in the first run
 gave +1 and a full alarm at tick 859,886. The scan checks the 17-cell
 suffix at every tick up to the predicted hit or T + 8 and samples
 the whole word at the predicted hit or cutoff.
+
+For intermediate tests see [repeated sign comparisons](METER_STREAM.md).
+A comparison can appear anywhere in a finite stream and controls the
+next physical hop on the same orbit.

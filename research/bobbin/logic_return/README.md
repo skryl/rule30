@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[One end controller for an arbitrary stack](Ages.md)
+
 [One cyclic tag command in twelve sweeps](Calls.md)
 
 [Independent senders that sort bits by deadline](Broadcast.md)

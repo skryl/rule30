@@ -1,0 +1,13 @@
+import Rule30.BobbinRelayRailTwin
+
+/-! One command retains the computed control bit and adds it to the rear count. -/
+namespace Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin
+open RingScan Carry Shadow.Control Counter
+set_option Elab.async false
+set_option maxHeartbeats 250000000
+set_option maxRecDepth 16000
+
+def selectorBits : Nat := 0x6161aed09ada5807789eaecf24d845c7830a2f2234dfd2cb0c80f5b882c02930e844824c409ada5807789eaecf24d845c7830a2f2234db47bb3ca03d5d9e5eedf70efe161aed09ada5807789eaecf24d845c7830a2f2234dfd2cb0c80f5b882c02930e844824c409a9944cf949ea0622f8545c74224126204d7f4b00ef13d5c3e527abb3c80f5d4de0c2930e844824c51a6fe9601de27abb3c9361171e0c28bc88d37f4b2c3203d6e20b00a4b8f0615261dfc2a2e3fe53b4b11a6da3dd9e407aea6f0614971a81bfa633bf1feb87cbddbee1df
+def selector : Tape := selectorBits.testBit
+
+end Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin
