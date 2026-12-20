@@ -3452,3 +3452,15 @@ import Rule30.HiddenFollowCompute
 import Rule30.HiddenFollowSite
 import Rule30.HiddenFollowCausal
 import Rule30.HiddenFollowStore
+
+import Rule30.GridRevisitLoop
+import Rule30.BobbinLogicReturnSplit
+import Rule30.BobbinLogicReturnBranch
+import Rule30.BobbinLogicReturnArray
+import Rule30.BobbinLogicReturnAddress
+import Rule30.BobbinLogicReturnIndex
+import Rule30.BobbinRelayGate
+import Rule30.BobbinRelayField
+import Rule30.BobbinRelayTrigger
+import Rule30.TrackSpoolChoice
+import Rule30.TrackSpoolPulse

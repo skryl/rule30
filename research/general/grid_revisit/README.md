@@ -38,6 +38,25 @@ The replay then evolves the entire fixed row by spatial Rule 30
 updates. The [tests](../../../tests/python/general/test_grid_revisit.py)
 compare the resulting initial row with the kernel witness.
 
+## A clock that links every scheduled output to the next
+
+A second pair of rows uses 1,290 common suffix bits. It has the same
+two 25-bit records and the same five-cell windows, with T = 148 + 23i.
+The first site-1 result appears at tick 150 and the last at 1,415.
+
+At **every one of the first 55 written results**, start a separate
+copy, flip just that result, then run 21 more ticks. Within the five
+input cells of the following gate, only site 3 changes. Thus the
+gate's selector reverses and so does the output two ticks later.
+[Lean](../../../Rule30/GridRevisitLoop.lean) checks all 110 comparisons
+across the two runs. Each comparison restarts from the natural orbit.
+The proof does not assume several consecutive changes compose.
+
+The [second replay](grid_revisit_loop.py) extracts the common suffix
+from the certificate. Use `--search` to find it independently. The
+[tests](../../../tests/python/general/test_grid_revisit_loop.py) also
+check that the shorter-spacing program fails this stronger test.
+
 ## Arbitrarily many writes under a weaker timing condition
 
 The [long record result](../grid_feedback/MEMORY.md) chose one common
@@ -80,6 +99,7 @@ a precomputed suffix and an intrinsic halt signal remain open.
 
 ```sh
 python3 -m research.general.grid_revisit.grid_revisit --suffix
-python3 -m unittest tests.python.general.test_grid_revisit
-lake build Rule30.GridRevisitTape Rule30.GridRevisitDemo
+python3 -m research.general.grid_revisit.grid_revisit_loop
+python3 -m unittest tests.python.general.test_grid_revisit tests.python.general.test_grid_revisit_loop
+lake build Rule30.GridRevisitTape Rule30.GridRevisitLoop
 ```

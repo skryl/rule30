@@ -56,3 +56,65 @@ python3 -m research.bobbin.logic_return.bobbin_logic_return
 python3 -m unittest tests.python.bobbin.test_bobbin_logic_return
 lake build Rule30.BobbinLogicReturnSignal
 ```
+
+## One high selects any of N independent programs
+
+Take any positive N. Store N complete FIFO states on **one page**.
+For every k from 0 through N−1, there is a port on this page such
+that setting just that bit high starts state k after **7 + 5N**
+sweeps. Each port has a different address measured from the rear.
+These addresses depend only on N. The unmarked page runs forever and
+returns its entire binary tape and phase every two sweeps.
+
+A separate [installation with a generated signal](../../../Rule30/BobbinLogicReturnIndex.lean)
+puts the same depth-2m signal at any of the N cuts. After m returns the
+active queue contains exactly one extra high residue there. State k
+is reached after 2m + 7 + 5N sweeps. The signal's position and depth
+are inputs. For an arbitrary list of X/Y programs, the proof matches
+the complete binary queue and each later command once the chosen
+program launches. For arbitrary binary Bobbin tapes the code from
+[FIFO](../../forward_loom_bobbin/fifo/README.md) preserves exhaustion.
+
+### How addressing works
+
+1. A [packet](../../../Rule30/BobbinLogicReturnSplit.lean) can hold
+   **two arbitrary words** U and V. A phase-3 high before the packet
+   makes its seven write phases 1111111. It prints V. A high after
+   the packet makes them 0111111. It prints U. Both routes return
+   their phase sequences so adjacent packets compose.
+2. The [page](../../../Rule30/BobbinLogicReturnArray.lean) contains a
+   decoder and N−1 input packets. The latter emit a true field before
+   the high and a false field after it. Seven sweeps produce the
+   decoder followed by N−1 fields with exactly k true values.
+3. Every five sweeps the [decoder](../../../Rule30/BobbinLogicReturnBranch.lean)
+   reassembles one of two controllers and consumes one field. That
+   field sets the next branch phase to 1 or 3. After the last field,
+   the last branch prints the entire selected queue and its cursor.
+4. [Binary addressing](../../../Rule30/BobbinLogicReturnAddress.lean)
+   proves the idle recurrence, the distinct offsets and the exact
+   exhaustion equivalence for each one-bit variant.
+
+For example, this [six-program installation](bobbin_logic_return_index.py)
+uses 319,460,255,703,774,350 binary positions. Each row is a separate
+ordinary run. At sweep 37 the entire state is as shown.
+
+| High distance from rear, counting from 1 | Cursor | Ordered high residues |
+| ---: | ---: | --- |
+| 65,673,811,773,922,127 | 1 | empty |
+| 101,063,079,998,702 | 0 | 12 |
+| 155,722,075,277 | 4 | 0 |
+| 241,751,852 | 3 | 1234 |
+| 388,427 | 0 | 43 |
+| 2 | 2 | 104 |
+
+The replay stores repeated binary subwords once. Every sweep only
+uses the five appendants and the command phase. The order of growth
+in N for this decoder is exponential. No port selection from a
+computed address or autonomous reload has been established here.
+
+```sh
+python3 -m research.bobbin.logic_return.bobbin_logic_return_index
+python3 -m research.bobbin.logic_return.bobbin_logic_return_index --returns 2
+python3 -m unittest tests.python.bobbin.test_bobbin_logic_return_index
+lake build Rule30.BobbinLogicReturnIndex
+```
