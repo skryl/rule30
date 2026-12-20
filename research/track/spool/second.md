@@ -1,4 +1,4 @@
-# The second and third dependent sweeps
+# The second through fourth dependent sweeps
 
 The first [depth experiment](depth.md) stops at a genuine coupling.
 Once one block contains a single zero, that zero changes which
@@ -14,7 +14,7 @@ the data. A zero is called cold and a one is called live.
 
 * For every d the scheduled observations match the complete tape
   and cursor at every pass through **2d + 7**.
-* For d ≥ 1 they continue through **2d + 9**. At the third dependent
+* For d ≥ 1 they continue through **2d + 11**. At the third dependent
   X pass the cursor is high exactly on all-live input. In this
   language that is equivalent to running forever.
 * A five-state panel exists even with more zeros. Its meaning as a
@@ -134,10 +134,36 @@ physical panel by itself cannot tell the two cases apart.
 [Third source turn](../../../Rule30/TrackSpoolFiveThird.lean) ·
 [Third physical turn](../../../Rule30/TrackSpoolFiveThirdRead.lean)
 
+### The fourth sweep and the zero queue
+
+For one through four cold symbols, X4 has phase 0 and only zeros.
+Divide the live sites into groups A, B, C, D and E by the number
+of earlier cold symbols. In the table each letter means the size
+of that group. The zero count is 2^(2d−2) times the indicated sum.
+
+| Cold count | Sum |
+| --- | --- |
+| 1 | 4A + B |
+| 2 | 16A + B + 4C |
+| 3 | 4A + B + 16C + D |
+| 4 | 64A + B + 4C + D + 16E |
+
+The physical observer reads raw slot banks for X4 and Y4. The
+following formula describes the later **source** states. Pack
+a length L and phase bit p into J = 2L − p. Each subsequent
+turn shifts J right one bit. The current length is ⌈J/2⌉ and
+the phase bit J mod 2. After k turns the queue is empty exactly
+when 2^k exceeds the initial J. All-live input doubles instead.
+
+[Fourth physical turn](../../../Rule30/TrackSpoolFiveFourthRead.lean) ·
+[Sum and exhaustion](../../../Rule30/TrackSpoolFiveScore.lean) ·
+[Packed transition](../../../Rule30/TrackSpoolShift.lean) ·
+[Sharp boundary and compiler](edge.md)
+
 ## Replay
 
 ```sh
-lake build Rule30.TrackSpoolSecondSelect Rule30.TrackSpoolFiveThirdRead
+lake build Rule30.TrackSpoolSecondSelect Rule30.TrackSpoolFiveFourthRead Rule30.TrackSpoolFiveScore
 python3 -m research.track.spool.second 10101010 1
 python3 -m research.track.spool.second 10101010 0 --literal
 python3 -m unittest discover -s tests/python/track -p 'test_track_spool*.py'

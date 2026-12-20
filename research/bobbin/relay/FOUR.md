@@ -124,6 +124,9 @@ attainable across the n data addresses. The 8ⁿ count includes the
 conditional flags encoded in the layout. Without changing widths,
 two independent operand bits per command remain available.
 
+[Repeated reads and generated requests](BUS.md) add a raw tap for
+ordered replay and literal operands for nonlinear broadcasts.
+
 ## What remains
 
 All observations use a moving address and prescribed dates. The

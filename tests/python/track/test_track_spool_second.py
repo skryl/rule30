@@ -25,7 +25,7 @@ class Second(unittest.TestCase):
                 if bits.count("0") <= 4:
                     for d in range(3):
                         result = list(trial(bits, d))
-                        self.assertEqual(len(result), 6 if d else 4)
+                        self.assertEqual(len(result), 8 if d else 4)
                         if d:
                             self.assertEqual(result[4][1] == 4, "0" not in bits)
                         self.assertEqual(result[2][1] == 4, bits.count("0") in (0, 3, 4))

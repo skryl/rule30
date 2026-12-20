@@ -41,7 +41,6 @@ class Lane:
     east: tuple
 
 
-
 @lru_cache(None)
 def compact_lane(state, bit):
     s, before = transfer(state, STOCK)
@@ -144,14 +143,27 @@ def third_lane(lane, n, p, q, f, y):
                    for count, unit, bit in records)
 
 
+def fourth_lane(lane, n, p, q, f, y):
+    before, after = lane.east, lane.west
+    outer = after[14] if before[14] else before[15]
+    odd = after[7] if before[7] else before[7]
+    inner = after[10] if before[16] else before[16]
+    weights = (((8 if q and before[14] else 2)*n if p else n//2, outer),
+               (n//8, odd), (2*n if not p and q else n//2, inner))
+    # Each slot uses another copy of the same certified 20-site panel.
+    return "".join(output(lane, 1, (0, 1) if f else (0,), f, y, lambda _: bit)
+                   * (16*n if f else count) for count, bit in weights)
+
+
 def observe(rows, d, later, y, mode="five", cut=None):
     n = 1 << (2*d+1)
     end = rows[-1].west
     p = 1-end[7] if mode == "five" else end[5]
     q = end[8] if later else p
-    if mode == "five" and later == 2:
+    if mode == "five" and later in (2, 3):
         f = end[14]
-        return "".join(third_lane(row, n, p, q, f, y) for row in rows), 4*f
+        emit = third_lane if later == 2 else fourth_lane
+        return "".join(emit(row, n, p, q, f, y) for row in rows), 4*f
     if mode == "five":
         tape = "".join(five_lane(row, n, later, p, q, y) for row in rows)
     else:
@@ -170,11 +182,11 @@ def source(bits, d):
 
 def trial(bits, d=1, mode="five", cut=None, literal=False):
     """Check late readouts against direct cyclic-tag commands."""
-    third = mode == "five" and d > 0
-    r = (1920 if third else 960 if mode == "five" else 768) << (2*d+1)
+    more = mode == "five" and d > 0
+    r = (3840 if more else 960 if mode == "five" else 768) << (2*d+1)
     rows = panels(bits, r, literal)
     expected = source(bits, d)
-    for i in range(2*d+8+2*third):
+    for i in range(2*d+8+4*more):
         if i >= 2*d+4:
             t = i-(2*d+4)
             observed = observe(rows, d, t//2, t%2, mode, cut)

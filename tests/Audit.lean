@@ -129336,3 +129336,76 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.last
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fold.terminal
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Settle.load
+#print axioms Rule30.TrackSpool.Settle.unpack
+#print axioms Rule30.TrackSpool.Settle.blank
+#print axioms Rule30.TrackSpool.Settle.more
+#print axioms Rule30.TrackSpool.Settle.aligned
+#print axioms Rule30.TrackSpool.Settle.crossed
+#print axioms Rule30.TrackSpool.Settle.plain
+#print axioms Rule30.TrackSpool.Settle.localStep
+#print axioms Rule30.TrackSpool.Settle.commute
+#print axioms Rule30.TrackSpool.Edge.split
+#print axioms Rule30.TrackSpool.Edge.localCell
+#print axioms Rule30.TrackSpool.Edge.initial
+#print axioms Rule30.TrackSpool.Edge.sites
+#print axioms Rule30.TrackSpool.Edge.forward
+#print axioms Rule30.TrackSpool.Edge.rails
+#print axioms Rule30.TrackSpool.Edge.physical
+#print axioms Rule30.TrackSpool.Edge.pins
+#print axioms Rule30.LampStop.Shuttle.Relay.localAt
+#print axioms Rule30.LampStop.Shuttle.Relay.probes
+#print axioms Rule30.LampStop.Shuttle.Relay.result
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.established
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.infinite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.Prefix.shrink
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.Prefix.local
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.Prefix.repeated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.lowPins
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.Prefix.pins
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.Prefix.gates
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.Prefix.tap
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Deck.Prefix.tape
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.literal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.transfer
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.sameTail
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.operands
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.datum
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.scan
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.answer
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.broadcast
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.replay
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.responses
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.Write.generated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.BusDemo.literals
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.BusDemo.add
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.BusDemo.returnAll
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.BusDemo.cycles
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Bank.Four.BusDemo.gates
+}
+audit_batch {
+#print axioms Rule30.TrackSpool.Settle.counts
+#print axioms Rule30.TrackSpool.Settle.cooled
+#print axioms Rule30.TrackSpool.Settle.unit
+#print axioms Rule30.TrackSpool.Settle.bound
+#print axioms Rule30.TrackSpool.Settle.first
+#print axioms Rule30.TrackSpool.Settle.strict
+#print axioms Rule30.TrackSpool.Settle.guard
+#print axioms Rule30.TrackSpool.Settle.upper
+#print axioms Rule30.TrackSpool.Settle.positive
+#print axioms Rule30.TrackSpool.Settle.shorter
+#print axioms Rule30.TrackSpool.Settle.decrease
+#print axioms Rule30.TrackSpool.Settle.joined
+#print axioms Rule30.TrackSpool.Settle.pure
+#print axioms Rule30.TrackSpool.Settle.solved
+#print axioms Rule30.TrackSpool.Settle.answer
+#print axioms Rule30.TrackSpool.Settle.grows
+#print axioms Rule30.TrackSpool.Settle.future
+#print axioms Rule30.TrackSpool.Settle.correct
+#print axioms Rule30.TrackSpool.Settle.spool
+}

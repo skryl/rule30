@@ -3908,3 +3908,14 @@ import Rule30.GridRevisitPhaseControl
 import Rule30.GridRevisitPhaseCircuit
 import Rule30.GridRevisitPhaseDecision
 import Rule30.GridRevisitPhasePins
+
+import Rule30.TrackSpoolDecide
+import Rule30.TrackSpoolEdgeRails
+import Rule30.LampStopShuttleRelayResult
+import Rule30.BobbinRelayBankFourResponse
+import Rule30.BobbinRelayBankFourWrite
+import Rule30.BobbinRelayBankFourBusDemo
+
+import Rule30.TrackSpoolDecideRank
+import Rule30.TrackSpoolDecideRun
+import Rule30.TrackSpoolDecideCorrect
