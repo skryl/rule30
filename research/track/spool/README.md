@@ -1,5 +1,10 @@
 # Growing eight-rule tapes on Rule 30
 
+**[Halting is decidable](settle.md) for all Weave inputs to the
+repeated-pair payloads**, including `01` and `0101`. The
+[extra cold letter](edge.md) can embed an arbitrary suffix in these
+machines. This still leaves the larger universal payload to implement.
+
 The [stationary alarm](bell.md) reports exhaustion at one fixed
 site on a restricted input language. On the same period-five row
 the [interacting turns](second.md) give all tape bits and phases

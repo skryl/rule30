@@ -8,6 +8,8 @@
 
 [Adding one and reading a five-way branch](Odometer.md)
 
+[Reducing cyclic regeneration to a search over marked letters](Anchor.md)
+
 Choose any two finite successor states X and Y of the original
 [five-rule FIFO](../../forward_loom_bobbin/fifo/README.md). Each
 specifies the entire ordered queue of high residues and its write

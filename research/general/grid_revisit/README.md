@@ -6,6 +6,9 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+A [moving register](FOLD.md) repeatedly updates one raw bit by
+OR with a fresh operand 879 sites away. Changing only the register
+at any visit can change all subsequent reports and the fixed alarm.
 A [fixed alarm](ALARM.md) accepts a program of arbitrary finite length
 using two reports computed at the same site and a fresh input. A
 single change to the first report can change whether the detector

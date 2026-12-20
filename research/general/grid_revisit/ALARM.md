@@ -6,6 +6,9 @@ specified word appears exactly once. For a rejecting program it never
 appears, even after the later pulse arrives. The observer needs neither
 a clock nor the program length.
 
+A [third construction](FOLD.md) repeatedly consumes fresh operands
+and lets a live register decide the alarm after the last update.
+
 The alarm decides a finite test. Its construction sets a deadline based
 on the number of input slots. Universality would need an unbounded
 computation controlling a halt witness without a preset time limit.

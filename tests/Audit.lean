@@ -129409,3 +129409,48 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Settle.correct
 #print axioms Rule30.TrackSpool.Settle.spool
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.conjugate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.extend
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.Rod.extends
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.repeated
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.offset
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.Rod.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.complete
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.Frame.fixedY
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.Frame.fixedX
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.grid
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.checked
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.Frame.moreX_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.Frame.moreY_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.noUnit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.Frame.zeroX_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.Frame.zeroY_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.blank_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.Frame.present_at
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.halt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.live
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.eventually
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.detects
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.drains_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.source_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Sample.cm2
+#print axioms Rule30.LampStop.Shuttle.Switch.viewRun
+#print axioms Rule30.LampStop.Shuttle.Switch.viewHas
+#print axioms Rule30.LampStop.Shuttle.Switch.unview
+#print axioms Rule30.LampStop.Shuttle.Switch.covered
+#print axioms Rule30.LampStop.Shuttle.Switch.release
+#print axioms Rule30.LampStop.Shuttle.Switch.second
+#print axioms Rule30.LampStop.Shuttle.Switch.normal
+}
+audit_batch {
+#print axioms Rule30.LampStop.Shuttle.Switch.cursor
+#print axioms Rule30.LampStop.Shuttle.Switch.west
+#print axioms Rule30.LampStop.Shuttle.Switch.alternate
+#print axioms Rule30.LampStop.Shuttle.Switch.start
+#print axioms Rule30.LampStop.Shuttle.Switch.Live.skip
+#print axioms Rule30.LampStop.Shuttle.Switch.Live.alarm
+#print axioms Rule30.LampStop.Shuttle.Switch.unchanged
+#print axioms Rule30.LampStop.Shuttle.Switch.Live.cross
+#print axioms Rule30.LampStop.Shuttle.Switch.Live.generated
+}

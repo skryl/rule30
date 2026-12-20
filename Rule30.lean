@@ -3919,3 +3919,11 @@ import Rule30.BobbinRelayBankFourBusDemo
 import Rule30.TrackSpoolDecideRank
 import Rule30.TrackSpoolDecideRun
 import Rule30.TrackSpoolDecideCorrect
+
+import Rule30.BobbinLogicReturnSample
+import Rule30.BobbinLogicReturnSampleGrid
+import Rule30.BobbinLogicReturnSampleProgram
+import Rule30.BobbinLogicReturnSampleResult
+import Rule30.LampStopShuttleSwitch
+import Rule30.LampStopShuttleSwitchReady
+import Rule30.LampStopShuttleSwitchRun

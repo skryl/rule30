@@ -157,6 +157,9 @@ give a sufficient criterion for arbitrary-length execution. Finding
 a reachable family that satisfies it for a universal program remains
 the key open step.
 
+[The anchor graph](Anchor.md) reduces a chosen instruction cycle to three
+return equations and the required intermediate prefix checks.
+
 ## Replay
 
 The [binary replay](bobbin_logic_return_program.py) shares repeated
