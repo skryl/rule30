@@ -35,24 +35,37 @@ board. It can sustain a loop forever or let the queue empty. The
 with source halting still ranges over separately supplied boards.
 A [four-tick alarm](research/track/spool/spindle_axle.md) now reports
 the selected letter at **site 0**. Watch for `0100` from tick zero.
-A generated register bit can also drive [a finite bank of Boolean
-instructions](Rule30/TrackSpoolSpindleAxleBankClock.lean) with
-independent operand cells. [Recurring visits](Rule30/TrackSpoolSpindleAxleBankRepeat.lean)
-replay the supplied records. The next unbounded queue still has to
-be supplied from outside.
+A [moving register](research/track/spool/spindle_axle_dial.md) can
+overwrite an operand in place, reread the resulting bit and pass it
+on to [an endless stream of records](research/track/spool/spindle_axle_dial_stream.md).
+For example, a fixed 2,644-cell western period makes a one-bit
+oscillator. The oscillator travels west. The source program's next
+unbounded queue still has to be supplied from outside.
 
-The **five-rule Bobbin program** can [compare arbitrary binary
-strings](research/bobbin/logic_return/Compare.md) and launch another
-program on equality. The two other outcomes are a cycle and unbounded
-growth. It can also [write an unbounded stack of pairwise sums](research/bobbin/logic_return/Pair.md)
-from two input streams, pop the sums and branch on the result. Each pop
-still needs a supplied call. Lean [rules out every finite Boolean combination of
-context-free languages](Rule30/BobbinLogicReturnPumpBoolean.lean) for
-either exhaustion or survival. These results concern the abstract
-queue. Its universality and a general physical halt signal remain open.
+The **five-rule Bobbin program** can now [simulate a cyclic-tag
+queue](research/bobbin/logic_return/Rack.md) for **any prescribed
+finite number of updates**. In 32 sweeps it consumes a bit, retains
+the rest of the queue and appends the selected data. Later updates
+read the generated bits. The five-rule program still needs enough
+control material for the requested number of updates. A
+[self-reproducing sequence](research/bobbin/logic_return/Mirror.md)
+grows a list of addresses, but each pass needs the right incoming
+phase. This is an abstract queue result. Autonomous renewal and a
+general physical halt signal remain open.
 
 ### What can already run on one board?
 
+* [Compare two unsigned inputs](research/general/lamp_stop/METER_COMPARE.md)
+  of any equal width. At site 0, the first of two eight-tick words
+  tells which number is larger. Equal inputs stay silent forever.
+  A separate [intersection detector](research/general/lamp_stop/METER_INTERSECT.md)
+  reports the first shared one in two independently installed streams.
+  Both tests work on one unedited orbit.
+* [An arithmetic program](research/general/lamp_stop/METER_STATIONARY.md)
+  can start at the nearest request and send its answer to a fixed site.
+  A [moving detector](research/bobbin/relay/TWENTY_THREE_FENCE.md)
+  watches every tick for a failed debit. A [generated zero test](research/general/grid_revisit/PULSE23_RESTART.md)
+  can change a second count, consuming the first.
 * [Two Boolean instructions](research/general/lamp_stop/QUINT_WAKE_MEET.md)
   run in sequence from two literal bits. The second uses the first
   result. At site 0 the word **10010001001** appears exactly when

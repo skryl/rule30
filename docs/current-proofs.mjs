@@ -48,8 +48,30 @@ const beatProof=(file,name,line)=>[file,name,"ee63e39138f352c1f9e8b00472f47ad78e
 
 const meetProof=(file,name,line)=>[file,name,"5cd98786c5c6c9df96089b0abe478dda994712a6",line];
 
+const orderProof=(file,name,line)=>[file,name,"1ed086de9625f0d308df468d10f1d426d5f1942b",line];
+
 export const currentProofs={
   tags:[
+    ["An eight-phase write that drives later instructions",[
+      ["Reuse the operand location","An incoming control bit changes the stored operand. After 173 ticks the updated site contains the operand XOR a test on the incoming state.",orderProof("TrackSpoolSpindleAxleDialGate","Seat.write",108)],
+      ["A physical control for every truth table","A record computes a Boolean function of its register and operand. When the operand matters, the written cell itself holds the new result.",orderProof("TrackSpoolSpindleAxleDialRun","State.write",97)],
+      ["The next operation reads that write","Changing one generated cell gives the same later register as changing the operand. The remaining records are untouched.",orderProof("TrackSpoolSpindleAxleDialRun","State.reread",104)],
+      ["An alternative state survives every visit","The changed bit stays different along its moving coordinate. Later visits to a supplied finite program recover the alternative output.",orderProof("TrackSpoolSpindleAxleDialMemory","retain",79)],
+      ["A stream without a last record","Start with the generated bit from the first command of the eight-rule source. One row can now carry an unbounded sequence of supplied instructions.",orderProof("TrackSpoolSpindleAxleDialStreamFixed","start",18)],
+      ["An oscillator on a fixed background","Repeating XOR with one on a 2,644-cell background toggles the register forever. The oscillator moves west by 892 sites per record.",orderProof("TrackSpoolSpindleAxleDialStreamFixed","clock",33)],
+      ["Follow one edit indefinitely","A changed write influences later records according to their truth tables on all corresponding visits. The register has one bit. A reader still supplies the next source queue.",orderProof("TrackSpoolSpindleAxleDialStreamEdit","after",44)],
+    ]],
+    ["How far the five-rule program simulates cyclic tags",[
+      ["A tag update in 32 sweeps","The abstract five-rule program removes a bit, preserves the others and appends the selected word. The simulation supports arbitrary finite widths.",orderProof("BobbinLogicReturnWingsRackCode","tick",103)],
+      ["Read every supplied update","At each boundary in a chosen finite budget the five-rule binary queue represents the actual cyclic-tag state. Later reads include bits written earlier.",orderProof("BobbinLogicReturnWingsRackRun","binaryRun",62)],
+      ["Detect exhaustion inside the budget","The source and simulated queues agree on emptiness at every supplied boundary. Survival until the end of the budget leaves the next update open.",orderProof("BobbinLogicReturnWingsRackRun","detected",68)],
+      ["What a self-renewing controller would prove","A family of controls closed under both successors would extend exhaustion equivalence to all time. This theorem assumes such a family.",orderProof("BobbinLogicReturnWingsRackOrbit","halt",67)],
+      ["Interior addresses must differ","In this layout no one of the later interior controls can be the beginning of another for a different position. The head promotion would need incompatible outputs.",orderProof("BobbinLogicReturnWingsRackPrefix","prefixFree",113)],
+      ["The same problem at the other end","A shared suffix also conflicts with promotion. A simple repeated end marker cannot distinguish all distances from the head.",orderProof("BobbinLogicReturnWingsRackSuffix","suffixFree",72)],
+      ["A bound on periodic controller pieces","For a program that can append data, fixed bounds on the number and periods of repeated controller pieces limit the possible queue widths. Other encodings remain open.",orderProof("BobbinLogicReturnWingsRackBound","escape",62)],
+      ["Grow an address at each pass","A 17-symbol seed regenerates after nine sweeps, produces an age-two marker and increments the ages of all earlier markers. It still needs the right entering phase sequence.",orderProof("BobbinLogicTailMirrorCarryRibbonPrinter","once",40)],
+      ["Build a list of ages on a single input","Any prescribed finite number of growth passes can run on one binary source. The control material depends on the horizon.",orderProof("BobbinLogicTailMirrorCarryRibbonPrinterRun","binary",60)],
+    ]],
     ["One supplied command can ring a stationary alarm",[
       ["Four ticks at one site","Watch site 0 for 0100. It appears precisely when one supplied eight-rule command produces the selected letter. The listener needs no scheduled read.",meetProof("TrackSpoolSpindleAxleStationFixed","trace",21)],
       ["A negative result stays quiet","An idle reference stream and a prepared western patch exclude the four-tick word for the entire negative run.",meetProof("TrackSpoolSpindleAxleStationCap","detector",82)],
@@ -323,6 +345,28 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["One stationary receiver for unbounded input streams",[
+      ["A split record for two operands","Each 76-cell comparison slot consists of independently writable fields. The first operand occupies 31 sites and the second occupies 45.",orderProof("LampStopMeterCompareBoard","independent",38)],
+      ["The first unequal pair wins","Either unequal pair starts a fresh report regardless of the more distant data. Matching pairs relay it unchanged and add 120 ticks each.",orderProof("LampStopMeterCompareAlarm","report",45)],
+      ["Equal streams never set off the alarm","Both eight-tick words are absent at site 0 forever for equal streams, even when the streams are infinite.",orderProof("LampStopMeterCompareAlarm","silent",52)],
+      ["Smaller at the first difference","For equal-width unsigned inputs with zero padding, the first word 01001001 means that the first input is smaller.",orderProof("LampStopMeterCompareOrder","less",69)],
+      ["Larger at the first difference","The other first word, 11010100, means the first input is larger. The two fields are installed without comparing the numbers.",orderProof("LampStopMeterCompareOrder","greater",82)],
+      ["When it is safe to decide equality","For positive width n, any report ends by tick 112 + 120(n − 1). This finite cutoff relies on padding both inputs with zeros.",orderProof("LampStopMeterCompareOrder","bound",111)],
+      ["Reverse the comparison in flight","Changing a generated control bit at any intervening equal pair reverses the first word without changing the two installed operands.",orderProof("LampStopMeterTapCompare","causal",84)],
+      ["Two independent ports for an AND gate","Each of two writers controls 20 cells in a 96-cell record. Only the case with both inputs high starts a new two-pulse report.",orderProof("LampStopMeterIntersectGate","start",43)],
+      ["A word for a nonempty intersection","The word 01001001 occurs at site 0 exactly when both streams contain a one at some common position. A hit at the nearest such position k ends at tick 102 + 150k.",orderProof("LampStopMeterIntersectAlarm","code",108)],
+      ["Select from a table of any finite width","One writer selects a column. The other supplies all entries independently. The first row with a selected one triggers the receiver.",orderProof("LampStopMeterIntersectTable","earliest",70)],
+    ]],
+    ["A count triggers another physical operation",[
+      ["Begin arithmetic at the first request","An installed request starts a calculation on earlier slots. Site 0 reports the resulting bit. With no requests, both report words stay absent forever.",orderProof("LampStopMeterStationaryRun","alarm",100)],
+      ["A tap that changes arbitrarily many sums","In repeated additions one changed carry can alter any chosen number of later steps. Both the final word and its time change on the same board.",orderProof("LampStopMeterTapSpan","span",48)],
+      ["Recognize a failed debit continuously","Along a moving line, a 12-tick repetition breaks exactly when a debit fails. Its first break has one of two dates depending on the sum.",orderProof("BobbinRelayRailTwentyThreeParallelFieldFenceWhen","firstReport",53)],
+      ["A 13-cell signal on a diagonal","The word 0110101010101 ending on the observation line is equivalent to underflow. This detector moves west.",orderProof("BobbinRelayRailTwentyThreeParallelFieldFenceWord","code",79)],
+      ["Use the old zero test as a new operand","A single physical cell adds one to a fresh count exactly when the previous count was zero. The test consumes the previous count.",orderProof("GridRevisitPulse23RestartChain","Contact.add",83)],
+      ["Control subsequent tests with one change","Overwriting only that generated cell forces the corresponding later result. Later arithmetic stays in place.",orderProof("GridRevisitPulse23RestartPhysical","forced",81)],
+      ["Count down through the last two values","Two moving cells distinguish zero, one and larger values every twelve ticks through the zero visit. The countdown works for either initial carry.",orderProof("BobbinRelayRailTwentyThreeParallelFieldSaturateVisit","physical",93)],
+      ["A limit on preserving the count","For one fixed interface, keeping every input count at least as large while copying its zero test to the output bit is impossible. This excludes a specific handoff.",orderProof("BobbinRelayRailTwentyThreeParallelFieldFixedSpan","noZero",67)],
+    ]],
     ["Two gates and a one-column answer",[
       ["XOR followed by AND","Two literal inputs run through two chosen gates. The second sees the first input and the generated result. The first 101 marks arrival, and the cell at +64 gives the answer.",meetProof("LampStopQuintWakeMeetProgram","program",44)],
       ["One eleven-bit word means yes","Watch site 0 for 10010001001. The word occurs exactly when the second answer is one. All 256 opcode pairs have a common detector.",meetProof("LampStopQuintWakeMeetDecision","signal",44)],
