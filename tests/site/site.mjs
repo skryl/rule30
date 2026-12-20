@@ -26,7 +26,7 @@ import {roadmap} from "../../docs/proof-view.mjs";
 // Each result has one home in the index and a line in a specific revision.
 // Keep the proof inventory separate from counts of runnable circuits.
 {
-  const ids=["tags","simulation","counters","memory","words","arithmetic","misc"];
+  const ids=["tags","complexity","simulation","counters","memory","words","arithmetic","misc"];
   assert.deepEqual(approaches.map(route=>route.id),ids);
   assert.match(proofRevision,/^[a-f0-9]{40}$/);
   const titles=new Set(),sources=new Set();
@@ -47,7 +47,7 @@ import {roadmap} from "../../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,1593);
+  assert.equal(titles.size,1623);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 

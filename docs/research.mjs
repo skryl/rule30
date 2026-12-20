@@ -180,6 +180,24 @@ export const approaches=[
   },
 
   {
+    id:"complexity", name:"Computational complexity", short:"Complexity",
+    gap:"Reuse memory at larger depths",
+    summary:"One ordinary Rule 30 row can evaluate any NC¹ circuit. These circuits have gates with at most two inputs and a number of layers that grows logarithmically. Only constants, input bits and their complements go into the row. At a known tick, the center cell gives the answer. This proves an NC¹ lower bound for prediction. Direct simulation gives a polynomial-time upper bound.",
+    needs:[
+      ["Scale the working memory", "Give each input size a growing set of states that can be written, tested and reused. Polynomial-width branching programs would let us simulate deterministic logspace."],
+      ["Share results at greater depths", "Allow later operations to use a computed value without rebuilding the entire computation behind it. Aim for polynomial cost for general circuits and a logspace reduction for P-hardness."],
+      ["Run without a deadline", "Maintain memory and choose the next instruction indefinitely, starting from a finite change between fixed periodic backgrounds. Let a local alarm on that same orbit detect halting."],
+    ],
+    groups:[...currentProofs.complexity],
+    notes:[
+      '<details><summary>What fits in NC¹?</summary><p>Examples include integer addition, comparison, multiplication and evaluating a Boolean formula given as input. The standard inclusions also cover AC⁰, ACC⁰ and TC⁰. A given physical implementation can be large. The point of the bound is how the required size grows.</p></details>',
+      '<details><summary>How can five states handle a circuit?</summary><p>The circuit becomes a sequence of permutations. Some are selected by single input bits. An AND uses a sequence that cancels whenever either input is false. Equal costs keep the answer at the same cell and time for every assignment. See <a href="https://doi.org/10.1016/0022-0000(89)90037-8">Barrington’s construction</a> and the <a href="https://github.com/skryl/rule30/blob/main/research/general/complexity/BALANCED.md">physical realization and replay</a>.</p></details>',
+      '<details><summary>What does a single run prove?</summary><p>A single explicit row gives one answer at a chosen time. Quantified games over many starts and predictions from compressed queues are different problems. They have stronger bounds under different input rules. See the <a href="https://github.com/skryl/rule30/blob/main/research/general/complexity/README.md">comparison of assumptions</a>.</p></details>',
+      '<details><summary>Does this prove universality?</summary><p>No. The circuit compiler knows the number of layers before it builds a row. For Turing universality we need the machine itself to continue taking steps until it halts, even when no stopping time can be computed in advance.</p></details>',
+    ],
+  },
+
+  {
     id:"simulation", name:"Simulation", short:"Simulation",
     gap:"Continue past a chosen depth",
     summary:"A four-cell Rule 110 ring runs indefinitely. A blank tile and one other tile face a sharp limit. Starting with a single high, the shortest width above one equals the full span of the row at every positive tick.",

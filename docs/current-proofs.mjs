@@ -68,7 +68,47 @@ const signalProof=(file,name,line)=>[file,name,"a8f622c719ed742486e3e12b66df1fcd
 
 const receiverProof=(file,name,line)=>[file,name,"f8e1374679b538f2867e8e6fc165a991f6102ed3",line];
 
+const complexityProof=(file,name,line)=>[file,name,"d9a5af81cd01612db8a5269bc916011894b02ced",line];
+
 export const currentProofs={
+  complexity:[
+    ["NC¹ · one circuit, one raw cell",[
+      ["Circuits with shared results","Take a circuit with AND, OR, NOT, copies and constants. Gates can feed many later gates. For depth d the time is at most 78,528 × 4ᵈ. At logarithmic depth the row and time are polynomial in the number of inputs.",complexityProof("ComplexityCircuit","circuit",90)],
+      ["What the center cell computes","Fill 2t+1 ordinary binary cells and run t ticks. The center bit equals the original formula on every assignment. No external reader evaluates the gates.",complexityProof("ComplexityNCOne","projects",52)],
+      ["Each site depends on at most one input","Every cell is fixed, a copy of an input, or its complement. Changing one choice cannot move the next instruction. This is a nonuniform projection, with the template chosen for each circuit.",complexityProof("ComplexityNCOne","projection",40)],
+      ["An explicit polynomial cost","When 2 raised to the binary depth is at most nᶜ, the clock is bounded by 78,528 times n to the power 2c. More depth can make that expansion expensive.",complexityProof("ComplexityNCOne","polynomial",67)],
+      ["One run from a finite patch","The 12-cell starter selects state 2. Following the raw command fields, a single bit reports whether the marker has returned to that state. Both exterior regions start blank.",complexityProof("ComplexityPhysical","physical",49)],
+    ]],
+    ["How the five-state processor keeps time",[
+      ["Four words with the same cost","Two commands have state-dependent delays. Group them in blocks of fifteen X and five Y. Each of four chosen orders uses exactly 20,440 cells and 14,724 ticks from every starting state.",complexityProof("ComplexityBalanced","balance",37)],
+      ["The six permutations needed for AND","Three or four blocks implement each of three five-cycles and their inverses. They let a pair of conditional permutations cancel exactly when an input is false.",complexityProof("ComplexityBalanced","cycles",56)],
+      ["Assemble gates without knowing the answer","Each subformula applies its chosen cycle or does nothing. The combined program uses inverses to cancel unwanted actions. A negation changes the requested effect.",complexityProof("ComplexityFormula","simulate",58)],
+      ["Why four copies per level suffice","Conjunction evaluates each child twice. The count of equal-cost slots grows at most like four to the number of binary layers.",complexityProof("ComplexityFormula","bound",81)],
+      ["An explicit template for each raw bit","From the circuit alone, determine a variable name if needed and both possible cell values. Setting the input only selects one of them.",complexityProof("ComplexityWiring","read",87)],
+    ]],
+    ["Smaller layouts with linear cost",[
+      ["Parity with one copy per bit","After 432n + 430 ticks a raw bit says whether an odd number of inputs are high. Each of the n input bits occurs at a single site.",complexityProof("ComplexityProjection","parity",99)],
+      ["Remainder modulo three","Use a second copy of each input in the same layout. The answer is high exactly when the number of ones is not divisible by three.",complexityProof("ComplexityProjection","moduloThree",107)],
+      ["Unbounded ANDs of ORs, and the dual","Each literal is one ordinary input site. A fixed output cell evaluates an entire CNF or DNF after 33 ticks plus 96 per occurrence and 120 per clause or term.",complexityProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicPhysical","correct",81)],
+      ["Three layers of wide gates","A single run evaluates an AND of DNFs or an OR of CNFs. The number and width of groups can grow. Time and space are linear in the formula size.",complexityProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicDeepPhysical","correct",78)],
+      ["A single uncomplemented site per occurrence","Even when a formula calls for a negative literal the input bit is loaded unchanged. The nearby constants implement negation.",complexityProof("BobbinRelayRailTwentyThreeParallelFieldPairTrioLogicDeepPins","placed",158)],
+      ["Strict majority from one local event","Look for a high at site −12 followed twelve ticks later by a low at site 0. The detector reports if and only if more than half the votes are high.",complexityProof("GridRevisitMajorityCore","strict",47)],
+      ["All thresholds have a deadline","Choose the required count k in advance. The same detector answers by a linear deadline for every number of votes.",complexityProof("GridRevisitMajorityPins","observed",63)],
+      ["An indefinite guarantee for a losing vote","When fewer than k votes are high, the detector never fires, even after the deadline.",complexityProof("GridRevisitMajorityCore","rejection",66)],
+    ]],
+    ["Named input cells · questions about many starts",[
+      ["A linear word of constants and names","Each name stands for the same input bit wherever it occurs. For L occurrences in C clauses the explicit word is 67 + 192L + 240C symbols long.",complexityProof("ComplexitySymbolic","costs",87)],
+      ["NP · does any start give one?","A satisfying assignment to a CNF corresponds exactly to a choice of named bits that makes the center high. A guessed choice can be checked by direct simulation.",complexityProof("ComplexityGames","accepts",20)],
+      ["coNP · do all starts give one?","Compile a DNF and ask whether every filling has a high center. The answer agrees with tautology of the DNF.",complexityProof("ComplexityGames","valid",24)],
+      ["#P · count the winning starts","The reduction preserves the exact count of accepting assignments, including choices of declared but unused variables.",complexityProof("ComplexityGames","counting",68)],
+      ["PSPACE · alternate the choices","Quantified Boolean formulas give a game over starting rows. The rules of the game perform the quantification. Each completed assignment has its own Rule 30 orbit.",complexityProof("ComplexityGames","qbf",63)],
+    ]],
+    ["Five-rule Bobbin · a separate source machine",[
+      ["Explicit starting queue","The five-rule tag source can evaluate a NAND formula of logarithmic depth from a polynomial-length queue. A single bit, third from the rear, holds the answer at a known sweep.",complexityProof("BobbinLogicReturnComplexityWidth","explicit",89)],
+      ["One sweep schedule for quantified formulas","For n quantifiers and matrix depth d, the same bit answers at sweep 7n + d + 2. The required queue may be exponentially long.",complexityProof("BobbinLogicReturnComplexityBinary","result",96)],
+      ["A quadratic grammar for the input","Build the starting queue by concatenating previously defined words. Its grammar has polynomial size. PSPACE-completeness here concerns compressed Bobbin inputs, separate from raw Rule 30 prediction.",complexityProof("BobbinLogicReturnComplexityBound","reduction",56)],
+    ]],
+  ],
   simulation:[
     ["How long can identical copies survive?",[
       ["An exact cutoff at each starting width","At tick t ≥ 17, some seed of width B splits into multiple disjoint copies if and only if 2t ≤ B, with two extra ticks when B has remainder 2 modulo 3. The copies may have unequal gaps.",receiverProof("BlankCodeExactSpan","exactSpan",67)],
@@ -116,6 +156,10 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Eight rules · generated control over three bits",[
+      ["Storage or equality testing","One generated source bit determines how a third moving cell interacts with a two-bit count. It can retain a running XOR or report equality of the two lower digits.",complexityProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestThreeFixed","connected",41)],
+      ["Tie the first operation to the tag program","At the first visit, the generated control reports whether the first rewrite puts the designated final letter at the head. Supplying later source words is still external.",complexityProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestThreeFixed","first",47)],
+    ]],
     ["What a generated eight-rule letter can control",[
       ["A physical first-letter test","A generated bit answers whether the first rewrite puts the selected final letter at the head. It can feed two moving outputs. A different rewrite still uses a separately prepared board.",receiverProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestReport","head",56)],
       ["A second channel can be enabled or silenced","Every four ticks two moving cells give the stored result and its AND with a fixed enable. The result persists indefinitely.",receiverProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestReport","cells",42)],
@@ -485,6 +529,10 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A delayed break on the clock strip",[
+      ["A 28-tick window at one fixed position","A finite countdown avoids the alarm through its initial protected interval. There is a hit inside a specified window of 28 ticks and arbitrarily late hits thereafter. The detector starts at site −821.",complexityProof("LampStopCrystalAnswer","fixed",40)],
+      ["The same clock can remain quiet forever","With the perpetual initialization there is no alarm at the detector at any tick. Connecting these two behaviors to an unbounded program remains open.",complexityProof("LampStopCrystalAnswer","silent",50)],
+    ]],
     ["What can trip a stationary clock?",[
       ["A single input selects a finite or infinite wait","Two starting rows differ at just one site. Its value selects between eternal silence and a delayed 25-cell alarm. The delay can grow without bound. The preparation still supplies this choice.",receiverProof("BobbinLogicTailBoundaryPulsePostPair","eventual",76)],
       ["Where the two initial rows differ","The sole input cell is at site 1,014 + 1,064m. Changing it keeps the two periodic backgrounds and all other cells identical.",receiverProof("BobbinLogicTailBoundaryPulsePostPair","only",28)],
