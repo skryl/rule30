@@ -1,6 +1,6 @@
 # Reusing a marker field while a counter keeps growing
 
-One 36-cell join between fixed periodic exteriors drives two counters. One grows without bound. Every 96 ticks three contiguous physical cells spell its low three bits. Writing either upper bit of this small counter changes the subsequent increments. The entire larger pulse train, including its terminal marker, stays intact for a proved interval that grows with the age of the run.
+One 36-cell join between fixed periodic exteriors drives two counters. One grows without bound. Every 96 ticks three contiguous physical cells spell its low three bits. Writing either upper bit of this small counter changes the subsequent increments. The entire larger pulse train, including its terminal marker, stays intact on every later visit.
 
 The same unedited row also supports **arbitrarily many simultaneous pulse counts**. This statement concerns sparse, related lengths. It does not establish independently programmable unbounded counters or a stationary halt alarm.
 
@@ -14,7 +14,7 @@ python -m research.general.grid_revisit.grid_revisit_visit_quad_toggle --through
 python -m unittest discover -s tests/python/general -p test_grid_revisit_visit_quad_toggle.py
 ```
 
-Both runs start on the same row. The AVX runner samples every trit of each reported train when available. The second run changes two cells after sampling visit 8. The row of three bits changes from 000 to 110. On visit 9 the small counter reads 111 while the outer train has nine Q pulses. Both runs continue with exactly the same growing count through visit 24. The test suite also writes each cell separately and checks short runs with the Python reference.
+Both runs start on the same row. The AVX runner samples every trit of each reported train when available. The second run changes two cells after sampling visit 8. The row of three bits changes from 000 to 110. On visit 9 the small counter reads 111 while the outer train has nine Q pulses. The two trajectories have the same growing count at every visit. The second replay checks through visit 24. The test suite also writes each cell separately and checks short runs with the Python reference.
 
 | Visit | Initial tick | Control and marker | Three cells at +31 | Outer train | Three cells with edit |
 | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Both runs start on the same row. The AVX runner samples every trit of each repor
 | 10 | 960 | 0, M0 | 010 | Q¹⁰ M0 | 000 |
 | 24 | 2304 | 0, M0 | 000 | Q²⁴ M0 | 110 |
 
-The two bits are assigned only in diagnostic copies. Subsequent increments take place in ordinary Rule 30. The smaller register persists after the proved separation interval too. At those later times the diagnostic run has no guarantee about the entire large count.
+The two bits are assigned only in diagnostic copies. Subsequent increments take place in ordinary Rule 30. The proof applies to any positive edit visit and any subsequent time measured in whole increments.
 
 ## Physical setup
 
@@ -41,6 +41,12 @@ A train of length i is the full history Qⁱ followed by one specified marker. N
 At time zero the eastern half-line starting at site 1 repeats the 20 bits of `0xf8ba8` most significant bit first. Sites −35 through 0 hold `0xf47831463` in that same order. Continuing west from −36, repeat `0100100000`, with each 0 expanded to the 14 bits of `0x3e28` and each 1 to the 20 bits of `0xf8ba8`, least significant bit first. This is the previously verified 152-cell gain word.
 
 Eight Q pulses flip exactly one of the 36 join cells in moving coordinates. Ray 29 therefore toggles with each visit. Its two values select the ordinary marker M0 or M1 at cut 36, even if the western continuation is arbitrary. A one-cell change of this ray at a visit selects the phase of every later marker. At visit j the growing train begins at ray `36+152j` and time `96j`. It has j complete Q pulses before M0. At time `96j+31` the bits on rays 37, 36 and 35, in that order, give j modulo eight.
+
+## Why the unbounded counter survives
+
+At time `96j` the full Q train and its final marker are independent of the first `128j+14` moving rays. Even if all of those cells change, the complete pulse history stays outside the affected light cone. The periodic gain material farther west is untouched as well. Together these conditions imply the next count and the same intact gain material. Induction therefore protects all subsequent increments.
+
+The high-bit diagnostic runs at a different phase, 31 ticks later. From any positive visit, the remaining 65 ticks to the next count still leave sufficient separation for both written sites. At the next count the induction applies again. This also permits another test at any later register visit.
 
 ## Reopening the same gain cells
 
@@ -67,6 +73,7 @@ All modules use the prefix `GridRevisitVisitQuadPulseBeat`.
 | Wind, Drive | The periodic eastern extension and arbitrary finite-depth return for an infinite run |
 | Charge, Periodic | Recurring conditional recharge under fixed exteriors, with raw active tests |
 | Siblings, Tower | Simultaneous older and younger trains and separation under a live one-cell change |
-| Triad, TriadSide | The three-cell binary counter, independent high-bit assignments and preservation of the older train for the next 2j increments |
+| Triad, TriadSide | The three-cell binary counter and a first finite separation estimate |
+| Shield, Room, TriadForever | The inductive gain update, growing protected region and indefinite preservation after a high-bit write |
 
 The standard run has no external computation between ticks. Its pulse counts are mathematical descriptions of explicit trit histories. Interpreting those counts or choosing the sparse return dates is external. A universal construction would still need autonomous data-dependent reuse of the stored information.

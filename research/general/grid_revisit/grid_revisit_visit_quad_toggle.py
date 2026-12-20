@@ -43,16 +43,16 @@ def replay(through=16, *, edit=None, backend="auto"):
     """Return visits zero through the requested index, inclusive.
 
     edit=(j,k) replaces the high two bits after reading the counter at visit
-    j. The requested k must have the same low bit as j. Restrict observation
-    to the proved window where the full outer history remains independent.
+    j. The requested k must have the same low bit as j. The full outer train remains intact
+    for every later visit.
     """
     if through < 0:
         raise ValueError("expected a nonnegative final visit")
     flips = []
     if edit is not None:
         j, k = edit
-        if not 1 <= j <= through <= 3*j or not 0 <= k < 8 or (k ^ j) & 1:
-            raise ValueError("choose 1 <= j <= through <= 3*j and k in 0..7 matching j's parity")
+        if not 1 <= j <= through or not 0 <= k < 8 or (k ^ j) & 1:
+            raise ValueError("choose 1 <= j <= through and k in 0..7 matching j's parity")
         t = 96*j+31
         flips = [(t, t-35-i) for i in (1, 2) if (j ^ k) >> i & 1]
     windows = []

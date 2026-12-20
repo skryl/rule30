@@ -13,8 +13,8 @@ class ToggleTest(unittest.TestCase):
             toggle.install(2)
 
     def test_increment_and_two_separate_writes(self):
-        for edit in (None, (8, 2), (8, 4), (8, 6), (9, 7)):
-            t = 3*edit[0] if edit else 25
+        for edit in (None, (1, 3), (8, 2), (8, 4), (8, 6), (9, 7)):
+            t = 64 if EXE.is_file() else 12
             engine, visits = toggle.replay(t, edit=edit)
             if EXE.is_file():
                 self.assertNotEqual(engine, "python")
@@ -30,7 +30,7 @@ class ToggleTest(unittest.TestCase):
             self.assertEqual(visits, toggle.replay(3, edit=edit)[1])
 
     def test_invalid_edits(self):
-        for edit in ((0, 0), (1, 3), (6, 3), (8, 8), (9, 0), (20, 2)):
+        for edit in ((0, 0), (1, 9), (6, 3), (8, 8), (9, 0), (20, 2)):
             with self.assertRaises(ValueError):
                 toggle.replay(16, edit=edit)
 
