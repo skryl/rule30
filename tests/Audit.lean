@@ -142290,3 +142290,113 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.ClockRail.Beat.Live.extend
 #print axioms Rule30.Grid.Revisit.ClockRail.Beat.Live.seek
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.firstBar
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.rotate
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.joinFour
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.checkBar
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.skip
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.sync
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.retreat
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.recover
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.expose
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.cold
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.step
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.prepared
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.literal
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.common
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.periodic
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.loop
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.raw_bit
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.marker
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.pulse_read
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.parity_read
+#print axioms Rule30.Grid.Revisit.ClockRail.Parity.Stream.exact
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.pressure
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.neutral
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.subword
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.cutInside
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.recut
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.Counter.armed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.Counter.wake
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.Counter.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.Counter.compiled
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.Counter.branch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.Counter.recognizes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Mirror.Latch.Counter.two
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.check
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.correct
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.installed
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.regularSetup
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.tail
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.write
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.boot
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.launch
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.read
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.west
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.background
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.phaseAt
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Station.prefix
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Station.tail
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Station.quiet
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Station.report
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Station.first
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.altered
+#print axioms Rule30.TrackSpool.Spindle.Watch.Four.Rail.Fifo.Compact.cause
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Socket.wait
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Socket.resume
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Socket.diagnostic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Socket.same
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Socket.generated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Socket.total
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Socket.result
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Socket.trial
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.raw
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.preserved
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.readHere
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.readFar
+#print axioms Rule30.Grid.Revisit.ClockRail.Beat.Station.dataAt
+#print axioms Rule30.LampStop.Quint.Digit.combine
+#print axioms Rule30.LampStop.Quint.Digit.riseSlot
+#print axioms Rule30.LampStop.Quint.Digit.slotRise
+#print axioms Rule30.LampStop.Quint.Digit.commute
+#print axioms Rule30.LampStop.Quint.Digit.same
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.table
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.value
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.emits
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.sense
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.charged
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.choices
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.added
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.load
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.decode
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.code
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.fast_eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.free
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.position
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.address
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.route
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.firstTwenty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.output
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.firstProbe
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.headProbe
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.tailProbe
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.tagged
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.total
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.filled
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.target
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.third
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Cut.Sensor.bit
+}

@@ -254,3 +254,51 @@ two input values appear in exactly four marker positions. The controls
 depend on the chosen instruction, return count and continuations.
 This demonstrates physical reuse of the marker words in the source.
 The controller still needs the return count in advance.
+
+## Many commands, one unary register
+
+[Counter](../../../Rule30/BobbinLogicTailMirrorLatchCounter.lean) stores a
+natural number n as n ones followed by one zero, using the high-position
+digits above. One command is a pair of register markers, one on either side
+of the population. A false command leaves the population intact. A true
+command adds two ones.
+
+Each command takes 20 sweeps. The first 12 read the two markers with
+opposite polarity while the population waits. The next eight let the two
+signals select one of the following phase histories. The same two fixed
+gap words steer all counts.
+
+| Command | History entering the population | Each old one | Terminal zero |
+|---|---|---|---|
+| False | `00000104` | `1` | `0` |
+| True | `43014444` | `1` | `110` |
+
+[Instruction](../../../Rule30/BobbinLogicTailMirrorLatchInstruction.lean)
+proves that each later marker returns to its original value through the
+earlier commands. The raw data layout for three commands is shown below,
+omitting the intervening controls.
+
+```text
+ third    second    first     counter    first    second    third
+   C        B         A       1 ... 1 0    A        B        C
+```
+
+[Stream](../../../Rule30/BobbinLogicTailMirrorLatchStream.lean) handles
+arbitrary finite command lists. At every split into u followed by v,
+[Prefix](../../../Rule30/BobbinLogicTailMirrorLatchPrefix.lean) identifies
+exactly n + 2·ones(u) ones in the register, and the still unread copies of
+v in their original marker form. The gap controls depend on their position.
+No timing or branching calculation happens outside the binary run.
+
+[Meter](../../../Rule30/BobbinLogicTailMirrorLatchMeter.lean) transfers
+the population to the write phase. With a terminal word of at most six
+digits, [Mask](../../../Rule30/BobbinLogicTailMirrorLatchMask.lean) proves
+exhaustion for any selected subset of final residues modulo five.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_mirror_counter 3 0101 --mask 4
+```
+
+The register grows from three to seven on this run. Bit two of the mask is
+set, so the queue exhausts. The shared register has no numerical bound.
+Each finite installation still fixes the number of commands it can execute.
