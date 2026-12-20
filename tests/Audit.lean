@@ -139072,3 +139072,106 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Duet.periodic
 #print axioms Rule30.TrackSpool.Spindle.Duet.forever
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Verify.mem
+#print axioms Rule30.LampStop.Borrow.Toggle.Verify.successor
+#print axioms Rule30.LampStop.Borrow.Toggle.Verify.sound
+#print axioms Rule30.LampStop.Borrow.Toggle.Verify.valid
+#print axioms Rule30.LampStop.Borrow.Toggle.returns
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.Graph.base25
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.Graph.normalized
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.Graph.survives
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.Graph.persists
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.Graph.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.Graph.pairs
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.Graph.shortPath
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.Graph.passiveGuard
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.Graph.positive
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.valid
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.mass
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.duration
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.closed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.head
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.body
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.pause
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.back
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.pop
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.push
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.opened
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.final
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.enters
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.leaves
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.joinLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.joinRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.fits
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.ready
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.append
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.one
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.prepared
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.consume
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.flip
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.stop
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.Pair.launch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.Pair.land
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.Pair.one
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.Pair.lengths
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.Pair.through
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.Pair.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.Pair.consume
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.selectedPair
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.changed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Pressure.Short.drained
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.large
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.room
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.bounds
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.sizes
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.material
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.joint
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.generated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.choose
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.launchLow
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.wordAt
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.same
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.powered
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.off
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.port
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.written
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.setPort
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.low
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.strong
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.high
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.route
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.trial
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.recurrence
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.runDown
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.readDown
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.coordinate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.audible
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Opposed.diagnostic
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.face_sites
+#print axioms Rule30.LampStop.Borrow.Toggle.near
+#print axioms Rule30.LampStop.Borrow.Toggle.identical
+#print axioms Rule30.LampStop.Borrow.Toggle.constant
+#print axioms Rule30.LampStop.Borrow.Toggle.stable
+#print axioms Rule30.LampStop.Borrow.Toggle.ready
+#print axioms Rule30.LampStop.Borrow.Toggle.Aligned.join
+#print axioms Rule30.LampStop.Borrow.Toggle.Aligned.run
+#print axioms Rule30.LampStop.Borrow.Toggle.sameStock
+#print axioms Rule30.LampStop.Borrow.Toggle.Aligned.fixed
+}

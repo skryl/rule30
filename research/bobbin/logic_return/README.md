@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[A 43-sweep stack operation and a 51-sweep three-way version](PressureShort.md)
+
 [Which repeated units can read two digits?](Pressure.md)
 
 [Three-way stack dispatch and a general controller check](Base25Switch.md)
