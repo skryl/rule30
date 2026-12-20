@@ -100,3 +100,52 @@ python -m unittest tests.python.bobbin.test_bobbin_logic_return_rebase
 python -m research.bobbin.logic_return.bobbin_logic_return_rebase 3 5
 python -m research.bobbin.logic_return.bobbin_logic_return_rebase 8 3125
 ```
+
+## Can a positive offset make the controller reusable?
+
+Consider a fixed controller C followed by N copies of a fixed population
+unit A. A proposed return maps 5n to mn+d for every n, with **m and d
+positive**. Compare the high-position states one sweep into each call.
+The return must advance the source by at least one sweep. Allow a
+different return time for every population and arbitrary intermediate
+cursors. The test below does not assume a particular compiler.
+
+After one sweep with no population, let q be the cursor and V the word.
+Sending one unit at q adds s to the cursor and emits W. Assume s is
+nonzero modulo five and W is nonempty. Then N copies add Ns to the
+cursor and emit the concatenation
+
+```text
+W, W+s, W+2s, …, W+(N−1)s
+```
+
+Each addition translates every digit modulo five. The
+[normalization and extraction lemmas](../../../Rule30/BobbinLogicReturnRebaseOffset.lean)
+give a finite necessary test using just the inputs 0 and 5.
+
+1. Starting from (q,V), look for the identical prefix V followed by
+   d translated blocks. For each divisor d of the extra length the
+   first block determines W. Check all four possible s.
+2. Use this inferred W to attach five blocks to V. Advance that state
+   independently. A returning word must have the same prefix V and
+   strictly more than d translated blocks. The excess fixes m.
+
+[The native enumeration](rebase_offset.cpp) scanned all 12,207,030
+cursor and word pairs with V of length at most nine, allowing 1 through
+87 sweeps independently for each input. It tested 535 possible first
+returns and found **zero** that also pass the second test. The raw
+controller, unit length, offset and multiplier had no separate size
+limit. The program aborts if its buffer fills. This run completed.
+
+The scan is a computational result. Lean proves the necessary conditions,
+and a [separate scalar replay](../../../tests/python/bobbin/test_bobbin_logic_return_rebase_offset.py)
+checks the enumeration at small bounds. Larger normalized controllers,
+longer returns, zero offsets, multiple control states and encodings
+with a persistent suffix are outside this exclusion.
+
+```sh
+lake build Rule30.BobbinLogicReturnRebaseOffset
+g++ -O3 -march=native -std=c++17 research/bobbin/logic_return/rebase_offset.cpp -o /tmp/rebase-offset
+/tmp/rebase-offset 9 87
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_rebase_offset
+```
