@@ -28,6 +28,13 @@ opposite answers. To repeat the operation, an external process still
 reads the display, selects letters and loads a new board. **The missing
 step is to make those transfers happen on one unedited Rule 30 orbit.**
 
+A [generated letter](research/track/spool/spindle_watch_fifo_tap.md)
+from a supplied command now drives a **two-slot queue** on the same
+board. It can sustain a loop forever or let the queue empty. The
+[Lean equivalence](Rule30/TrackSpoolSpindleWatchFourRailFifoCompactTapFixed.lean)
+with source halting still ranges over separately supplied boards.
+Following the moving queue is different from seeing a stationary alarm.
+
 The **five-rule Bobbin program** can [compare arbitrary binary
 strings](research/bobbin/logic_return/Compare.md) and launch another
 program on equality. The two other outcomes are a cycle and unbounded
@@ -40,12 +47,31 @@ queue. Its universality and a general physical halt signal remain open.
 
 ### What can already run on one board?
 
+* [Three ticks at site 0](research/general/grid_revisit/CLOCK_BEAT_GATE.md)
+  now give a physical threshold alarm. Watch for **101** from tick
+  zero. It appears exactly when a legal finite program finishes at
+  or below the chosen number. The [eight instructions](research/general/grid_revisit/CLOCK_RAIL_PARITY.md)
+  operate on an unbounded counter with a writable parity bit. The
+  threshold and program endpoint are chosen at initialization.
+  On the [uncapped meter](research/general/grid_revisit/CLOCK_BEAT.md)
+  every program reports. A nearby cell can give the second-lowest
+  bit directly. Reading the complete result takes a timestamp.
+* [Binary addition](research/bobbin/relay/TWENTY_THREE_RIPPLE.md)
+  now runs at any finite width. Each stage receives a live carry
+  from the preceding stage and supplies the next in 12 ticks. A
+  repeating continuation can carry the last bit forever. Reusing
+  the generated sums as operands in later rounds is still open.
+* A [two-slot queue](research/track/spool/spindle_watch_fifo.md)
+  can execute a cyclic tag program indefinitely if its tape fits.
+  In the loop `1 → 01 → 1`, the next instruction consumes the
+  generated second bit. In a separate diagnostic, flipping that
+  bit makes the queue empty. Larger tapes need more storage.
 * [Eight ticks at one fixed cell](research/general/grid_revisit/CLOCK_VERTICAL.md)
   can report a counter result. Watch site −6 for **01101101**. In
   [a finite arithmetic program](research/general/grid_revisit/CLOCK_RAIL_COUNTER.md)
   with live tests, the word appears exactly when the final count is
   zero. A test can start new arithmetic from its answer, discarding
-  the old count. Every shorter word occurs on the idle clock.
+  the old count. Every shorter word occurs on this 713-cell background.
   A [mixed program](Rule30/LampStopQuintRailAlarm.lean) can also
   pass answers between the counter and five-state Boolean register.
   The commands and location of the final test are set at initialization.
@@ -54,8 +80,8 @@ queue. Its universality and a general physical halt signal remain open.
   Every three-input Boolean function appears somewhere on each tile
   in a common 14-tick window for any finite prefix. This includes
   [full-adder sum and carry](Rule30/BobbinRelayRailTwentyThreeParallelAdder.lean).
-  The wait for that window can be enormous. Feeding the carry between
-  tiles remains open.
+  The wait for that window can be enormous. A [separate relay](Rule30/BobbinRelayRailTwentyThreeParallelRippleBridge.lean)
+  passes a generated carry into a chain of 20-cell stages.
 * In [a clocked memory array](research/bobbin/relay/TWENTY_THREE_WATCH.md),
   a single initial switch can keep a
   nine-cell window quiet forever or make it report repeatedly after an

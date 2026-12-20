@@ -44,8 +44,24 @@ const railProof=(file,name,line)=>[file,name,"a1113ccc7705a3e88a5ead5b60dbea7f42
 
 const columnProof=(file,name,line)=>[file,name,"784d505e2efb2581f69433513f6baa0be302d52a",line];
 
+const beatProof=(file,name,line)=>[file,name,"ee63e39138f352c1f9e8b00472f47ad78ed08fde",line];
+
 export const currentProofs={
   tags:[
+    ["A real queue that holds two letters",[
+      ["Seven states for two slots","Empty, the two one-letter words and the four two-letter words fit in one packet. A compiler realizes every function from these seven states to themselves.",beatProof("TrackSpoolSpindleWatchFourRailFifoCompiler","Fifo.correct",101)],
+      ["Cyclic tag rewrites with bounded storage","A single unedited row implements each rewrite of a cyclic tag trajectory as long as the queue stays within two slots. The observer follows a moving packet.",beatProof("TrackSpoolSpindleWatchFourRailFifoTag","Fifo.physical",96)],
+      ["A generated second bit becomes the head","The loop 1 → 01 → 1 repeats. Flipping only its generated second bit in a diagnostic run changes the queue to 00 and then 0 and empty.",beatProof("TrackSpoolSpindleWatchFourRailFifoBranch","Fifo.branch",69)],
+      ["A selected letter feeds the next operation","One selected output letter on a running controller board passes through the following write and supplies the two-slot loop. This handoff requires no intervening edit.",beatProof("TrackSpoolSpindleWatchFourRailFifoCompactTapSource","Tap.current",64)],
+      ["A physical test for one supplied command","For a given command of the fixed eight-rule source, the generated final-letter bit controls whether the small queue survives past two steps.",beatProof("TrackSpoolSpindleWatchFourRailFifoCompactTapFixed","Fixed.trace",72)],
+      ["Check that the selected position exists","Whenever this small queue survives, the selected pin is an actual in-range letter in a live frame. The same run contains the controller action and its following write.",beatProof("TrackSpoolSpindleWatchFourRailFifoCompactTapPresent","Fixed.observed",53)],
+      ["Why the halting equivalence is still external","The source halts exactly when some supplied command board gives a surviving queue. A different board is prepared for each command. Generating those boards inside a single orbit is open.",beatProof("TrackSpoolSpindleWatchFourRailFifoCompactTapFixed","Fixed.external",98)],
+    ]],
+    ["Reading registers in the abstract five-rule queue",[
+      ["All tests of the low two base-five digits","Four sweeps expose any Boolean function of a register modulo 25 in the third letter from the end. The high part of the count is unrestricted. This is a queue position, not a fixed physical cell.",beatProof("BobbinLogicReturnCutBoolean","Sensor.bit",61)],
+      ["A stored digit controls the next word","A latch exposes its answer and rewrites a successor in the five-rule program. The number of supplied operations is finite.",beatProof("BobbinLogicTailMirrorLatchSource","Latch.reread",23)],
+      ["Branch from an accumulated register","After a supplied command sequence, a fixed terminal routine passes the accumulated count to the phase of the continuation. The full source drains exactly when that continuation does.",beatProof("BobbinLogicTailMirrorLatchMeter","Counter.branch",66)],
+    ]],
     ["A stack inside the five-rule program",[
       ["Write sums of two independent bit streams","Each pair of incoming bits writes its sum to an unbounded register. A push takes 40 sweeps of the abstract five-rule program.",columnProof("BobbinLogicReturnWeightedPair","Pair.written",64)],
       ["What the stack remembers","At a fixed depth two counts coincide exactly when the initial counts and all pairwise sums agree. The pairs 01 and 10 deliberately give the same entry.",columnProof("BobbinLogicReturnWeightedFaithful","Pair.faithful",19)],
@@ -284,6 +300,36 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A three-tick signal at site 0",[
+      ["101 is an all-time threshold test","Pick any nonnegative threshold. From the start of a legal finite arithmetic program, 101 appears at site 0 exactly when the final number is at most the threshold. Zero gives a zero test.",beatProof("GridRevisitClockRailBeatThreshold","Gate.threshold",60)],
+      ["Quiet after the cutoff","A closing patch is prepared using only the cutoff and the idle clock. On a rejected run it leaves site 0 permanently high. The entire join is free of 101.",beatProof("GridRevisitClockRailBeatGate","Quiet.never",87)],
+      ["Preserve an earlier report","The closing patch is too far away to affect a timely answer. The first three-bit report survives at its original tick.",beatProof("GridRevisitClockRailBeatThreshold","Gate.accepted",46)],
+      ["Two input bits can break the beat","On a separate periodic board, set cells five places apart. The heartbeat at site 0 breaks exactly when at least one input is low, giving a NAND test at arbitrary distance.",beatProof("GridRevisitClockRailBeatSwitchRun","Switch.nand",59)],
+      ["A bit travels with the break","Keep the first input low. The time of the first 101 is independent of the second input, whose complement appears at site +4 at the start of the match.",beatProof("GridRevisitClockRailBeatSwitchRun","Switch.direct",74)],
+      ["A repeating board with no trigger","The undisturbed 60-cell background goes through twelve phases forever. Its central column never produces 101, even across a period boundary.",beatProof("GridRevisitClockRailBeatIdle","Switch.never",79)],
+    ]],
+    ["A counter with a writable low bit",[
+      ["Eight arithmetic instructions","Eight distinct instruction words can count up or down, hold, flip the low bit or add or subtract two conditionally on parity. Each takes 645 ticks.",beatProof("GridRevisitClockRailParityInput","Parity.through",47)],
+      ["A repeating command stream","A prepared stream can keep operating on the same unbounded register through every legal prefix. The command sequence is specified in advance.",beatProof("GridRevisitClockRailParityStream","Stream.loop",95)],
+      ["Carry one count through a test of another","Two counts have a common reference offset on the first. Testing the second adds one to the first exactly when the second is positive. A repeatable two-counter controller is still needed.",beatProof("GridRevisitClockRailParityCrossSquare","Square.increment",65)],
+      ["A second detector for zero","The longer 01101101 word at site −6 also handles parity instructions. This uses the older 713-cell background, which contains every seven-bit word.",beatProof("GridRevisitClockRailEightParity","Eight.parity",24)],
+      ["A pulse becomes five beats","Twelve ticks subtract one from an unbounded count stored in full pulses and one digit from 0 to 4. Each borrow from the pulse train flips a marker bit.",beatProof("LampStopQuintDigitDown","Digit.down",80)],
+      ["The same row admits two interpretations","Reordering up and down sampling cuts leaves the raw tape identical. The cuts alone cannot provide distinct physical instructions.",beatProof("LampStopQuintDigitOrder","Digit.same",70)],
+    ]],
+    ["What a completion signal can carry",[
+      ["A common clock for all program lengths","At most three trailing holds give every legal program the very same western half-line and clock phase at the receiver.",beatProof("GridRevisitClockRailBeatExterior","Meter.common",57)],
+      ["An exact time for the first break","Without the closing patch every legal program reports. The first 101 starts at a fixed setup time plus 60 ticks for every complete pair in the final count.",beatProof("GridRevisitClockRailBeatMeter","Meter.first",59)],
+      ["Read the second binary digit directly","Append one odd-conditional increment by two. At the first 101, site +4 is low exactly when the original second-lowest bit was set. No timestamp is required.",beatProof("GridRevisitClockRailBeatRead","Meter.second",48)],
+      ["Recover the whole answer externally","The first match time and one bit at site +4 determine the full register. An observer must know the padded program length and perform the decoding.",beatProof("GridRevisitClockRailBeatRead","Meter.readout",64)],
+      ["A moving two-bit clock retains a third bit","A finite patch on periodic stock advances 30 sites west every 90 ticks. Its two-bit counter cycles through four values and carries a third bit unchanged, independently of the eastern continuation.",beatProof("LampStopQuintWakeCycle","Live.visit",51)],
+      ["Read three bits at arrival","At an arbitrarily distant receiver three fixed sites show the data bit, low clock bit and high clock bit with a known phase shift.",beatProof("LampStopQuintWakeStation","Live.register",89)],
+    ]],
+    ["Carries between physical adders",[
+      ["Binary addition at arbitrary width","A chain of 20-cell stages transports carry from one digit to the next. Measured sum bits and the final carry satisfy the integer addition law for every finite width.",beatProof("BobbinRelayRailTwentyThreeParallelRippleRun","Ripple.arithmetic",87)],
+      ["An upstream cell supplies the carry","An earlier full adder emits a physical carry that passes through a relay into every subsequent stage on one Rule 30 run.",beatProof("BobbinRelayRailTwentyThreeParallelRippleBridge","Ripple.compose",84)],
+      ["A carry continues forever","Repeating neutral stages preserve the last carry and generate fresh sum bits indefinitely. This is one-way propagation. Returning the sums as new operands remains open.",beatProof("BobbinRelayRailTwentyThreeParallelRipplePeriod","Ripple.forever",60)],
+      ["The same tail after the arithmetic","For every k-stage program, a common repeating field resumes within 260k cells of the upper end of the relay. The opposite exterior is blank.",beatProof("BobbinRelayRailTwentyThreeParallelRippleExterior","Ripple.exterior",92)],
+    ]],
     ["One fixed cell signals a decision",[
       ["Eight consecutive ticks at site −6","Watch for 01101101 at one cell, starting at tick zero. On any legal finite script with live tests, it occurs exactly when the final counter is zero. The observer needs no clock or calculation.",columnProof("GridRevisitClockRailEightRestart","Eight.restart",28)],
       ["Why seven ticks cannot work here","During every full period the idle clock produces all 128 seven-bit patterns in every column. No shorter contiguous word could exclude that background.",columnProof("GridRevisitClockRailEightMinimal","Eight.seven",28)],
@@ -306,7 +352,7 @@ export const currentProofs={
       ["One selector for an infinite suffix","There is a pair of rows differing at one cell. One keeps every sufficiently distant tile quiet. The other makes every tile report repeatedly. The proof does not locate the final selector.",columnProof("BobbinRelayRailTwentyThreeResetUniform","Reset.uniform",47)],
       ["Two bits in each 372-cell tile","Four different tile words carry independent bits. In the moving frame a 23-tick cycle keeps the first bit and flips the second.",columnProof("BobbinRelayRailTwentyThreeParallel","Parallel.flip",56)],
       ["All 256 three-input Boolean functions","Two private bits per tile share a third input across the array. For any finite prefix, a common 14-tick window contains all 256 outputs on every tile. The recurrence time can be enormous.",columnProof("BobbinRelayRailTwentyThreeParallelTable","Parallel.compute",35)],
-      ["Sum and carry on one tick","Six generated cells feed the sum and carry of a full adder on the next tick. Passing the carry along to the next tile is still open.",columnProof("BobbinRelayRailTwentyThreeParallelAdder","Parallel.full_adder",48)],
+      ["Sum and carry on one tick","Six generated cells feed the sum and carry of a full adder on the next tick. A separate relay now feeds the generated carry into a chain of 20-cell stages.",columnProof("BobbinRelayRailTwentyThreeParallelAdder","Parallel.full_adder",48)],
     ]],
     ["Two inputs set a stationary alarm in motion",[
       ["Will a signal arrive?","Two adjacent input sites lie on a background of spatial period 713. A fixed window at sites −556 through 0 stays quiet forever on 00 and receives a signal on 01, 10 or 11.",railProof("GridRevisitClockRailAlarm","Trigger.alarm",71)],

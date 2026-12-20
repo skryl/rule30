@@ -110,7 +110,7 @@ export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
     gap:"External reader required",
-    summary:"The five-rule source now writes and pops an unbounded stack of computed sums. The controller for those operations is supplied in advance. The eight-rule source is universal, but the growing queue still needs an external reader between physical rewrites.",
+    summary:"One generated letter from the eight-rule source now controls a recurring two-slot queue. The full growing queue still needs an external transfer between commands. For the five-rule source, a stored count can choose a continuation after a finite command sequence.",
     needs:[
       ["Feed the output back", "Route the expanded letters in order and repeat the cycle without an external reader or a preset stopping point."],
       ["Keep the queue in the cells", "Maintain the order, phase and changing length for arbitrarily many operations without externally supplied addresses."],
@@ -200,7 +200,7 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Repeat physical transfers",
-    summary:"A fixed cell now signals the result of a finite arithmetic program that can make live zero tests and reuse their answers. The test resets the counter. We still need an indefinitely running program that can keep growing storage and choose when to signal.",
+    summary:"Three ticks at a fixed cell test the result of a finite arithmetic program against any preset threshold. A separate circuit passes carries between arbitrarily many binary digits. The open problem is to let an unbounded computation choose when to signal.",
     needs:[
       ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
