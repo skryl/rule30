@@ -5349,3 +5349,17 @@ import Rule30.BobbinLogicTailSwitchMachine
 import Rule30.BobbinLogicTailSwitchHalt
 import Rule30.LampStopBorrowTripleWeave
 import Rule30.LampStopBorrowTripleOutlet
+
+import Rule30.LampStopBorrowTripleBackground
+import Rule30.LampStopBorrowTripleAlarm
+import Rule30.LampStopBorrowTripleSupply
+import Rule30.LampStopBorrowDock
+import Rule30.BobbinLogicReturnCallsBase25Machine
+import Rule30.BobbinLogicReturnCallsBase25Binary
+import Rule30.BobbinLogicReturnCallsBase25Tag
+import Rule30.GridRevisitPhaseForkWakeSubtractRound
+import Rule30.GridRevisitPhaseForkWakeSubtractRoundPlan
+import Rule30.GridRevisitPhaseForkWakeSubtractRoundOrbit
+
+import Rule30.LampStopBorrowDockWest
+import Rule30.LampStopBorrowTripleStation
