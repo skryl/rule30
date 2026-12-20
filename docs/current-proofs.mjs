@@ -38,8 +38,26 @@ const probe=(file,name,line)=>[file,name,"41e0e92a205206a02bbad72e2150d40c6027e3
 
 const pulseProof=(file,name,line)=>[file,name,"3d073b5b64d7940ea25a8efc1032f638100337a7",line];
 
+const switchProof=(file,name,line)=>[file,name,"c56c87e58cdea103b38b35a15a862c3bc8e85eb9",line];
+
+const railProof=(file,name,line)=>[file,name,"a1113ccc7705a3e88a5ead5b60dbea7f420c98e0",line];
+
 export const currentProofs={
   tags:[
+    ["Comparing strings and choosing the next program",[
+      ["Beyond combinations of stack tests","No finite Boolean combination of context-free languages describes which binary inputs empty the five-rule queue. The same holds for survival. This lower bound leaves universality open.",switchProof("BobbinLogicReturnPumpBoolean","Pump.beyond",59)],
+      ["Compare independently encoded strings","The five-rule source reads arbitrarily long binary strings in pairs. Equal inputs empty the queue, while strict order selects a cycle or unbounded growth.",switchProof("BobbinLogicTailMirrorSource","Mirror.equality",79)],
+      ["A greater input never revisits a configuration","The proof follows individual commands, including the phase pointer. On the growing branch even the full binary queue cannot enter a cycle.",switchProof("BobbinLogicTailMirrorRaw","Mirror.growsWithoutCycle",97)],
+      ["Equality can launch another program","Append a suffix determined by the right input length and target program. Equality joins that program at its first completed sweep. The other two cases keep their distinct outcomes.",switchProof("BobbinLogicReturnCompareRaw","Compare.branch",85)],
+      ["How exact is the handoff?","Once the states match, both the queue and its command phase agree at every later command. This is a theorem about the abstract five-rule source.",switchProof("BobbinLogicReturnCompareRaw","Compare.exactRun",32)],
+      ["Read a count grown during execution","Two timed inputs release the stored age of a growing marker. A chosen subset of the five possible remainders determines exhaustion when both inputs fire.",switchProof("BobbinLogicTailMirrorMask","Mask.binary",91)],
+    ]],
+    ["Feedback between two live bits",[
+      ["Update a pair in any of 256 ways","The incoming bit and waiting bit share a physical register. Three short instructions implement a requested map from two bits to two bits in 42 ticks.",switchProof("TrackSpoolSpindleWatchFourCompiler","Four.transform",44)],
+      ["Repeat two-bit operations on one orbit","Both outputs are inputs to the next operation. The proof holds for every step. A periodic program gives periodic exteriors, with just two live data bits.",switchProof("TrackSpoolSpindleWatchFourForever","Four.forever",45)],
+      ["Take turns controlling the other bit","One 14-tick operation uses X to change C. An 11-tick operation then uses the updated C to change X. The pair repeats on its own.",switchProof("TrackSpoolSpindleWatchFourLatchStart","Latch.forever",60)],
+      ["Trace the effect of a single edit","At an enabled control transfer, changing one cell during either operation selects the other target value and its entire subsequent evolution.",switchProof("TrackSpoolSpindleWatchFourLatchRun","Latch.Active.switched",78)],
+    ]],
     ["How hard is the five-rule stopping problem?",[
       ["Emptying the queue exceeds a single stack","For this fixed cyclic tag program, the set of binary inputs that eventually empty is not context-free. Lean excludes every finite grammar in Chomsky normal form on nonempty words. This is a lower bound for the source program. Universality remains open.",pulseProof("BobbinLogicReturnPumpResult","Pump.exhaustion",83)],
       ["Running forever also exceeds one stack","The survival language also has no such grammar. This needs its own proof because the complement of a context-free language need not be context-free. Both arguments concern the abstract queue.",pulseProof("BobbinLogicReturnPumpResult","Pump.survival",84)],
@@ -250,6 +268,28 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Two inputs set a stationary alarm in motion",[
+      ["Will a signal arrive?","Two adjacent input sites lie on a background of spatial period 713. A fixed window at sites −556 through 0 stays quiet forever on 00 and receives a signal on 01, 10 or 11.",railProof("GridRevisitClockRailAlarm","Trigger.alarm",71)],
+      ["The running circuit selects the delay","At scale k the first hit is at 42 + 100,485k ticks for one high and 42 + 111,180k for two. Changing the AND cell at tick 27 changes which date occurs.",railProof("GridRevisitClockRailAlarm","Trigger.control",79)],
+      ["One generated bit becomes the next input","In a different circuit the register issues a command every 522 ticks. Its value is used in the next round on the same orbit.",railProof("LampStopQuintWireLoop","Stream.reused",25)],
+      ["A change propagates indefinitely","In a copy of the run, flip one command during execution. Every later command changes. This version carries one bit and uses an operand stream supplied at setup.",railProof("LampStopQuintWireLoop","Stream.live",49)],
+    ]],
+    ["A one-cell switch and a repeating alarm",[
+      ["Independent clocked bits in one row","Each 372-cell word holds one bit. After 23 ticks the whole array has moved 23 sites right and every bit has flipped. The eastern clock has period 299 in space.",switchProof("BobbinRelayRailTwentyThreeArrayBoard","ArrayBit.orbit",52)],
+      ["A nine-cell clock check","Seven cells identify the stored bit and the tick within its 23-tick cycle. Two more cells reveal the first departure, even without an external clock.",switchProof("BobbinRelayRailTwentyThreeWatchFirst","Watch.depart",50)],
+      ["Force a break after an arbitrary delay","Keep enough clock material for k cycles and blank the remaining east. At every chosen tile a first break eventually occurs. The decoder is still accurate on that tick.",switchProof("BobbinRelayRailTwentyThreeWatchClip","Watch.first",18)],
+      ["Keep both periodic backgrounds","A finite gap can replace the blank half-line. The first gap length that ever trips a chosen window and the previous length differ at one site. A finite search suffices.",switchProof("BobbinRelayRailTwentyThreeSwitchDecide","Switch.threshold",63)],
+      ["One setting stays quiet forever","With the switch high, the monitored window gives its exact clock and data word on every tick. Both settings use the same periodic exteriors.",switchProof("BobbinRelayRailTwentyThreeSwitchWatch","Switch.silent",55)],
+      ["The other setting reports repeatedly","A low switch gives a first alarm after at least k complete cycles and the signal recurs forever. The window moves right. A program still needs to select the switch while running.",switchProof("BobbinRelayRailTwentyThreeSwitchWatch","Switch.signal",62)],
+    ]],
+    ["Five-state programs and live commands",[
+      ["Every five-state transition","A fourth instruction erases one state distinction. Fourteen commands suffice for any of the 3,125 maps on the register, including irreversible changes.",switchProof("LampStopQuintMergeCode","Merge.correct",172)],
+      ["Recognize any five-state automaton’s language","Each preloaded letter takes 420 ticks. The fixed 193-cell detector reports once on an accepted input and never on a rejected one. The word length sets the report date.",switchProof("LampStopQuintMergeDFA","DFA.reports",61)],
+      ["Feed a formula into another","The first program writes its answer into one cell. Changing it changes the second program’s fixed report exactly when its other condition is true.",switchProof("LampStopQuintFormulaAlarm","Formula.intervene",62)],
+      ["The running register issues a command","At tick 42 a cell holds the stored bit XOR the prepared operand. By tick 102 the register keeps both the bit and that command. Editing the command preserves the original bit.",switchProof("LampStopQuintWireRead","Wire.execute",95)],
+      ["One generated command controls the next","A command selects a two-input Boolean update. In a finite chain, changing that command can change the next one. The proof specifies exactly which truth tables pass the change.",switchProof("LampStopQuintWireRun","Wire.affects_next",81)],
+      ["A chained program reaches the detector","The output of the chain drives the stationary 193-cell detector. The sequence of operations still has a length chosen at setup.",switchProof("LampStopQuintWireAlarm","Wire.Alarm.fires",36)],
+    ]],
     ["One switch, a countdown and a limit on reuse",[
       ["A single reset at a chosen visit","Two pulse counts arrive at each switch. The front grows by 155 on an ordinary visit. A rear zero discards the accumulated front count once, then leaves the switch dormant. The reset date is encoded in the supply.",pulseProof("BobbinRelayRailTwinStageLatchStockRun","Ready.after",94)],
       ["Which input cell has to know","If two sequences first need different choices at visit k after a shared start, their starting supplies must first differ at offset 2932k + 1. This rules out feeding this exact switch repeatedly from common material.",pulseProof("BobbinRelayRailTwinStageLatchStock","Stock.raw",103)],

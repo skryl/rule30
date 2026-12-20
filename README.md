@@ -28,16 +28,25 @@ opposite answers. To repeat the operation, an external process still
 reads the display, selects letters and loads a new board. **The missing
 step is to make those transfers happen on one unedited Rule 30 orbit.**
 
-The five-rule Bobbin program also has a proven lower bound. **Neither
-the binary inputs that empty its queue nor those that run forever form
-a context-free language.** [Lean excludes every finite context-free
-grammar](Rule30/BobbinLogicReturnPumpCFG.lean#L156). A single stack
-cannot recognize either outcome on all inputs. The proof concerns the
-abstract queue. Its computational limits and a general physical stop
-signal on one Rule 30 board remain open.
+The **five-rule Bobbin program** can [compare arbitrary binary
+strings](research/bobbin/logic_return/Compare.md) and launch another
+program on equality. The two other outcomes are a cycle and unbounded
+growth. Lean also [rules out every finite Boolean combination of
+context-free languages](Rule30/BobbinLogicReturnPumpBoolean.lean) for
+either exhaustion or survival. These results concern the abstract
+queue. Its universality and a general physical halt signal remain open.
 
 ### What can already run on one board?
 
+* [A clocked memory array](research/bobbin/relay/TWENTY_THREE_WATCH.md)
+  holds one bit per 372 cells. A single initial switch can keep a
+  nine-cell window quiet forever or make it report repeatedly after an
+  arbitrarily long delay. At the first break the window also gives the
+  current bit and phase. It moves right one site per tick.
+* A [fixed detector](Rule30/GridRevisitClockRailAlarm.lean) stays quiet
+  when two adjacent inputs are low. One high launches a signal. Two
+  highs delay its arrival. The AND cell generated on tick 27 controls
+  this difference. We still need an unbounded program to drive the launch.
 * For every encoded two-counter input, a [single Rule 30 board](Rule30/TrackSpoolSpindleReelRankFixed.lean)
   matches **96 sweeps of the fixed eight-rule program**. Sweeps 48
   and 96 complete successive controller commands. These are substeps
@@ -48,17 +57,21 @@ signal on one Rule 30 board remain open.
   can already return a generated letter through a gate program forever.
   A [running register](research/track/spool/spindle_watch.md) combines
   a waiting bit with an incoming letter and feeds the result to a real
-  command. The full interpreter needs that return for a changing queue
-  of letters.
+  command. [Two live bits](research/track/spool/spindle_watch_four.md)
+  now take turns controlling each other forever. The full interpreter
+  needs that return for a changing queue of letters.
 * A [four-bit counter](research/general/grid_revisit/ROTOR_GATE.md)
   generates a zero signal that toggles its high bit. A [stationary
   detector](Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochRotorGateStation.lean)
   can report an underflow on a lap chosen at setup. To detect a halt
   we would need the program to choose when to send the signal.
-* A [five-state register](research/general/lamp_stop/QUINT.md) evaluates
-  a finite Boolean formula. [One physical cell](Rule30/LampStopQuintFormulaBranch.lean#L51)
-  passes its value to a second formula on the same run. Both instruction
-  sequences are supplied up front.
+* The [five-state register](research/general/lamp_stop/QUINT.md)
+  supports all 3,125 state maps. It can run [any five-state deterministic
+  automaton](Rule30/LampStopQuintMergeDFA.lean) on a preloaded word or
+  [connect two Boolean formulas](research/general/lamp_stop/QUINT_FORMULA.md)
+  through one cell. A separate [feedback loop](Rule30/LampStopQuintWireLoop.lean)
+  generates each new command from a stored bit and the next supplied
+  operand. It keeps one bit of working memory.
 * [Two physical tests](research/bobbin/relay/TWIN_TWICE.md) can
   distinguish a rear count of zero, one or at least two. The answer
   controls how much of the front count reaches the output. Both tests
