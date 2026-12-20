@@ -127783,3 +127783,63 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Depth.noSeparate
 #print axioms Rule30.TrackSpool.Depth.noLocalLengths
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Meter.edge
+#print axioms Rule30.Grid.Revisit.Meter.front
+#print axioms Rule30.Grid.Revisit.Meter.distinct
+#print axioms Rule30.Grid.Revisit.Meter.east
+#print axioms Rule30.Grid.Revisit.Meter.reset
+#print axioms Rule30.Grid.Revisit.Meter.pair
+#print axioms Rule30.Grid.Revisit.Meter.existsDigit
+#print axioms Rule30.Grid.Revisit.Meter.western
+#print axioms Rule30.Grid.Revisit.Meter.digit
+#print axioms Rule30.Grid.Revisit.Meter.grows
+#print axioms Rule30.Grid.Revisit.Meter.digital
+#print axioms Rule30.Grid.Revisit.Meter.Ready.during
+#print axioms Rule30.Grid.Revisit.Meter.Ready.beat
+#print axioms Rule30.Grid.Revisit.Meter.Ready.contact
+#print axioms Rule30.Grid.Revisit.Meter.Ready.words
+#print axioms Rule30.Grid.Revisit.Meter.Board.before
+#print axioms Rule30.Grid.Revisit.Meter.Board.ready
+#print axioms Rule30.Grid.Revisit.Meter.Board.exterior
+#print axioms Rule30.Grid.Revisit.Meter.Board.pins
+#print axioms Rule30.Grid.Revisit.Meter.Board.reaches
+#print axioms Rule30.Grid.Revisit.Meter.Board.allDigits
+#print axioms Rule30.Grid.Revisit.Meter.Board.enough
+#print axioms Rule30.Grid.Revisit.Meter.Board.active
+#print axioms Rule30.Grid.Revisit.Meter.opens
+#print axioms Rule30.Grid.Revisit.Meter.opening
+#print axioms Rule30.Grid.Revisit.Meter.window
+#print axioms Rule30.Grid.Revisit.Meter.output
+#print axioms Rule30.Grid.Revisit.Meter.override
+#print axioms Rule30.Grid.Revisit.Meter.Ready.direct
+#print axioms Rule30.Grid.Revisit.Meter.Ready.sensitive
+#print axioms Rule30.Grid.Revisit.Meter.width
+#print axioms Rule30.Grid.Revisit.Meter.cycle
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Meter.advance
+#print axioms Rule30.Grid.Revisit.Meter.stored
+#print axioms Rule30.Grid.Revisit.Meter.Ready.lowBits
+#print axioms Rule30.Grid.Revisit.Meter.physical
+#print axioms Rule30.Grid.Revisit.Meter.bound
+#print axioms Rule30.Grid.Revisit.Meter.Board.read
+#print axioms Rule30.Grid.Revisit.Meter.Board.count
+#print axioms Rule30.Grid.Revisit.Meter.Board.complete
+#print axioms Rule30.Grid.Revisit.Meter.Board.nonlinear
+#print axioms Rule30.Grid.Revisit.Meter.Board.sensitivity
+#print axioms Rule30.Grid.Revisit.Meter.relay
+#print axioms Rule30.LampStop.Station.Flash.trial
+#print axioms Rule30.LampStop.Station.Flash.quiet
+#print axioms Rule30.LampStop.Station.Flash.hit
+#print axioms Rule30.LampStop.Station.Flash.report
+#print axioms Rule30.LampStop.Station.Flash.together
+#print axioms Rule30.LampStop.Station.Flash.dark
+#print axioms Rule30.LampStop.Station.Flash.output
+#print axioms Rule30.LampStop.Station.Flash.coincidence
+#print axioms Rule30.LampStop.Station.Flash.plane
+#print axioms Rule30.LampStop.Station.Flash.halts
+#print axioms Rule30.LampStop.Station.Flash.stored
+#print axioms Rule30.LampStop.Station.Flash.inhibited
+#print axioms Rule30.LampStop.Station.Flash.restored
+}

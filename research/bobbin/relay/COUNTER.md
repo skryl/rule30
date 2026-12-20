@@ -1,5 +1,9 @@
 # A returned physical bit decides the next counter branch
 
+The [persistent latch](LATCH.md) is a separate variant. It keeps a
+single input comparison available indefinitely and repeats an
+accepted alarm forever without repeating any operand tests after H.
+
 Choose a finite two-counter table, a starting label, natural operands
 X and Y, and a bound H. One finite Rule 30 installation gives the
 alarm history through H. The same horizontal word and single-column

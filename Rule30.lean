@@ -3676,3 +3676,12 @@ import Rule30.RingChoiceTruth
 import Rule30.RingChoiceRaw
 
 import Rule30.TrackSpoolParity
+
+import Rule30.GridRevisitOdometer
+import Rule30.GridRevisitOdometerBoard
+import Rule30.GridRevisitOdometerGate
+import Rule30.GridRevisitOdometerLow
+import Rule30.GridRevisitOdometerRead
+import Rule30.GridRevisitOdometerRelay
+import Rule30.LampStopStationFlash
+import Rule30.LampStopStationFlashPlane

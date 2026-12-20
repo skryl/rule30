@@ -65,6 +65,10 @@ def _job(a, y, backend, values=ENTRY, extra=0):
         table[code] = values[result]
     y = _flight(a.length + extra, table, y, backend)
     y = home.preload(y, 217, TONE, backend) + home.word(FACE, 278)
+    return _launch(a, y, backend)
+
+
+def _launch(a, y, backend):
     if a.cut:
         y = home.preload(y, a.cut, turn.IDLE, backend)
     y += a.data

@@ -23,8 +23,7 @@ def raw(s):
 
 
 @lru_cache(maxsize=4)
-def tape(jobs, backend):
-    y = ""
+def tape(jobs, backend, y=""):
     for a in reversed(jobs):
         n = len(y)
         y = home.preload(y, 4, TONE, backend) + CLOSE
