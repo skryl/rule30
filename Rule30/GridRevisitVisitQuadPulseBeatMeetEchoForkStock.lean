@@ -21,7 +21,7 @@ open Three (western)
 open Twin.Stage
 open Field.Pair.Trio
 
-private theorem materialStable (w : List Bool) {s : Tape} (a : Stable s) :
+theorem materialStable (w : List Bool) {s : Tape} (a : Stable s) :
     reserve 14 (Words.material w s)=Words.material w s := by
   have k := Repeat.unpacked (stack 14) (Words.material w s)
   rw [(Words.panel w 0).shift,stack,Field.cycle a] at k

@@ -445,3 +445,55 @@ lowers the input during computation.
 ```sh
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_post 11 --late
 ```
+
+## A search for the first matching pair
+
+A different row makes its own alarm decision. Store two bit strings
+in parallel, with index zero nearest the detector. The [finite
+theorem](../../../Rule30/BobbinLogicTailBoundaryPulsePostResult.lean)
+says that the detector eventually fires **if and only if some index
+holds a one in both strings**. Thus a blank intersection never fires,
+even when the two strings each have many ones. The test uses an
+unmodified Rule 30 orbit.
+
+Each [976-cell record](../../../Rule30/BobbinLogicTailBoundaryPulsePostRecord.lean)
+starts at physical site −683 + 976j and extends east. Read it in the
+order a signal encounters the cells, east to west. The [first operand
+uses 21 cells and the second uses 27](../../../Rule30/BobbinLogicTailBoundaryPulsePostAnd.lean).
+Their codes occupy disjoint regions. The remaining 928 cells of every
+record are identical.
+
+| Input at a record | No fence coming in | A fence after q pulses, q ≥ 8 |
+|---|---|---|
+| 00, 01, 10 | Preserve the clock | Add 56 pulses |
+| 11 | Send 54 pulses then a fence | Replace the count by 54 |
+
+Each record passes at least eight pulses to the next, so the physical
+test can always run. When several pairs match, the nearest [resets
+the pulse count](../../../Rule30/BobbinLogicTailBoundaryPulsePostSearch.lean)
+and every miss between it and the detector contributes one clock cycle.
+For a nearest match at index j, the first 54 pulses take 648 ticks.
+Lean proves silence for t < 648 + 1,896j and [a matching detector
+word](../../../Rule30/BobbinLogicTailBoundaryPulsePostArrival.lean)
+at t = 2,088 + 1,896j. This leaves the first trigger time within a
+1,441-tick interval. No software test of the input is needed to
+activate the clock.
+
+The finite loader has the same period-632 and period-20 exteriors for
+all lengths and inputs. [An infinite array](../../../Rule30/BobbinLogicTailBoundaryPulsePostArray.lean)
+also works. Each finite observation depends on a finite prefix of the
+records. The proof therefore includes an arbitrary static stream with
+no match anywhere, for which the alarm stays silent forever. Arbitrary
+infinite data would go beyond the fixed periodic background required
+for the intended universality proof. Neither version supplies programs
+that write new records while running.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_search 1011 0111 --limit 2
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_search 001 110 --repeat 101 010 --limit 12
+```
+
+The first replay sees its first match at index two and the detector at
+tick 5,880. The second uses an infinite periodic continuation with no
+match. Its sampled high at site −764 survives all thirteen tested beats.
+The all-time silence statement comes from Lean.
