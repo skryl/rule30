@@ -148383,3 +148383,57 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.lowPins
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Port.Return.status
 }
+audit_batch {
+#print axioms Rule30.BlankCode.Used.first
+#print axioms Rule30.BlankCode.Used.last
+#print axioms Rule30.BlankCode.place
+#print axioms Rule30.BlankCode.First.edge
+#print axioms Rule30.BlankCode.shifted
+#print axioms Rule30.BlankCode.shift_run
+#print axioms Rule30.BlankCode.corner
+#print axioms Rule30.BlankCode.Last.control
+#print axioms Rule30.BlankCode.Last.output
+#print axioms Rule30.BlankCode.blank
+#print axioms Rule30.BlankCode.empty
+#print axioms Rule30.BlankCode.low
+#print axioms Rule30.BlankCode.high
+#print axioms Rule30.BlankCode.move_at
+#print axioms Rule30.BlankCode.orbit_add
+#print axioms Rule30.BlankCode.moving
+#print axioms Rule30.BlankCode.Sparse.step
+#print axioms Rule30.BlankCode.Sparse.after
+#print axioms Rule30.BlankCode.Sparse.pass
+#print axioms Rule30.BlankCode.Sparse.difference
+#print axioms Rule30.BlankCode.Sparse.returns
+#print axioms Rule30.BlankCode.starts
+#print axioms Rule30.BlankCode.simple
+#print axioms Rule30.BlankCode.pair
+#print axioms Rule30.BlankCode.reappears
+#print axioms Rule30.BlankCode.tiles
+#print axioms Rule30.BlankCode.no_stripe
+#print axioms Rule30.BlankCode.Period.times
+#print axioms Rule30.BlankCode.Period.next
+#print axioms Rule30.BlankCode.Period.run
+#print axioms Rule30.BlankCode.Period.one
+#print axioms Rule30.BlankCode.Period.reduce
+}
+audit_batch {
+#print axioms Rule30.BlankCode.prev
+#print axioms Rule30.BlankCode.Period.constant
+#print axioms Rule30.BlankCode.dyadic
+#print axioms Rule30.BlankCode.blank_period
+#print axioms Rule30.BlankCode.Self.after
+#print axioms Rule30.BlankCode.First.recover
+#print axioms Rule30.BlankCode.Self.flat
+#print axioms Rule30.BlankCode.second
+#print axioms Rule30.BlankCode.third
+#print axioms Rule30.BlankCode.no_self
+#print axioms Rule30.BlankCode.choices
+#print axioms Rule30.BlankCode.impossible
+#print axioms Rule30.BlankCode.exact
+}
+audit_batch {
+#print axioms Rule30.BlankCode.localize
+#print axioms Rule30.BlankCode.sufficient
+#print axioms Rule30.BlankCode.witness
+}

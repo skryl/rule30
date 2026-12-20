@@ -52,6 +52,23 @@ class BlockCodes(unittest.TestCase):
                     cone = [int(c) for c in "".join(example)]
                     self.assertEqual("".join(map(str, ordinary(cone, tick)[:width])), out)
 
+    def test_blank_pair(self):
+        # For t = m the eastward grid has moved exactly one whole block.
+        self.assertIsNone(b.violation(["0", "1"], 1))
+        for m in range(2, 11):
+            for v in range(1, 1 << m):
+                tiles = ["0" * m, f"{v:0{m}b}"]
+                example, out = b.violation(tiles, m)
+                self.assertEqual(len(example), 3)
+                self.assertNotIn(out, tiles)
+                self.assertEqual(ordinary(list(map(int, "".join(example))), m),
+                                 list(map(int, out)))
+
+    def test_multiple_of_32(self):
+        zero, one = "0" * 32, "1" + "0" * 30 + "1"
+        self.assertEqual(b.violation([zero, one], 32),
+                         ((zero, zero, one), "11001000111001111000111101000100"))
+
     def test_certificate(self):
         self.assertEqual(len(b.leading_states()), 8)
         self.assertEqual([b.depth(t) for t in b.CLOCKS], [3, 4, 6, 7])
