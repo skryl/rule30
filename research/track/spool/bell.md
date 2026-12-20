@@ -1,17 +1,20 @@
-# A stationary alarm after three interacting turns
+# A stationary alarm after interacting turns
 
 Watch **site 0 at every tick**. Two consecutive zeros report the
 presence of at least one cold input. The same run admits a purely
 spatial test. Watch for `000` at sites −2, −1 and 0 in a single row.
 Neither test needs to know the time, the spacing or the input length.
 
-For a nonempty word at **depth d ≥ 1 with at most four cold bits**,
-either event is equivalent to actual exhaustion of the eight-rule
-program. Before the vertical event one can recover every tape and
-phase through pass **2d + 9** from this very run. The
-[scheduled tape observer](second.md) uses the depth, length and
-several measured selector bits. Those costs belong to the observer.
-The alarm runs independently.
+The [population theorem](../../../Rule30/TrackSpoolBellMany.lean) gives
+two different guarantees for nonempty inputs.
+
+* Either event is equivalent to actual source exhaustion on any word
+  with **at most 4^d cold bits** at depth d. Choosing a depth with
+  4^d at least the input length covers every word of that length.
+* With at most four cold bits and d ≥ 1, one can also recover every
+  tape and phase through pass **2d + 11** before the vertical event
+  on the same run. The [scheduled tape observer](second.md) uses the
+  depth, length and measured selector bits. The alarm runs independently.
 
 [Joint theorem](../../../Rule30/TrackSpoolBellHold.lean) ·
 [Spatial detector](../../../Rule30/TrackSpoolBellFixed.lean) ·

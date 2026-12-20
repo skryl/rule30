@@ -1,5 +1,9 @@
 # A new write on every pass controls the eventual return
 
+[A stationary tag exhaustion signal](SHUTTLE.md) covers arbitrary mixed
+inputs to a restricted, parity-decidable eight-appendant source. It also
+shows three output epochs of the same source on the alarm orbit.
+
 [A streamed cross-lane pass](LOOM.md) uses a common receiver for
 every word of a fixed length. Its stationary detector gives the
 post-pass phase, and one generated bit controls its entire future.

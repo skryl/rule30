@@ -3,8 +3,8 @@
 The [stationary alarm](bell.md) reports exhaustion at one fixed
 site on a restricted input language. On the same period-five row
 the [interacting turns](second.md) give all tape bits and phases
-through pass 2d + 9 for positive depth and up to four cold letters.
-The alarm checks two ticks. The separate tape observer has a
+through pass 2d + 11 for positive depth and up to four cold letters.
+The alarm alone covers up to 4^d cold letters and checks two ticks. The separate tape observer has a
 schedule and uses physical selectors.
 
 The [configurable-depth result](depth.md) handles any finite useful
