@@ -31,15 +31,33 @@ step is to make those transfers happen on one unedited Rule 30 orbit.**
 The **five-rule Bobbin program** can [compare arbitrary binary
 strings](research/bobbin/logic_return/Compare.md) and launch another
 program on equality. The two other outcomes are a cycle and unbounded
-growth. Lean also [rules out every finite Boolean combination of
+growth. It can also [write an unbounded stack of pairwise sums](research/bobbin/logic_return/Pair.md)
+from two input streams, pop the sums and branch on the result. Each pop
+still needs a supplied call. Lean [rules out every finite Boolean combination of
 context-free languages](Rule30/BobbinLogicReturnPumpBoolean.lean) for
 either exhaustion or survival. These results concern the abstract
 queue. Its universality and a general physical halt signal remain open.
 
 ### What can already run on one board?
 
-* [A clocked memory array](research/bobbin/relay/TWENTY_THREE_WATCH.md)
-  holds one bit per 372 cells. A single initial switch can keep a
+* [Eight ticks at one fixed cell](research/general/grid_revisit/CLOCK_VERTICAL.md)
+  can report a counter result. Watch site −6 for **01101101**. In
+  [a finite arithmetic program](research/general/grid_revisit/CLOCK_RAIL_COUNTER.md)
+  with live tests, the word appears exactly when the final count is
+  zero. A test can start new arithmetic from its answer, discarding
+  the old count. Every shorter word occurs on the idle clock.
+  A [mixed program](Rule30/LampStopQuintRailAlarm.lean) can also
+  pass answers between the counter and five-state Boolean register.
+  The commands and location of the final test are set at initialization.
+* [A parallel array](Rule30/BobbinRelayRailTwentyThreeParallelTable.lean)
+  holds two private bits per 372 cells and shares a third input.
+  Every three-input Boolean function appears somewhere on each tile
+  in a common 14-tick window for any finite prefix. This includes
+  [full-adder sum and carry](Rule30/BobbinRelayRailTwentyThreeParallelAdder.lean).
+  The wait for that window can be enormous. Feeding the carry between
+  tiles remains open.
+* In [a clocked memory array](research/bobbin/relay/TWENTY_THREE_WATCH.md),
+  a single initial switch can keep a
   nine-cell window quiet forever or make it report repeatedly after an
   arbitrarily long delay. At the first break the window also gives the
   current bit and phase. It moves right one site per tick.
@@ -58,8 +76,10 @@ queue. Its universality and a general physical halt signal remain open.
   A [running register](research/track/spool/spindle_watch.md) combines
   a waiting bit with an incoming letter and feeds the result to a real
   command. [Two live bits](research/track/spool/spindle_watch_four.md)
-  now take turns controlling each other forever. The full interpreter
-  needs that return for a changing queue of letters.
+  now take turns controlling each other forever. A packet can also
+  [keep a third signal](research/track/spool/spindle_watch_rail.md)
+  until a later instruction consumes it. The full interpreter needs
+  that return for a changing queue of letters.
 * A [four-bit counter](research/general/grid_revisit/ROTOR_GATE.md)
   generates a zero signal that toggles its high bit. A [stationary
   detector](Rule30/GridRevisitPhaseForkWakeSubtractHoldEpochRotorGateStation.lean)

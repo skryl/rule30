@@ -42,8 +42,24 @@ const switchProof=(file,name,line)=>[file,name,"c56c87e58cdea103b38b35a15a862c3b
 
 const railProof=(file,name,line)=>[file,name,"a1113ccc7705a3e88a5ead5b60dbea7f420c98e0",line];
 
+const columnProof=(file,name,line)=>[file,name,"784d505e2efb2581f69433513f6baa0be302d52a",line];
+
 export const currentProofs={
   tags:[
+    ["A stack inside the five-rule program",[
+      ["Write sums of two independent bit streams","Each pair of incoming bits writes its sum to an unbounded register. A push takes 40 sweeps of the abstract five-rule program.",columnProof("BobbinLogicReturnWeightedPair","Pair.written",64)],
+      ["What the stack remembers","At a fixed depth two counts coincide exactly when the initial counts and all pairwise sums agree. The pairs 01 and 10 deliberately give the same entry.",columnProof("BobbinLogicReturnWeightedFaithful","Pair.faithful",19)],
+      ["Pop a value and restore the previous count","One 77-sweep operation branches on the top sum and restores the earlier stack. It works at every depth. Each later pop still needs its own supplied call.",columnProof("BobbinLogicReturnWeightedPop","Pair.pop",38)],
+      ["Recover all entries in sequence","A supplied controller can process every stored value and return to the original count with a fixed offset. Generating the next call during execution remains open.",columnProof("BobbinLogicReturnWeightedPop","Pair.recovered",74)],
+      ["Use the result to launch another queue","After the stack operations, the selected continuation agrees with the chosen program at every later step. This result concerns the abstract source.",columnProof("BobbinLogicReturnWeightedLaunch","Pair.launch",45)],
+      ["An addition test controls exhaustion","Three independently encoded integers can gate a chosen program. The combined queue empties exactly when n + k = h and that program empties.",columnProof("BobbinLogicTailMirrorPendingBinary","Add.binary",38)],
+      ["Rewrite a stored digit","The two digit patterns 441 and 12124 rewrite to each other under a common sequence of phases. Their descendants encode the updated value.",columnProof("BobbinLogicTailMirrorLatch","Latch.toggle",18)],
+      ["Branch to repeated copies","Complementary pulses can write any requested number of copies of a digit. The number of copies is supplied in advance.",columnProof("BobbinLogicTailMirrorLatchWrite","Latch.copy",59)],
+    ]],
+    ["An extra live bit in a Rule 30 packet",[
+      ["Keep a third signal until a later instruction","A moving record can keep an extra generated bit through arbitrarily many pairs of 9-tick relays. A later count operation consumes it without a reload.",columnProof("TrackSpoolSpindleWatchFourRailDelay","Delay.total",75)],
+      ["Edit the hidden bit during transport","Changing one extra cell at a relay leaves the visible pair intact at that moment. The changed bit can affect the later count and the continuing stream of outputs.",columnProof("TrackSpoolSpindleWatchFourRailDelayCause","Delay.high",83)],
+    ]],
     ["Comparing strings and choosing the next program",[
       ["Beyond combinations of stack tests","No finite Boolean combination of context-free languages describes which binary inputs empty the five-rule queue. The same holds for survival. This lower bound leaves universality open.",switchProof("BobbinLogicReturnPumpBoolean","Pump.beyond",59)],
       ["Compare independently encoded strings","The five-rule source reads arbitrarily long binary strings in pairs. Equal inputs empty the queue, while strict order selects a cycle or unbounded growth.",switchProof("BobbinLogicTailMirrorSource","Mirror.equality",79)],
@@ -268,6 +284,30 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["One fixed cell signals a decision",[
+      ["Eight consecutive ticks at site −6","Watch for 01101101 at one cell, starting at tick zero. On any legal finite script with live tests, it occurs exactly when the final counter is zero. The observer needs no clock or calculation.",columnProof("GridRevisitClockRailEightRestart","Eight.restart",28)],
+      ["Why seven ticks cannot work here","During every full period the idle clock produces all 128 seven-bit patterns in every column. No shorter contiguous word could exclude that background.",columnProof("GridRevisitClockRailEightMinimal","Eight.seven",28)],
+      ["Excluding every idle phase","A stationary cell reads a 10,695-tick cycle. A packed check rules out the alarm at every starting phase, including windows crossing the end of the period.",columnProof("GridRevisitClockRailEightIdle","Eight.absent",30)],
+      ["Silence lasts through the shutdown","The closing patch replaces the clock before a rejected signal can arrive. All windows spanning the change and the entire later run remain clear.",columnProof("GridRevisitClockRailEightCounter","Eight.inhibited",35)],
+      ["A threshold on an unbounded count","In a separate layout, repeat each command 218 times and set a threshold. The eight-bit word appears exactly when enabled and the legal final count is at most that threshold.",columnProof("GridRevisitClockRailEightCounter","Eight.test",46)],
+      ["Read an accepted count from the time","Possible first matches for different counts lie in disjoint 1,537-tick intervals. Recording the first time and doing arithmetic recovers the number. This extra decoding is external.",columnProof("GridRevisitClockRailEightWindow","Eight.output",61)],
+      ["The same word works at the origin","Either of two adjacent input bits can launch a front from arbitrarily far away. At site zero, 01101101 appears exactly when at least one was high.",columnProof("GridRevisitClockRailEightCounter","Eight.neighbor",64)],
+    ]],
+    ["Live tests between arithmetic instructions",[
+      ["A fresh count after each decision","Test whether an arbitrarily large count is positive, store that bit and start another count. Later instructions can add the bit or its complement. The old count is discarded.",columnProof("GridRevisitClockRailCounterRestartScript","Restart.perform",69)],
+      ["Two physical copies of every test","A pair of adjacent cells carries the nonzero predicate computed by each test, including the terminal one. All are on the same ordinary orbit.",columnProof("GridRevisitClockRailCounterRestartAlarm","Restart.copies",89)],
+      ["One prepared script, two inputs","Changing the initial marker changes just one cell. The entire closing section, command sequence and both periodic exteriors are identical.",columnProof("GridRevisitClockRailCounterRestartAlarm","Restart.same",50)],
+      ["An arithmetic result drives a Boolean gate","A pulse train representing an arbitrary count becomes a five-state register holding the zero predicate. The conversion takes seven ticks.",columnProof("LampStopQuintRailPort","RailPort.leave",49)],
+      ["Mix arithmetic with truth tables","A finite sequence can alternate counter subprograms and Boolean gates. One stationary 193-cell detector fires once for true and stays silent forever for false.",columnProof("LampStopQuintRailAlarm","Mixed.fires",100)],
+      ["Change an intermediate command","An intervention at one computed gate input or counter entry changes the final detector according to the remaining instructions, provided the arithmetic is legal.",columnProof("LampStopQuintRailAlarm","Mixed.intervention",114)],
+    ]],
+    ["Parallel logic on clocked memory",[
+      ["A patch reaches infinitely many tiles","A fixed 1,281-cell patch guarantees an ordered sequence of moving alarms. Every tile eventually reports, with the first possible arrival growing with distance.",columnProof("BobbinRelayRailTwentyThreeResetWave","Reset.first",72)],
+      ["One selector for an infinite suffix","There is a pair of rows differing at one cell. One keeps every sufficiently distant tile quiet. The other makes every tile report repeatedly. The proof does not locate the final selector.",columnProof("BobbinRelayRailTwentyThreeResetUniform","Reset.uniform",47)],
+      ["Two bits in each 372-cell tile","Four different tile words carry independent bits. In the moving frame a 23-tick cycle keeps the first bit and flips the second.",columnProof("BobbinRelayRailTwentyThreeParallel","Parallel.flip",56)],
+      ["All 256 three-input Boolean functions","Two private bits per tile share a third input across the array. For any finite prefix, a common 14-tick window contains all 256 outputs on every tile. The recurrence time can be enormous.",columnProof("BobbinRelayRailTwentyThreeParallelTable","Parallel.compute",35)],
+      ["Sum and carry on one tick","Six generated cells feed the sum and carry of a full adder on the next tick. Passing the carry along to the next tile is still open.",columnProof("BobbinRelayRailTwentyThreeParallelAdder","Parallel.full_adder",48)],
+    ]],
     ["Two inputs set a stationary alarm in motion",[
       ["Will a signal arrive?","Two adjacent input sites lie on a background of spatial period 713. A fixed window at sites −556 through 0 stays quiet forever on 00 and receives a signal on 01, 10 or 11.",railProof("GridRevisitClockRailAlarm","Trigger.alarm",71)],
       ["The running circuit selects the delay","At scale k the first hit is at 42 + 100,485k ticks for one high and 42 + 111,180k for two. Changing the AND cell at tick 27 changes which date occurs.",railProof("GridRevisitClockRailAlarm","Trigger.control",79)],
