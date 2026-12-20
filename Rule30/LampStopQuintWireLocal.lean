@@ -78,7 +78,7 @@ private theorem at_stage (b : Bool) (s : State) (m : Nat)
     intro r q _
     exact ih (fun t p w => h _ (by omega) (by omega))
 
-private theorem at_shell (o : Bool)
+theorem at_shell (o : Bool)
     (h : ∀r,i+42≤r → r<j-30 → x r=y (r+c)) :
     shell j false o x i=shell (j+c) false o y (i+c) := by
   rw [shell,shell,show j+c-4=j-4+c by omega,show j+c-8=j-8+c by omega,

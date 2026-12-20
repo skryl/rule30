@@ -86,7 +86,9 @@ Boolean formulas in sequence. The first formula leaves a one-cell
 branch. The second uses that bit to compute their conjunction. An
 intervention on the branch changes the final alarm exactly when the
 second formula is true. All future instructions are still prepared at
-initialization. An autonomous source of further commands remains open.
+initialization in that construction. A [generated command](QUINT_WIRE.md)
+can also control the next round indefinitely with one stored bit
+and a periodic operand stream.
 
 ## Proofs and replay
 

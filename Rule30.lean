@@ -5898,3 +5898,18 @@ import Rule30.LampStopQuintWireLocal
 import Rule30.LampStopQuintWireStream
 import Rule30.LampStopQuintWirePeriod
 import Rule30.LampStopQuintWireLoop
+
+import Rule30.BobbinLogicTailMirrorRace
+import Rule30.BobbinLogicTailMirrorRaceStop
+import Rule30.BobbinLogicTailMirrorRaceRead
+import Rule30.BobbinLogicTailMirrorRaceProgram
+import Rule30.BobbinLogicTailMirrorRaceMask
+import Rule30.LampStopQuintWirePatch
+
+import Rule30.GridRevisitClockRailWide
+import Rule30.BobbinRelayRailTwentyThreeGate
+import Rule30.BobbinRelayRailTwentyThreeGateControl
+import Rule30.BobbinRelayRailTwentyThreeGateFind
+import Rule30.BobbinRelayRailTwentyThreeGateWire
+
+import Rule30.BobbinRelayRailTwentyThreeGateTrigger
