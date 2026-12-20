@@ -47,3 +47,11 @@ class PostTest(TestCase):
                 self.assertEqual(quiet[:stop], words[:stop])
                 self.assertTrue(words[-5].startswith(post.MARK))
                 self.assertEqual(words[-1][-1], "0")
+
+    @skipUnless(EXE.is_file(), "build orbit_fast")
+    def test_late(self):
+        for k in (0, 1, 3, 11):
+            for row in (post.reference(), post.pair(k, 1)):
+                self.assertEqual(post.late(row, k)[1:], ("1", ()))
+                self.assertEqual(post.late(row, k, intervene=True)[1:],
+                                 ("1", (post.PERIOD*k+1488,)))

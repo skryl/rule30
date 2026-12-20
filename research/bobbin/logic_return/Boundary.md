@@ -424,3 +424,24 @@ python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_p
 
 The selection here is a literal input at initialization. A running
 program still has to produce the trigger without intervention.
+
+### Can the alarm be tripped while the clock is running?
+
+Yes, in a [one-site intervention](../../../Rule30/BobbinLogicTailBoundaryPulsePostLate.lean).
+Shift the clock 584 cells east while leaving the detector where it was.
+On every beat, at tick 1,896k, site −5 is high. In a separate run lower
+just that cell. The detector sees its word 1,488 ticks later. The same
+test works at every positive beat of a finite countdown. The original
+run has no alarm through that date.
+
+Only [seven pulses](../../../Rule30/BobbinLogicTailBoundaryPulsePostProbe.lean)
+at the last 90 rays are needed. With the low input the plate
+[emits four pulses and the fence](../../../Rule30/BobbinLogicTailBoundaryPulsePostTrip.lean)
+before subsequent inputs can change the result. This is a reusable
+[opportunity to switch](../../../Rule30/BobbinLogicTailBoundaryPulsePostRuntime.lean).
+It establishes a causal port. It leaves open a command that physically
+lowers the input during computation.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse_post 11 --late
+```

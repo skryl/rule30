@@ -57,16 +57,40 @@ def observe(row, cycles, backend="auto", *, flip=None):
                   tuple(t for t, w in enumerate(words) if w.startswith(MARK)))
 
 
+def displace(row):
+    """Keep the detector at −795 while putting the diagnostic input at −5."""
+    return Row(row.data, row.start+584, row.left, row.right)
+
+
+def late(row, beat, backend="auto", *, intervene=False):
+    """Sample an ordinary orbit or a diagnostic copy with a single changed bit."""
+    if beat < 0:
+        raise ValueError("expected a nonnegative beat")
+    t = PERIOD*beat
+    writes = (t, -5) if intervene else None
+    windows = [(u, -795, 25) for u in range(t+1489)]
+    windows.insert(t, (t, -5, 1))
+    engine, words = sample(displace(row), windows, backend, flip=writes)
+    high = words.pop(t)
+    return engine, high, tuple(u for u, w in enumerate(words) if w == MARK)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("m", type=int, help="allow m+1 complete beats")
     parser.add_argument("--backend", default="auto")
+    parser.add_argument("--late", action="store_true", help="also intervene on beat m")
     args = parser.parse_args()
     print("input site", pin(args.m), "detector sites -795 through -771")
     for b in range(2):
         result = observe(pair(args.m, b), args.m+1, args.backend)
         print(result.engine, "input", b, "site -764", result.beats,
               "alarm ticks in sample", result.alarms)
+    if args.late:
+        for intervene in (False, True):
+            name, bit, hits = late(reference(), args.m, args.backend, intervene=intervene)
+            print(name, "at", PERIOD*args.m, "site -5 reads", bit,
+                  "forced low" if intervene else "unchanged", "alarm ticks in sample", hits)
 
 
 if __name__ == "__main__":
