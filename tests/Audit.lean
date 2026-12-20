@@ -150135,3 +150135,15 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Bell.Eighteen.uniform
 #print axioms Rule30.LampStop.Borrow.Bell.Eighteen.sameTail
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.literal
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.only
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.stableSeed
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.perpetual
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.quiet
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.firstWindow
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.Pin.eventual
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.bankLow
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.bankHigh
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Trio.Recover.acquire
+}

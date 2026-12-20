@@ -7461,3 +7461,6 @@ import Rule30.BlankCodeTwins
 import Rule30.TrackSpoolSpindleAxleDialMeterFoldBeatWestImpact
 
 import Rule30.LampStopBorrowBellEighteenUniform
+
+import Rule30.BobbinLogicTailBoundaryPulsePostPair
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldPairTrioBank

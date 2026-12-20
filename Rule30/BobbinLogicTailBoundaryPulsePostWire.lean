@@ -23,7 +23,7 @@ def span (m : Nat) := Field.width (pad m)+88+152*blocks m+354
 def shift (m : Nat) := (36:Int)-↑(span m)
 def row (m : Nat) (b : Bool) :=
   HiddenTile.Fir.view (Toggle.board (seed m b)) (shift m)
-def pin (m : Nat) : Int := 1006+1064*↑m
+def pin (m : Nat) : Int := 1014+1064*↑m
 
 theorem aligned (m : Nat) : shift m%20=0 := by
   have e (k : Nat) : Field.width (List.replicate k false)=14*k := by
