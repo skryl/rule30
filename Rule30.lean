@@ -6295,3 +6295,7 @@ import Rule30.BobbinLogicTailMirrorCarrySelectCut
 import Rule30.GridRevisitPulse23
 import Rule30.GridRevisitPulse23Command
 import Rule30.GridRevisitPulse23Release
+
+import Rule30.TrackSpoolSpindleAxleBankClock
+import Rule30.TrackSpoolSpindleAxleBankStep
+import Rule30.TrackSpoolSpindleAxleBankRepeat

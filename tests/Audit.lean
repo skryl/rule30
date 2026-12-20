@@ -143683,3 +143683,25 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Pulse23.Release.gate
 #print axioms Rule30.Grid.Revisit.Pulse23.Release.parity
 }
+audit_batch {
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.padsScore
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.ordered
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.aligned
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.openBank
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Boot.loaded
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Boot.blank
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Boot.output
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Boot.station
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.score
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.tailOne
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.step
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.reread
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.following
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.literalData
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.outputBit
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.output
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.State.changed
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.recurs
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.transfer
+#print axioms Rule30.TrackSpool.Spindle.Axle.Bank.Boot.loop
+}
