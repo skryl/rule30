@@ -74,4 +74,4 @@ The modules below use prefix `GridRevisitVisitQuadPulseBeat`. The general cone b
 | MeetBoard | Input loader, both counts, common exteriors and ordinary-orbit gate |
 | MeetLinked | Repeated operation, persistent one-cell phase change and unconditional later growth |
 
-The independent initial values and physical gate permit an unbounded family of run lengths. The gate has yet to steer the next unbounded operation autonomously. A fixed halt detector and a proof of universality also remain open for this construction.
+The independent initial values and physical gate permit an unbounded family of run lengths. A [separate receiver](VISIT_QUAD_MEET_NAND.md) now uses the generated AND cell to launch a finite NAND program. Repeated unbounded selection, a fixed halt detector and a proof of universality remain open for this construction.
