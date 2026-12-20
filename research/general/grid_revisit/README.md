@@ -6,6 +6,9 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+An [unbounded pulse delay](DELAY.md) writes dot-product parity into
+a persistent register. The first report is identified by a fixed
+17-cell word at any tick, without a sampling clock.
 A [two-bit pulse register](WHEEL.md) computes all 256 two-bit functions
 with one fixed schedule. Each result feeds the next instruction on the
 same run. An all-time detector tests the final joint state.
