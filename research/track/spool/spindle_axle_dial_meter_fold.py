@@ -39,16 +39,20 @@ def record(f, d, sign):
     return dial.commands(meter.DELAY[sign])*512+dial.record(f, d)
 
 
-def layout(word, payload, program, *, ordinal=0, pos=0):
+def install(word, payload, program, width, preload, *, ordinal=0, pos=0):
     """Receiver initialization uses only tape width and start time."""
     x = dial.layout(word, payload, [], ordinal, pos)
     nominal = x.begin+(1752+3456*64)*len(program)+1080
-    pre = rewind(bits((MASK << 24) | PRELOAD, 144), nominal)
+    pre = rewind(bits((MASK << width) | preload, 120+width), nominal)
     receiver = pre+bits(SEAM, 24)
     bank = "".join(record(*e) for e in reversed(program))
     data = receiver+dial.commands("BPBMB")+bank+x.row.data[346:]
-    assert len(data) == 168+1630+(2644+5216*64)*len(program)+len(x.row.data)-346
+    assert len(data) == 144+width+1630+(2644+5216*64)*len(program)+len(x.row.data)-346
     return Board(Row(data), nominal, len(program))
+
+
+def layout(word, payload, program, *, ordinal=0, pos=0):
+    return install(word, payload, program, 24, PRELOAD, ordinal=ordinal, pos=pos)
 
 
 def observe(board, *, backend="auto", flip=None):

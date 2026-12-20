@@ -146906,3 +146906,37 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.Fixed.first
 #print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Parity.Borrow.Fixed.active
 }
+audit_batch {
+#print axioms Rule30.Selector.fast_size
+#print axioms Rule30.Selector.slow_size
+#print axioms Rule30.Selector.leading
+#print axioms Rule30.Selector.fast_path
+#print axioms Rule30.Selector.slow_path
+#print axioms Rule30.Selector.slow_head
+#print axioms Rule30.Selector.AtPort.pass
+#print axioms Rule30.Selector.AtPort.read
+#print axioms Rule30.Selector.load_end
+#print axioms Rule30.Selector.run_fast
+#print axioms Rule30.Selector.run_slow
+#print axioms Rule30.Selector.run_credit
+#print axioms Rule30.LampStop.Quint.Pin.same
+#print axioms Rule30.LampStop.Quint.Pin.checked
+#print axioms Rule30.LampStop.Quint.Pin.headed
+#print axioms Rule30.LampStop.Quint.Pin.launch
+#print axioms Rule30.LampStop.Quint.Pin.execute
+#print axioms Rule30.LampStop.Quint.Pin.convert
+#print axioms Rule30.Grid.Revisit.Visit.Quad.fromBlock
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Lane.next
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Lane.all
+#print axioms Rule30.Grid.Revisit.Visit.Quad.restore
+#print axioms Rule30.Grid.Revisit.Visit.Quad.extract
+#print axioms Rule30.Grid.Revisit.Visit.Quad.run12
+#print axioms Rule30.Grid.Revisit.Visit.Quad.east
+#print axioms Rule30.Grid.Revisit.Visit.Quad.march
+#print axioms Rule30.Grid.Revisit.Visit.Quad.clear
+#print axioms Rule30.Grid.Revisit.Visit.Quad.sweep
+#print axioms Rule30.Grid.Revisit.Visit.Quad.start
+#print axioms Rule30.Grid.Revisit.Visit.Quad.links
+#print axioms Rule30.Grid.Revisit.Visit.Quad.execute
+#print axioms Rule30.Grid.Revisit.Visit.Quad.State.next
+}
