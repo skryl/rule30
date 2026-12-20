@@ -94,6 +94,13 @@ is to find, for each width, one surrounding pattern that restores
 arbitrary input bits and flips an extra low bit. The lookup with
 copies has a predetermined runtime.
 
+A [second compiler](Rule30/BobbinRelayRailTwentyThreeParallelFieldPairFiveLeverBoolean.lean)
+turns a Boolean formula into a sequence of five-state switches. Each
+switch has a [separate cell](Rule30/BobbinRelayRailTwentyThreeParallelFieldPairFiveLeverBoard.lean)
+in the initial row. A switch can use the same input bit as another
+switch. The output is a single Rule 30 cell. The padding between
+switches can grow extremely quickly.
+
 How fast could a lookup be? If each initial cell depends on at most
 one table or address bit, [any single-cell lookup](Rule30/SelectorBounds.lean)
 with k ≥ 1 needs at least (2^k + k) / 2 ticks. This bound treats the
@@ -132,6 +139,15 @@ larger alphabets remain open.
 
 ### What can already run on one board?
 
+* **Repeat four instructions.** Choose any sequence of four holds
+  or signed steps. [A two-bit register](research/track/spool/spindle_axle_dial_meter_turn_quart.md)
+  reads one command every 12,288 ticks. The program rotates into
+  place along with both new data bits and the direction.
+* **Use a computed control.** A [countdown and an input bit](research/general/grid_revisit/VISIT_QUAD_MEET_NAND.md)
+  drive a finite NAND program while a second count continues growing.
+  In a separate construction [a ten-cell detector](research/general/lamp_stop/METER_STATION.md)
+  at a fixed location reports a delayed OR or NAND. It stays silent
+  forever on a false result.
 * **Read a four-state controller.** Every 1,002 ticks [one cell](research/bobbin/relay/TWENTY_THREE_PAIR_DFA.md)
   reports whether the current state is zero. A compiled list of
   arbitrary four-state transitions supplies the program.

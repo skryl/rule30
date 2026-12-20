@@ -238,3 +238,81 @@ limits every post-update balance to 0 through 7.
 give the physical probe at relative tick 2,439 and ray n+3,718. This
 version also requires the zero flag to select among six-key recharge
 records. The four-state port above avoids that additional condition.
+
+## A saved request and a generated NAND command
+
+The first gate above exposes a low while the command is in progress.
+A second design preserves the request as a complete twelve-tick pulse,
+so another device can consume it after the mode has already changed.
+
+At the input a four-mode register receives one timing pulse only if
+armed. A single active-low command pin then selects the 40-ray header
+0x63c27ee6f8 or 0x63c27ee6f9. All eight mode and input combinations
+cross a common sequence of passive fields. Fixed delay corrections
+cancel the baseline differences. At tick 464 and ray offset 702, the
+register is reset on a high command and held on a low command. A pulse
+remains exactly on the high command with an armed input. The unconsumed
+tape after that point is identical in all cases.
+
+Two different continuations use the saved pulse.
+
+* The [four-state return](../../../Rule30/BobbinLogicTailBoundaryPulseStep.lean)
+  samples the pulse at tick 479 and completes the phase-dependent mode
+  update at tick 1051. The same record works whether a pulse was present
+  or absent.
+* A [selector](../../../Rule30/BobbinLogicTailBoundaryPulseSelect.lean)
+  maps the four unmarked modes and the one marked mode to the ordinary
+  inverted operand register. A following
+  [arm](../../../Rule30/BobbinRelayRailTwentyThreeParallelFieldPairArm.lean)
+  writes that value as one raw input of a new command receiver. The
+  previous mode is discarded on this path.
+
+The latter path gives a repeated NAND accumulator. The row compiler
+takes an initial bit and a list of fresh operand bits. It never computes
+the sequence of accumulator values. At each live command cut the current
+accumulator is one cell. It drives the arm state of the pulse generator.
+The fresh operand is a second cell, active low. The saved pulse carries
+their conjunction, which the selector inverts to write the next command.
+
+| Event in one instruction | Ticks from command | Rays from command | Raw value |
+|---|---:|---:|---|
+| Command | 0 | 0 | A |
+| First gate | 7 | 6 | NOT A |
+| Fresh operand | 419 | 637 | NOT B |
+| New command | 1063 | 1599 | NOT (A AND B) |
+
+For a program of length *n*, the finite patch has 77+1599n cells and
+blank exteriors. Changing the initial accumulator changes only site −9.
+Command *j* occurs at tick 42+1063j, site −34−536j. Its operand pin
+occurs at tick 461+1063j, site −252−536j. In the clean run below, the
+ten command values are `1101101010`. The tests separately perturb a
+live pin after sampling it.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_boundary_pulse 1 010010111
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_boundary_pulse.py
+```
+
+The same construction accepts an infinite operand stream. For any
+eventually repeating stream the initial row is ultimately periodic.
+This follows from returning the complete unread suffix after a block
+of operands, even if its generated command has changed. The proof gives
+a large finite bound on the period. It does not identify a short tile.
+With every operand high, the command alternates forever. A diagnostic
+change to one late command reverses all subsequent commands on this
+one-bit clock.
+
+This feedback returns one generated bit at a moving site. All fresh
+operands still come from the prepared stream. In particular, the
+arbitrary-length FIFO, conditional rear writer and stationary alarm of
+the original program remain unconnected.
+
+| Lean module | Main statement |
+|---|---|
+| [Pulse](../../../Rule30/BobbinLogicTailBoundaryPulse.lean) and [Path](../../../Rule30/BobbinLogicTailBoundaryPulsePath.lean) | One-pin classification and physical pulse gains for all eight cases |
+| [Run](../../../Rule30/BobbinLogicTailBoundaryPulseRun.lean) | Exact saved request, reset and arbitrary continuation |
+| [Nand](../../../Rule30/BobbinLogicTailBoundaryPulseNand.lean) | A result becomes the next command cell, with the rest of the receiver unchanged |
+| [Program](../../../Rule30/BobbinLogicTailBoundaryPulseProgram.lean) | A single finite board and the raw command after every prefix |
+| [Stream](../../../Rule30/BobbinLogicTailBoundaryPulseStream.lean) and [Clock](../../../Rule30/BobbinLogicTailBoundaryPulseClock.lean) | Infinite recurrence, common periodic exterior and permanent effect of a one-cell phase change |
+| [Meet](../../../Rule30/BobbinLogicTailBoundaryPulseMeet.lean) and [Feed](../../../Rule30/BobbinLogicTailBoundaryPulseFeed.lean) | A three-trit count coincidence can start a NAND program, even with unconstrained cells beyond its last required input |
+| [Raw](../../../Rule30/BobbinLogicTailBoundaryPulseRaw.lean) | A single exposed cell drives an inverted operand register in 85 ticks over 138 rays, with arbitrary cells on the other side |

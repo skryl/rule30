@@ -62,8 +62,17 @@ const stageProof=(file,name,line)=>[file,name,"ea1643b894fb3fab3142ebd11c6a42b6c
 
 const edgeProof=(file,name,line)=>[file,name,"fffe5be8be15e7bc8a8327d1136fc25d267e2100",line];
 
+const widthProof=(file,name,line)=>[file,name,"3a46716231a49d0df36041861d1d98820849e1f5",line];
+
 export const currentProofs={
   simulation:[
+    ["How small can two tiles be?",[
+      ["A sharp answer from a single high","Use a blank tile and any one other word of width m, with m at least two. Even if the word and alignment can change each tick, a whole row at tick t fits this scheme exactly when m is at least 2t+1.",widthProof("BlankCodeSeed","exact_width",37)],
+      ["One word eventually holds the full pattern","Start with any nonempty finite seed spanning B cells. Once 2t exceeds B+30, the least legal width above one is B+2t. A word this wide can simply contain the full occupied region.",widthProof("BlankCodeOptimum","Whole.optimal",55)],
+      ["What if the row extends forever to the right?","Given any leftmost high and any width limit, eventually no tiling from two up to that width works. This includes seeds with an infinite eastern tail.",widthProof("BlankCodeFinite","disappear",51)],
+      ["Follow the tiles back one tick","At a marked edge the previous row has the same occupied tiles shifted one cell east. This argument uses width at least eight and excludes a transition from infinite to finite support.",widthProof("BlankCodePast","Layout.pull",63)],
+      ["Rule out the small widths","From tick 14 only four possibilities remain for the first thirteen cells at a leading edge. Each contradicts every width from two to seven.",widthProof("BlankCodeSmall","narrow",79)],
+    ]],
     ["Can a single run keep using the two words?",[
       ["The gap between legal rows grows without bound","Start with any row that has a leftmost high cell. For a fixed pair consisting of a blank and one other word, of the same width above one, eventually every pair of legal readings is farther apart than any chosen bound. The grid may move freely.",edgeProof("BlankCodeGaps","gaps",28)],
       ["Even one nonzero tile fails","One copy of the nonzero word in an otherwise blank row cannot give a valid tiling on every tick of a fixed clock, even after allowing a startup delay.",edgeProof("BlankCodeGaps","no_clock",59)],
@@ -90,6 +99,12 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["A repeating four-command control for the moving register",[
+      ["Read four instructions in rotation","All 16 lists of four hold or step instructions can repeat indefinitely. Each poll occurs 12,288 ticks after its predecessor.",widthProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnQuartRun","fetch",43)],
+      ["Read the actual writes","Two cells generated after one poll return as the operand bits at the following poll.",widthProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnQuartWrite","Running.reread",60)],
+      ["Return with the entire header","The program and updated register return to the same physical format every poll. Induction gives the same description at every later poll.",widthProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnQuartReturn","returns",87)],
+      ["A finite controller revisits its start","After sixteen polls the logical register is back at its initial value for all choices of initial operands and program. Continuing a tag queue would require changing storage as well.",widthProof("TrackSpoolSpindleAxleDialMeterFoldBeatTurnQuartRegister","limit",51)],
+    ]],
     ["Four states and one output bit",[
       ["Read zero on a physical wire","A finite list of arbitrary four-state updates is compiled into a blank-ended row. After j updates, test for state zero by sampling one raw cell at tick 15 + 1,002j and site −11 − 501j. The next operation is part of the original row.",edgeProof("BobbinRelayRailTwentyThreeParallelFieldPairDfaBoard","raw",68)],
     ]],
@@ -436,6 +451,11 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Select an operation and a delay at a fixed detector",[
+      ["OR and NAND at a ten-site station","Choose a delay and an operation. A fixed ten-cell test ever fires exactly when the chosen gate returns true. Delay is set during preparation.",widthProof("LampStopBorrowToggleContactOctetFieldRollStation","either",145)],
+      ["Exclude premature detections","For both gates and all four inputs, the station remains quiet at every tick before the appointment.",widthProof("LampStopBorrowToggleContactOctetFieldRollStation","prior",68)],
+      ["Continue after a silent operation","Another receiver prepares the next operation. On the silent branch there is no unintended alarm up to the instant that receiver takes over.",widthProof("LampStopBorrowToggleContactOctetFieldRollNextGap","gap",45)],
+    ]],
     ["A changing instruction and two accumulators",[
       ["One orbit with nine moving wires","Two input bits start a program on alternating and period-20 backgrounds. A generated instruction steers one accumulator and its result helps select an operation on the next one.",stageProof("LampStopBorrowToggleContactOctetChainTurn","trajectory",94)],
       ["What the stationary detector reads","On the same setup a fixed detector reports the initial NOR operation. The later register updates are read on a moving line.",stageProof("LampStopBorrowToggleContactOctetChainTurn","simultaneous",106)],
@@ -821,6 +841,20 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Five states and independent input switches",[
+      ["Program all 3,125 updates","One finite sequence of three kinds of commands can implement any chosen map from the five states to themselves. This count describes a moving register, separate from the five-phase tag system.",widthProof("BobbinRelayRailTwentyThreeParallelFieldPairFiveCompile","correct",104)],
+      ["Set one starting cell per control","Read the chosen positions on the initial row. The original control string comes back exactly, in order.",widthProof("BobbinRelayRailTwentyThreeParallelFieldPairFiveLeverBoard","installed",36)],
+      ["All other cells stay fixed initially","For a fixed program length, changing the input switches affects only those designated starting cells.",widthProof("BobbinRelayRailTwentyThreeParallelFieldPairFiveLeverBoard","onlySites",44)],
+      ["Generate all 120 permutations","Two switch settings suffice to compose any one-to-one transformation of the five states. The general compiler uses a third command to merge states.",widthProof("BobbinRelayRailTwentyThreeParallelFieldPairFiveLeverGenerate","symmetric",56)],
+      ["A second route to Boolean formulas","Compile a formula to a five-state branching program and read one raw cell at a predetermined tick. The padding needed between commands can be extremely large.",widthProof("BobbinRelayRailTwentyThreeParallelFieldPairFiveLeverBoolean","output",84)],
+      ["Which cells may depend on the input?","Each starting site always holds a constant or one unchanged input bit. A single bit can appear at many sites. No truth table needs to be calculated from the input.",widthProof("BobbinRelayRailTwentyThreeParallelFieldPairFiveLeverBoolean","literal",101)],
+    ]],
+    ["How does a generated cell drive the next operation?",[
+      ["Pick up a bare output bit","Place a prepared receiver beside any bit. After 85 ticks the receiver holds its inverse in marker form and exposes the chosen next segment.",widthProof("BobbinLogicTailBoundaryPulseRaw","run",86)],
+      ["A live AND feeds a NAND program","At a chosen visit a countdown and one bit feed a gate. Its result controls the following NAND instructions while another count keeps rising. The available room must fit the chosen program.",widthProof("GridRevisitVisitQuadPulseBeatMeetNand","instructions",45)],
+      ["A repeating NAND clock","With every next operand high the moving output inverts every 1,063 ticks, indefinitely.",widthProof("BobbinLogicTailBoundaryPulseClock","tick",51)],
+      ["Test whether the clock remembers","Flip one generated bit in a second run. Every later sample reverses. This diagnostic intervention shows how phase is stored.",widthProof("BobbinLogicTailBoundaryPulseClock","persists",81)],
+    ]],
     ["A live countdown drives a gate",[
       ["Read the countdown every 96 ticks","A finite patch on blank backgrounds displays three digits and whether the count has reached zero. These control a change to the middle digit.",stageProof("GridRevisitVisitQuadPulseBeatInput","ordinary",75)],
       ["Send alternating markers down the same path","One cell toggles every 96 ticks while the count lasts. Changing it once in a diagnostic reverses every subsequent marker choice.",stageProof("GridRevisitVisitQuadPulseBeatToggle","Ready.future",107)],
