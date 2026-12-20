@@ -65,7 +65,13 @@ An invert and a hold complete the round.
 
 The intrinsic event at −175 detects existence of a match. The
 parity claim uses the **first** event there. It gives no guarantee
-that the other word cannot occur later. Both routes rebalance their
+that the other word cannot occur later. In both AVX-512 examples
+above the opposite word actually occurs. For W = 00 the first zero
+marker appears at tick 678614. For W = 10 the first one appears at
+tick 466961. An observer waiting indefinitely for just one of the
+two words therefore gets the same positive answer in both runs.
+
+Both routes rebalance their
 timing within each round. The continuation retains one bit, consumes
 fresh periodic stock and moves west. It supplies neither writable
 unbounded memory nor a general halt criterion.

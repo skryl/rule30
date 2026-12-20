@@ -35,6 +35,11 @@ class Orbit(unittest.TestCase):
         self.check(rank.replay("01", "01", "00"), 398348, 1)
         self.check(rank.replay("01", "01", "10"), 385994, 0)
 
+    def test_later_marker(self):
+        # A successful first zero does not suppress later one markers.
+        x = rank.install("01", "01", "10")
+        self.assertEqual(rank.first(x, rank.MARKS[1], 466961, site=-175)[1], 466961)
+
     def test_first_and_edit(self):
         for flip in (False, True):
             self.check(rank.replay("1", "1", "1", count=5, flip=flip),

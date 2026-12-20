@@ -98,7 +98,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | [Reading a cyclic tag queue at successive returns](compass_queue/README.md) | 78 | 73 |
 | [Compiling two counters into eight cyclic tag rules](double_relay_bobbin_track/README.md) | 155 | 150 |
 | [Reading the eight-rule system from moving cells and fixed columns](track_pair_read/README.md) | 7 | 11 |
-| [Halting signals and recurring patterns on eight-rule runs](track/README.md) | 66 | 77 |
+| [Halting signals and recurring patterns on eight-rule runs](track/README.md) | 66 | 78 |
 
 ### Cyclic tag systems
 
@@ -161,7 +161,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | [Generating and repairing relay chains](canal/README.md) | 21 | 21 |
 | [Sending queue writes to stationary receivers](watch_head_canal/README.md) | 116 | 113 |
 | [Signal reloads and one-column observations](coupler/README.md) | 62 | 60 |
-| [Local triggers, hidden inputs and generated branches](hidden_tile/README.md) | 110 | 125 |
+| [Local triggers, hidden inputs and generated branches](hidden_tile/README.md) | 110 | 127 |
 | [Ordered returns and fixed alarms](penta_toll/README.md) | 7 | 9 |
 | [Eastern inputs and repeated queue pickups](penta_toll_east/README.md) | 22 | 20 |
 | [Data-dependent launch times and oscillator signals](tempo/README.md) | 20 | 20 |
