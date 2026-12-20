@@ -35,7 +35,7 @@ theorem stationary (x : Row) (c : Bool) (p : List Job) (t : Nat) :
 
 theorem fires (x : Row) (c : Bool) (p : List Job) :
     (∃t,detector.fires (run (station x c p) t)) ↔ eval c p=true :=
-  ⟨fun ⟨t,e⟩ => ((stationary _ _ _ _).mp e).2,
+  ⟨fun ⟨_,e⟩ => ((stationary _ _ _ _).mp e).2,
     fun h => ⟨_,(stationary _ _ _ _).mpr ⟨rfl,h⟩⟩⟩
 
 theorem exteriors (x : Row) (c : Bool) (p : List Job) :

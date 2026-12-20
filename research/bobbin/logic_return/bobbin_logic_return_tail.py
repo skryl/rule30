@@ -88,12 +88,12 @@ class Stacks(Ages):
         return self.install3(node)
 
 
-def matches(raw, node, elapsed, parts):
+def matches(raw, node, elapsed, parts, cursor=3):
     """Compare all highs with a sequence of repeated patterns without expanding either tape."""
     highs = [0, 0, 1]
     for a, b in raw.nodes[3:]:
         highs.append(highs[a]+highs[b])
-    if (elapsed+raw.length[node]) % 5 != 3:
+    if (elapsed+raw.length[node]) % 5 != cursor:
         return False
     if highs[node] != sum(len(pattern)*n for pattern, n in parts):
         return False

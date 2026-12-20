@@ -138412,3 +138412,26 @@ audit_batch {
 #print axioms Rule30.LampStop.Borrow.Triple.Chain.raw
 #print axioms Rule30.LampStop.Borrow.Triple.Chain.test_two
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.handoff
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.ticks_append
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.drift_append
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.live
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.changed
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.diagnostic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.loaded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.applied
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.size
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.append
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.execute_append
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.agreement
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.cost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.change_only_launch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.timed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.detects
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.split
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.before
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.pair
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Nest.Alarm.output
+}

@@ -5363,3 +5363,7 @@ import Rule30.GridRevisitPhaseForkWakeSubtractRoundOrbit
 
 import Rule30.LampStopBorrowDockWest
 import Rule30.LampStopBorrowTripleStation
+
+import Rule30.LampStopBorrowTripleCompare
+import Rule30.BobbinLogicTailSwitchAlarm
+import Rule30.BobbinLogicTailSwitchTrace
