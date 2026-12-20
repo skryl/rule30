@@ -52,6 +52,7 @@ Each row below specifies frame displacement to the west.
 | Four digits | 69 | 42 | Replace q by digit q in an arbitrary table |
 | `t0`, `t1` | 98 | 60 | Keep a, toggle b if a is zero and the fresh control is one |
 | `c0`, `c1` | 52 | 33 | Return min(2, q + control) |
+| `s0/n`, `s1/n` | 52 + 32n | 33 + 18n | Store for 2n relays, then finish the count |
 | `wait` | 4 | 2 | Swap operands twice |
 
 For a toggle or a count whose incoming packet begins at frame site
@@ -69,6 +70,27 @@ calculation. Changing a control in the program can change several
 initial cells. At the time of use, one literal site is sufficient
 to change that control with no effect on subsequent program stock.
 The later high site is a generated result of the first plate.
+
+## Carry the generated site before using it
+
+```sh
+python -m research.track.spool.spindle_watch_rail 0 1 s1/3 0123
+python -m research.track.spool.spindle_watch_rail 0 1 s1/3 0123 --hidden 0 --relay 3
+```
+
+The storage form of a count adds two 9-tick relays for each unit of
+delay. The final count record is unchanged for all eight input triples.
+For a starting state q equal to the control, the twelve-site ordinary
+packet stays at `0xc00` throughout. The extra ray at offset 13 keeps
+the bit at every relay, even when the delay is arbitrarily large.
+A single edit at **any** relay boundary changes the later count and
+all subsequent processing uses that value. In the second example, the
+probe shows one through relay 3 and zero from relay 4 onward.
+
+The stored signal travels with the packet. The number of relays is
+set when assembling the program. This gives a variable delay for a
+single signal. It leaves open how to feed an arbitrary rewritten queue
+back into a future instruction.
 
 ## One pair of tails
 
@@ -117,3 +139,4 @@ The files under `Rule30/` share the prefix `TrackSpoolSpindleWatchFour`.
 | [Rail](../../../Rule30/TrackSpoolSpindleWatchFourRail.lean), [Run](../../../Rule30/TrackSpoolSpindleWatchFourRailRun.lean), [Sync](../../../Rule30/TrackSpoolSpindleWatchFourRailSync.lean) | Exact carrier, eternal swap and common western predecessor |
 | [Stock](../../../Rule30/TrackSpoolSpindleWatchFourRailStock.lean), [Program](../../../Rule30/TrackSpoolSpindleWatchFourRailProgram.lean), [Start](../../../Rule30/TrackSpoolSpindleWatchFourRailStart.lean) | Loaded finite instructions, fixed backgrounds and retention |
 | [Cause](../../../Rule30/TrackSpoolSpindleWatchFourRailCause.lean), [Input](../../../Rule30/TrackSpoolSpindleWatchFourRailInput.lean) | Generated extra-site and control interventions after arbitrary program prefixes, including all following instructions and infinite transport |
+| [Delay](../../../Rule30/TrackSpoolSpindleWatchFourRailDelay.lean), [DelayCause](../../../Rule30/TrackSpoolSpindleWatchFourRailDelayCause.lean) | Arbitrary storage duration, the full restored count record and an intervention at any relay boundary |

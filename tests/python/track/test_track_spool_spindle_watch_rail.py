@@ -26,7 +26,7 @@ class Rail(unittest.TestCase):
         q = 2*x+b
         self.assertEqual(trace.ports[0], raw(q))
         for i, op in enumerate(ops):
-            if op.startswith(("t", "c")):
+            if op.startswith(("t", "c", "s")):
                 c = int(op[1]) ^ int(control == i)
                 self.assertEqual(trace.controls[i], op[1])
                 self.assertEqual(trace.triples[i], f"{r.MARKS[2*q+c]:014b}"[::-1])
@@ -99,8 +99,32 @@ class Rail(unittest.TestCase):
         self.assertEqual([u.row.start+i for i, (a, b) in enumerate(zip(u.row.data, v.row.data))
                           if a != b], [u.drive+6, u.drive+7])
 
+    @unittest.skipUnless(EXE.is_file(), "build orbit_fast for full replay")
+    def test_storage(self):
+        for a, b, e in itertools.product(range(2), repeat=3):
+            ordinary = self.check(a, b, [f"c{e}", "1230"])
+            delayed = self.check(a, b, [f"s{e}/12", "1230"])
+            self.assertEqual(delayed.totals, ordinary.totals)
+            self.assertEqual(delayed.ports, ordinary.ports)
+            self.assertEqual(delayed.returns, ordinary.returns)
+            self.assertEqual(len(delayed.stored[0]), 25)
+
+    @unittest.skipUnless(EXE.is_file(), "build orbit_fast for full replay")
+    def test_interrupt(self):
+        for e in range(2):
+            ops = ["0123", f"s{e}/17", "3210"]
+            normal = self.check(0, e, ops)
+            for j in (0, 1, 11, 23, 34):
+                _, edited = r.replay(0, e, ops, hidden=1, relay=j, cycles=5)
+                self.assertEqual(edited.board, normal.board)
+                for i, mark in enumerate(edited.stored[1]):
+                    self.assertEqual(mark[:12], raw(3))
+                    self.assertEqual(mark[13], str(e ^ int(i > j)))
+                self.assertEqual(edited.ports[2], raw(2*(1-e)))
+                self.assertNotEqual(normal.returns[0], edited.returns[0])
+
     def test_bad(self):
         for ops, keywords in ((["t0"], {"hidden": 0}), (["0123"], {"control": 0}),
-                              (["0334"], {}), (["c0"], {"control": 0, "hidden": 0})):
+                              (["s1/3"], {"hidden": 0, "relay": 7}), (["0334"], {}), (["c0"], {"control": 0, "hidden": 0})):
             with self.assertRaises(ValueError):
                 r.replay(0, 0, ops, **keywords)

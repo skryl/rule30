@@ -1,5 +1,4 @@
-import Rule30.TrackSpoolSpindleWatchFourRailStock
-import Rule30.TrackSpoolSpindleWatchFourThirdSeries
+import Rule30.TrackSpoolSpindleWatchFourRailDelay
 
 /-!
 One instruction stream for the two-bit maps, conditional toggle,
@@ -16,6 +15,7 @@ inductive Instruction
   | apply (f : Op)
   | toggle (c : Bool)
   | count (c : Bool)
+  | store (n : Nat) (c : Bool)
   | wait
 
 namespace Instruction
@@ -23,16 +23,19 @@ def parts : Instruction → List Part
   | .apply f => compile f
   | .toggle c => Third.plate c::compile Third.rotate
   | .count c => [Third.plate c,Third.meter]
+  | .store n c => Third.plate c::Delay.track n
   | .wait => [swap,swap]
 def eval (q : State) : Instruction → State
   | .apply f => f q
   | .toggle c => Third.rotate (Third.result q c)
   | .count c => Third.add q c
+  | .store _ c => Third.add q c
   | .wait => q
 def cost : Instruction → Nat
   | .apply _ => 42
   | .toggle _ => 60
   | .count _ => 33
+  | .store n _ => 18+(18*n+15)
   | .wait => 2
 
 theorem toggleValue (a b c : Bool) :
@@ -58,6 +61,17 @@ theorem execute (a : Instruction) (h : Port x j q)
     obtain ⟨_,u,v⟩ := Third.issue h s
     obtain ⟨y,z⟩ := Third.read u v
     rw [←Ruler.add,show j-29-23=j-52 by omega] at y z
+    exact ⟨y.port,z⟩
+  | store n c =>
+    rw [parts,List.cons_append] at s
+    obtain ⟨_,u,v⟩ := Third.issue h s
+    obtain ⟨y,z⟩ := Delay.total n u v
+    have l : StripPlan.width (parts (.store n c))=29+(32*n+23) := by
+      rw [parts,StripPlan.width,Delay.track,StripPlan.width_append,Delay.length]
+      change 29+(16*(2*n)+23)=_
+      omega
+    dsimp only
+    rw [cost,Ruler.add,l,show j-↑(29+(32*n+23):Nat)=j-29-↑(32*n:Nat)-23 by omega]
     exact ⟨y.port,z⟩
   | wait =>
     rw [parts,List.cons_append,List.singleton_append] at s
