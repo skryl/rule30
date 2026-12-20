@@ -21,8 +21,8 @@ def Template.size (p : Template) := p.stops.length
 def fixed (w : Tape) : Template := ⟨w,[]⟩
 def hole : Template := ⟨[],[[]]⟩
 
-theorem fixed.fill (w x : Tape) : (fixed w).fill x=w := List.append_nil _
-theorem hole.fill (x : Tape) : (hole).fill x=x := List.append_nil _
+theorem fill_fixed (w x : Tape) : (fixed w).fill x=w := List.append_nil _
+theorem fill_hole (x : Tape) : (hole).fill x=x := List.append_nil _
 
 variable {n : Nat} {R S : Rel} {x y e : Tape}
 

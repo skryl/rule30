@@ -57,15 +57,15 @@ theorem prescribed {p : Template} (h : phase p.size≠0) (n : Nat) (w : Tape) :
     Same n (p.fill (solution n p (fixed w))) w := by
   have d : Regular p (fixed w) := h
   have e := solve n d
-  rwa [fixed.fill] at e
+  rwa [fill_fixed] at e
 
 theorem injective {p : Template} (h : phase p.size≠0) :
     Same n (p.fill x) (p.fill y) ↔ Same n x y := by
   refine ⟨fun e => ?_,fun g => fill.congr (Branch.sameValid n) g p⟩
   have d : Regular p (fixed (p.fill y)) := h
   apply unique d
-  · rwa [fixed.fill]
-  rw [fixed.fill]
+  · rwa [fill_fixed]
+  rw [fill_fixed]
   exact (Branch.sameValid n).refl _
 
 theorem all {p : Template} (h : phase p.size≠0) :

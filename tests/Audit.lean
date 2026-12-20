@@ -149886,8 +149886,8 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.Layer.slide
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.Layer.rem
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.Layer.congr
-#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.fixed.fill
-#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.hole.fill
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.fill_fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.fill_hole
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.fill.congr
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.Layer.fill
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.Layer.correct
@@ -149909,4 +149909,82 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.visited
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.signal
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.first
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Fork.clear
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Fork.one
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Fork.redirect
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Fork.flipped
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Fork.reading
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Fork.calculation
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Fork.counterfactual
+#print axioms Rule30.LampStop.Borrow.Toggle.Contact.Fork.anyWidth
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.Root.limit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.realize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.absent
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.diverge
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.finite_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.twice.regular
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.noTwice
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Normal.Solver.twice.bound
+#print axioms Rule30.BlankCode.Back.unpack
+#print axioms Rule30.BlankCode.Back.read
+#print axioms Rule30.BlankCode.Back.left
+#print axioms Rule30.BlankCode.Back.right
+#print axioms Rule30.BlankCode.Back.scanned
+#print axioms Rule30.BlankCode.Back.next8
+#print axioms Rule30.BlankCode.Back.edge7
+#print axioms Rule30.BlankCode.Back.cycle
+#print axioms Rule30.BlankCode.Back.excluded
+#print axioms Rule30.BlankCode.Back.blanks
+#print axioms Rule30.BlankCode.Back.rejected
+#print axioms Rule30.BlankCode.Back.pair
+#print axioms Rule30.BlankCode.Back.no_pair
+#print axioms Rule30.BlankCode.second_high
+#print axioms Rule30.BlankCode.Repeated.sharp
+}
+audit_batch {
+#print axioms Rule30.BlankCode.Equality.edges
+#print axioms Rule30.BlankCode.Equality.xorTrue
+#print axioms Rule30.BlankCode.Equality.first
+#print axioms Rule30.BlankCode.Equality.second
+#print axioms Rule30.BlankCode.Equality.spaced
+#print axioms Rule30.BlankCode.Equality.last
+#print axioms Rule30.BlankCode.Equality.attain
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Quart.Duet.Fork.support
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Quart.Duet.Fork.preserved
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Quart.Duet.Fork.unchanged
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Quart.Duet.Fork.redirected
+#print axioms Rule30.TrackSpool.Spindle.Axle.Dial.Meter.Fold.Drive.Beat.Turn.Quart.Duet.Fork.rerouted
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.keep
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.observed
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.decoded
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.forbidden
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.observedBreak
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.shield
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.steady
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.guarded
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.silent
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.commonWest
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.commonEast
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.repeats
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.clock
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.quiet
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.agree
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.high
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Post.contrast
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.roll
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.loaded
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.expose
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.recover
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.read
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.next
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.retain
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.replay
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.gate
+#print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Echo.Keep.always
 }
