@@ -8,6 +8,7 @@ from argparse import ArgumentParser
 from dataclasses import dataclass
 
 from research.general.lamp_stop import borrow, borrow_script as scalar
+from research.general.lamp_stop import borrow_signed as signed
 from research.general.orbits.orbits import sample
 from research.general.rule30.rule30 import Row, binary
 
@@ -58,8 +59,9 @@ TAILS = ("2", "210", "12012")
 PADS = ("12", "20202", "12121212")
 
 
-def route(pad, data):
+def routed(pad, data):
     """Recover the earlier stream one staggered pair at a time."""
+    final = bytearray()
     for state in reversed(pad):
         prev = int(state)
         word = bytearray()
@@ -69,8 +71,13 @@ def route(pad, data):
             a = (d >> 1) ^ (b | high)
             word.append(2*a+b)
             prev = d
+        final.append(prev)
         data = word
-    return bytes(data)
+    return bytes(data), bytes(reversed(final))
+
+
+def route(pad, data):
+    return routed(pad, data)[0]
 
 
 @dataclass(frozen=True)
@@ -98,22 +105,46 @@ class Query:
         return bytes(map(int, self.request()+"".join(PACKETS[int(q)] for q in self.bits)
                          + STOP + TAILS[self.mode]))
 
+    def pad(self):
+        return PADS[self.mode]
+
     def ticks(self):
-        return len(self.head())+len(PADS[self.mode])
+        return len(self.head())+len(self.pad())
 
     def shift(self):
-        return 2*len(PADS[self.mode])
+        return 2*len(self.pad())
 
 
 def code(jobs, tail=()):
     """Work backwards through the program, with no access to the control."""
     data = bytes(tail)
     for job in reversed(jobs):
-        if isinstance(job, Query):
-            data = job.head()+route(PADS[job.mode], data)
+        if isinstance(job, (Query, signed.Adjust)):
+            data = job.head()+route(job.pad(), data)
         else:
             data = bytes(int(pair, 2) for pair in job.code())+data
     return data
+
+
+def stream(jobs, laps):
+    """Prefix of the infinite supply, linear in laps for a fixed program."""
+    if laps < 1:
+        raise ValueError("expected at least one lap")
+    body, lanes = b"", b""
+    for job in reversed(jobs):
+        if isinstance(job, (Query, signed.Adjust)):
+            prefix, pad = routed(job.pad(), body)
+            lanes = pad+lanes
+            body = job.head()+prefix
+        else:
+            body = code([job], body)
+    if not body:
+        raise ValueError("an infinite loop requires a nonempty program body")
+    out = bytearray(body)
+    for _ in range(1, laps):
+        body, lanes = routed(lanes, body)
+        out.extend(body)
+    return bytes(out)
 
 
 def checkpoints(jobs, start):
@@ -122,13 +153,16 @@ def checkpoints(jobs, start):
     for job in jobs:
         duration = job.ticks()
         t += duration
-        j += (job.shift() if isinstance(job, Query) else 0)-duration
+        j += (job.shift() if isinstance(job, (Query, signed.Adjust)) else 0)-duration
         yield t, j
 
 
-def install(jobs, control, *, stationary=False):
+def install(jobs, control, *, stationary=False, laps=None):
     if control not in (0, 1):
         raise ValueError("control must be one bit")
+    jobs = tuple(jobs)
+    if laps is not None and stationary:
+        raise ValueError("the stationary detector requires a finite installation")
     j, tail, target = 0, (), None
     if stationary:
         from research.general.lamp_stop import borrow_dock as dock
@@ -138,7 +172,10 @@ def install(jobs, control, *, stationary=False):
         # The adapter is one extra temporal digit. Each shift of two
         # sites reduces the number of temporal digits fitted by one.
         tail, target = dock.post(d, 1), dock.date(d)
-    strip = borrow.fit(f"{d:02b}" for d in code(jobs, tail))
+    data = code(jobs, tail) if laps is None else stream(jobs, laps)
+    if laps is not None:
+        jobs *= laps
+    strip = borrow.fit(f"{d:02b}" for d in data)
     core = strip+f"0{int(control)}"
     if stationary:
         drift = last+time
@@ -159,19 +196,28 @@ class Trace:
     flags: tuple[str, ...]
     date: int | None
     matches: tuple[int, ...]
+    signed_words: tuple[signed.Reading, ...]
 
 
-def replay(jobs, control=1, *, stationary=False, flip=None, backend="auto"):
+def replay(jobs, control=1, *, stationary=False, flip=None, laps=None, backend="auto"):
     """Flip just the outgoing bit *after* sampling the given checkpoint."""
-    row, positions, date = install(jobs, control, stationary=stationary)
+    jobs = tuple(jobs)
+    row, positions, date = install(jobs, control, stationary=stationary, laps=laps)
+    if laps is not None:
+        jobs *= laps
     ports = [(t, j+1, 1) for t, j in positions]
     edit = None
     if flip is not None:
         if flip not in range(len(ports)):
             raise ValueError("unknown checkpoint")
         edit = ports[flip][:2]
-    windows, words, flags = set(ports), [], []
+    windows, words, flags, adjusted = set(ports), [], [], []
     for (tick, j), job in zip(positions, jobs):
+        if isinstance(job, signed.Adjust):
+            adjusted.append(tuple(job.probes(tick, j)))
+            for probes in adjusted[-1]:
+                windows.update(probes)
+            continue
         if not isinstance(job, Query):
             continue
 
@@ -200,7 +246,8 @@ def replay(jobs, control=1, *, stationary=False, flip=None, backend="auto"):
     return Trace(engine, positions, read(ports),
                  tuple(tuple(read(probes, k == 2) for k, probes in enumerate(data))
                        for data in words), tuple(map(read, flags)), date,
-                 tuple(t for t, i, n in marks if cells[t, i, n] == dock.MARKER))
+                 tuple(t for t, i, n in marks if cells[t, i, n] == dock.MARKER),
+                 tuple(signed.read(group, cells) for group in adjusted))
 
 
 def parse(text):
@@ -210,7 +257,12 @@ def parse(text):
             return Query(bits)
         if name in ("zero", "one"):
             return Query(bits, 0 if name == "zero" else 2, ("clear", "both"))
-        raise ValueError("expected zero=, one= or two=")
+        if name == "adjust":
+            return signed.Adjust(bits)
+        if "," in name:
+            low, high, gate = map(int, name.split(","))
+            return signed.Adjust(bits, gate, low, high)
+        raise ValueError("expected zero=, one=, two=, adjust= or low,high,gate=")
     if ":" in text:
         k, q = text.split(":", 1)
         return scalar.Op(int(k), int(q))
@@ -223,5 +275,6 @@ if __name__ == "__main__":
     parser.add_argument("--control", type=int, choices=(0, 1), default=1)
     parser.add_argument("--stationary", action="store_true")
     parser.add_argument("--flip", type=int)
+    parser.add_argument("--laps", type=int, help="sample this many laps of a repeating program")
     opt = parser.parse_args()
-    print(replay(opt.job, opt.control, stationary=opt.stationary, flip=opt.flip))
+    print(replay(opt.job, opt.control, stationary=opt.stationary, flip=opt.flip, laps=opt.laps))

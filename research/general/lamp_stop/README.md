@@ -1,8 +1,15 @@
 # A new write on every pass controls the eventual return
 
+[Live addition and subtraction](SIGNED.md) lets the current control bit
+choose a direction and uses any Boolean gate on carry and direction.
+
 [A mixed program](CHAIN.md) combines three-stage word tests and
 Boolean operations. One installation runs to a stationary detector.
 Another repeats its instructions forever with one live bit.
+
+[A three-site borrow alarm](BELL.md) reports every positive
+single-bit borrow at fixed sites, without knowing the first hit
+or end time. Each record supplies independent operands.
 
 [A stationary alarm](DOCK.md) receives a mixed arithmetic program’s
 final register and detects it at a fixed location for all time.
