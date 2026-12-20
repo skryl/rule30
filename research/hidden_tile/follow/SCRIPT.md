@@ -95,3 +95,6 @@ The diagnostic flips the cell immediately after the first write.
 Its four readings are 0, 1, 0, 0. The [identity certificate
 generator](hidden_tile_follow_rest.py) reproduces the
 [Lean tables](../../../Rule30/HiddenFollowPhaseRestCheck.lean).
+
+The [four-opcode construction](UNARY.md) adds inversion, yielding
+running parity on smaller synchronized instruction slots.

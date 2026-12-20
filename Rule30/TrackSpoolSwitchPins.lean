@@ -85,4 +85,42 @@ theorem endAt (g : Cross.Live x s z true r (laneBits h t w)) :
   rw [List.length_cons,select,List.length_ofFn,computed,finish,u] at f
   exact f
 
+/-- Ray carrying the lone high of a generated zero record. -/
+def ray (z : Int) (r j : Nat) := Cross.start (atLane z r j) r-2
+def control (y : Row) (s : Nat) (z : Int) (r j : Nat) := y (ray z r j+↑(s+1:Nat))
+
+theorem onRay (g : Cross.Live x s z p r (b::bs)) :
+    run x (s+1) (Cross.start z r-2+↑(s+1:Nat))=(!b) := by
+  have e : Cross.raw x s (Cross.start z r-1)=p := by
+    have h := Cross.look x s (Cross.start z r) 35 1 (by decide)
+    rw [(Cross.parts g).1] at h
+    have f : (Cross.localWord p b)[1]?=some p := by cases p <;> cases b <;> decide +kernel
+    rw [f] at h
+    exact (Option.some.inj h).symm
+  have a := Cross.wires g
+  rw [run,step,show Cross.start z r-2+↑(s+1:Nat)-1=Cross.start z r-2+↑s by omega,
+    show Cross.start z r-2+↑(s+1:Nat)+1=Cross.start z r+↑s by omega,
+    show Cross.start z r-2+↑(s+1:Nat)=Cross.start z r-1+↑s by omega]
+  change localRule (Cross.raw x s _) (Cross.raw x s _) (Cross.raw x s _)=_
+  rw [a.2,e,a.1]
+  cases p <;> cases b <;> rfl
+
+theorem lowPin (g : Cross.Live x s z p r bs) (a : bs[j]?=some b) :
+    control (run x (s+1)) s z r j=(!b) := by
+  induction bs generalizing z p j with
+  | nil => contradiction
+  | cons c bs ih =>
+    cases j
+    · have f : c=b := by simpa using a
+      subst c
+      rw [control,ray,atLane,Nat.mul_zero,Int.natCast_zero,Int.sub_zero,onRay g]
+    rw [control,ray,down]
+    exact ih (Cross.pass g).1 a
+
+theorem mark (g : Cross.Live x s z p r bs) (a : bs[j]?=some b) (l : i<r) (q : Bool) :
+    (if q then pin (run x (s+1)) s z r j i true else control (run x (s+1)) s z r j)=
+      decide (b=q) := by
+  rw [along g a l,lowPin g a]
+  cases q <;> cases b <;> rfl
+
 end Rule30.TrackSpool.Switch

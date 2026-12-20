@@ -11,7 +11,7 @@ set_option Elab.async false
 set_option maxHeartbeats 2000000
 
 def wire (P : Word) (x : Row) (s : Nat) (z : Int) (j : Nat) (b : Bool) (k : Nat) (v : Bool) :=
-  if v then pin x s z (radius P) j k b
+  if v then (if b then pin x s z (radius P) j k true else control x s z (radius P) j)
   else constant x s z (2*(capacity P*j+k)+1+b.toNat) false
 def unit (P : Word) (x : Row) (s : Nat) (z : Int) (j : Nat) (p y : Bool) (u : Bool → Word) :=
   sample (wire P x s z j false) (text P p y (u false)) ++
@@ -39,7 +39,7 @@ theorem recordedUnit (g : Cross.Live x (Cross.time e) z true (radius P) bs)
     intro i w v
     cases v
     · rw [wire,if_neg Bool.false_ne_true,stable f];rfl
-    rw [wire,if_pos rfl,along g l (by unfold radius;omega)];rfl
+    rw [wire,if_pos rfl,mark g l (by unfold radius;omega)];rfl
   rw [unit,r,r]
   cases b <;> simp
 

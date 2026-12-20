@@ -6,6 +6,8 @@ At exactly those dates in the second run the gate keeps its input
 and writes the complementary bit. Both programs start between identical
 period-seven exteriors. Neither running row receives any further input.
 
+[Two adjacent inputs](PAIR.md) control one fixed alarm by material
+implication. The same gate appears inside the moving register.
 A [moving register](FOLD.md) repeatedly updates one raw bit by
 OR with a fresh operand 879 sites away. Changing only the register
 at any visit can change all subsequent reports and the fixed alarm.

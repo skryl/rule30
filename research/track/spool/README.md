@@ -1,5 +1,11 @@
 # Growing eight-rule tapes on Rule 30
 
+[The actual universal payload](switch.md) now admits a finite physical
+observation. For a nonempty word of length 2^h times an odd number, one
+Rule 30 run displays complete configurations through pass 2h + 7. This
+includes [a complete controller operation](../../../Rule30/TrackSpoolSwitchCommand.lean).
+Further reuse on the same run and a universal physical alarm remain open.
+
 **[Halting is decidable](settle.md) for all Weave inputs to the
 repeated-pair payloads**, including `01` and `0101`. The
 [extra cold letter](edge.md) can embed an arbitrary suffix in these

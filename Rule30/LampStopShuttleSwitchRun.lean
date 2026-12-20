@@ -64,40 +64,45 @@ private theorem congruent (h : Same x y m) (z : Int) : Same (flip x z) (flip y z
   intro i l
   rw [flip,flip,h _ l]
 
-theorem Live.cross (h : Live x (stateBit p) (0::0::u)) (l : 2≤u.length) :
-    Live (exitRow x (origin u.length)) (stateBit (!p)) u := by
+theorem Live.dispatch {d : Fin 3} (h : Live x s (d::0::u)) (r : Primer d s p)
+    (l : 1≤u.length) :
+    Live (exitRow x (origin u.length)) (stateBit p) u := by
   obtain ⟨y,a,b⟩ := h.copy
-  have e : origin (0::0::u).length=origin u.length+220 := by
+  have e : origin (d::0::u).length=origin u.length+220 := by
     rw [List.length_cons,List.length_cons];unfold origin;omega
-  rw [e,show future (0::0::u)=two (future u) from Machine.stream_append [0,0] u _] at b
-  have q := alternate (w:=future u) b
-  have d : 216*(0::0::u).length=216*u.length+432 := by
+  rw [e,show future (d::0::u)=lead d (future u) from Machine.stream_append [d,0] u _] at b
+  have q := r.alternate (w:=future u) b
+  have bound : 216*(d::0::u).length=216*u.length+432 := by
     rw [List.length_cons,List.length_cons];omega
-  rw [d] at a
+  rw [bound] at a
   have t := (congruent (a.run (t:=218) (by omega)) (origin u.length+116)).run
     (t:=214) (by omega)
   rw [show 216*u.length+432-218-214=216*u.length by omega] at t
-  have c := (Live.skip (u:=[0,0]) (v:=u) h).control
+  have c := (Live.skip (u:=[d,0]) (v:=u) h).control
   refine ⟨?_,_,t,q⟩
   intro i
   rw [exitRow,altered,unchanged _ _ _ _ (by unfold origin;omega),←run_add]
   exact c i
 
-theorem Live.generated (h : Live x (stateBit p) (0::0::u)) :
+theorem Live.cross (h : Live x (stateBit p) (0::0::u)) (l : 2≤u.length) :
+    Live (exitRow x (origin u.length)) (stateBit (!p)) u := h.dispatch (aa p) (by omega)
+
+theorem Live.pin {d : Fin 3} (h : Live x s (d::0::u)) (r : Primer d s p) :
     let j := origin u.length+116
-    run x 216 j=false ∧ run x 217 j=false ∧ run x 218 j=p := by
+    run x 216 j=false ∧ run x 217 j=false ∧ run x 218 j=(!p) := by
   obtain ⟨y,a,b⟩ := h.copy
-  have e : origin (0::0::u).length=origin u.length+220 := by
+  have e : origin (d::0::u).length=origin u.length+220 := by
     rw [List.length_cons,List.length_cons];unfold origin;omega
-  rw [e,show future (0::0::u)=two (future u) from Machine.stream_append [0,0] u _] at b
-  have q := cursor (w:=future u) b
-  have f := second (w:=future u) b
+  rw [e,show future (d::0::u)=lead d (future u) from Machine.stream_append [d,0] u _] at b
+  have f := r.second (w:=future u) b
+  have q := (release f).1
+  rw [←run_add] at q
   have g := f 332 (by decide)
   have t := f.after (m:=341) 1 (by decide) 331 (by decide)
   rw [←run_add] at t
-  rw [show (Sail.entire (!p)).testBit 332=false by cases p <;> decide +kernel,
+  rw [show (Sail.entire p).testBit 332=false by cases p <;> decide +kernel,
       show origin u.length-216+↑(332:Nat)=origin u.length+116 by omega] at g
-  rw [show (evolve (Sail.entire (!p)) 1).testBit 331=false by cases p <;> decide +kernel,
+  rw [show (evolve (Sail.entire p) 1).testBit 331=false by cases p <;> decide +kernel,
       show origin u.length-216+↑(1:Nat)+↑(331:Nat)=origin u.length+116 by omega] at t
   rw [List.length_cons,List.length_cons] at a
   have eq (k : Nat) (l : k≤218) := (a.run (t:=k) (by omega)) (origin u.length+116)
@@ -105,5 +110,10 @@ theorem Live.generated (h : Live x (stateBit p) (0::0::u)) :
   dsimp only
   rw [eq 216 (by decide),eq 217 (by decide),eq 218 (by decide)]
   exact ⟨g.symm,t.symm,q⟩
+
+theorem Live.generated (h : Live x (stateBit p) (0::0::u)) :
+    let j := origin u.length+116
+    run x 216 j=false ∧ run x 217 j=false ∧ run x 218 j=p := by
+  simpa only [Bool.not_not] using h.pin (aa p)
 
 end Rule30.LampStop.Shuttle.Switch

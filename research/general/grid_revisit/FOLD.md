@@ -45,6 +45,10 @@ the result depends on that one cell at any depth. X and F are stored as
 instruction patterns with identifiable raw cells. The intervention
 theorem concerns D.
 
+A [separate experiment](PAIR.md) identifies two adjacent, jointly
+editable cells inside each zero instruction. Their implication controls
+the next report and the eventual alarm.
+
 ## How the timing works
 
 The [period-34 commands](../../../Rule30/HiddenFollowPhase.lean) have
