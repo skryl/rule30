@@ -138201,3 +138201,81 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Reset.begin
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Fork.Wake.Subtract.Delay.Reset.constant
 }
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.start_length
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.arm
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.execute
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.Job.size
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.Job.go
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.example_one
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.example_two
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.size
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.append
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.initialized
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.finite
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.step
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.reach
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.result
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.checkpoint
+#print axioms Rule30.LampStop.Borrow.Triple.Chain.change
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.active
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.compare
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.different
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.feedback
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Count.next
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Count.five
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Count.release
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Count.take
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Count.give
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Count.counted
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Count.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.Count.follow
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis00_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis10_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis01_ok
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis11_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis02_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis12_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis03_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis13_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis04_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.basis14_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.block_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.keep_append
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.side_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Switch.pair_ok
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Stride.firstLow
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Stride.first
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Stride.change
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Stride.changedContact
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Stride.diagnostic
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Stride.alternate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Race.Stride.observable
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Drum.Block.clean
+#print axioms Rule30.LampStop.Borrow.Drum.block_safe
+#print axioms Rule30.LampStop.Borrow.Drum.Safe.silent
+#print axioms Rule30.LampStop.Borrow.Drum.emit_trim
+#print axioms Rule30.LampStop.Borrow.Drum.passed
+#print axioms Rule30.LampStop.Borrow.Drum.passed_key
+#print axioms Rule30.LampStop.Borrow.Drum.packet_checked
+#print axioms Rule30.LampStop.Borrow.Drum.end_checked
+#print axioms Rule30.LampStop.Borrow.Drum.third_silent
+#print axioms Rule30.LampStop.Borrow.Drum.third
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.readable
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.certified
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.Reads.apply
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.copies
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.Writes.apply
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.Law.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.append
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.prepared
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.Valid.positive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.Valid.consume
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.Valid.flip
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Base25.Switch.Valid.stop
+}
