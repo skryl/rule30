@@ -137,6 +137,7 @@ python3 -m research.catalog --find RULE30
 | [Repeated round trips and a physical NAND](return_loops/README.md) | [reflect_loop.py](return_loops/reflect_loop.py) | — |
 | [Two writes on the same pair of rays](rewritten_tape/README.md) | [rewritten_tape.py](rewritten_tape/rewritten_tape.py) | [Open](../../Rule30/Crossing.lean "Rule30.Crossing") |
 | [A bit moving to the right at speed 1/10](right_memory/README.md) | [right_memory.py](right_memory/right_memory.py) | — |
+| [Broadcasting a finite word from a translated single cell](ring_choice/README.md) | [ring_choice.py](ring_choice/ring_choice.py) | [1 of 5](../../Rule30/RingChoiceNibble.lean "Rule30.RingChoiceNibble") |
 | [Growing spatial periods and programmable scans](ring_scan/README.md) | [ring_scan.py](ring_scan/ring_scan.py) | [1 of 2](../../Rule30/Ring.lean "Rule30.Ring") |
 | [A written bit chooses a second destination 6,355 ticks later](rotating_loop/README.md) | [rotating_loop.py](rotating_loop/rotating_loop.py) | [1 of 8](../../Rule30/RotatingDriver.lean "Rule30.RotatingDriver") |
 | [A rightward bit that turns, returns and rings a stationary alarm](round_trip/README.md) | [round_trip.py](round_trip/round_trip.py) | [1 of 3](../../Rule30/RoundTrip.lean "Rule30.RoundTrip") |

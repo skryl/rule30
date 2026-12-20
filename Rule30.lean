@@ -3547,3 +3547,9 @@ import Rule30.GridRevisitQuartLaunch
 import Rule30.GridRevisitQuartFace
 import Rule30.GridRevisitQuartGate
 import Rule30.GridRevisitQuartStation
+
+import Rule30.RingPack
+import Rule30.RingChoiceNibble
+
+import Rule30.BobbinLogicReturnChecks
+import Rule30.BobbinLogicReturnCycle

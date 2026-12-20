@@ -126904,3 +126904,29 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Quart.initial
 #print axioms Rule30.Grid.Revisit.Quart.stationary
 }
+audit_batch {
+#print axioms Rule30.RingScan.Packed.fast
+#print axioms Rule30.RingChoice.Nibble.repeats
+#print axioms Rule30.RingChoice.Nibble.inverse
+#print axioms Rule30.RingChoice.Nibble.offsets
+#print axioms Rule30.RingChoice.Nibble.raw
+#print axioms Rule30.RingChoice.Nibble.vertical
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.check
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.accepts
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.send.body
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.incLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.incRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.decLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.decRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.quit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.changes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.nonempty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.live
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.infinite
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.drains_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.source_iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Stack.Cycle.cm2
+}
