@@ -149622,3 +149622,43 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Loop.gates
 #print axioms Rule30.Grid.Revisit.Visit.Quad.Pulse.Beat.Toggle.Meet.Lane.Loop.independent
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Sentry.output
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Sentry.exactWest
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Sentry.exterior
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Sentry.fires
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Sentry.report
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Nand.Signal.next
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Nand.Signal.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Nand.Signal.pin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Nand.Signal.effect
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.BoundaryPulse.Nand.Signal.eventually
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.rotate_bit
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.Tape.prepend
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.Tape.traverse
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.band
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.rolling
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.launch
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.plus
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.initial
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.cycle
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.seeded
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.echo
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.copy
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.advance
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.copies
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.every
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.overlap
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.reset
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.pattern
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.pullback
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.earlier
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.original
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.repeats
+}
+audit_batch {
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.agrees
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.align
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.uniform
+#print axioms Rule30.LampStop.Borrow.Bell.Carrier.anyPrefix
+}

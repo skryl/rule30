@@ -61,4 +61,4 @@ All local suffixes below use the prefix `GridRevisitVisitQuadPulseBeatMeet`.
 | View, Result | Transfer to ordinary rows, including a single-site diagnostic change |
 | Nand | Every generated command for the requested depth and the unbounded rising count |
 
-The marker and NAND interfaces are proved in `BobbinLogicTailBoundaryPulseMeet` and `BobbinLogicTailBoundaryPulseFeed`. The physical program length and comparison turn are selected at initialization. Repeated autonomous selection of subsequent unbounded operations, and a universal halt detector, remain open.
+The marker and NAND interfaces are proved in `BobbinLogicTailBoundaryPulseMeet` and `BobbinLogicTailBoundaryPulseFeed`. The physical program length and comparison turn are selected at initialization. The [reload construction](VISIT_QUAD_MEET_LOOP.md) now permits repeated autonomous selection between two supplied countdown sizes. Direct control of an unbounded evolving counter and a universal halt detector remain open.
