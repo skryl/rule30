@@ -8857,3 +8857,6 @@ import Rule30.BobbinLogicReturnCyclerTwinReader
 
 import Rule30.ComplexityWindowTransport
 import Rule30.ComplexityWindowDichotomy
+
+import Rule30.GridRevisitMajorityHigherShiftOrbit
+import Rule30.GridRevisitMajorityHigherShiftStation

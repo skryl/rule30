@@ -157259,3 +157259,19 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Window.largeOutputs
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Window.classify
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.positive
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.room
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.ready
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.guard
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.last
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.track
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.orbit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.restore
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.compare
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.shift
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.latency
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.arrived
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.higher
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Orbit.both
+}
