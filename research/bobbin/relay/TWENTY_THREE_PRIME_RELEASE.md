@@ -8,10 +8,9 @@ possible values of b depart on **the same tick**. A companion circuit
 sends b through indefinitely repeated copies of a 41-ray receiver on
 periodic stock.
 
-The results below include AVX-512 experiments. Lean verification of
-the full construction is in progress. Each ordinary run uses one
-unchanged Rule 30 orbit. The strobe is sampled by an external reader.
-It does not indicate halting.
+Lean proofs cover both circuits for every input. Each ordinary run
+uses one unchanged Rule 30 orbit. The strobe is sampled by an external
+reader. It does not indicate halting.
 
 ## Two digits of the generated count
 
@@ -99,6 +98,25 @@ A single diagnostic change of the handed-off bit reverses later
 marker phases. The repeated operation is copying one bit.
 The construction provides no independently writable stream in this
 periodic mode and no feedback from a second counter.
+
+## Lean proofs and cost
+
+The module prefix is
+`Rule30/BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayRelease`.
+The namespace is `SixPulse.Command.Release`.
+
+| Module suffixes | Results |
+|---|---|
+| Base module, `Low`, `High`, `Clock` | `transmit`, `low`, `high`, `openAt` convert the input clock and release two bits at its break. |
+| `Step`, `Initial`, `Layout`, `Orbit`, `First` | `Initial.projection`, `first`, `run`, `force`, `acts` give the literal inputs, first strobe and both writes with a separate intervention. |
+| `WaveBand`, `WaveStock`, `WaveEmit`, `WaveStep` | `Wave.held`, `prepared`, `Active.send`, `Rolling.many` restore the supply and carry one bit through arbitrarily many receivers. |
+| `WaveBoard`, `WaveOrbit`, `WaveFirst` | `Wave.projection`, `east`, `west`, `firstStrobe`, `run`, `force`, `reversal` give the signals on ordinary rows. |
+
+Write W for `Tally.work` of the combined program after multiplying
+the weights by four. By `Initial.budget` the finite layout uses
+at most 1,890 + 12,940 W rays and the strobe appears by
+1,359 + 9,156 W ticks. The periodic version has the same strobe
+schedule. Its fixed western exterior starts three rays earlier.
 
 ## Replay
 
