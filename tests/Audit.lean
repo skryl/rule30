@@ -159357,3 +159357,18 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Stream.Parallel.excess
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Stream.Parallel.lowerBound
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.firstAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.middleAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.align
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.place
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.located
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.firstDue
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.switch
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.passage
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.enough
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.ready
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.loop
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.cascade
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Offers.cascade
+}

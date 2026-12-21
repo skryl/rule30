@@ -9231,3 +9231,6 @@ import Rule30.BobbinLogicReturnCyclerTwinStreamCall
 import Rule30.BobbinLogicReturnCyclerTwinStreamRepeat
 import Rule30.BobbinLogicReturnCyclerTwinStreamSpace
 import Rule30.BobbinLogicReturnCyclerTwinStreamBudget
+
+import Rule30.GridRevisitMajorityHigherShiftStoreSwitch
+import Rule30.GridRevisitMajorityHigherShiftStoreControl
