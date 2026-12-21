@@ -155161,3 +155161,87 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Binary.reaches
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Binary.stored
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Mix.failed
+#print axioms Rule30.Complexity.Uniform.Mix.fewer
+#print axioms Rule30.Complexity.Uniform.Mix.count
+#print axioms Rule30.Complexity.Uniform.Mix.same
+#print axioms Rule30.Complexity.Uniform.Mix.half
+#print axioms Rule30.Complexity.Uniform.Mix.allFin
+#print axioms Rule30.Complexity.Uniform.Mix.distinct
+#print axioms Rule30.Complexity.Uniform.Mix.exists_iff
+#print axioms Rule30.Complexity.Uniform.Mix.split
+#print axioms Rule30.Complexity.Uniform.Mix.failures
+#print axioms Rule30.Complexity.Uniform.Mix.amplify
+#print axioms Rule30.Complexity.Uniform.Mix.masks
+#print axioms Rule30.Complexity.Uniform.Mix.losses
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Hybrid.earlier
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Hybrid.later
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Hybrid.rotate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Hybrid.aligned
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Hybrid.programWord
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Hybrid.window
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Hybrid.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.compatible
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.necessary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.neutral
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.strip
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.mustStart
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.result.eq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.observes.iff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.returned
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.short
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.later
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.restrict
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.proper
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.produced
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.mismatch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.force
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.paired
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.drift
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.okA
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.okB
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.okQ
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.route
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.incoming
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.branch
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.gate
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.deliver
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.together
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.stable
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.valid
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.read
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.value
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.onward
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.mounted
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.pressure
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.Band.next
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.stages
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.codeRoute
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.codeIn
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.sameTest
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.loaded
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.control
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.ahead
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.retained
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.changedWest
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.diverted
+}
+audit_batch {
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Trigger.Tap.selected
+}
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Mix.enough
+#print axioms Rule30.Complexity.Uniform.Mix.home_pack
+#print axioms Rule30.Complexity.Uniform.Mix.lane_pack
+#print axioms Rule30.Complexity.Uniform.Mix.earlier
+#print axioms Rule30.Complexity.Uniform.Mix.protect
+#print axioms Rule30.Complexity.Uniform.Mix.padding
+}
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Mix.keep
+#print axioms Rule30.Complexity.Uniform.Mix.survives
+#print axioms Rule30.Complexity.Uniform.Mix.many
+}

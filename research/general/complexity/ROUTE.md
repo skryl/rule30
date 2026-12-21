@@ -116,3 +116,13 @@ command count. On rejection Lean proves site zero is permanently
 high from then on. This gives a fixed detector for these finite
 programs. Their quasipolynomial cost and dependence on a finite
 initial program remain.
+
+Measured first matches in an AVX-512 replay, checking all 15 sites
+on every tick from zero through the indicated cutoff.
+
+| Program | Input | First match | Cutoff |
+| --- | --- | ---: | ---: |
+| Route to vertex 1 | 0 → 0 | none | 1,585,534 |
+| Route to vertex 1 | 0 → 1 | 1,585,486 | 1,585,534 |
+| Layered parity | One path | 2,344,846 | 2,344,894 |
+| Layered parity | Two paths | none | 2,344,894 |

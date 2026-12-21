@@ -64,3 +64,37 @@ the correction gives the first hit at tick 117,784, offset zero. Enabling
 it gives tick 118,065, offset 12. The fourth command starts with `0` and
 changes one generated cell during execution. This separate intervention
 also gives the later hit.
+
+## Using the carry as the next branch
+
+An alternative continuation puts a 481-site receiver where the periodic
+western material would otherwise begin. On the same orbit it detects
+whether the corrected quotient is zero. With command zero this selects
+the first bank when `k < 2`. With command one it selects that bank only
+when `k = 0`. For `k = 1`, rounding is therefore decisive.
+
+| Event | Age | Ray |
+| --- | ---: | ---: |
+| First nonzero pair on divider output | 5,567 + 58 × quotient | n + 7,789 |
+| Generated bit high iff k + d < 2 | 5,789 | n + 8,066 |
+| Sign takes effect on the paired commands | 5,940 | n + 8,270 |
+| New tally in the original 29-tick format | 6,572 + 2,839L | n + 9,184 + 3,918L |
+
+The banks can hold any two independent words of equal length `L`.
+[Branch](../../../Rule30/LampStopCarrier29RimAdjustBranch.lean) proves
+the old, corrected outgoing magnitude and the new tally together. The
+latest row carries code `2r+1` for selected tally `r`, ready for further
+[register operations](CARRIER29_RIM_RETURN.md). Although the old magnitude
+continues to its port, the new register keeps the selected count alone.
+[Edit](../../../Rule30/LampStopCarrier29RimAdjustEdit.lean) proves that
+changing only the decision cell reverses bank selection.
+
+```sh
+python -m research.general.lamp_stop.carrier29_rim_trigger 1 1 11,00 00,11
+python -m research.general.lamp_stop.carrier29_rim_trigger 1 1 11,00 00,11 --edit
+python -m unittest tests.python.general.test_lamp_stop_carrier29_rim_trigger
+```
+
+These runs report the same corrected value two and initial decision zero.
+The first gives tallies zero then two. In the intervention the first tally
+becomes two. A later positive test consumes it and gives zero.

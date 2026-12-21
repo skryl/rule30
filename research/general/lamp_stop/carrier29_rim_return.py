@@ -27,7 +27,7 @@ def idle():
                  for q in "12")
 
 
-def setup(banks, payload):
+def bank_payload(banks, payload):
     """Install a single independent pair of words ahead of an arbitrary suffix."""
     pairs = banks.pairs()
     size = len(pairs)
@@ -37,7 +37,11 @@ def setup(banks, payload):
         for bit in (y, x):
             payload = reg.preload(5, 488, payload)+counter.slot(int(bit), 0)
     payload = reg.preload(22*size+1, 1834*size+144, payload)
-    payload += pair.field(banks.lines()+pair.RELEASE, 0)
+    return payload+pair.field(banks.lines()+pair.RELEASE, 0)
+
+
+def setup(banks, payload):
+    payload = bank_payload(banks, payload)
     payload = reg.preload(2, 375, payload)+pair.field("101011101111", 28)
     return reg.preload_columns(idle(), 3886, payload)+receiver.terminator(0)
 
