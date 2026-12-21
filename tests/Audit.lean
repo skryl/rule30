@@ -159795,3 +159795,11 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Pay.run
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Pay.reuse
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Shared.total
+#print axioms Rule30.Complexity.Uniform.Route.Shared.geometric
+#print axioms Rule30.Complexity.Uniform.Route.Shared.difference
+#print axioms Rule30.Complexity.Uniform.Route.Shared.sum
+#print axioms Rule30.Complexity.Uniform.Route.Shared.formula
+#print axioms Rule30.Complexity.Uniform.Route.Shared.bound
+}
