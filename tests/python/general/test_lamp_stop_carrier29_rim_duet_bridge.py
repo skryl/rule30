@@ -17,6 +17,14 @@ class DuetBridge(TestCase):
         with self.assertRaises(ValueError):
             b.observe("1", (Banks("1", "0"),), edit=1)
 
+    def test_short_restore(self):
+        target = "11100010"
+        for ticks in (0, 8, 29, 30, 488):
+            plain = b._undo(target, 5, ticks, False)
+            full = b._undo(target, 5, ticks, True)
+            self.assertEqual(len(full), len(target)+3*ticks)
+            self.assertTrue(full.endswith(plain))
+
     @skipUnless(INVERSE_EXE.is_file(), "build preload_fast")
     def test_packing(self):
         banks = Banks("1", "0")

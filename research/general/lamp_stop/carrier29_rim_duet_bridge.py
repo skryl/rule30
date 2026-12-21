@@ -60,7 +60,9 @@ def _restore(payload, ticks, pairs, alarm):
     if not ticks:
         return payload
     if alarm:
-        return _inverse(payload, ticks, pairs)
+        # hidden_tile_pin expects a full boundary for this 29-tick clock.
+        clock = (pairs*((ticks+len(pairs)-1)//len(pairs)))[:ticks]
+        return _inverse(payload, ticks, clock)
     return preload(payload, ticks, pairs, "auto")
 
 
