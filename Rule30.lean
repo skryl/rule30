@@ -9436,3 +9436,5 @@ import Rule30.BobbinRelayRailTwinQuartetLineWall
 
 import Rule30.BobbinLogicTailPrimeEpochForkReset
 import Rule30.BobbinLogicTailPrimeEpochForkThird
+
+import Rule30.ComplexityPermuteGate

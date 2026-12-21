@@ -160349,3 +160349,10 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.reach
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.third
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.normalize
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.exactBits
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.control
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.thirteen
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.short
+}
