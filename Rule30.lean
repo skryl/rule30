@@ -9185,3 +9185,5 @@ import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCascadeSelec
 
 import Rule30.GridRevisitMajorityHigherShiftStoreChart
 import Rule30.GridRevisitMajorityHigherShiftStoreProfile
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeDouble
