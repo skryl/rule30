@@ -153436,3 +153436,59 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.localTest
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.joinCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.spent
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.payJoin
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.payThen
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.free
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.billed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.splice
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.entrance
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.firstZero
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.idleZero
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.blank
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.skip
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.fieldPay
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.other
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.last
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.startup
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.afterLaunch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.found
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.noFour
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.copies
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.span
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.strikes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Head.exactAlarm
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.valid
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.value
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.clocked
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.validate
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.Band.next
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.stages
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.before
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.retained
+}
+audit_batch {
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.shifted
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.active
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.diverted
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.pin
+#print axioms Rule30.LampStop.Carrier29.Pair.Twist.Sense.Touch.after
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Board.test
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Board.trigger
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Board.address
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Board.available
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Board.cycle
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Board.altered
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.adjacent
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.inverted
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.single
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.Correction.number
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.Correction.increase
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.Correction.collapse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.Correction.labelled
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.Correction.close
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.Correction.apply
+}

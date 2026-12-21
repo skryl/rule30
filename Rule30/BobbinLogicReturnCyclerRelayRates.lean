@@ -24,17 +24,17 @@ def cells (j : Nat) (b : Bool) : List Register → Tape
 /-- The first marker carries the reference age. -/
 def bank (j : Nat) (b : Bool) (v : List Register) := block j 0 ++ cells j b v
 
-def wire (r : Bool → Nat) : List Register → ArrayCode
-  | [] => .last fun b => ⟨1, Drift.convert [1] [4] (block 0 (r b))⟩
+def wire (tail : Bool → Tape) (r : Bool → Nat) : List Register → ArrayCode
+  | [] => .last fun b => ⟨1, Drift.convert [1] [4] (block 0 (r b) ++ tail b)⟩
   | a::v => .more (fun b => Drift.convert [1] [1] (block 0 (r b)))
-      a.value (wire a.rate v)
+      a.value (wire tail a.rate v)
 
-def issue := wire (fun _ => 0)
-def seed (k n : Nat) (v : List Register) := tape k n (issue v)
+def issue (tail : Bool → Tape) := wire tail (fun _ => 0)
+def seed (k n : Nat) (v : List Register) := tape k n (issue (fun _ => []) v)
 
-theorem armed (r : Bool → Nat) (b : Bool) (v : List Register) :
-    (target b (wire r v)).write=1 ∧
-    Sends [1] (target b (wire r v)).ones [4] (block 0 (r b) ++ cells 0 b v) := by
+theorem armed (tail : Bool → Tape) (r : Bool → Nat) (b : Bool) (v : List Register) :
+    (target b (wire tail r v)).write=1 ∧
+    Sends [1] (target b (wire tail r v)).ones [4] (block 0 (r b) ++ cells 0 b v ++ tail b) := by
   induction v generalizing r with
   | nil =>
     rw [cells,List.append_nil]
@@ -43,15 +43,15 @@ theorem armed (r : Bool → Nat) (b : Bool) (v : List Register) :
     obtain ⟨t,g⟩ := ih a.rate
     have o : Sends [1] [0] [1] [1] := ⟨rfl,rfl⟩
     have l := Drift.realizes [1] [1] (block 0 (r b)) rfl
-    rw [wire,target,pre,cells]
+    rw [wire,target,pre,cells,List.append_assoc (block _ _),List.append_assoc (ticks _ _)]
     exact ⟨t,by rw [List.append_assoc];exact l.join ((Reel.copies o a.value).join g)⟩
 
-theorem openBank (b : Bool) (v : List Register) :
-    turn (target b (issue v))=⟨4,bank 0 b v⟩ := by
-  obtain ⟨p,g⟩ := armed (fun _ => 0) b v
-  change (target b (issue v)).write=1 at p
-  change Sends [1] (target b (issue v)).ones [4] (bank 0 b v) at g
-  have t := Scale.closes (p:=1) (q:=4) (i:=[1]) (a:=(target b (issue v)).ones)
+theorem openBank (tail : Bool → Tape) (b : Bool) (v : List Register) :
+    turn (target b (issue tail v))=⟨4,bank 0 b v ++ tail b⟩ := by
+  obtain ⟨p,g⟩ := armed tail (fun _ => 0) b v
+  change (target b (issue tail v)).write=1 at p
+  change Sends [1] (target b (issue tail v)).ones [4] (bank 0 b v ++ tail b) at g
+  have t := Scale.closes (p:=1) (q:=4) (i:=[1]) (a:=(target b (issue tail v)).ones)
     (by rw [g.1]; rfl)
   rw [turn,p]
   exact t.trans (by rw [g.2])
@@ -95,6 +95,6 @@ theorem orbit (h : Hits k n b) (v : List Register) (j : Nat) :
     Fifo.read w (stamp w (6*k+42+3*j))=⟨4,bank j b v⟩ := by
   dsimp only
   rw [Fifo.exact,seed,tape,Energy.install,turns.add,show 6*k+42=time k+1 from rfl,
-    turns,selected h,openBank,advance]
+    turns,selected h,openBank,List.append_nil,advance]
 
 end Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Relay.Choice.Rates
