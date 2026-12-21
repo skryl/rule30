@@ -160537,3 +160537,31 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Idle.Two.Cycle.running
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Idle.Two.Cycle.visible
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.times
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.beginGate
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.endGate
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.edgeBits
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.exposed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.returned
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.State.enter
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Ready.finish
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.State.advance
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.State.bits
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Ready.bits
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Ready.change
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.matchTo.pre
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.inward
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.contract
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.stable
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.limit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.unroll
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.successor
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Live.next
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Live.every
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Live.visit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.beginAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.returnedWest
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.west
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.periodic
+}
