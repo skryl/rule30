@@ -160721,3 +160721,9 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.coverLine
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Road.cover
 }
+audit_batch {
+#print axioms Rule30.Complexity.Gap.law
+#print axioms Rule30.Complexity.Gap.Section.step
+#print axioms Rule30.Complexity.Gap.states
+#print axioms Rule30.Complexity.Gap.read
+}
