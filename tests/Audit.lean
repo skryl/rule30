@@ -160140,3 +160140,13 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.runProgram
 #print axioms Rule30.Complexity.Uniform.Route.Permute.answer
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.flatten
+#print axioms Rule30.Complexity.Uniform.Route.Permute.flat
+#print axioms Rule30.Complexity.Uniform.Route.Permute.positive
+#print axioms Rule30.Complexity.Uniform.Route.Permute.scale
+#print axioms Rule30.Complexity.Uniform.Route.Permute.fifteen
+#print axioms Rule30.Complexity.Uniform.Route.Permute.length
+#print axioms Rule30.Complexity.Uniform.Route.Permute.size
+#print axioms Rule30.Complexity.Uniform.Route.Permute.ticks
+}

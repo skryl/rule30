@@ -9393,3 +9393,5 @@ import Rule30.BobbinLogicReturnCyclerTwinStreamRate
 import Rule30.BobbinLogicReturnCyclerTwinStreamPolynomial
 
 import Rule30.ComplexityPermuteProgram
+
+import Rule30.ComplexityPermuteSize
