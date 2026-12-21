@@ -158465,3 +158465,30 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Release.Initial.force
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Release.Initial.acts
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.atLength
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.beforePin
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.head
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.shared
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.pick
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.append
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.load
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.emptyWord
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.setWord
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.first
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.any
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.earliest
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.trigger
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.alarmAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Same.append
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.input
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.raw
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.read
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Placed.breakAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Weighted.placed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Weighted.same
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Weighted.loaded
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.placed
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.same
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.loaded
+}
