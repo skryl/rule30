@@ -9294,3 +9294,8 @@ import Rule30.BobbinLogicReturnCyclerTwinStreamInk
 import Rule30.ComplexitySharedProbe
 
 import Rule30.ComplexitySharedProgram
+
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOdd
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOddWall
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOddChoice
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOddExterior
