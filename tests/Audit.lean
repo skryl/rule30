@@ -160075,3 +160075,9 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.exchange
 #print axioms Rule30.Complexity.Uniform.Route.Permute.remove
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.flagValue
+#print axioms Rule30.Complexity.Uniform.Route.Permute.step
+#print axioms Rule30.Complexity.Uniform.Route.Permute.scan
+#print axioms Rule30.Complexity.Uniform.Route.Permute.product
+}
