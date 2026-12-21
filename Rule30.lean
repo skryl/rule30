@@ -9529,3 +9529,11 @@ import Rule30.GridRevisitMajorityHigherShiftStoreTurnStation
 
 import Rule30.ComplexityGapWord
 import Rule30.ComplexityGapStock
+
+import Rule30.BobbinLogicReturnCyclerTwinPulse
+import Rule30.BobbinLogicReturnCyclerTwinPulseQueue
+import Rule30.BobbinLogicReturnCyclerTwinPulseCall
+import Rule30.BobbinLogicReturnCyclerTwinPulseFirst
+import Rule30.BobbinLogicReturnCyclerTwinPulsePair
+import Rule30.BobbinLogicReturnCyclerTwinPulseTable
+import Rule30.BobbinLogicReturnCyclerTwinPulseWall
