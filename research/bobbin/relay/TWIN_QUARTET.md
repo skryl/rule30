@@ -187,6 +187,71 @@ three inputs occupy fixed sites, each further operand is copied to
 two other sites, and every remaining site is constant for a fixed
 program. The terminal flag is part of that fixed program.
 
+## Independent input pairs and programmable scores
+
+One four-label register suffices for a writable three-state
+controller. At each step the programmer can specify a separate
+next state and score bit for **every** combination of the current
+state and two positive input bits. The register keeps the next
+state. The pulse count increases by the score bit.
+
+The fourth label is temporary storage. For a single input pair,
+twelve positive slots can perform any even permutation of the four
+labels on that pair and the identity on the other three pairs.
+Four such words in succession select independent permutations on
+all four pairs. Two ordinary words implement the fold D into C
+while fixing A, B and C.
+
+| Word | Rays | Ticks | Score |
+|---|---:|---:|---|
+| `TTSTTTMTTSTS` | 2,304 | 1,725 | zero |
+| `CSTMCS` | 1,979 | 1,470 | one on D, zero otherwise |
+
+Five routing rounds suffice, using the scoring fold in rounds
+one, three and five. For each input pair there are six possible
+actions on each of three states. All 216 assignments are covered
+by the verified table. Each step consumes 640,785 initial rays
+and 479,460 ticks. Changing the two inputs only changes positive
+copies in that step. A finite program can end in a fixed
+three-state action repeated on a periodic background. The final
+computed state and the full count enter the repeated action.
+
+In the replay, write each rule as four triples in order 00, 10,
+01, 11. The digits 0, 1 and 2 select A, B and C. Add three to
+the digit to score. The last two digits of an instruction are the
+input bits. This example starts in C, stays in C with one pulse
+and enters the repeating action 123. Its first visit there gives
+A with two pulses.
+
+```sh
+python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_transducer 2 30144204513201 --repeat 123 --rounds 1
+```
+
+The repeated controller can use its own state to select the next
+action. Its count grows without a fixed limit when its recurrent
+state cycle scores. Its transition rule cannot directly inspect
+that count.
+
+## Addition with a live carry
+
+A shorter specialized schedule adds two positive bit streams,
+least significant bit first. The two input slots X and Y take
+their operands from disjoint raw sites. The word
+`XSXSYYYTTT` puts the total of the two bits and the incoming
+carry into B, C, D or A for totals zero through three. The next
+word `TTTCCMSMTSTT` scores the low bit and passes the high bit
+as the next carry. A full step uses 17,353 rays and 12,975 ticks.
+At offsets 222, 225, 2,908 and 2,911 the raw word contains X.
+At offsets 5,594, 5,597, 8,220, 8,223, 10,846 and 10,849 it
+contains Y.
+
+With incoming count `i`, the sum bit appears on ray 13,954 from
+the start of the step at relative tick `10,443 + 15*i + 13`.
+This is an external reading whose date depends on the incoming
+count. After any number of steps the lower sum bits and the last
+carry give the exact binary sum. The pulse count has increased by
+the number of ones in the lower sum bits.
+
 ## Replay
 
 ```sh
@@ -223,6 +288,14 @@ The quartet modules use the prefix `Rule30.BobbinRelayRailTwinQuartet`.
 | Pin, PinSchedule, PinSlot, PinAlgebra | Positive initial sites, periodicity, continuation and logical action |
 | PinLowA–D, PinHighA–D, PinBackA–D, PinRun | Both physical actions on all markers, the common return and every command boundary |
 | PinChoice, PinWeight, PinWeighted, Sample | All 576 pairs, weighted updates, autonomous repetition and literal output cells |
+
+Line, Lines and LineWall prove the two-input wiring, common
+schedules and literal periodic exteriors. Adder and AdderRun
+prove the bit equations, binary value and physical readings.
+Corner and Routing prove the conditional even permutations and
+the two folds. Transducer, TransducerRun and TransducerWall
+prove the compiler, its repeated use with independent operands
+and its autonomous periodic continuation.
 
 The Closure, ClosureForm and ClosureRun modules give finite
 weighted programs with an arbitrary terminal field. Neutral and
