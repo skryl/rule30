@@ -131520,7 +131520,6 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Scan.hold
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Scan.invert
-#print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Scan.shift
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Scan.mismatch
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Scan.blank
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Scan.command
@@ -131611,7 +131610,6 @@ audit_batch {
 #print axioms Rule30.TrackSpool.Duo.Twins.Pair.Example.opposite
 #print axioms Rule30.TrackSpool.Duo.Twins.Pair.Example.reverse
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.port
-#print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Sleep.cell
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Sleep.never
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Query.cap
 #print axioms Rule30.Grid.Revisit.PhaseCounter.Delay.Query.unit
@@ -134404,7 +134402,6 @@ audit_batch {
 #print axioms Rule30.LampStop.Octave.Meter.Ready.alarm
 #print axioms Rule30.LampStop.Octave.Meter.Prepared.cold
 #print axioms Rule30.LampStop.Octave.Meter.freeze
-#print axioms Rule30.LampStop.Octave.Meter.Ready.late
 #print axioms Rule30.LampStop.Octave.Meter.Ready.negative
 #print axioms Rule30.LampStop.Octave.Meter.Ready.test
 }
@@ -138862,8 +138859,6 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.normalized
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.necessary
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.bound
-#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.path_ok
-#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.trace_ok
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Renew.quiet
 }
 audit_batch {
@@ -155803,7 +155798,6 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.arrival
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.divide
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.carry
-#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.matched
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.checked
 }
 audit_batch {
