@@ -9072,3 +9072,6 @@ import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayNorFirst
 
 import Rule30.BobbinRelayRailTwinQuartetSample
 import Rule30.BobbinRelayRailTwinQuartetPinBackA
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeDelay
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeRapid
