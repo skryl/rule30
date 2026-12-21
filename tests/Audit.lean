@@ -160462,3 +160462,12 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.indexed
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.atPin
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.offsetAdd
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.walkAdd
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.sequential
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.after
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.untouched
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.both
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.bound
+}

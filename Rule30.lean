@@ -9463,3 +9463,5 @@ import Rule30.ComplexityPermuteBound
 import Rule30.ComplexityPermuteGrowth
 
 import Rule30.ComplexityPermuteLookup
+
+import Rule30.ComplexityPermuteSwitches
