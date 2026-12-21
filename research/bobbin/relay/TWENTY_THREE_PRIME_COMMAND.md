@@ -77,8 +77,9 @@ This five-state register does not simulate the five-rule Bobbin source.
 
 ## Listening without a supplied contact time
 
-When 18 divides S, the first command has a local signature. Begin at
-site x = −n−144 on each tick t, including tick zero. At offset i read
+When 18 divides S, each command j has a local signature. Install a
+separate fixed monitor at site x = −n−144−216j. Begin the same test
+there on each tick t, including tick zero. At offset i read
 the two cells at x+i and x+i+1 on row t+i. The trit is 2 if the first
 cell is high. Otherwise it equals the second cell. Look for these
 three prefixes, where Q is the 12-trit pulse above.
@@ -90,7 +91,7 @@ three prefixes, where Q is the 12-trit pulse above.
 | `0 Q 2001` | 1 | 0 | 4 |
 
 All tests use the same 28 sites over at most 27 ticks. The first match
-starts at T+287 for j = 0. Its cell at t+14, x+15 is the complement
+at each monitor starts at T+287 with T as above for that j. Its cell at t+14, x+15 is the complement
 of b. When b is high, the cell at t+16, x+16 is the raw output. The
 monitor imposes no condition on later matches. In particular, it is
 an external first-response reader.
@@ -106,6 +107,12 @@ tick up to the assignment-independent time bound, with no intervention.
 | 0 | 10 | 920613 | 1 | 1 | 3 |
 | 0 | 11 | 920613 | 1 | 0 | 4 |
 
+A single AVX-512 run also scanned 31 stations from tick zero for the
+empty formula program and inhibit word `100111010001`. It recovered
+all 31 expected reports, including 19 responses beyond the supplied
+word. The station displacements span all 31 possible starting offsets
+because gcd(216,744) = 24.
+
 ## Reproduction
 
 ```sh
@@ -115,6 +122,8 @@ python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_command \
   --term '~x' 18 --term '~y' 1 --bit x 0 --bit y 1 --pins 001 --intervention
 python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_command \
   --term '~x' 18 --bit x 0 --pins 10 --listen
+python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_command \
+  --listen --count 31 --pins 100111010001
 RULE30_PRIME_COMMAND=1 python -m unittest tests.python.bobbin.test_bobbin_relay_rail_twenty_three_prime_command
 ```
 

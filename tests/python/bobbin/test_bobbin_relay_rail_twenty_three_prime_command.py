@@ -85,6 +85,15 @@ class PrimeCommand(TestCase):
             _, report = command.first_response(board.row, board.receiver, through)
             self.assertEqual(report, (through-744*x, 1-x, (1-x)*(1-d), 2+(1-x)*(1+d)))
 
+    @skipUnless(EXE.is_file(), "compile orbit_fast for the 31-station replay")
+    def test_station_array(self):
+        board = command.install(command.tally.compile_terms(()), {}, "100111010001")
+        sites = [board.station(j) for j in range(31)]
+        _, packets = command.reports(board.row, sites, board.contact(0, 30)[0]+287)
+        for j, packet in enumerate(packets):
+            b, d = j % 2, board.row[board.pin(j)]
+            self.assertEqual(packet, (board.contact(0, j)[0]+287, b, b*(1-d), 2+(1+d)*b))
+
     def test_rejected(self):
         program = command.tally.compile_terms(())
         with self.assertRaises(ValueError):

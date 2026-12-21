@@ -42,6 +42,11 @@ class Board:
     def receiver(self):
         return -self.wall - 144
 
+    def station(self, j):
+        if j < 0:
+            raise ValueError("negative station index")
+        return self.receiver - 216*j
+
     def contact(self, score, j=0):
         """Start tick and physical origin of visit j after a possible arrival."""
         if not 0 <= score <= self.capacity or j < 0:
@@ -65,18 +70,11 @@ def install(program, values, pins):
     return Board(row, len(prefix), base, program.capacity, pins)
 
 
-def first_response(row, site, through, backend="auto"):
-    """Scan a fixed patch from tick zero, without a score or candidate times.
-
-    Return the first matching packet's start time, control, output and label.
-    The final sample is at through + 26 so even the longest packet can end.
-    """
-    if through < 0:
-        raise ValueError("negative time limit")
+def _listen(data, through):
+    """Decode a fixed patch without knowing a candidate arrival schedule."""
     packets = (("0"+prime.Q+"21", 2),
                ("0"+prime.Q+prime.Q+"21", 3),
                ("0"+prime.Q+"2001", 4))
-    engine, data = sample(row, ((t, site, 28) for t in range(through+27)), backend)
 
     def fits(t, packet):
         for j, digit in enumerate(packet):
@@ -94,8 +92,29 @@ def first_response(row, site, through, backend="auto"):
                 output = control * int(data[t+16][16])
                 if (control, output) != (label != 2, label == 3):
                     raise AssertionError((control, output, label))
-                return engine, (t, control, output, label)
-    return engine, None
+                return t, control, output, label
+    return None
+
+
+def reports(row, sites, through, backend="auto"):
+    """Read all fixed patches in a single unedited replay from tick zero.
+
+    Each first packet gives its start time, control, output and label.
+    The final sample is at through + 26 so even the longest packet can end.
+    """
+    sites = tuple(sites)
+    if through < 0 or not sites:
+        raise ValueError("need a nonnegative time limit and at least one station")
+    windows = ((t, site, 28) for t in range(through+27) for site in sites)
+    engine, data = sample(row, windows, backend)
+    results = [_listen(data[j::len(sites)], through) for j in range(len(sites))]
+    return engine, results
+
+
+def first_response(row, site, through, backend="auto"):
+    """The first report at one station, without a score or candidate times."""
+    engine, (result,) = reports(row, (site,), through, backend)
+    return engine, result
 
 
 def _observe(board, count, backend, flip=None):
@@ -179,11 +198,11 @@ def main():
     parser.add_argument("--term", action="append", nargs=2, metavar=("FORMULA", "WEIGHT"))
     parser.add_argument("--bit", action="append", nargs=2, metavar=("NAME", "VALUE"))
     parser.add_argument("--pins", type=binary, default="001")
-    parser.add_argument("--count", type=int, default=4)
+    parser.add_argument("--count", type=int, help="visits (default 1 with --listen, else 4)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--intervention", action="store_true")
     mode.add_argument("--listen", action="store_true",
-                      help="scan one fixed patch from tick zero (weights divisible by 18)")
+                      help="scan fixed patches from tick zero (weights divisible by 18)")
     parser.add_argument("--backend", default="auto")
     args = parser.parse_args()
     if not EXE.is_file() and args.term and args.backend != "python":
@@ -191,14 +210,21 @@ def main():
     program = tally.compile_terms((s, int(w)) for s, w in args.term or ())
     values = {x: int(b) for x, b in args.bit or ()}
     board = install(program, values, args.pins)
+    if args.count is None:
+        args.count = 1 if args.listen else 4
+    if args.count <= 0:
+        parser.error("--count must be positive")
     if args.listen:
         if any(n % 18 for _, n, _ in program.terms):
             parser.error("--listen requires weights divisible by 18")
-        limit = board.contact(board.capacity)[0]+287
-        engine, result = first_response(board.row, board.receiver, limit, args.backend)
-        if result is None:
-            raise AssertionError("no command found")
-        print(engine, "site", board.receiver, "first tick, control, output, label", *result)
+        limit = board.contact(board.capacity, args.count-1)[0]+287
+        sites = [board.station(j) for j in range(args.count)]
+        engine, results = reports(board.row, sites, limit, args.backend)
+        print(engine, "site, first tick, control, output, label")
+        for site, result in zip(sites, results, strict=True):
+            if result is None:
+                raise AssertionError(("no command found", site))
+            print(site, *result)
         return
     results = replay(program, values, args.pins, count=args.count,
                      intervention=args.intervention, backend=args.backend)
