@@ -156947,3 +156947,30 @@ audit_batch {
 #print axioms Rule30.Complexity.Sweep.Trigger.Layout.rate
 #print axioms Rule30.Complexity.Sweep.Trigger.Layout.budgetBound
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.initial
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.turn
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.inCycle
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.go
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.tick
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.cycles
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.load
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.early
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.face
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.more
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.arrive
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.cutoff
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.front
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.literal
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.rear
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.four
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.safe
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.ray
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.issue
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.Four.execute
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.here
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.first
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.operation
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.changed
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.influence
+}
