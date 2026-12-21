@@ -157021,3 +157021,66 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.compare
 #print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.residue
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Anti.skip
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Anti.reduce
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Anti.odd
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Anti.halfWindow
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Anti.repeats
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Anti.requests
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Anti.switch
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Digits.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Digits.cycle
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Digits.reduce
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Digits.find
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Digits.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Digits.exact
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Digits.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Patch.stations
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.above
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.anti
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.digits
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.once
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.permutation
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.turn
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.live
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.period
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.primitive
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.write
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Drive.recur
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Drive.phase
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Drive.pair
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Stations.select
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.cell
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.gate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.input
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.origin
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.west
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.phaseBit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.select
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.low
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.path
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.certificate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.full
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.beat
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.forever
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.atBeat
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Turn.command
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.path
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.length
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.clocked
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.contact
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.codeAt
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.law
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.executeGate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.isolated
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.changes
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.sameFill
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.retainedAct
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.retainedTest
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Resume.hierarchy
+}
