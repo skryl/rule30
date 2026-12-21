@@ -9169,3 +9169,5 @@ import Rule30.BobbinLogicTailPrimeEpochCascadeReturn
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeJoin
 
 import Rule30.ComplexityWestArchive
+
+import Rule30.ComplexityWestColumn

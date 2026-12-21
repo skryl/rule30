@@ -159061,3 +159061,10 @@ audit_batch {
 #print axioms Rule30.Complexity.West.Wheel.allReset
 #print axioms Rule30.Complexity.West.Wheel.full
 }
+audit_batch {
+#print axioms Rule30.Complexity.West.Wheel.shiftedBit
+#print axioms Rule30.Complexity.West.Wheel.evolves
+#print axioms Rule30.Complexity.West.Wheel.gathered
+#print axioms Rule30.Complexity.West.Wheel.active
+#print axioms Rule30.Complexity.West.Wheel.high
+}
