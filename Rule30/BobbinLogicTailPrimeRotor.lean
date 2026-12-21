@@ -67,15 +67,19 @@ private theorem carry :
     Horizon.check 224 (bits 16) 1506 signal 144 (Thirty.withTail 12 signal)=true := by
   decide +kernel
 
-theorem turn (r : Ready x n) : Ready (steps x 144) (n+224) := by
+theorem transfer (r : Ready x n) :
+    Distance x (n+224) 12 ∧ Ready (steps x 144) (n+224) := by
   have g : Horizon.Seen x (n+224) (144+1506) (Thirty.pulse 12 + 4^144*signal) :=
     Horizon.checked (m:=1506) (t:=144) (u:=signal) (b:=Thirty.withTail 12 signal) (by decide) (windows r).1 r.seen carry
   obtain ⟨p,q⟩ := Horizon.separate g (Thirty.fits 12)
-  refine ⟨q,((Thirty.seen x (n+224) 12).mp p).stock ?_ wind⟩
+  have a := (Thirty.seen x (n+224) 12).mp p
+  refine ⟨a,q,a.stock ?_ wind⟩
   rw [Rec.split,r.field]
   funext i
   change stock (224+i)=stock i
   simp [stock,Stage.periodic,Nat.add_mod]
+
+theorem turn (r : Ready x n) : Ready (steps x 144) (n+224) := (transfer r).2
 
 /-- Check one raw bit at an arbitrary time. A lost input boundary drops
 one or two leading rays at each step. A sample on a discarded ray fails. -/
