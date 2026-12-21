@@ -130,6 +130,37 @@ Each optional `--flip` creates a separate intervention run. For example,
 adding `--flip 1 1` to the control run above changes its later labels to
 0 and 2. The ordinary constructions never edit the orbit.
 
+## Two positive streams between two eight-state programs
+
+The first program's predicate initializes the live carry of a binary
+adder. Alternatively, it selects A or C as the starting state of a
+[three-state controller](../../bobbin/relay/TWIN_QUARTET.md). Both
+programs have independent positive input pairs at every step. The
+second eight-state processor receives the generated score plus one
+if the terminal state is C. On the adder this is the number of ones in
+the entire sum, including the final carry. Only the second processor's
+read saturates this number at three. Its predicate controls every
+subsequent increment on the fixed periodic exterior.
+
+The examples below use the accelerated inverse scan and one orbit
+replay. The two strings after the first mask give the operand bits in
+chronological order. The first example adds 3 and 1 with incoming
+carry 1. Its two low sum bits are 10 in chronological order, the final
+carry is 1, and the count read by the second register is 2. The second
+example keeps the generated state C and increments its count. The
+register's entry is 7 and the two subsequent commands produce 0 and 2.
+
+```sh
+make preload_fast orbit_fast
+python -m research.track.spool.spindle_portal_shade_latch_rotor_circuit 0 0 0 '' 1 11 10 0 A 0xff
+python -m research.track.spool.spindle_portal_shade_latch_rotor_circuit 1 0 1 '' 0x20 0 1 1 TP 0x55 --rules 301442045132
+```
+
+The score and sum-bit samples use an external reader. All input
+positions are fixed before execution. No sampled value is written
+back into the orbit. The finite instruction fields still have a
+prescribed length.
+
 ## Lean proof map
 
 All modules use the prefix `Rule30.TrackSpoolSpindlePortalShadeLatchRotor`.
@@ -138,6 +169,7 @@ All modules use the prefix `Rule30.TrackSpoolSpindlePortalShadeLatchRotor`.
 |---|---|
 | [Stock](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorStock.lean), [Orbit](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorOrbit.lean) | Finite input row, single-bit dependence and each nine-ray frame |
 | [Bits](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorBits.lean) | Positive loader, exact binary value and arbitrary table sequence |
+| Circuit, CircuitWiring, CircuitCycle | Two positive input streams, computed count transfer, common exteriors and autonomous updates |
 | Odd, OddWall, OddChoice, OddExterior | Conditional complement, positive selector, exact 16-ray exterior and every later update |
 | [Cross](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorCross.lean), [Slots](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorSlots.lean) | Physical gate checks, equal sizes, all swaps and directed merges |
 | [Compile](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorCompile.lean), [Machine](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMachine.lean), [Change](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorChange.lean) | Every finite sequence of maps and the distinct one-cell trial |

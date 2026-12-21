@@ -298,8 +298,11 @@ The [general checker](../../../Rule30/BobbinLogicTailPrimeWeightRange.lean)
 checks the common preloaded field against each legal input count
 independently. It proves that all continuations see the same scheduled
 start time and the original following payload. The single-ray search
-constraint plays no part in the correctness proof. Behavior above eleven
-is unspecified for this device. A construction covering every requested
+constraint plays no part in the correctness proof. The
+[additional saturation proof](../relay/TWENTY_THREE_PRIME_SATURATE.md)
+shows that every count of twelve or more returns exactly twelve.
+A static thirteen-entry table can classify the resulting score and
+drive another signed operation. A construction covering every requested
 range with polynomial width and controlled input placement remains open.
 
 ~~~sh
@@ -790,3 +793,20 @@ digit can also select a signed AND on two literal cells. The same
 initial row repeats this operation with possibly different signs for
 a guaranteed interval. The receiver and source sizes are linear in
 the number of represented states for a fixed source formula.
+
+### A computed result enters a western register
+
+The [western receiver](PrimeWest.md) inserts a generated formula
+result at one end of a prescribed half-line. It can execute any
+finite list of the sixteen two-register gates, or load that result
+into an arbitrarily high digit of a period-28 protected register.
+Two loaded lower digits can update it four ticks later.
+
+### A computed selector moves the register
+
+The [address selector](PrimeFork.md) uses a period-36 western carrier.
+A formula bit selects protected addresses 121 and 1706 or 115 and
+6185, with the lowest digit fixed at 9. It also writes any binary
+gate of the formula value and an independent operand at the selected
+second digit. Either choice retains unboundedly many protected
+digits. A separate 78-cell patch implements a literal multiplexer.
