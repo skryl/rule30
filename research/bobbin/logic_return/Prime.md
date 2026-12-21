@@ -772,3 +772,12 @@ all 65,536 sixteen-slot hold or flip schedules on one data bit.
 A separate weighted front can interrupt an alternating controller,
 transfer a current quotient digit into the tag and use it in the
 next operation without replacing the register.
+
+### Arbitrary two-gate cascades
+
+A [27-cell program](PrimeCascade.md) issues any two-input Boolean
+write on an independent operand, then any three-input Boolean write
+using that result and the incremented address. All 4,096 pairs work
+on four literal input cells. At every program return the gates act
+on the current operands. Program 994 at address 1 feeds both outputs
+back intact after 128 beats.

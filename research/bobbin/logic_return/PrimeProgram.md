@@ -14,6 +14,10 @@ actual cells on the same orbit as their controller. An external reader
 can sample them on these moving rays. No stationary halt signal is
 claimed.
 
+A separate [two-gate compiler](PrimeCascade.md) implements all 4,096
+pairs of a two-input write and a three-input write. It recovers both
+outputs at the next invocation in a particular recurring example.
+
 ## Selecting instructions
 
 The eastern supply for all repeating controllers is the fixed
