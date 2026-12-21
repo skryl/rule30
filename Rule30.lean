@@ -9249,3 +9249,5 @@ import Rule30.BobbinLogicTailPrimeEpochReleaseBoard
 import Rule30.BobbinLogicTailPrimeEpochReleaseLayout
 import Rule30.BobbinLogicTailPrimeEpochReleaseAction
 import Rule30.BobbinLogicTailPrimeEpochReleaseLevels
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeQQuiet
