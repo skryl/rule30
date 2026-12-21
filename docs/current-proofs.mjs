@@ -90,8 +90,15 @@ const laneProof=(file,name,line)=>[file,name,"4a661e2aee111f7148ac294b9806a058d6
 
 const bitProof=(file,name,line)=>[file,name,"c7714612b16ed59121278b1dc41c093e47858278",line];
 
+const checkpointProof=(file,name,line)=>[file,name,"ebb6eade6bfc7db72f0938446b84005aa8f110da",line];
+
 export const currentProofs={
   complexity:[
+    ["From a raw address to one answer cell",[
+      ["High bits first, including all the fixed cells","Read the cell address by long division. Each input switch gets the command bit for its position. Running Rule 30 on that entire row gives the circuit value.",checkpointProof("ComplexityBinaryEnd","Serial.circuit",30)],
+      ["Low bits first, including all the fixed cells","Read from the other end of each address to build a single row for a quantified formula. A counter can enumerate the addresses in polynomial space, even if the row requires exponential space.",checkpointProof("ComplexityBinaryEnd","Serial.quantified",41)],
+      ["How to locate a switch without looking ahead","One carry below 4,793 suffices for the low-bit division. Each address that lands on a switch emits the correct command index one bit at a time.",checkpointProof("ComplexityBinaryDivision","Serial.atPin",85)],
+    ]],
     ["One bit for each command",[
       ["Can a short table describe the entire row?","Yes. Read a binary cell address and emit one bit. Every field of 9,586 cells has a single switch. There is one starter, one fixed last field and zero padding.",bitProof("ComplexityBinaryRow","Patch.prediction",90)],
       ["What changes when the bits of an address are reversed?","Read the high bits first to expand a circuit with shared gates. The resulting prediction problem on tables is P-complete. Both orders visit the cells in the same order.",bitProof("ComplexityBinaryHigh","Top.circuit",76)],
@@ -324,6 +331,15 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Eight states and two reusable commands",[
+      ["Read the whole eight-state register after each step","A four-way count and an independent bit enter a nine-cell register. Two instructions move the eight states in different orders, and the next instruction uses the result.",checkpointProof("TrackSpoolSpindlePortalShadeLatchRotorScript","Rotor.visit",107)],
+      ["A moving register can travel forever","On a separate periodic supply a register already in place advances by one state modulo eight every two ticks and moves one site west. Loading it from the finite script still needs a proof.",checkpointProof("TrackSpoolSpindlePortalShadeLatchRotorWall","Rotor.passing",82)],
+    ]],
+    ["From weighted inputs to the pulse strip",[
+      ["The first signal distinguishes every weighted score","For any fixed weighted formula program, two inputs give the same first arrival time exactly when their scores agree. All inputs produce a signal. Reading a score requires a timer.",checkpointProof("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryLayout","Input.faithful",133)],
+      ["A computed parity bit controls the next pulse","On the strip before its two-tick shift, the parity of the number of complete groups of six decides whether a whole pulse appears. Flipping the generated cell reverses that outcome.",checkpointProof("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryEdit","SixPulse.acts",122)],
+      ["A limit on hidden cells in a proposed controller","In the five-rule source, any controller passing the proposed renewal criterion can hide at most eight extra population cells at the first register in its stopped cycle. The rest of the controller can still grow.",checkpointProof("BobbinLogicReturnCyclerTwinBudget","Front.limited",34)],
+    ]],
     ["A count and a six-cell signal",[
       ["At a fixed location, watch for 111101","A repeating strip accepts a count of pulses. Its first six-cell signal occurs after 240 ticks per full group of six plus an offset. Every finite count gives a signal.",bitProof("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryReport","Slots.first",75)],
       ["No two pulse counts ring together","The offset identifies the remainder and the parity of the number of full groups. Recovering the whole count still requires timing the first signal.",bitProof("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryReport","Slots.injective",94)],
@@ -743,6 +759,11 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Zero detection without spending the countdown",[
+      ["A stationary zero alarm and a working counter","Start with sixteen copies of a binary word. A fixed local pattern appears exactly once if the word has no ones. The same run has one arithmetic round per one, followed by a terminal program.",checkpointProof("LampStopCarrier29RimQuarterDuetZero","Sensor.combined",57)],
+      ["The alarm is exact at every tick","The 193 cells starting at site −194 recognize zero at one installed checkpoint. A positive count keeps this detector silent for the entire future.",checkpointProof("LampStopCarrier29RimQuarterDuetZero","Sensor.exactZero",29)],
+      ["Change the bit that drives both outcomes","In a diagnostic replay, invert just the working high bit at the handoff. The alarm decision reverses and the later high bits change with it. An ordinary run uses no edits.",checkpointProof("LampStopCarrier29RimQuarterDuetSingle","Sensor.experiment",64)],
+    ]],
     ["A probe leaves the count in use",[
       ["A stationary alarm on a working pair","At a chosen probe round and for the allowed register states, the alarm occurs at exactly one time if the tested bit is high. It is absent at all times otherwise.",bitProof("LampStopCarrier29RimQuarterDuetDock","Sensor.alarm",86)],
       ["The remaining delay is preserved","The very same construction retains the working pair and its full pending delay. Later arithmetic continues after the probe.",bitProof("LampStopCarrier29RimQuarterDuetDock","Sensor.still",98)],
@@ -1204,6 +1225,15 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["One orbit with increasingly long registers",[
+      ["Registers of every power-of-two period from 16 onward","On one initial row, sample the moving register from tick 7 every 24 ticks. For each period p there is a width at most 48p whose values agree exactly on sample numbers equal modulo p.",checkpointProof("BobbinLogicTailPrimeEpochInfinite","Memory.hierarchy",104)],
+      ["The first four bits execute a recurring gate","Two bits toggle, one XORs with its neighbor and the fourth XORs with a NAND of computed inputs. The update repeats forever. Selecting another operation on a larger register is open.",checkpointProof("BobbinLogicTailPrimeEpochInfiniteGate","Memory.again",40)],
+      ["A finite input keeps its low and high parts","On a finite count, a terminal operation retains both the low digit and a growing residue of the quotient in actual cells. Locating the output requires following the contact.",checkpointProof("BobbinLogicTailPrimeEpochMemoryRun","Memory.classes",54)],
+    ]],
+    ["A period-two signal that can break",[
+      ["What makes the rhythm stop?","A pair moves one site west per tick. With the marker set to zero, the first set digit of a positive count forces a transition that disagrees with the expected rhythm.",checkpointProof("GridRevisitMajorityHigherScanBreak","Patch.interrupt",57)],
+      ["When the rhythm continues","At count zero the pair follows the alternating pattern throughout the retained interval. Reading this diagnostic requires the moving path and the launch time.",checkpointProof("GridRevisitMajorityHigherScanBreak","Patch.continuous",46)],
+    ]],
     ["Two moving bits · all 256 update tables",[
       ["Every two-bit function in 47 ticks","Each of four input states can go to any of four outputs. The 256 choices all fit into 68 rays, with the register ready for another instruction.",bitProof("TrackSpoolSpindlePortalShadeLatchMap","correct",106)],
       ["Use computed bits as the next inputs","After any number of 47-tick slots, the two outer cells of a five-cell window show the current pair. All commands are installed before launch.",bitProof("TrackSpoolSpindlePortalShadeLatchSlots","useAt",67)],
