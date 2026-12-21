@@ -3,7 +3,7 @@ import unittest
 
 from research.bobbin.logic_dial.bobbin_logic_dial import Binary
 from research.bobbin.logic_return.bobbin_logic_return_cycler_head import (
-    Summary, Watch, bank, head, report, suffix, threshold,
+    Summary, Watch, bank, head, report, router, suffix, threshold,
 )
 
 
@@ -52,6 +52,20 @@ class TestCyclerHead(unittest.TestCase):
             39438360, 1509440121, ((3, 7, 4), (3, 9, 5), (3, 11, 6), (3, 13, 7))))
         self.assertEqual(bank(2, 5, regs, 3), (
             39438370, 1509173661, ((3, 7, 4), (6, 8, 4), (9, 9, 4), (12, 10, 4))))
+
+    def test_addend(self):
+        regs = ((7, 4, 1, (0, 1)),)
+        self.assertEqual(router(2, 3, regs, 3), (
+            38913995, 1489268931, (((7, 0), (1, 4)), ((7, 0), (5, 4)),
+                                   ((7, 0), (9, 4)), ((7, 0), (13, 4)))))
+        self.assertEqual(router(2, 5, regs, 3), (
+            38914005, 1488992656, (((7, 4), (1, 0)), ((11, 4), (1, 0)),
+                                   ((15, 4), (1, 0)), ((19, 4), (1, 0)))))
+
+    def test_two_addends(self):
+        regs = ((2, 13, 0, (0, 1)), (0, 42, 1, (1, 0)))
+        self.assertEqual(router(2, 5, regs, 3)[-1][-1],
+                         ((41, 13), (0, 0), (0, 0), (127, 42)))
 
     def test_unsupported(self):
         with self.assertRaises(ValueError):

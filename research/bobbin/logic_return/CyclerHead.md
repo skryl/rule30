@@ -125,6 +125,38 @@ or 100 repeated without changing the decoded counters.
 cover that variant. This rear observation needs sweep boundaries.
 The earlier head-pattern construction has a different continuation.
 
+## Routing an independent operand
+
+The addend can itself be a live, arbitrarily large operand. In this
+variant load three independent numbers x, y, z per lane. Each occurs
+once as a run of ordinary highs. The controller chooses whether y
+keeps adding into x or into z. Only two routing bits per lane are
+required to specify what each branch should do. Those bits and the
+launch fields are independent of all three magnitudes.
+
+| Route | Left accumulator at j | Right accumulator at j | Addend |
+|---|---:|---:|---:|
+| Left | x + jy | z | y |
+| Right | x | z + jy | y |
+
+The last steering sweep converts the x and z runs to label 1 and the
+y run to label 0. The branch places a separator 2 before or after the
+y run, assigning it to one of the accumulators. Every three sweeps
+each zero writes a further one and keeps the zero. Reading the ones
+with reference subtraction gives the accumulator, and counting the
+zeros gives its current addend.
+
+The [installation](../../../Rule30/BobbinLogicReturnCyclerRelayRouter.lean)
+proves the literal one-copy input layout and the trajectory on every
+later round. [Router.again](../../../Rule30/BobbinLogicReturnCyclerRelayRouterStep.lean)
+proves that each pair of readout values (a,r) becomes (a+r,r) at the
+next checkpoint, without consulting the earlier branch or inputs in
+that update. The controller still cannot reroute the addend later.
+
+With k=2, x=7, y=4, z=1, n=3 sends y to the right. The accumulator
+pairs are (7,1), (7,5), (7,9), (7,13). Changing n to 5 sends y to
+the left, giving (7,1), (11,1), (15,1), (19,1).
+
 ## Reproduce
 
 The [runner](bobbin_logic_return_cycler_head.py) shares repeated binary
@@ -138,6 +170,8 @@ It has no effect on the queue supplied.
 python -m research.bobbin.logic_return.bobbin_logic_return_cycler_head 2 3 3
 python -m research.bobbin.logic_return.bobbin_logic_return_cycler_head 2 5 3
 python -m research.bobbin.logic_return.bobbin_logic_return_cycler_head 2 5 3 --bank --rounds 3
+python -m research.bobbin.logic_return.bobbin_logic_return_cycler_head 2 5 4 --router --rounds 3
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_cycler_head
+lake build Rule30.BobbinLogicReturnCyclerRelayRouterStep
 lake build Rule30.BobbinLogicReturnCyclerRelayHeadPattern Rule30.BobbinLogicReturnCyclerRelayBeat
 ```

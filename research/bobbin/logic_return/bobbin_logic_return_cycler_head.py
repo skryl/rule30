@@ -82,6 +82,16 @@ class Program(Dispatch):
         end = tuple(convert((1,), (q,), (2,)) for q in (0, 4))
         return self.wire(k, n, ((m, ((), ())),), end)
 
+    def router(self, k, n, regs):
+        lanes = []
+        for x, y, z, side in regs:
+            if len(side) != 2 or any(bit not in (0, 1) for bit in side):
+                raise ValueError('two routing bits needed per lane')
+            before = tuple(convert((1,), (0,), () if bit else (2,)) for bit in side)
+            after = tuple(convert((0,), (1,), (2,) if bit else ()) for bit in side)
+            lanes.extend(((x, (convert((1,), (1,), (2,)),)*2), (y, before), (z, after)))
+        return self.wire(k, n, lanes, (convert((1,), (4,), (2,)),)*2)
+
     def bank(self, k, n, regs):
         previous = (0, 0)
         lanes = []
@@ -226,17 +236,62 @@ def bank(k, n, regs, rounds):
     return info.bits, info.commands, tuple(result)
 
 
+def cells(digits):
+    fields = []
+    n = r = 0
+    for d in digits:
+        if d == 2:
+            fields.append((n, r))
+            n = r = 0
+        elif d == 1:
+            n += 1
+        elif d == 0:
+            r += 1
+        else:
+            raise AssertionError('unexpected register symbol')
+    if not fields or n or r:
+        raise AssertionError('unterminated register array')
+    return tuple((x-fields[0][0], y) for x, y in fields[1:])
+
+
+def router(k, n, regs, rounds):
+    b = choice(k, n)
+    info, raw, node = start(k, Program().router(k, n, regs), False)
+    time = info.commands
+    result = []
+    for i in range(3*rounds+1):
+        bits = raw.bits(node)
+        if i % 3 == 0:
+            p, digits = scan(time, bits)
+            got = cells(digits)
+            if result:
+                want = tuple((x+y, y) for x, y in result[-1])
+            else:
+                want = tuple(pair for x, y, z, sel in regs
+                             for pair in ((x, y*sel[b]), (z, y*(1-sel[b]))))
+            if p != 4 or got != want:
+                raise AssertionError('wrong routed addend')
+            result.append(got)
+        raw, node = raw.sweep(node, time % 5)
+        time += len(bits)
+    return info.bits, info.commands, tuple(result)
+
+
 def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument('k', type=int)
     p.add_argument('n', type=int)
     p.add_argument('m', type=int)
     p.add_argument('--rounds', type=int, default=20)
-    p.add_argument('--bank', action='store_true')
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument('--bank', action='store_true')
+    modes.add_argument('--router', action='store_true')
     args = p.parse_args()
     if min(args.k, args.n, args.m, args.rounds) < 0:
         p.error('nonnegative inputs only')
-    if args.bank:
+    if args.router:
+        print(router(args.k, args.n, ((7, args.m, 1, (0, 1)),), args.rounds))
+    elif args.bank:
         regs = ((args.m, 0, 3), (7, 2, 1), (4, 1, 0))
         print(bank(args.k, args.n, regs, args.rounds))
     else:

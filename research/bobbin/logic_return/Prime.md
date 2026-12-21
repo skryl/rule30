@@ -427,21 +427,24 @@ python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_wave.
 
 ### Nonmonotone schedules
 
-[The two scan experiments](bobbin_logic_return_tail_prime_scan.py)
+[The scan experiments](bobbin_logic_return_tail_prime_scan.py)
 let the timing corrections depend on the marker left by the arriving
 pulse. This allows the count to move back and forth as the logical
-program advances. Both schedules use a 61,094-ray passive entrance
-producing the same 2,333-trit prefix after 3,421 pulses. Their active
-fields are the seed followed by copies of the 48-ray body.
+program advances. The 58- and 74-position schedules use a 61,094-ray
+passive entrance producing the same 2,333-trit prefix after 3,421
+pulses. A shorter entrance for 59 positions grows 40 trits into a
+prefix of at least 2,100 trits. The active fields all use the seed
+followed by copies of the 48-ray body.
 
 | Count positions | Bodies | Sensor width | Ticks | First | Shift |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 58 | 226 | 91,254 | 61,872 | 8 | 35 |
+| 59 | 225 | 45,384 | 30,252 | 5 | 31 |
 | 74 | 442 | 114,006 | 78,012 | 5 | 27 |
 
 For a schedule with positions p, the entrance p[0] = 0 returns the
 first count and sets the carry. Every other p[i] returns p[i−1] plus
-the shift and clears the carry. For example, the shorter schedule
+the shift and clears the carry. For example, the 58-position schedule
 starts with 0, 27, 14, 37. Input 14 produces label 4 with count 26.
 Its correction adds 36 to yield 62, which is 27 plus 35.
 
@@ -450,17 +453,18 @@ proves the physical correction for all counts. Two pairs of markers
 travel through a pair of bodies in either five or six pulses. Changing
 the coding between two regions of u and v pairs gives extra counts
 0, 0, 2+u+v, 1+u for labels 1 to 4. The carry is high just on label 2.
-The shorter schedule uses u = 35 and v = 137. The longer uses u = 3
-and v = 298.
+The three schedules use (u, v) = (35, 137), (9, 126) and (3, 298)
+in table order.
 
-All 132 entries were checked with open continuations and replayed on
+All 191 entries were checked with open continuations and replayed on
 ordinary Rule 30 orbits with a following payload. The active fields are
-experimental. These are candidate sensors for widths 29 and 37 using
+experimental. These are candidate sensors for widths 29, 30 and 37 using
 the sparse scan criterion. There is no general construction here for
 arbitrary widths.
 
 ~~~sh
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_scan --all
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_scan --medium --all
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_scan --long --all
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_scan.py
 ~~~

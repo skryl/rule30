@@ -18,7 +18,18 @@ from research.general.orbits.orbits import sample
 from research.general.rule30.rule30 import Row
 
 
-FRONT = "10410210"*2 + "1041022" + "0331433224022"*121
+SHORT_PREFIX = "10410210"*2 + "1041022"
+FRONT = SHORT_PREFIX + "0331433224022"*121
+CHARGE = (
+    "4422401140114111211404124121114241042131004111011411110442103012111144211121"
+    "1333111201304011214112412142140114112111410401144330121411042411104041121114"
+    "0302142334241143114111111241121312231102141410033411211411112140411121411111"
+    "1123221144240111111111231001424111112412111141110411114211104111112141042141"
+    "2000214101411111042424101411121114044041021111421114124111240114111124014014"
+    "1241422411211411142033424121401411111111104421014111434240412421424110141104"
+    "4201403340302421423342111401410333214010411111241101114214124011401411111014"
+    "21113214100111141110140114121141114124122321"
+)
 POST = "112211" + prime.X*3
 Q = prime.Q
 
@@ -33,6 +44,9 @@ class Schedule:
     u: int
     v: int
     positions: tuple
+    front: str = FRONT
+    cost: int = 3421
+    known: int = 2333
 
     @property
     def balance(self):
@@ -45,11 +59,12 @@ class Schedule:
 
     @property
     def width(self):
-        return 61094 + (28+48*self.bodies) + 2218 + (554+96*(self.u+self.v))
+        entrance = sum(prime.FIELDS[int(c)][0] for c in self.front)
+        return entrance + (28+48*self.bodies) + 2218 + (554+96*(self.u+self.v))
 
     @property
     def ticks(self):
-        return 12*(3421+self.common+130+self.base)
+        return 12*(self.cost+self.common+130+self.base)
 
     def expected(self, slot):
         if not 0 <= slot < len(self.positions):
@@ -65,6 +80,12 @@ SHORT = Schedule(226, 939, 715, 8, 35, 35, 137, (
     453, 504, 550, 606, 543, 594, 528, 576, 510, 555, 486, 535, 587, 638,
     582, 689, 642, 698, 654, 715, 676, 626, 679, 630, 683, 745, 878, 871, 939,
 ))
+MEDIUM = Schedule(225, 936, 713, 5, 31, 9, 126, (
+    0, 13, 24, 39, 51, 56, 74, 99, 119, 129, 14, 33, 52, 72, 92,
+    113, 143, 172, 211, 264, 295, 329, 412, 346, 370, 305, 340, 257, 165, 57,
+    69, 90, 106, 125, 145, 183, 215, 266, 327, 410, 352, 400, 434, 376, 468,
+    572, 543, 589, 560, 528, 574, 692, 689, 684, 683, 739, 796, 854, 917,
+), SHORT_PREFIX+CHARGE, 973, 2100)
 LONG = Schedule(442, 1855, 1415, 5, 27, 3, 298, (
     0, 14, 32, 49, 56, 81, 111, 139, 162, 178, 237, 292, 363, 386, 485, 528,
     582, 359, 447, 559, 333, 425, 461, 560, 604, 736, 541, 586, 619, 664, 727,
@@ -89,11 +110,23 @@ def active(s):
 
 
 @cache
-def _input():
-    cost, marker = trigger._pass(FRONT, trigger.REGISTER[0])
-    if cost != 3421 or len(marker) != 2333:
+def combined(s):
+    """Fuse the active field and its following passive label translator."""
+    raw, size, prelude = active(s)
+    post = pilot._Compiler()
+    post.append(0, 0, prelude[::-1])
+    trigger.append_fields(post, POST, 0)
+    out, _ = prime._feed(post.width, post.word, tuple(map(int, prelude)))
+    trace = "".join(map(str, out))+Q*130
+    return raw | (post.word << size), size+post.width, trace
+
+
+@cache
+def _input(s):
+    cost, marker = trigger._pass(s.front, trigger.REGISTER[0])
+    if cost != s.cost or len(marker) < s.known:
         raise ValueError("incoming pulse or marker length")
-    return marker
+    return marker[:s.known]
 
 
 def _image(raw, widths, trace):
@@ -140,7 +173,7 @@ def local(s, slot):
     expected = s.expected(slot)
     raw, _, prelude = active(s)
     signal = _image(raw, [14, 14]+[14, 10, 10, 14]*s.bodies,
-                    Q*s.positions[slot]+_input())
+                    Q*s.positions[slot]+_input(s))
     if not signal.startswith(prelude):
         raise ValueError(("common prelude", slot))
     delay = 0
@@ -160,7 +193,7 @@ def local(s, slot):
 
 
 def append_sensor(builder, s):
-    trigger.append_fields(builder, FRONT, 3421)
+    trigger.append_fields(builder, s.front, s.cost)
     raw, width, prelude = active(s)
     builder.append(raw, width, prelude[::-1])
     trigger.append_fields(builder, POST, 130)
@@ -198,11 +231,13 @@ def replay(s, slot, suffix="", backend="auto"):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--long", action="store_true", help="use the 74-position schedule")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--medium", action="store_true", help="use the compact 59-position schedule")
+    choice.add_argument("--long", action="store_true", help="use the 74-position schedule")
     parser.add_argument("--all", action="store_true", help="check every position")
     parser.add_argument("--backend", default="auto")
     args = parser.parse_args()
-    s = LONG if args.long else SHORT
+    s = LONG if args.long else MEDIUM if args.medium else SHORT
     cases = range(len(s.positions)) if args.all else (0, 1, 2, len(s.positions)-1)
     suffix = "101100011010110"
     for slot in cases:
