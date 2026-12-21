@@ -1,0 +1,156 @@
+# Four writable labels behind an unbounded count
+
+One 15-tick clock can carry an arbitrary number of whole periods,
+a ten-tick lead, then one of four markers. The labels A, B, C and D
+are writable. A command may change the label, change the number of
+periods, or return a single Boolean marker for another instruction.
+A periodic supply keeps the program running on one Rule 30 orbit.
+
+## Instructions
+
+The four letters in the image column give the next labels for
+A, B, C and D in that order. The pulse count is unchanged except
+for C on incoming label D.
+
+| Code | Image | Rays | Ticks |
+|---|---|---:|---:|
+| S | ADCB | 60 | 45 |
+| T | CDBA | 235 | 176 |
+| C | DCAB | 690 | 511 |
+| M | BABC | 244 | 182 |
+
+S and T generate every permutation on the four labels. M merges two
+labels. Together these three instructions give all 256 maps without
+altering the pulse count. The longest table entry uses nine
+instructions. Four programs that keep the label fixed use the same
+1,810 rays and 1,350 ticks. Each adds exactly one pulse in the
+indicated case.
+
+| Increment when the incoming label is | Program |
+|---|---|
+| A | STSTSCTT |
+| B | STSTSTTC |
+| C | STSCTTST |
+| D | STSTSTCT |
+
+There are two direct exits. One returns high on A and C. The other
+returns high on every label except B. A map followed by the first
+exit implements any Boolean predicate of the label, retaining the
+entire count. A following MINUS word can then add that answer to
+the count. A separate zero-test adapter consumes the count and
+re-enters the four-label processor.
+
+## Physical representation
+
+At tick `t`, ray `n` is physical site `t − n`. The external trace
+reader samples the two cells immediately east of the ray on
+successive ticks. It encodes a pair as trit 2 when the first bit
+is high and otherwise uses the second bit. In chronological order
+one period reads `212012121212020`. After the whole periods and the
+next ten trits, the following endings identify the label.
+
+| Label | Admissible endings |
+|---|---|
+| A | `02020202002` |
+| B | `020012122012121212` |
+| C | `020202122121` or `020202122202` |
+| D | `020012202121221212` |
+
+The two possible endings for C matter. The local verifier tracks a
+finite set of admissible endings at each cut. If a future trit is
+undetermined, every legal extension must lead to a permitted ending.
+A successful check therefore covers both representations in every
+later instruction, including on a nonperiodic instruction sequence.
+
+The stand-alone loader reaches the first label at tick 891, ray 1,223.
+The first data bit occupies site −2. A disjoint field selects a second
+bit by choosing one of two equal-length words. The initial labels in
+binary order are A, B, C and D. The elapsed time modulo 15 determines
+the phase in which each subsequent word is placed. The loader,
+the command stream and both backgrounds are specified at time zero.
+
+## Two positive copies per instruction
+
+A binary instruction spans 2,626 rays and takes 1,965 ticks. Zero
+gives image CADB and one gives ACDB. Only offsets 222 and 225 of the
+initial record change. Both are copies of the instruction bit.
+Every other site of this field is fixed. Thus separate instructions
+can use independent operands. The two sites for instruction `k` are
+
+```text
+−(1223 + 2626 k + 222)   and   −(1223 + 2626 k + 225).
+```
+
+The binary instruction has a 512-ray input field and a common
+1,524-ray return, followed by STST to restore the clock phase.
+The [binary compiler](bobbin_relay_rail_twin_quartet_binary.py)
+synthesizes all 576 ordered pairs of permutations using eleven
+instructions. Each instruction is a constant or a positive copy of
+the selector. Fixing the second loader field low and using the four
+instructions `y0y0` initializes the two bits with positive copies
+alone.
+
+A repeating `p`-bit suffix gives a literal western background of period
+`2626 p`. Choosing the same suffix for the whole input family fixes
+both backgrounds. The eastern background is blank.
+
+## Live input from the eight-state processor
+
+The [feed](../../track/spool/spindle_portal_shade_latch_rotor_feed.py)
+starts from the arithmetic input and a fixed script on the
+[eight-state register](../../track/spool/spindle_portal_shade_latch_rotor.md).
+Suppose the generated predicate becomes a Boolean marker at tick
+`T`, ray `D`. Place `B = ceil(T/120) + 1` MINUS words before the
+four-state load. The four-state tape starts in phase four at
+initial ray `D + 713 B`. This section of the initial row is independent
+of the predicate result. Conversely changing its program cannot
+change the earlier computation.
+
+At tick `T + 495 B + 887`, ray `D + 713 B + 1201`, the first label
+contains the generated predicate as its high bit and the second
+loader field as its low bit. The upper count is `B` on a high predicate
+and zero otherwise. The input sites above shift by the difference
+between this ray and 1,223. Each step still occurs on the original row.
+
+## Replay
+
+```sh
+make orbit_fast
+python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet STSTSCTT --data 0 --flag 0
+python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_binary 011010 --period 10
+python -m research.track.spool.spindle_portal_shade_latch_rotor_feed 110 1 APAA 0x10 010
+python -m unittest discover -s tests/python/bobbin -p 'test_bobbin_relay_rail_twin_quartet*.py'
+python -m unittest tests.python.track.test_track_spool_spindle_portal_shade_latch_rotor_feed
+```
+
+In the last replay the eight-state register ends at 4. The predicate
+is high. The four-state register starts in C with 19 full pulses at
+tick 12,351, ray 17,736. The first three commands send C through
+D, B and A. The remaining program repeats 10. Changing the first
+flag to zero leaves the entire second program in place and starts
+that program in A with no pulses.
+
+## Lean certificates and limits
+
+The quartet modules use the prefix `Rule30.BobbinRelayRailTwinQuartet`.
+
+| Endings | Main statements |
+|---|---|
+| Fork, Pass, Gate | Legal-trit case splits, composition and label representation |
+| SwapA–D, TurnA–D, CarryA–D, MergeA–D, Run | Physical transitions, pulse increments and exact continuations |
+| Table, Sync | Arbitrary label maps, synchronized conditional increments and two-input initialization |
+| Phase, Stream | Initial phase, preservation under a whole pulse and unbounded prepared streams |
+| Port, PortEnter, PortPair, PortSingle, Start, Read | Entry and exit, computed predicates and count updates |
+| Pin, PinSchedule, PinSlot, PinAlgebra | Positive initial sites, periodicity, continuation and logical action |
+
+Under `Rule30.TrackSpoolSpindlePortalShadeLatchRotor`, the modules
+FeedSync, FeedBuffer, Feed and FeedProjection prove the general
+synchronization bound, the count through that interval and the
+whole-row wiring for the combined machine.
+
+The scripts are prescribed. The one-way stream and its unbounded
+count leave open how to select a new program from stored unbounded
+data. Reading the label at moving ports is an external diagnostic.
+These observations supply no intrinsic halt detector. The four-label
+permutation group is solvable. This result alone gives no new
+prediction hardness or universality claim.
