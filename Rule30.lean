@@ -9569,3 +9569,6 @@ import Rule30.BobbinLogicReturnCyclerTwinPulseTransfer
 import Rule30.BobbinLogicTailPrimeEpochForkRun
 import Rule30.BobbinLogicTailPrimeEpochForkCalibrate
 import Rule30.BobbinLogicTailPrimeEpochForkCube
+
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorMemory
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorMemoryGate
