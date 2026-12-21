@@ -156250,3 +156250,28 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.branch
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.restore
 }
+audit_batch {
+#print axioms Rule30.Complexity.Stride.pair
+#print axioms Rule30.Complexity.Stride.shield
+#print axioms Rule30.Complexity.Stride.evolve
+#print axioms Rule30.Complexity.Stride.lane
+#print axioms Rule30.Complexity.Stride.period
+#print axioms Rule30.Complexity.Stride.Turn.result
+#print axioms Rule30.Complexity.Stride.start
+#print axioms Rule30.Complexity.Stride.west
+#print axioms Rule30.Complexity.Stride.east
+#print axioms Rule30.Complexity.Stride.program
+#print axioms Rule30.Complexity.Stride.Bank.compared
+#print axioms Rule30.Complexity.Stride.Bank.phase
+#print axioms Rule30.Complexity.Stride.Bank.turn
+#print axioms Rule30.Complexity.Stride.Bank.continueFrom
+#print axioms Rule30.Complexity.Stride.Bank.site
+#print axioms Rule30.Complexity.Stride.Bank.initial
+#print axioms Rule30.Complexity.Stride.smallCycle
+#print axioms Rule30.Complexity.Stride.plainCycle
+#print axioms Rule30.Complexity.Stride.apart
+#print axioms Rule30.Complexity.Stride.decode
+#print axioms Rule30.Complexity.Stride.turn16
+#print axioms Rule30.Complexity.Stride.counter
+#print axioms Rule30.Complexity.Stride.finite
+}
