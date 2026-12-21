@@ -120,8 +120,16 @@ const tallyEvent=(file,name,line)=>[file,name,"1ca6b595090c0d17f8f32ac882911b4c3
 
 const liveRoute=(file,name,line)=>[file,name,"ece06c1d55ea5c253013367470effdb0ac4c79d1",line];
 
+const pulseRoute=(file,name,line)=>[file,name,"e16829077ad5d440f44da4bf6af9b9160be15529",line];
+
 export const currentProofs={
   complexity:[
+    ["Which moving zero columns can admit variable commands?",[
+      ["Space two zero columns eight cells apart","Pulses two or three ticks apart propagate through this strip. Its next cell toggles at each pulse.",pulseRoute("ComplexityGap","read",69)],
+      ["Issue a command every six ticks","Two different six-tick patterns give a hold or toggle. The instruction and the running parity are visible at fixed offsets on the same orbit.",pulseRoute("ComplexityGapStock","execute",111)],
+      ["Retain the last bit on periodic stock","After the finite command list, a period-36 background supplies hold patterns forever. The preparation uses inverse steps and can mix inputs.",pulseRoute("ComplexityGapStock","keep",120)],
+      ["Odd separations impose a period bound","For distance 2k + 1, two permanently low columns force the entire moving half-line through the eastern column to repeat. Preperiod plus period is at most 2ᵏ.",pulseRoute("ComplexityGapRepeat","periodic",31)],
+    ]],
     ["Routing switches with a cost independent of label count",[
       ["A positive enable pin selects either action","Thirteen commands cover every ordered pair of the identity, a chosen permutation and its inverse. Disabled tests need no negated pins.",liveRoute("ComplexityPermuteGate","exactBits",62)],
       ["Skip impossible intermediate labels","A list of s optional swaps has at most s + 2 possible predecessors of a pair of targets. The candidate list is computed from the switch locations alone.",liveRoute("ComplexityPermuteSupport","bounded",147)],
@@ -410,11 +418,17 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["A second count becomes active in the five-rule source",[
+      ["Detect a change without a schedule","An autonomous source test responds for positive counts not divisible by 15,625. At zero the protected commands stay unchanged. Full nonzero detection is open.",pulseRoute("BobbinLogicReturnCyclerTwinPulseTable","six",55)],
+      ["Enable a five-way choice on a second operand","At one response phase, the other count selects the following command modulo five. The other response phases suppress this dependence.",pulseRoute("BobbinLogicReturnCyclerTwinPulseGate","enabled",52)],
+      ["Consume the original emitter","With the first count set to two, seven sweeps convert k dormant commands into k active pairs. The original emitter is gone.",pulseRoute("BobbinLogicReturnCyclerTwinPulseTransfer","exchanged",24)],
+      ["Use the next base-five digit","If k is a positive multiple of five, the following dispatch uses the residue of k divided by five. These are source dynamics whose full transfer to Rule 30 remains open.",pulseRoute("BobbinLogicReturnCyclerTwinPulseTransfer","digitTwo",87)],
+    ]],
     ["Repeated decisions on an unbounded incoming score",[
       ["Choose any of 8,192 predicates","A thirteen-entry table distinguishes scores zero through eleven and groups every larger score at twelve.",liveRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateTable","lookup",112)],
-      ["Supply a fresh computation with the decision","The selected control bit enters the following signed arithmetic with the prepared continuation restored. The original score is consumed.",liveRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateIssue","ready",39)],
-      ["Continue through more score tables","Any finite list of safe signed computations and table choices runs on one orbit. The table data are prepared in advance.",liveRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateSeries","follow",70)],
-      ["The preparation cost still grows geometrically","For each extra table the nominal age grows by at least a factor of ten.",liveRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateSeries","cost",53)],
+      ["Supply a fresh computation with the decision","The selected control bit enters the following signed arithmetic with the prepared continuation restored. The original score is consumed.",pulseRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateIssue","ready",39)],
+      ["Continue through more score tables","Any finite list of safe signed computations and table choices runs on one orbit. The table data are prepared in advance.",pulseRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateSeries","follow",70)],
+      ["The preparation cost still grows geometrically","A shorter protective field reduces the leading factor from ten to four. Each additional table still multiplies the nominal age by at least four.",pulseRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateSeries","cost",53)],
     ]],
     ["A scored transducer between eight-state programs",[
       ["Arbitrary three-state transitions on two input bits","Each step accepts two positive operands. For every entering state and pair of bits it chooses a next state and whether to increment the score.",liveRoute("BobbinRelayRailTwinQuartetTransducerRun","run",51)],
@@ -952,6 +966,12 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A live branch selects a fresh pair of operands",[
+      ["Combine a count and a computed flag","The pair at twice the number of ones plus the flag supplies the first stationary answer. The flag is (NOT a) AND b and the table does not depend on the flag.",pulseRoute("LampStopCarrier29RimQuarterDuetBridgeRouteTable","answerAt",86)],
+      ["Run a new test on the selected pair","With selected pair p and q, the first answer is p. Site −606 gives NOT p after 445 more ticks. Site −1,571 gives (NOT p) AND q after another 2,194 ticks.",pulseRoute("LampStopCarrier29RimQuarterDuetBridgeRouteTable","command",95)],
+      ["Switch off both stationary replies","One initial pin can disable the detector. Neither answer word appears at any time on that orbit.",pulseRoute("LampStopCarrier29RimQuarterDuetBridgeRoutePatch","silent",71)],
+      ["Check the role of the first gate separately","In a diagnostic copy, toggling the gate changes the selected arm when b is high. The unedited orbit does the selection on its own. An unbounded instruction loop remains open.",pulseRoute("LampStopCarrier29RimQuarterDuetBridgeRouteBranch","branch",83)],
+    ]],
     ["The first physical answer controls another instruction",[
       ["Recognize either answer without a scheduled read","One stationary word has twelve sites and the other thirteen. The earliest occurrence of either gives the selected bit. Both are absent forever on a quiet input.",liveRoute("LampStopCarrier29RimQuarterDuetBridgeFanAnswer","Fresh.response",166)],
       ["Select a table entry by counting ones","The first response gives the first bit of the pair at the computed address. Both its timing and its value are proved on the orbit.",liveRoute("LampStopCarrier29RimQuarterDuetBridgeFanMemory","answerAt",112)],
@@ -1479,6 +1499,18 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Three independent inputs drive all 256 gates at once",[
+      ["Supply the three bits at distinct cells","In a 122-site patch, moving addresses 65, 72 and 73 initially hold the three unnegated inputs. Both exterior patterns stay fixed across all eight choices.",pulseRoute("BobbinLogicTailPrimeEpochForkCube","pins",34)],
+      ["Read every three-input Boolean function","Each function has its own moving address. All 256 results are present together at tick 10,752 and every 24 ticks thereafter. These are timed observations.",pulseRoute("BobbinLogicTailPrimeEpochForkCube","physical",66)],
+      ["Send a carry to the third digit","At the selected protected address the physical update is E XOR (C AND D). The third bit comes from the third input in the three-pin layout.",pulseRoute("BobbinLogicTailPrimeEpochForkCounter","carry",38)],
+      ["Advance two of the digits every six ticks","The selector stays fixed, the second digit flips and the third toggles on the old second digit.",pulseRoute("BobbinLogicTailPrimeEpochForkCounter","tick",34)],
+      ["Program a finite sequence of register writes","A separate formula layout lets each 168-tick packet use its predecessor’s result. The packets share one independent operand.",pulseRoute("BobbinLogicTailPrimeEpochForkMachine","execute",49)],
+    ]],
+    ["A moving arithmetic register reaches a stationary cell",[
+      ["Let a running signal choose the sign","A single live control selects a two-bit value or its negative modulo four. A finite number of increments then leads to a high-bit output.",pulseRoute("GridRevisitMajorityHigherShiftStoreTurnExit","deliver",83)],
+      ["Arrange a late appointment at site zero","For arbitrarily late selected times, a finite change between common periodic tails sends an eleven-tick signal through site zero. Each appointment has its own initialization.",pulseRoute("GridRevisitMajorityHigherShiftStoreTurnStation","appointments",57)],
+      ["Connect the high bit to an alarm","A separate finite program uses the incoming choice and the high bit to drive an all-time stationary detector.",pulseRoute("GridRevisitMajorityHigherShiftStoreTurnBeacon","allTime",105)],
+    ]],
     ["A formula chooses which register to write",[
       ["Three literal inputs select a recurring bit","A 78-cell patch uses one selector to choose between two independent inputs. The selected result and its complement alternate every six ticks.",liveRoute("BobbinLogicTailPrimeEpochForkBoard","physical",53)],
       ["A generated bit selects a permanent hold or flip","A formula chooses which of two addresses will complement indefinitely, regardless of the eastern continuation after contact.",liveRoute("BobbinLogicTailPrimeEpochForkSource","decision",60)],
