@@ -84,7 +84,7 @@ theorem four (p : List Op) (u : Input) (a v : Bool) (s : Tape) :
   rw [z,w1,w2,w3]
   cases a <;> cases v <;> rfl
 
-private theorem fixed (p : List Op) (u : Input) {w : Tape → Tape} (q : Logic.Prefix w n) :
+theorem fixed (p : List Op) (u : Input) {w : Tape → Tape} (q : Logic.Prefix w n) :
     Logic.Prefix (fun s=>w (stock p u s)) (n+246*p.length) := by
   induction p generalizing n u w with
   | nil => exact q

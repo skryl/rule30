@@ -9019,3 +9019,5 @@ import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayMotionGrow
 import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayMotionReverse
 
 import Rule30.BobbinRelayRailTwinQuartetPinChoice
+
+import Rule30.GridRevisitMajorityHigherShiftWordFront

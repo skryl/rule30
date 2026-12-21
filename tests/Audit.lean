@@ -158288,3 +158288,8 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Quartet.Positive.Choice.result
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Quartet.Positive.Choice.run
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.initial
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.contactBound
+}
