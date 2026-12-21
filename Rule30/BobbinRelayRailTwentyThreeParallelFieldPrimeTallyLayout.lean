@@ -76,7 +76,7 @@ theorem estimates (u : Program α) :
   have g := length u
   exact ⟨by omega,by omega,by unfold work;omega⟩
 
-private theorem wires (w : Code α) (u v : List Weight.Op) (z : Int) :
+theorem wires (w : Code α) (u v : List Weight.Op) (z : Int) :
     ∃ p : Positive.Pin α, ∀ a,Weight.board (u++(script a w++v)) z=Positive.load a p := by
   induction w generalizing u with
   | nil =>

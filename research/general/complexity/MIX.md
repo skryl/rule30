@@ -106,8 +106,8 @@ commands per final lane. Two physical designs combine the results.
   exactly when the target is unreachable.
 * The [one-pass collector](../../../Rule30/ComplexityMixMerge.lean)
   uses irreversible [merge fields](MERGE.md) to retain a success.
-  It has a raw timed output. The all-time alarm theorem above uses
-  the balanced program.
+  It supports both a raw timed bit and a
+  [fixed all-time alarm](../../../Rule30/ComplexityMixAlarm.lean).
 
 The collector starts at label 2. Each lane test either does nothing
 or exchanges 0 with 4 and 1 with 2, leaving 3 unchanged. Three L
@@ -122,6 +122,12 @@ fields with inputs 0, 1, 1 then map 1 and 3 to 3 and preserve 2.
 
 One final L field with input 1 sends 3 to 2 and 2 to 0. The raw
 answer cell is high exactly at label 2. Every lane test runs once.
+
+For a stationary alarm, omit the final conversion. Label 3 now
+rings early. The late signal from label 2 is blocked forever.
+The [receiver](MERGE.md#stationary-acceptance) works directly on
+the mixed fields. Its timing includes preparing the final report
+and differs from the raw cell time in the table below.
 
 ## Exact costs and checks
 
@@ -149,7 +155,8 @@ python3 -m research.general.complexity.mix --vertices 4
 python3 -m research.general.complexity.mix --cost 256
 python3 -m research.general.complexity.mix --replay
 python3 -m unittest tests.python.general.test_complexity_mix
-lake build Rule30.ComplexityMixCollect
+python3 -m research.general.complexity.merge_alarm --graph --size
+lake build Rule30.ComplexityMixAlarm
 ~~~
 
 In the two-vertex example one trial and two lane tests suffice.

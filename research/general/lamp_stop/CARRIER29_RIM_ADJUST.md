@@ -98,3 +98,7 @@ python -m unittest tests.python.general.test_lamp_stop_carrier29_rim_trigger
 These runs report the same corrected value two and initial decision zero.
 The first gives tallies zero then two. In the intervention the first tally
 becomes two. A later positive test consumes it and gives zero.
+
+[Second carry](CARRIER29_RIM_QUARTER.md) sends the rounded half-count
+through another arithmetic stage and uses the next digit to distinguish
+two from three or more in a subsequent bank choice.

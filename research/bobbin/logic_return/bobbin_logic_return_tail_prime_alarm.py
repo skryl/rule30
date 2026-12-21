@@ -64,12 +64,18 @@ def station(n):
     """The uncapped zero-background machine. Both outcomes report, 168 ticks apart."""
     if not isinstance(n, int) or n < 0:
         raise ValueError("expected a nonnegative command count")
-    pad = 13*(1+565*n) % 20
-    epochs = (1+565*n+3*pad)//20
-    corner = 36+finger.WIDTH*n+756+56*pad
+    prefix = finger.START+finger.BLOCKS[0]*n
+    rays = tuple(36+finger.PIN+finger.WIDTH*i for i in range(n))
+    return receiver(prefix, 565*n, rays)
+
+
+def receiver(prefix, charge, rays):
+    """Finish any five-state script of fixed charge. Label 2 gets the late signal."""
+    pad = 13*(1+charge) % 20
+    epochs = (1+charge+3*pad)//20
+    corner = len(prefix)+756+56*pad
     extent = corner+100344+168*(4*epochs+9)
     anchor = corner+25282-LEFT
-    prefix = finger.START+finger.BLOCKS[0]*n
     supply = chain(5)+"0000"*pad+rotor.scan.MEDIUM.front+"1"
     fields = "".join(finger.PHASE[int(t)] for t in supply)
     if len(prefix+fields) != corner+18844:
@@ -77,7 +83,7 @@ def station(n):
     need = extent+1-len(prefix)-len(fields)
     bits = prefix+fields+(finger.PHASE[0]*((need+13)//14))[:need]
     blank = Row(bits[::-1], anchor-extent)
-    sites = tuple(anchor-36-finger.PIN-finger.WIDTH*i for i in range(n))
+    sites = tuple(anchor-ray for ray in rays)
     if any(blank[p] for p in sites):
         raise AssertionError("nonzero command site")
     return Panel(65470+672*epochs, blank, sites)
@@ -86,9 +92,13 @@ def station(n):
 @lru_cache(maxsize=8)
 def layout(n):
     """Close the receiver according to length alone, before injecting any inputs."""
+    return guard(station(n))
+
+
+def guard(panel):
+    """Install the checkerboard that permanently blocks the late branch."""
     if not PIN.is_file():
         raise RuntimeError("build hidden_tile_pin before preparing the cutoff")
-    panel = station(n)
     d, row = panel.cutoff, panel.blank
     patch = _inverse("10", d, (DRIVE*((d+11)//12))[:d])
     data = patch+cone(row, -d, row.start+len(row.data))

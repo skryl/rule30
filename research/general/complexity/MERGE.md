@@ -100,3 +100,39 @@ AVX-512 replay the raw bit at tick 71,100 and site −29,451 is 1 and
 0 respectively. The tests also check all the low and high maps
 independently, the open ends of the two new fields, and a program
 that reads two different source bits on one run.
+
+## Stationary acceptance
+
+[Receiver.recognize](../../../Rule30/ComplexityJoinAlarm.lean)
+takes any finite five-state branching program, with a choice of
+any two transition tables per instruction and any set of accepting
+labels. It prepares a single row between a checkerboard on the
+left and zeros on the right. The fixed word `010100011111001`
+appears at sites 0 through 14 if and only if the final state is
+accepting. A rejection stays silent at every tick. Only constants
+and unmodified copies of the input bits are installed.
+
+An appended transition maps accepting labels to 3 and the rest to 2.
+Each command contributes a fixed charge, independent of its input
+and of the state it sees. A short padding sequence brings the total
+charge including the header to 20 times an integer E. The final
+label chooses between two arrival times. A true answer first appears
+at tick 65,422 + 672E, 48 ticks before the cutoff. A false answer
+would arrive 168 ticks later on a blank background. By that time
+the [guard](../../../Rule30/BobbinRelayRailTwentyThreeParallelFieldPrimeCappedWord.lean)
+has permanently forced the first detector site high. The word needs
+a zero there. Both the initial patch size and the cutoff time have
+linear upper bounds in the number of instructions.
+
+For the [one-pass reachability test](MIX.md), the live labels are
+already 3 and 2. The same guard works without any final remapping.
+The [replay](merge_alarm.py) also has a small example. Use the fixed
+command 0 and then two L commands controlled by the same input bit.
+Both paths visit labels 2, 4 and 1. Only the last label differs.
+
+~~~sh
+make orbit_fast hidden_tile_pin
+python3 -m research.general.complexity.merge_alarm
+python3 -m unittest tests.python.general.test_complexity_merge_alarm
+lake build Rule30.ComplexityJoinAlarm
+~~~
