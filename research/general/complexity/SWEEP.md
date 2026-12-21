@@ -44,6 +44,11 @@ count-preserving tests. It requires exact Q transmission across
 the field on arbitrary suffixes and allows different fields at
 different ages. A [second bound](WINDOW.md#sparse-counts-and-changed-outputs) covers
 count-changing tests when both responses return every continuation.
+A third [classification](WINDOW.md#bounded-output-or-translation)
+dispenses with the placement assumption. For fixed time and width,
+a continuation-independent field that restores every supplied
+continuation either has bounded outputs or simply adds a constant
+for each fixed incoming bit.
 
 ## A countdown represents a state
 

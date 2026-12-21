@@ -24,6 +24,9 @@ zero tests can be prepared by returning the same Q clock. The
 lasts for at most 94 vertex slots at every positive width. Even with
 unrestricted preparation a count-preserving [scan trigger](WINDOW.md#linear-trigger-time-with-unrestricted-preparation)
 requires linear time in the number of states.
+A fixed Q sensor with a continuation-independent prefix and exact
+continuation return can [keep unbounded outputs](WINDOW.md#bounded-output-or-translation)
+only by adding a constant and emitting a count-independent bit.
 
 ## Problems and evidence
 

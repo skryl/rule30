@@ -181,3 +181,56 @@ The run need not return the stock or expose any particular control bit.
 When j = i, the light cone gives 12i < 95d + 868. Apply this at
 i = 2n − 1 to get the bound for a trigger. Run
 `lake build Rule30.ComplexityWindowDuration`.
+
+## Bounded output or translation
+
+A fixed sensor that returns every continuation has an additional
+restriction. Write w for its width and d for its time. Fix the input
+control bit. Suppose that for each incoming count i the sensor
+produces a count f(i) and control bit q(i). Require the following.
+
+* The installer may be an arbitrary function of the supplied
+  continuation. Its first w cells are independent of that continuation.
+* Every response restores the supplied continuation at the outgoing
+  boundary. The two sides use the same Q pulse register.
+* Width, duration and installer stay fixed as the count changes.
+
+[The classification theorem](../../../Rule30/ComplexityWindowDichotomy.lean)
+gives two possibilities. Either f is bounded, or
+
+    f(i) = i + f(0)    and    q(i) = q(0)    for every i.
+
+The unbounded case also constrains the other input control bit when
+it uses the same installer. No particular preparation clock or stable
+downstream background is assumed. A destructive zero test with a
+bounded output can still operate, and an external observer can read
+a zero signal without feeding it to another instruction.
+
+A **finite** form works for a sparse set of supported counts. Suppose
+two supported inputs l and l + i with a common incoming bit give
+different outgoing bits, or their outputs p and m fail m = i + p.
+Then for *every* supported input k and output j, even on the other
+incoming bit,
+
+    12k ≥ d + 47w + 22    implies    12j < 47w + 22.
+
+Here is why one long response is enough. If the inequality fails, the
+two pulse trains overlap long enough to make the field return after
+one input pulse. Compare the original run one pulse later with a
+second launch on the continuation advanced by one pulse. Their
+incoming traces for d ticks agree. The first w cells match because
+the original field returned. At d ticks the remaining tapes agree
+because the original run has already produced one outgoing pulse
+after its nominal finish. [Reversing these d ticks](../../../Rule30/ComplexityWindowTransport.lean)
+shows that installation commutes with one pulse on the entire tape.
+The comparison uses a separate launch in the proof only.
+
+It now commutes with i pulses. As in the sparse analysis above,
+delaying the higher input by i pulses and using the lower response
+transfers precisely i pulses to the outgoing boundary. This
+preserves both spacing and the outgoing bit. Unbounded f supplies a
+long response because the finitely many short inputs have a common
+finite bound on their outputs. The [Lean proof](../../../Rule30/ComplexityWindowDichotomy.lean)
+checks the finite cap as well as this last step.
+
+Run `lake build Rule30.ComplexityWindowDichotomy`.
