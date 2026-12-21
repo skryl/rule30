@@ -674,3 +674,50 @@ python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_alarm x --
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_alarm x
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_prime_alarm
 ~~~
+
+## A pulse count operates on a second register
+
+Suppose the actual incoming trace is Q repeated 2k + b times, followed
+by the low marker. A [fourteen-cell plate](../../../Rule30/BobbinLogicTailPrimeEpoch.lean)
+replaces each pair of pulses by a single 24-tick cycle. At tick 7
+the next two cells contain any chosen seed u, in low-bit-first order.
+Each cycle increments that pair modulo four, so at tick 7 + 24k
+the physical pair contains z = u + k modulo four.
+
+The terminating bit b now changes the action on the same pair.
+Write L and H for the low and high bits of z. Nine ticks later the
+pair is (¬L, H XOR (L AND ¬b)). After eleven ticks the update is
+as follows.
+
+| Input b | New value | z = 0 | z = 1 | z = 2 | z = 3 |
+| --- | --- | --- | --- | --- | --- |
+| 0 | z + 1 mod 4 | 1 | 2 | 3 | 0 |
+| 1 | 2 − z mod 4 | 2 | 1 | 0 | 3 |
+
+The [register proof](../../../Rule30/BobbinLogicTailPrimeEpochPair.lean)
+allows all seeds and counts. A separate diagnostic theorem establishes
+the same gate law if the two cells are overwritten at contact. The
+[ordinary-row theorem](../../../Rule30/BobbinLogicTailPrimeEpochBoard.lean)
+uses a single initial site per weighted input and no interventions.
+After a common setup time the two sample sites at each tick t are
+t − cut − 14 and t − cut − 15. The [AVX replay](bobbin_logic_return_tail_prime_epoch.py)
+samples all possible contacts on that row before using the input sum
+to check the result.
+
+The 24-tick clock is `200202000202120121212220`. The terminal marker
+first differs from it at offset 7 for b = 0 and offset 19 for b = 1.
+A second variant, Quarter, takes Q repeated 4k + r times followed by
+Prime marker 0. Its ten cells pass k complete 48-tick cycles and give
+four distinct endings. The [uniqueness proof](../../../Rule30/BobbinLogicTailPrimeEpochDecode.lean)
+shows that the quotient and remainder are unambiguous even with an
+arbitrary continuation. These two clocks differ from Q. The pair
+cycles autonomously until release and the terminal instruction acts
+once. Running another round would require a compatible downstream
+clock and a way to relaunch the count. The snapshot time here depends
+on k, so this result alone gives no all-time stationary alarm.
+
+~~~sh
+make orbit_fast
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_epoch
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_prime_epoch
+~~~
