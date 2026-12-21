@@ -159557,3 +159557,29 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Border.qThrough
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Border.qMonotone
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Supply.first
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Supply.later
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Supply.pass
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.recover_tail
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.reconnect
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.hand
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.driving
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.time
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.reset
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.layout
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.endPair
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.negate
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.trim
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.proceed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.collect
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.nand
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.prepared
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.issue
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.execute
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.codeLast
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.codeChange
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.change
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.untouched
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.intervene
+}

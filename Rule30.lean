@@ -9278,3 +9278,7 @@ import Rule30.ComplexityBoundaryBreak
 import Rule30.ComplexityBoundaryOverlap
 
 import Rule30.ComplexityBoundaryEntry
+
+import Rule30.GridRevisitMajorityHigherShiftStoreBridge
+import Rule30.GridRevisitMajorityHigherShiftStoreNand
+import Rule30.GridRevisitMajorityHigherShiftStoreTransfer
