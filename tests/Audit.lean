@@ -159502,3 +159502,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Indexed.Ladder.wiring
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Indexed.Ladder.repeated
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.concatenate
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.length
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.connect
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.odd
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.same
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.divisible
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.split
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.carry
+}
