@@ -160339,3 +160339,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Quartet.Line.Wall.literal
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Quartet.Line.Wall.finite
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.seen.high
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Lit.high
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.spread
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Holds.agree
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.converge
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.reach
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.third
+}

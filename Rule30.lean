@@ -9433,3 +9433,6 @@ import Rule30.BobbinRelayRailTwinQuartetRouting
 import Rule30.BobbinRelayRailTwinQuartetTransducer
 import Rule30.BobbinRelayRailTwinQuartetTransducerRun
 import Rule30.BobbinRelayRailTwinQuartetLineWall
+
+import Rule30.BobbinLogicTailPrimeEpochForkReset
+import Rule30.BobbinLogicTailPrimeEpochForkThird
