@@ -8718,3 +8718,8 @@ import Rule30.ComplexityWindowRigidity
 import Rule30.ComplexityWindowResponse
 
 import Rule30.ComplexityWindowRange
+
+import Rule30.GridRevisitMajorityHigherShiftPhase
+import Rule30.GridRevisitMajoritySignedZeroGate
+import Rule30.GridRevisitMajoritySignedZeroClock
+import Rule30.GridRevisitMajoritySignedZeroDigits

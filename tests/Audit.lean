@@ -156469,3 +156469,20 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Window.sparse
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Window.doubling
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Motion.plan
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Entry.plan
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Entry.intervene
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Contact.issue
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Issued.change
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Issued.execute
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Contact.controls
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Gate.reuse
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.steadyHead
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.count
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.header
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Five.next
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.four
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.cells
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Contact.digits
+}
