@@ -16,6 +16,10 @@ deterministic reachability. Computing every wire does not require
 first solving reachability. For L-hardness of explicit prediction we
 still need to reduce the physical cost to polynomial.
 
+The [shared test](SHARED.md) saves a recursive call at each
+midpoint by first asking whether the left half has any endpoint.
+Both the timed cell and the stationary receiver work with that version.
+
 ## What changes with a unique successor?
 
 Divide a path into two halves and try every intermediate vertex y.
