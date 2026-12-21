@@ -9444,3 +9444,7 @@ import Rule30.ComplexityPermuteSupport
 import Rule30.ComplexityPermuteShort
 
 import Rule30.ComplexityPermuteNetwork
+
+import Rule30.BobbinLogicTailPrimeEpochForkPulse
+import Rule30.BobbinLogicTailPrimeEpochForkAddress
+import Rule30.BobbinLogicTailPrimeEpochForkGate

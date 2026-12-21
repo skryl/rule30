@@ -160383,3 +160383,18 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.runProgram
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.answer
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.unpack
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Program.install
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Program.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Holds.restart
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Holds.locate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Program.write
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Program.wide
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.reading.shift
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Gate.contact
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Gate.finite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Gate.pins
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Gate.output
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Gate.write
+}
