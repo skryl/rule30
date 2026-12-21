@@ -758,9 +758,11 @@ registers and a transition back to Q for another count remain open.
 On any one nonempty patch between blank tails the
 [cycle construction](PrimeCycle.md) supplies $N$ pairwise
 noncommuting suffix operations for every $N=2,4,8,\ldots$.
-A single initial cell selects the opposite phase. With a blank
-gap this bit also controls a write on the first tick of the next
-command. Each installed cycle has a prescribed order.
+A single initial cell selects the opposite phase. A three-command
+gate uses that literal phase bit and an independent raw input to
+control a write. At the next higher digit a full lap produces the
+complementary value, which can then control another write. Each
+installed cycle still has a prescribed order.
 
 ### Selectable short programs and a generated interrupt
 

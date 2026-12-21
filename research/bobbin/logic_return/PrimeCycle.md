@@ -88,6 +88,80 @@ for two different phases need at most $2D$ data cells, with the rest
 blank. For opposite ordering as functions, $4D$ data cells suffice.
 The separating operand can depend on the phases being compared.
 
+## The register above a controller
+
+Let $R_k$ be the last controller ray for $N=2^{k+1}$. These rays
+increase strictly. At the original $N+1$ tick spacing, observe the
+$m$ digits on rays $R_{k+1},\ldots,R_{k+m}$ whenever phase $i$
+returns. The [register proof](../../../Rule30/BobbinLogicTailPrimeEpochCycleCarry.lean)
+shows that every word occurs exactly once in every $2^m$ successive
+visits to phase $i$. The command at that phase maps these words
+bijectively to the words at the next phase. To see why, at a fixed
+phase digit $j$ counting from zero complements after $2^j$ visits.
+So once the lower $j$ digits are specified, two choices of visit
+remain modulo $2^{j+1}$ and they give opposite values of digit $j$.
+
+The first higher digit follows a periodic sequence of hold and flip
+commands with **least period $N$**. Some two phases half a cycle apart
+make different requests. For any chosen high word, the original orbit
+[visits both phases](../../../Rule30/BobbinLogicTailPrimeEpochCycleSelect.lean)
+with that same high word and produces different first higher digits.
+At these visits the controllers differ only on ray $R_k$. The raw
+cells between selected high digits need not match.
+
+## Using the computed digit
+
+There is also a write to **independent adjacent raw cells**. Take
+three consecutive payload bits $A,X,Y$ and call the two controller
+bits immediately to their east $B,C$, with $B$ next to $A$. Put
+$g=B\lor C$. Each tick in the moving frame gives
+
+$$
+ A'=A\oplus g,\quad X'=X\oplus(A\lor B),\quad Y'=Y\oplus(X\lor A).
+$$
+
+In particular the [two-tick law](../../../Rule30/BobbinLogicTailPrimeEpochCyclePort.lean)
+for the actual orbit is
+
+$$
+ Y''=Y\oplus\big([A=X]\land(A\oplus A')\big).
+$$
+
+The input $X$ chooses a rising or falling transition of $A$. The
+operand $Y$ is arbitrary. The same identities hold at command
+spacing $D=8N+1$ ticks when the controller returns in $N$ ticks.
+Each adjoining bit can at most double the return time, so after
+$8N$ ticks the controller and these three bits have all returned.
+The [sampling proof](../../../Rule30/BobbinLogicTailPrimeEpochCycleWait.lean)
+uses this only for those bits. Deeper data still receives the full
+$D$-tick operation. At either cut below the $N$ full operations are
+[pairwise noncommuting as functions](../../../Rule30/BobbinLogicTailPrimeEpochCyclePacket.lean).
+There is no assumption of a repeated data tape.
+
+* **Put $B$ on ray $R_k$ with $k\ge1$.** At some phase $B$ holds
+  for the first tick. Otherwise it would simply alternate with period
+  two. Its opposite phase holds too. Thus $C=0$ initially and the
+  initial $B=c$ is still $c$ at the next command. The two
+  installations differ at precisely this bit. For arbitrary $A,Y$
+  and $X=1$, the [first command](../../../Rule30/BobbinLogicTailPrimeEpochCycleProduct.lean)
+  gives $(A\oplus c,\neg(A\lor c),\neg Y)$. The next two commands
+  use those generated cells to give
+  $Y'''=\neg Y\oplus(A\land c)$. There is no gap or intermediate
+  edit.
+* **Put $A$ on ray $R_{k+1}$.** The controller now ends on the
+  preceding ray. On every initial payload, each full lap of $N$
+  commands complements $A$. Some phase has $g=1$. Starting there,
+  the new $A_N=\neg A_0$ controls
+  $Y_{N+2}=Y_N\oplus[A_N=X_N]$. At this handoff $X_N,Y_N$ may
+  independently take either value, by a bijective choice of the
+  three initial payload cells. The [delivery proof](../../../Rule30/BobbinLogicTailPrimeEpochCycleTransfer.lean)
+  inverts the three-bit steps. No further initial cell is constrained.
+
+These cuts can coincide. Both take $O(d+N)$ cells of controller.
+The controlled writes consume actual generated bits. The controller
+strictly east of them evolves independently, so they do not give a
+choice of the next controller phase.
+
 ## Example
 
 With the fixed patch 185 (binary `10111001` from site −7 through site 0),
@@ -119,6 +193,20 @@ python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_epoch_cycl
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_prime_epoch_cycle
 ~~~
 
-The observation rays move with the right edge. The construction has
-no intrinsic halt signal. The remaining problem is to choose later
-operations from generated data while preserving the high register.
+The [three-cell replay](bobbin_logic_return_tail_prime_epoch_cycle_port.py)
+checks both the ordinary ticks and the paced commands on a single
+orbit for each initialization. At level 3 on patch 185 both cuts end
+on ray 6, the first high digit is on ray 7 and the packet duration
+is 129 ticks. Phases 1 and 9 implement the literal gate. At phase
+zero a full lap flips $A$ and preserves both $X$ and $Y$ in this
+example. The accelerated replay checked all 128 starts and all 120
+pairs of packets at this level.
+
+~~~sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_epoch_cycle_port --level 3 --all
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_prime_epoch_cycle_port
+~~~
+
+The observation rays move with the right edge. There is no intrinsic
+halt signal. Choosing a long prescribed sequence of operations on a
+common growing register remains open.
