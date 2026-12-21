@@ -159635,3 +159635,8 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Shared.shared
 #print axioms Rule30.Complexity.Uniform.Route.Shared.existsAt
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Shared.existsFull
+#print axioms Rule30.Complexity.Uniform.Route.Shared.result
+#print axioms Rule30.Complexity.Uniform.Route.Shared.finish
+}
