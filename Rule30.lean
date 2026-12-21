@@ -9501,3 +9501,6 @@ import Rule30.BobbinLogicTailPrimeEpochForkEffect
 import Rule30.BobbinLogicTailPrimeEpochForkList
 import Rule30.BobbinLogicTailPrimeEpochForkMachine
 import Rule30.BobbinLogicTailPrimeEpochForkFinish
+
+import Rule30.GridRevisitMajorityHigherShiftStoreTurnChoice
+import Rule30.GridRevisitMajorityHigherShiftStoreTurnLoad

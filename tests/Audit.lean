@@ -160645,3 +160645,28 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Script.output
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Script.hierarchy
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.reflects
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.isolated
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.masks
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.size
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.leading
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.release
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.command
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.alone
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.issue
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Choice.bit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Choice.select
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Choice.finish
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.execute
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.diagnostic
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.resupply
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.replacePlate
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.revised
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.seed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.fields
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.only
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.forever
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.sourcePeriod
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.common
+}
