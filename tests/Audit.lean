@@ -156282,3 +156282,20 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Original.branch
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Original.restore
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.blank
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Entry.repair
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Entry.transfer
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Entry.serial
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Entry.pulse
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Entry.breaks
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.even
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.more
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Entry.motion
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Motion.follows
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Motion.normal
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Motion.state
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Motion.output
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Motion.cut
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Motion.write
+}
