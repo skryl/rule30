@@ -9516,3 +9516,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteStock
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteCover
 
 import Rule30.ComplexityGap
+
+import Rule30.ComplexityGapBoard

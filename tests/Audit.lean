@@ -160727,3 +160727,11 @@ audit_batch {
 #print axioms Rule30.Complexity.Gap.states
 #print axioms Rule30.Complexity.Gap.read
 }
+audit_batch {
+#print axioms Rule30.Complexity.Gap.length
+#print axioms Rule30.Complexity.Gap.start
+#print axioms Rule30.Complexity.Gap.ends
+#print axioms Rule30.Complexity.Gap.loaded
+#print axioms Rule30.Complexity.Gap.ready
+#print axioms Rule30.Complexity.Gap.physical
+}
