@@ -159882,3 +159882,41 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Indexed.West.recurrence
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Indexed.West.selectable
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.first
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.read
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.last
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.varying
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.reveal
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Visible.values
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Visible.change
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Visible.close
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Held.wait
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Held.fire
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Visible.fire
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.seam
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.sameBits
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.joined
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.leftRead
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.entrance
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.rewriteField
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.literalPin
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.literalOnly
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.cold
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.warm
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.sources
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.initialLoaded
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.installed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.generated
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.generatedChange
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.delayed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Held.visit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Gated.pins
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Gated.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Gated.reached
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Gated.stationary
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Gated.visible
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Gated.operands
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Gated.changed
+}
