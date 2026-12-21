@@ -157844,3 +157844,63 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Release.periods
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Release.backgrounds
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.before
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.loaded
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Before.later
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.initial
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.control
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Before.control
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.reverse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.nextWrite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.phase
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.times
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.replace
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.last
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.extend
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.wait
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.strobe
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.read
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.controls
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.changing
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.primitive
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.legal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.opposite
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.switches
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.start
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.align
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.run
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.handoff
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.write
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.caller
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.packed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.quiet
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.wire
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.literal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.first
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.select
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.extractOpen
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.fromCaller
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.fromCarry
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Packets.loop
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Packets.call
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Packets.live
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Packets.witness
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Packets.order
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.held
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.stable
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.update
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.product
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.gate
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.restore
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.onto
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.Returns.digit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.carry
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.active
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.nextLap
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Port.transfer
+}
