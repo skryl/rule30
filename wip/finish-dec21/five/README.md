@@ -23,9 +23,30 @@ checks the following on ordinary Rule 30 orbits. The namespace ends with
 
 ## Reproduction and open work
 
-Lean modules were checked directly, including the full kernel checks on
-the finite trace certificates. A Python test of the latest linkage remains
-open. For an independent replay use the opcode stream from
+The Lean kernel checked the finite trace certificates. From the repository
+root, run the [independent replay](check_replay.py) on the literal board.
+
+~~~sh
+make orbit_fast
+python -m wip.finish-dec21.five.check_replay
+~~~
+
+The AVX-512 run checked all twelve offsets using constant programs.
+It then held the program `5·(¬x) + 6·(¬y)` and the six sites starting
+at −430,584 fixed. Each run searched every tick from launch for the
+first `111101`. Only input copies changed.
+
+| x | y | Score | First tick |
+| --- | --- | ---: | ---: |
+| 1 | 1 | 0 | 1,014,832 |
+| 0 | 1 | 5 | 1,015,016 |
+| 1 | 0 | 6 | 1,015,045 |
+| 0 | 0 | 11 | 1,015,264 |
+
+This checks the first arrival on the shifted board. The later intervention
+on the raw tape remains separate.
+
+To reconstruct the board, use the opcode stream from
 `bobbin_relay_rail_twenty_three_prime_tally.py` without its terminal read.
 Append `0001011` repeated (5 × (1 + fee)) mod 12 times to the field tiles,
 then repeat `00020020212` forever in the west. These are tile indices.

@@ -12,7 +12,7 @@ physical proof.
 | Track | What is here or where to resume |
 | --- | --- |
 | [Alarm](alarm/README.md) | 199-ray transfer, C++ search tools, four main traces, alternate inputs and a fixture checker |
-| [Five](five/README.md) | Six-site score timing, repeated pulse credit and the exact recipe for an independent replay |
+| [Five](five/README.md) | Six-site score timing, repeated pulse credit and a checked native replay of the literal board |
 | [Eight](eight/README.md) | Eight-state word order, two operations, separate moving track and candidate search |
 | [Logic](logic/README.md) | Restricted controller cuts for the five-rule Bobbin source |
 | [Address](../../research/bobbin/logic_return/Prime.md) | Growing raw registers and controlled updates integrated in the normal source tree |

@@ -121,11 +121,14 @@ requires reading the time. On the two-tick-earlier tape a generated
 bit for floor(i/6) mod 2 selects a whole extra pulse at repeated
 contacts. The rest of the plate restores the pair.
 
-**Next** use the [exact replay recipe](../../../wip/finish-dec21/five/README.md)
-for the final literal board. Move the intervention proof to that
-two-tick-shifted board. Search for equal-gain plates that change a
-later independent control state. Keep the signal distinct from a
-halt alarm and the five-state register distinct from the five-rule source.
+The [native replay](../../../wip/finish-dec21/five/README.md)
+checked all twelve offsets on constant programs, then all four
+assignments of a single two-input program.
+
+**Next** move the intervention proof to the two-tick-shifted board.
+Search for equal-gain plates that change a later independent control
+state. Keep the signal distinct from a halt alarm and the five-state
+register distinct from the five-rule source.
 
 ### 4. Eight · close the larger register and its input interface
 
@@ -195,6 +198,7 @@ git status --short --branch
 git pull --ff-only origin main
 make orbit_fast hidden_tile_pin preload_fast
 python -m wip.finish-dec21.alarm.check_fixture
+python -m wip.finish-dec21.five.check_replay
 python -m research.general.lamp_stop.carrier29_rim_duet 1011 --repeat
 python -m research.track.spool.spindle_portal_shade_latch 11 0213 1302 0130
 python -m research.general.grid_revisit.grid_revisit_majority_scan
@@ -211,8 +215,7 @@ large binary tables unless you intend to allocate the expanded row.
 ~~~sh
 lake build
 lake env lean tests/Namespace.lean
-make research-check
-node tests/site/site.mjs
+make site-check
 git diff --name-only c451dec7^..ebb6eade -- 'tests/python/*/test*.py' |
   sed 's|/|.|g;s/\.py$//' |
   xargs env RULE30_DUET_DOCK=1 python -m unittest
@@ -221,11 +224,17 @@ git diff --name-only c451dec7^..ebb6eade -- 'tests/python/*/test*.py' |
 At `ebb6eade`, the full build and namespace audit passed for 629,193
 Rule30 theorems, with only `propext`, `Quot.sound` and
 `Classical.choice` in their dependencies. This count includes private
-lemmas. The new public theorems also have individual dependency checks
-in [tests/Audit.lean](../../../tests/Audit.lean). The 30 recently
-changed Python suites cover 136 tests including the optional large
-Duet replay. The [research archive](../../../wip/finish-dec21/README.md)
-includes a dated prior-art review. Check the review revision before
+lemmas. At [`611d541c`](https://github.com/skryl/rule30/commit/611d541c7c0b00b7013f496f3eeb60b4c0fdc76f)
+Lean resolved all 149,015 names in [tests/Audit.lean](../../../tests/Audit.lean)
+after removal of six obsolete references. Individual axiom checks passed
+for the 1,354 new entries and the batches affected by the cleanup.
+All 136 tests passed in the 30 recently changed Python suites, including
+the optional large Duet replay. The site checks passed for 208 structure
+entries and 2,515 links. All 280 memory and readback circuits matched
+independent replays across 4,668 rows.
+
+The [research archive](../../../wip/finish-dec21/README.md) includes a
+dated prior-art review. Check the review revision before
 using it for newer results.
 
 ## How to resume
