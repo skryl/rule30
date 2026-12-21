@@ -23,6 +23,11 @@ In that problem each assignment gets its own run and a player chooses
 bits. Here all choices are represented in **one** potentially very long
 binary row. The fixed local rule combines their results.
 
+The [binary construction](BINARY.md) obtains the same classifications
+with a single input bit per command and with tables for every raw
+cell of a specified timed template. It also provides an all-time
+15-site alarm for the command-table versions.
+
 ## Problem definition
 
 The alphabet is I, A, B, C. Each letter denotes one fixed

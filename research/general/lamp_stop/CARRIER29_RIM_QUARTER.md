@@ -91,3 +91,7 @@ The initial row prepares later instructions through known idle histories.
 The two digit stages have different clock periods, and the assignment
 keeps only a threshold decision in its new register. Arbitrarily many
 non-destructive digit operations and an autonomous halt remain open.
+
+[A three-bit accumulator](CARRIER29_RIM_REGISTER.md) takes the full
+lag as increments, combines the terminal digits with its stored value,
+and passes the computed high bit to repeated physical writes.
