@@ -234,3 +234,52 @@ finite bound on their outputs. The [Lean proof](../../../Rule30/ComplexityWindow
 checks the finite cap as well as this last step.
 
 Run `lake build Rule30.ComplexityWindowDichotomy`.
+
+## Copying a transition between clocks
+
+Suppose a counter is represented by the length of a clock train. A
+possible way to retain its length is to send both ends of the train
+through a field at the same speed. The following obstruction concerns
+**exact copies** of the trits at and after the first end. It applies on
+a finite interval of one Rule 30 orbit and uses no installer hypothesis.
+
+At the cut r and tick t, observe sites t+2−r and t+1−r. The trit is 2
+if the second bit is high, 1 if only the first is high, and 0 otherwise.
+Choose a starting tick s, width w and positive delay d.
+
+* At tick s the input differs from the expected clock symbol.
+* For the next l ticks the input agrees with a clock of period p.
+* At cut r+w and tick s+j+d the trit equals the one at cut r and tick
+  s+j whenever j ≥ 0 and j+d ≤ l.
+
+Then **l < p × 2ʷ + d**. For the 12-tick Q pulse, in any phase,
+**l < 47w + 33 + d**. If the last observed Q pulse ends in the
+reference phase, the 33 improves to 22. The [break theorem](../../../Rule30/ComplexityBoundaryBreak.lean)
+gives the general and Q bounds together with the exact cost of phase alignment.
+
+To see the reason, read the finite history backwards from its last
+tick. The [strip action](../../../Rule30/ComplexityBoundary.lean) on
+a single ray determines each preceding bit by XOR with a function of
+two already available bits. Under periodic input each ray at most
+doubles the period. With the actual end state held fixed, replacing
+the observed clock segment by its infinite periodic extension yields
+a periodic output of period dividing p × 2ʷ. One complete period of
+agreement suffices to force agreement on the extension.
+
+In reverse order a positive forward delay means that the output at
+index i is the input at index i+d. Each output depends only on input
+indices through i. Once the first d trits agree, induction forces all
+earlier trits to follow the same periodic extension. This contradicts
+the deviation at s. For Q the [window certificate](../../../Rule30/ComplexityBoundaryClock.lean)
+forces the needed periodicity after just 47w+22 ticks. The
+[orbit proof](../../../Rule30/ComplexityBoundaryOrbit.lean) identifies
+the reverse calculation with the two physical sites on the actual
+orbit. Neither tail is restricted.
+
+This argument leaves open transitions that change their encoding,
+consume a marker, or behave differently at the two cuts. A clock on
+its own, with no earlier deviation, also falls outside the obstruction.
+
+```sh
+LEAN_NUM_THREADS=1 lake build Rule30.ComplexityBoundaryBreak
+```
