@@ -73,6 +73,21 @@ class Clocked(TestCase):
                     self.assertEqual(x.written, expected)
                     self.assertEqual(x.written != y.written, bool(dist%2 or not x.digit))
 
+    def test_gate_controlled_toggle(self):
+        for a, b, j in product(range(2), range(2), range(1, 4)):
+            for k in (3, 4, 6, 8):
+                _, live = cadence.reuse(a, b, j, 1, k)
+                if k % 2:
+                    self.assertTrue(live.toggled)
+                    continue
+                _, trial = cadence.reuse(a, b, j, 1, k, flip=True)
+                self.assertEqual(live.written, trial.written)
+                self.assertNotEqual(live.read, trial.read)
+                self.assertEqual(live.toggled, bool(live.read))
+                self.assertEqual(trial.toggled, bool(trial.read))
+                if not k % 4:
+                    self.assertFalse(live.toggled)
+
 
 if __name__ == "__main__":
     main()

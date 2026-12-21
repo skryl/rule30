@@ -36,11 +36,17 @@ and resets. Each bit that varies in the initial row is an unchanged
 copy of one input. All 9,765,625 pairs are covered by the same proof.
 
 **[Can the number of states grow?](research/general/complexity/SWEEP.md)**
-A [ten-state machine](Rule30/ComplexityTen.lean) uses 19 distinct counts
-to run arbitrary finite branching programs of that width. A physical
-zero test can change the count. The [compiler](research/general/complexity/DRIFT.md)
-chooses a code that compensates for those changes. Reaching deterministic
-logspace still requires a family of growing widths and efficient input wiring.
+A [thirty-state machine](research/general/complexity/THIRTY.md) uses
+59 distinct pulse counts. Every vertex can ask its own input question.
+A physical zero test drives the next operation. The [Lean theorem](Rule30/ComplexityThirty.lean)
+covers any finite number of layers. Scaling to deterministic logspace
+still requires growing widths and efficient input wiring.
+
+[Directed reachability](research/general/complexity/REACH.md) takes
+another route. For a graph of any size, each starting cell copies one
+edge bit or a constant. One cell answers whether a path exists between
+two vertices. The cost is quasipolynomial in the vertex count, so
+NL-hardness for explicit rows remains open.
 
 With [address generators](research/general/complexity/ADDRESSED.md)
 a small description can specify an exponentially long row. Predicting

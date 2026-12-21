@@ -114,3 +114,32 @@ proves the return and unbounded scan. [CadenceCarry](../../../Rule30/TrackSpoolS
 proves these signal paths. The script that lists distances is an
 external measurement. No stationary halt alarm or universal
 simulation follows from these moving-ray results.
+
+## Repeated use of a generated write
+
+Let z be the written ray, at distance D for odd D and D+1
+for even D. At every even visit the gap from the head down to z
+is empty, allowing the same head to test that location. A high
+bit stops the scan. A low bit lets it advance at least one more
+site. This is the local carry scan, not a halt of a tag program.
+
+The immediately adjacent western ray z−1 also acts on that
+bit. At each rank j above zero, z−1 toggles at every odd visit
+and holds at every fourth visit. Both happen infinitely often
+on the original orbit. An isolated diagnostic change to the
+completed write exchanges stop and advance, and toggle and hold,
+at **every even visit at least two visits later**. Toggle compares
+the neighboring bit before and after one tick in each run. That
+neighbor need not have the same starting value in both runs.
+The experiment does not reset the register or keep changing it.
+The proof uses persistence of the difference on a moving ray,
+which allows intermediate changes in the stored value.
+
+[CadencePass](../../../Rule30/TrackSpoolSpindlePortalCadencePass.lean),
+[CadenceReuse](../../../Rule30/TrackSpoolSpindlePortalCadenceReuse.lean) and
+[CadenceSwitch](../../../Rule30/TrackSpoolSpindlePortalCadenceSwitch.lean)
+prove these properties for every rank. Run
+`reuse(0, 1, 2, 1, 4)` and `reuse(0, 1, 2, 1, 4, flip=True)` from
+the Python module to compare the two physical updates. The
+ordinary schedule is still a particular counter orbit. This
+does not supply independently programmable commands at each rank.

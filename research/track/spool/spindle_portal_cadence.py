@@ -110,6 +110,42 @@ def carry(a: int, b: int, rank: int, visit: int, *, flip=False, backend="auto"):
     return engine, Carry(t, dist, *map(int, raw))
 
 
+@dataclass(frozen=True)
+class Use:
+    ray: int
+    time: int
+    written: int
+    later_time: int
+    read: int
+    neighbor: int
+    after: int
+
+    @property
+    def toggled(self):
+        return self.neighbor != self.after
+
+
+def reuse(a: int, b: int, rank: int, write_visit: int, check_visit: int,
+          *, flip=False, backend="auto"):
+    """Observe the next western site's update at a later launch.
+
+    The optional edit changes exactly the completed write, after sampling it.
+    With or without a diagnostic edit, the later update is sampled directly.
+    """
+    if rank <= 0 or write_visit < 0 or check_visit < write_visit+2:
+        raise ValueError("expected positive rank and a later visit at least two steps away")
+    board = forever(0, f"{a}{b}11")
+    dist = distances(a, b, rank+1, backend)[-1]
+    z = -6-dist-(dist%2 == 0)
+    done = (120 << rank)*write_visit+dist//2+2
+    later = (120 << rank)*check_visit
+    queries = [(*board.cell(done, z), 1), (*board.cell(later, z-1), 2),
+               (*board.cell(later+1, z-1), 1)]
+    change = board.cell(done, z) if flip else None
+    engine, raw = sample(board.row, queries, backend, flip=change)
+    return engine, Use(z, done, int(raw[0]), later, int(raw[1][1]), int(raw[1][0]), int(raw[2]))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--mode", type=int, choices=(0, 1), default=0)
