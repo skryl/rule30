@@ -199,7 +199,10 @@ There are also three distinct mathematical limits.
   The 306-tick version has the same obstruction. The
   [456-tick test](../../bobbin/relay/TWENTY_THREE_LOGIC_ALIGNED.md)
   through count four does preserve a fresh input in the next command.
-  Maintaining that alignment through many tests remains open.
+  Even with a whole-pulse duration, the
+  [original layout](../../../Rule30/ComplexityWindowLayout.lean)
+  works for at most 94 vertex slots for any such trigger. This
+  restriction does not cover a joint placement with correction blocks.
 * [Range](../../../Rule30/ComplexityRange.lean) forces a growing field.
   A w-ray trigger serving n states must have 2<sup>w</sup> ≥ 2n. Under a pure
   pulse train the field cannot return to its initial contents at any

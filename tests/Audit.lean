@@ -156939,3 +156939,11 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.bounded
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.required
 }
+audit_batch {
+#print axioms Rule30.Complexity.Sweep.Trigger.Layout.load
+#print axioms Rule30.Complexity.Sweep.Trigger.Layout.clock
+#print axioms Rule30.Complexity.Sweep.Trigger.Layout.initial
+#print axioms Rule30.Complexity.Sweep.Trigger.Layout.scheduled
+#print axioms Rule30.Complexity.Sweep.Trigger.Layout.rate
+#print axioms Rule30.Complexity.Sweep.Trigger.Layout.budgetBound
+}

@@ -128,3 +128,21 @@ rest of the board. It does not require the two separate placements
 used here. The stronger bound does not exclude that more general
 approach. Run `lake build Rule30.ComplexityWindowRange` for the
 two-response result.
+
+## The original whole-pulse layout
+
+The [branching-program theorem](../../../Rule30/ComplexityWindowLayout.lean)
+specializes the bound directly to `Trigger.Layout`. For **every** trigger
+at positive width, the budget is at most 94 vertex slots. Here each
+vertex has the same trigger. Its installation at zero leaves a fixed
+prefix and a preload of the remaining board. Its installation after
+any earlier slots satisfies the second placement condition. Faithfulness
+then forces elapsed time at vertex t, numbered from zero, to be exactly
+
+    t × (d + 3,636(2n + 2)).
+
+Here n counts the states and d is the trigger duration. At t = 94
+this violates the strict age bound. No assumption on the cost of
+printing the board enters this result. A joint preparation which
+changes the sensor together with the next component has a different
+contract. Run `lake build Rule30.ComplexityWindowLayout`.

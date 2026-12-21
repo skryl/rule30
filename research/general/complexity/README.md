@@ -19,7 +19,9 @@ complexity results test the mechanisms needed for such a proof.
 The [moving clock](STRIDE.md) supplies 32 autonomous phases and
 uses a physical pulse train to complement a stored bit. A separate
 [finite transmission bound](WINDOW.md) limits how long count-preserving
-zero tests can be prepared by returning the same Q clock.
+zero tests can be prepared by returning the same Q clock. The
+[original whole-pulse layout](WINDOW.md#the-original-whole-pulse-layout)
+lasts for at most 94 vertex slots at every positive width.
 
 ## Problems and evidence
 

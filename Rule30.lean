@@ -8799,3 +8799,5 @@ import Rule30.BobbinLogicReturnCyclerTwinLost
 import Rule30.BobbinLogicReturnCyclerTwinWindow
 import Rule30.BobbinLogicReturnCyclerTwinRadius
 import Rule30.BobbinLogicReturnCyclerTwinBounded
+
+import Rule30.ComplexityWindowLayout
