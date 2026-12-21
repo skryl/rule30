@@ -283,3 +283,41 @@ its own, with no earlier deviation, also falls outside the obstruction.
 ```sh
 LEAN_NUM_THREADS=1 lake build Rule30.ComplexityBoundaryBreak
 ```
+
+## Changing the entry marker
+
+There is a stronger obstruction when both cuts see long clock trains.
+No copying condition is required, and the two periodic patterns may
+differ. At a common tick T look back at the most recent consecutive
+clock ticks at each cut. Call their numbers l at the first cut and m
+at the cut w rays farther west. Assume each run is preceded by a
+trit that differs from its own expected clock.
+
+| Periods at the two cuts | Sufficient downstream length | Consequence |
+| --- | --- | --- |
+| p and q, any two patterns | m ≥ p × 2ʷ + q | l ≤ m |
+| Q with independent phases | m ≥ 47w + 33 | l ≤ m |
+
+Thus the last downstream mismatch can only be simultaneous with or
+earlier than the last upstream mismatch under these conditions.
+A changed symbol at the entry cannot delay both ends of a sufficiently
+long pulse train moving through a fixed strip.
+
+For the general proof, extend the upstream clock indefinitely backwards,
+keeping the observed end state of the strip. Its output then has a
+period dividing p × 2ʷ. Two periodic words that agree for the sum of
+their periods agree everywhere. If l were larger than m, the [extension
+argument](../../../Rule30/ComplexityBoundaryOverlap.lean) would force
+the downstream clock to agree for l ticks as well. For Q the linear
+certificate replaces the general period bound. Aligning the upstream
+phase discards at most eleven ticks. The [physical theorem](../../../Rule30/ComplexityBoundaryEntry.lean)
+allows arbitrary sites of origin via translation, nonblank backgrounds,
+and any phases at the two cuts.
+
+A computation can still use a departure **from** a clock, a short
+intervening train, or a growing strip. The entry obstruction by itself
+does not give a complexity upper bound on Rule 30 prediction.
+
+```sh
+LEAN_NUM_THREADS=1 lake build Rule30.ComplexityBoundaryEntry
+```
