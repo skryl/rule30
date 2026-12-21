@@ -8703,3 +8703,10 @@ import Rule30.ComplexityWindowStock
 import Rule30.ComplexityWindowVerify
 
 import Rule30.GridRevisitMajorityHigherTripleSwitch
+
+import Rule30.ComplexityStrideScript
+import Rule30.ComplexityStrideParity
+
+import Rule30.GridRevisitMajorityHigherTripleCross
+
+import Rule30.ComplexityStridePins

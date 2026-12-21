@@ -156402,3 +156402,33 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.switch
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.fixed
 }
+audit_batch {
+#print axioms Rule30.Complexity.Stride.Script.front
+#print axioms Rule30.Complexity.Stride.Script.safe
+#print axioms Rule30.Complexity.Stride.Script.rows
+#print axioms Rule30.Complexity.Stride.Script.full
+#print axioms Rule30.Complexity.Stride.Script.turn
+#print axioms Rule30.Complexity.Stride.Script.finite
+#print axioms Rule30.Complexity.Stride.Script.bounded
+#print axioms Rule30.Complexity.Stride.Script.labels
+#print axioms Rule30.Complexity.Stride.Script.prepared
+#print axioms Rule30.Complexity.Stride.Script.independent
+#print axioms Rule30.Complexity.Stride.Script.execute
+#print axioms Rule30.Complexity.Stride.Script.oneStart
+#print axioms Rule30.Complexity.Stride.Script.raw
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.changedBit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.restoreBoth
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Cross.after
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Cross.control
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Cross.arrives
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.cut
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.second
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.cross
+}
+audit_batch {
+#print axioms Rule30.Complexity.Stride.Script.firstSix
+#print axioms Rule30.Complexity.Stride.Script.seventh
+#print axioms Rule30.Complexity.Stride.Script.two
+}
