@@ -8904,3 +8904,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeTap
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeInput
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeCascade
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeWake
+
+import Rule30.BobbinRelayRailTwinQuartetPinSchedule
