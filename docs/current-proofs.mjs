@@ -108,6 +108,8 @@ const simultaneousPhases=(file,name,line)=>[file,name,"36400f17f970e9bbbdcc632c4
 
 const duetBridgeLaunch=(file,name,line)=>[file,name,"87209fa4ece374707433cd2bf64dc18af1b45857",line];
 
+const operandsDecember=(file,name,line)=>[file,name,"a3096388ba324b79c4e74970eb06fb8f2af01a12",line];
+
 export const currentProofs={
   complexity:[
     ["Which fixed sensors can retain an unbounded count?",[
@@ -371,6 +373,14 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["What can a generated register bit write next?",[
+      ["Multiply two bits in three commands","At any positive level of the growing hierarchy there are opposite controller phases differing at one site. A data bit A and the controller c first give A XOR c. Three commands from launch the target holds (NOT Y) XOR (A AND c).",operandsDecember("BobbinLogicTailPrimeEpochCycleProduct","gate",68)],
+      ["Consume the next carry after a full lap","At a suitable phase the register flips over a full cycle. The new bit is compared to another operand, and their equality toggles a target. The three starting cells can be chosen to deliver any operands.",operandsDecember("BobbinLogicTailPrimeEpochCycleTransfer","transfer",94)],
+      ["A NOR result becomes the next input","A weighted count selects a starting point. Each physical gate passes its generated bit to the next gate, which also receives an independent input. The proof works at every subsequent step.",operandsDecember("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayNorRead","handoff",58)],
+      ["How long the NOR stream remembers a change","Inverting a single generated bit in a separate trial changes later outputs up to the first high datum. At that point both streams agree again.",operandsDecember("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayNorRead","influence",82)],
+      ["Pass an eight-state decision to a four-label program","The predicate of the eight-state result and a second flag set the new label. The count reflects the synchronization interval. The rest of the four-label program is ready in the very same orbit.",operandsDecember("TrackSpoolSpindlePortalShadeLatchRotorFeed","resume",38)],
+      ["No mixing of independent inputs during preparation","Each site of the combined row is a function of at most one input bit. A later program is supplied in advance, and its choice of arithmetic can use the generated label.",operandsDecember("TrackSpoolSpindlePortalShadeLatchRotorFeedProjection","sites",54)],
+    ]],
     ["All higher register words on the same orbit",[
       ["Every phase sees every higher word","For each positive power-of-two cycle length above one, select m additional carry rays. Every m-bit word occurs exactly once per block of 2ᵐ cycles at every command phase.",simultaneousPhases("BobbinLogicTailPrimeEpochCycleCarry","Stations.once",52)],
       ["Each command permutes the live words","Every m-bit word at one phase has a unique successor at the next. The following phase also visits all words, so the correspondence is a permutation.",simultaneousPhases("BobbinLogicTailPrimeEpochCycleCarry","Stations.permutation",57)],
@@ -851,6 +861,13 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["What stays live after the next counter starts?",[
+      ["An older decision after arbitrarily many new ones","For every n the two inputs have already produced the same 14 + 52n later decisions before the older countdown distinguishes them. The older register is still present on the same orbit.",operandsDecember("LampStopCarrier29RimQuarterDuetBridgeOverlap","earlier",108)],
+      ["Separate the two streams of decisions","In a diagnostic trial, changing the old marker leaves all subsequent decisions of the faster train unchanged. The old signal still affects a separate arithmetic operation.",operandsDecember("LampStopCarrier29RimQuarterDuetBridgeProtected","protectedTrain",31)],
+      ["A stationary read of the delayed decision","A padded input launches a countdown. A later bank takes its remaining count and a fixed detector fires at the scheduled time exactly for a word with no ones. Every other tick is quiet.",operandsDecember("LampStopCarrier29RimQuarterDuetBridgeStation","alarm",75)],
+      ["One changed bit reverses the stationary result","A separate run with just the old decision inverted produces the alarm at the same appointed date exactly for words with a one.",operandsDecember("LampStopCarrier29RimQuarterDuetBridgeStation","toggled",112)],
+      ["Vary the countdown on the same two backgrounds","The initial patch for this delayed readout sits between backgrounds of periods two and 35. The phases work across all the allowed input sizes and delays.",operandsDecember("LampStopCarrier29RimQuarterDuetBridgeStation","backgrounds",146)],
+    ]],
     ["A computed zero decision starts the next bank",[
       ["The 199-ray bridge","A single 199-ray plate accepts the two working cases. After 148 more ticks it delivers the generated bit to the arithmetic input and exposes the prescribed continuation. The terminal case uses marker C.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeGate","receive",83)],
       ["The old countdown and the new instruction coexist","For every count r, the old register executes its rounds while its nonzero bit selects a new tally. The next machine receives 16 times that tally plus one, with the rest of the tape intact.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeBank","preserve",123)],
@@ -1330,6 +1347,12 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A delayed oscillator failure reaches a fixed detector",[
+      ["Where the first failure happens","With a zero weighted count, a specially encoded word can delay the first failed transition by any number of zero symbols. Its first high is a physical memory cell. The new bit participates in two more updates.",operandsDecember("GridRevisitMajorityHigherShiftWordWeighted","real",76)],
+      ["Check every tick at a stationary detector","The 193-site word appears at the appointed time exactly if a transition failed during the inspected part of the oscillator trajectory. The detector cannot fire before or after that time. The inspected interval is finite.",operandsDecember("GridRevisitMajorityHigherShiftWordWeighted","alarmAt",58)],
+      ["Erase the first failed transition in a separate run","Changing only the generated high to zero removes the scheduled alarm exactly when no further high remains in the word. The original detector calculation has no interventions.",operandsDecember("GridRevisitMajorityHigherShiftWordWeighted","corrected",94)],
+      ["Retain the independently supplied weighted count","The same board supports the later count sweep even when the separate diagonal word drives the receiver. Receiving an arbitrary unencoded late count event is still open.",operandsDecember("GridRevisitMajorityHigherShiftWordWeighted","retained",71)],
+    ]],
     ["Two stationary receivers on one weighted board",[
       ["An alarm and a scheduled instruction","The first comparison drives the all-time 193-cell detector through arithmetic. A later dyadic failure controls a one- or two-tick instruction at a second site. That second gate still requires a scheduled observation.",simultaneousPhases("GridRevisitMajorityHigherShiftStation","both",67)],
       ["A generated comparison influences every later write","Changing the first generated comparison in a diagnostic run reverses one output at every subsequent slot. A higher digit controls whether the other output changes.",simultaneousPhases("GridRevisitMajoritySignedZeroControl","influence",91)],
