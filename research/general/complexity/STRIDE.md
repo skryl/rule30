@@ -84,3 +84,37 @@ lake build Rule30.ComplexityStrideDrive Rule30.ComplexityStrideSixteen
 compares complete moving patches plus twelve sites of periodic supply
 with the accelerated Rule 30 evolution. The simulation is a check
 on coordinates and encodings. The Lean induction covers all turns.
+
+## Finite commands and independent input cells
+
+[The script theorem](../../../Rule30/ComplexityStrideScript.lean)
+installs any sequence of n three-bit commands from {1, 2, 3, 4, 5, 7}.
+Three initial cells per command suffice. It solves the update above
+for each successive column. A cell at offset i in the initial command
+field uses only commands through index ⌊i/3⌋. The proof covers arbitrary
+material beyond that finite field on both sides.
+
+[Choose 7 for a pulse](../../../Rule30/ComplexityStrideParity.lean)
+and alternate 1 and 3 for no pulse, according to the turn number.
+With two extra cells the stored bit then gives the running parity
+after every command on one orbit. The two possible initial bits
+differ at just one raw cell and share the same command field.
+
+There is an exact [two-command positive encoding](../../../Rule30/ComplexityStridePins.lean).
+Write the eight cells in east-to-west order as
+
+```
+1 v 1 x x 0 x y
+```
+
+At tick 2 the pair is (v XOR x, 0), one site farther west.
+At tick 4 it is (1, v XOR x XOR y), two sites farther west.
+To extend this particular encoding to three commands the next cell
+would be x OR (NOT y). Thus linear physical size alone does not make
+the encoding a projection. The construction does not give L-hardness.
+
+```sh
+python -m research.general.complexity.stride_script 1100100110 --backend avx512
+python -m unittest tests.python.general.test_complexity_stride_script
+lake build Rule30.ComplexityStridePins
+```
