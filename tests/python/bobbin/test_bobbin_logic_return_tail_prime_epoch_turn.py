@@ -34,6 +34,13 @@ class TurnTest(unittest.TestCase):
             for x, y in zip(a, d):
                 self.assertEqual((x.raw ^ y.raw) & ((1 << 76)-1), 1 << 75)
 
+    def test_parallel_outputs(self):
+        for b in range(2):
+            for c in range(2):
+                for p in range(2):
+                    _, trace = turn.logic(b, c, p, 7)
+                    self.assertEqual(len(trace), 14)
+
     def test_bounds(self):
         for args in ((2, 0, 5), (1, -1, 6), (0, 32, 5), (0, 1, 4)):
             with self.assertRaises(ValueError):

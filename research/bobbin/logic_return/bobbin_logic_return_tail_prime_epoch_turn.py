@@ -99,6 +99,24 @@ def replay(phase=0, seed=0, width=64, beats=16, *, backend="auto"):
     return engine, observed
 
 
+def logic(phase, tag, payload=0, repeats=3, *, backend="auto"):
+    """Observe OR, tag AND NOT phase, and the simultaneous NOR pair."""
+    if tag not in (0, 1) or payload not in (0, 1) or repeats < 1:
+        raise ValueError("need two bits and a positive repetition count")
+    row = board(phase, 14+tag+16*payload, 8)
+    dates = [384*j+48+d for j in range(repeats) for d in (0, 1)]
+    engine, raw = sample(row, [(t, t-24, 8) for t in dates], backend)
+    for j in range(repeats):
+        first, second = (int(z, 2) for z in raw[2*j:2*j+2])
+        if (first >> 4) & 1 != payload ^ (tag | phase):
+            raise AssertionError(("OR", j))
+        if (second >> 4) & 1 != payload ^ (tag & (1-phase)):
+            raise AssertionError(("AND NOT", j))
+        if not payload and not j % 2 and first >> 6 != 3*int(not (tag | phase)):
+            raise AssertionError(("paired NOR", j))
+    return engine, raw
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--phase", type=int, default=0)
