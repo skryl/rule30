@@ -9572,3 +9572,6 @@ import Rule30.BobbinLogicTailPrimeEpochForkCube
 
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorMemory
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorMemoryGate
+
+import Rule30.ComplexityGapPair
+import Rule30.ComplexityGapBlank

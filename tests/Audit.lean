@@ -160986,3 +160986,12 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Memory.Cmd.checked
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Memory.Cmd.go
 }
+audit_batch {
+#print axioms Rule30.Complexity.Gap.Pair.decode
+#print axioms Rule30.Complexity.Gap.Pair.Two.step
+#print axioms Rule30.Complexity.Gap.Pair.Two.prepare
+#print axioms Rule30.Complexity.Gap.Pair.Two.zero
+#print axioms Rule30.Complexity.Gap.Pair.Two.lock
+#print axioms Rule30.Complexity.Gap.Pair.Two.empty
+#print axioms Rule30.Complexity.Gap.Pair.obstruction
+}
