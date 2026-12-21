@@ -158192,3 +158192,15 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Flag.handoff
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Flag.influence
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.issued
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.installed
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.raw
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.common
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.east
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.west
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.alarmAt
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.silence
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.terminal
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.firstBreak
+}
