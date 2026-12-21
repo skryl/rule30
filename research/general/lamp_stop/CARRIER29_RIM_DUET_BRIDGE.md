@@ -162,3 +162,7 @@ A separate [repeating Q construction](CARRIER29_RIM_DUET_FAN.md) lets
 the unknown expiry reach one fixed two-word receiver. A table indexed by
 the input weight controls the first answer and a fresh physical charge.
 It uses linear explicit space and has no preloaded test date.
+
+An [earlier two-input gate](CARRIER29_RIM_DUET_ROUTE.md) now chooses
+between two independent commands at that address. The selected
+command supplies a new marker and a subsequent physical gate.

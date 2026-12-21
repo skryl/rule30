@@ -132,3 +132,7 @@ at tick 345,197 and one at tick 360,161. The following site contains one
 and zero respectively. The replay scans both receiver words up to an
 input-length bound and uses the detected event to sample the fresh lag.
 The silence proofs cover all time.
+
+The [two-arm construction](CARRIER29_RIM_DUET_ROUTE.md) adds a live
+selector before the table and proves the first-hit timing from
+initialization through the longer approach.
