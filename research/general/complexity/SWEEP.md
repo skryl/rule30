@@ -42,7 +42,8 @@ A [finite transmission bound](WINDOW.md) rules out polynomial
 preparation by one specific method of repeatedly installing
 count-preserving tests. It requires exact Q transmission across
 the field on arbitrary suffixes and allows different fields at
-different ages. Count-changing tests need a separate analysis.
+different ages. A [second bound](WINDOW.md#sparse-counts-and-changed-outputs) covers
+count-changing tests when both responses return every continuation.
 
 ## A countdown represents a state
 

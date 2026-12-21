@@ -8713,3 +8713,8 @@ import Rule30.ComplexityStridePins
 
 import Rule30.GridRevisitMajorityHigherTripleProgram
 import Rule30.GridRevisitMajoritySignedZeroTrack
+
+import Rule30.ComplexityWindowRigidity
+import Rule30.ComplexityWindowResponse
+
+import Rule30.ComplexityWindowRange

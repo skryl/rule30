@@ -88,3 +88,43 @@ LEAN_NUM_THREADS=1 lake build Rule30.ComplexityWindowSchedule
 [The generator](window.py) reconstructs all five packed tables from
 the trit rule. The Lean check uses the stored tables and does not
 invoke Python.
+
+## Sparse counts and changed outputs
+
+[The two-response theorem](../../../Rule30/ComplexityWindowResponse.lean)
+also covers tests that change the counts. Fix one incoming bit and any
+two supported input counts l and l + i. Let the responses be (p,c)
+and (m,b), where each pair consists of a count and a carry. Both
+responses must return the continuation supplied to the installer,
+for every continuation. The intermediate counts can be unspecified.
+
+If the age 12j reaches 47w + 22 under the same two placements, then
+
+```
+m = i + p      and      b = c.
+```
+
+The field must preserve separation and the control bit cannot distinguish
+these two inputs. To see why, delay the higher input by 12i ticks.
+The lower input now sees the same installation on the continuation
+advanced by i Q periods. This commutation follows from
+[the long preparation](../../../Rule30/ComplexityWindowRigidity.lean).
+The two responses put the latter advance on the output continuation.
+A change of continuation cannot affect the outgoing clock history
+because the upstream prefix is fixed. Faithfulness forces an exact
+i-period Q history there. Concatenating that history with the lower
+response recovers the higher output count and carry.
+
+For a changed control bit, [the light-cone estimate](../../../Rule30/ComplexityWindowRange.lean)
+becomes w ≤ 2(d + 12 min(m,p)) + 18. Only the earlier output countdown
+endpoint needs to be read. If each operation costs at least
+d + 12 min(m,p) + 10, the 94-operation doubling bound still holds.
+The weaker count-preserving theorem above dispenses with the
+requirement to return the continuation unchanged.
+
+The [general drifting layout](../../../Rule30/ComplexityDriftLayout.lean)
+permits a joint transformation of a sensor, a correction block and the
+rest of the board. It does not require the two separate placements
+used here. The stronger bound does not exclude that more general
+approach. Run `lake build Rule30.ComplexityWindowRange` for the
+two-response result.
