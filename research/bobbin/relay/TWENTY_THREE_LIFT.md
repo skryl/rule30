@@ -48,4 +48,8 @@ The packed certificate in `FieldLiftData` is treated as input to a Lean checker.
 
 Run `python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_field_lift` to reconstruct the sets and verify the packed rows, including the ranking inequalities. Run `python -m unittest discover -s tests/python/bobbin -p '*field_lift.py'` for the reconstruction and independent checks against the prewinding routine.
 
-The optional `--finite` calculation uses 22-trit windows. This stronger finite bound has **only a computational check**. At a given ray, deleting candidates missing a possible left or right overlap stabilizes after 34 rounds. The surviving 1,969 backward windows permit the same 168 forward windows. Hence the proposed bound for a single exact return is `12 k ≥ 69 n + 24`. The overlap test consumes at most 34 windows at each end and one tick for the neighbor relation per ray. At least three consecutive windows remain after `n` rays. Three 22-trit windows cover 24 ticks, so the period-doubling law would force period 12 everywhere by induction from the initial Q ray.
+The optional `--finite` calculation uses 22-trit windows. A symmetric
+trim suggested the sufficient length 69n + 24. The
+[finite Lean proof](../../general/complexity/WINDOW.md) uses separate
+ranks for the two ends, giving the stronger bound 47n + 22. It also
+derives limits on the installation of count-preserving zero sensors.

@@ -16,6 +16,11 @@ local signal on one orbit from a finite change to fixed periodic
 backgrounds, equivalent to halting of a universal source. Finite
 complexity results test the mechanisms needed for such a proof.
 
+The [moving clock](STRIDE.md) supplies 32 autonomous phases and
+uses a physical pulse train to complement a stored bit. A separate
+[finite transmission bound](WINDOW.md) limits how long count-preserving
+zero tests can be prepared by returning the same Q clock.
+
 ## Problems and evidence
 
 | Problem | Established | Remaining |

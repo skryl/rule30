@@ -38,6 +38,12 @@ state is zero. Each row has been clipped to the light cone. The proofs
 allow the initial packing to combine input bits. The [independently wired five-state machine](POSITIVE.md) still
 gives our strongest general lower bound for ordinary prediction.
 
+A [finite transmission bound](WINDOW.md) rules out polynomial
+preparation by one specific method of repeatedly installing
+count-preserving tests. It requires exact Q transmission across
+the field on arbitrary suffixes and allows different fields at
+different ages. Count-changing tests need a separate analysis.
+
 ## A countdown represents a state
 
 A program has n states per layer. Each vertex asks for one input bit.

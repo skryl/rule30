@@ -14,6 +14,12 @@ layers, with a preparation that can combine bits. Here the time grows
 separates a wiring problem from a cost problem. The strongest general
 lower bound for ordinary prediction here is still [NC¹](UNIFORM.md).
 
+A [finite transmission bound](WINDOW.md) rules out polynomial
+preparation by one specific method of repeatedly installing
+count-preserving tests. It requires exact Q transmission across
+the field on arbitrary suffixes and allows different fields at
+different ages. Count-changing tests need a separate analysis.
+
 ## Why a later input can be difficult to write
 
 Consider two instructions. The first reads x, the second reads y.
