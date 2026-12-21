@@ -8845,3 +8845,12 @@ import Rule30.BobbinRelayRailTwinQuartetPhase
 
 import Rule30.BobbinRelayRailTwinQuartetSync
 import Rule30.BobbinRelayRailTwinQuartetTable
+
+import Rule30.BobbinLogicReturnCyclerTwinCuts
+import Rule30.BobbinLogicReturnCyclerTwinCarrier
+import Rule30.BobbinLogicReturnCyclerTwinRotate
+import Rule30.BobbinLogicReturnCyclerTwinScanner
+import Rule30.BobbinLogicReturnCyclerTwinProbe
+import Rule30.BobbinLogicReturnCyclerTwinMass
+import Rule30.BobbinLogicReturnCyclerTwinShort
+import Rule30.BobbinLogicReturnCyclerTwinReader

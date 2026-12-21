@@ -157203,3 +157203,46 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Quartet.Table.correct
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Quartet.Table.physical
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.finiteFixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.afterMono
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Places.base
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Places.cut
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Places.quiet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Places.next
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Places.unique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.cycle
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.nonempty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.wrap
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Carrier.next
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.isolate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.rotate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.promote
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Active.promote
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.scans
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Scanner.shape
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Scanner.histories
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Scanner.exactReturn
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Scanner.charged
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.five
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.probeOf
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.ofProbe
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.classify
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.modMass
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.delta
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.positive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.longer
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.divisible
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.uniform
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.threeBound
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.modJump
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.notTwo
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.short
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.bumped
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.remainder
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.divide
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.valuation
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.sourceRead
+}
