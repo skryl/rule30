@@ -100,6 +100,8 @@ const clockLimits=(file,name,line)=>[file,name,"801cc86edad1bd6f98978f30d15545a1
 
 const cmdProof=(file,name,line)=>[file,name,"041bf75be4210bcb62e6c66027122771ca44924d",line];
 
+const fixedExecution=(file,name,line)=>[file,name,"176154706c6bcb0674602c01a14c8ebed40abf29",line];
+
 export const currentProofs={
   complexity:[
     ["What happens if a test changes the count?",[
@@ -352,6 +354,17 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Every map on an eight-state register",[
+      ["All 16,777,216 updates have one cost","The compiler implements any function from eight labels to eight labels. Each table takes 4,392 rays and 2,976 ticks, including irreversible updates that merge several labels.",fixedExecution("TrackSpoolSpindlePortalShadeLatchRotorMachine","geometry",38)],
+      ["Read the entire register after any prefix","On one finite row, every selected table restores a nine-cell code for the next label. A further list of tables may already follow. The literal input guarantee covers the starting data and flag.",fixedExecution("TrackSpoolSpindlePortalShadeLatchRotorMachine","actual",83)],
+      ["Use the decision in all subsequent counts","After the finite list of tables, a chosen Boolean predicate selects counting upward forever or holding at zero on a fixed periodic supply.",fixedExecution("TrackSpoolSpindlePortalShadeLatchRotorDrive","tables",134)],
+      ["A fixed alarm for every eight-state predicate","A separate ending sends the chosen decision to an eight-tick word at site −6. It occurs if and only if the predicate holds, including silence for all time on rejection.",fixedExecution("TrackSpoolSpindlePortalShadeLatchRotorAlarm","tables",121)],
+    ]],
+    ["Seven sweeps of the five-rule queue",[
+      ["A finite search for returning control frames","When the proposed coverage condition holds, success of a finite test is equivalent to existence of the specified frames for a given loader and bounds.",fixedExecution("BobbinLogicReturnCyclerTwinFinite","finite",71)],
+      ["A fixed loader works for every starting tape","A concrete two-state example accepts arbitrary left and right stacks. It returns or reports termination without a chosen execution horizon. Its head can visit only two cells.",fixedExecution("BobbinLogicReturnCyclerTwinLoaded","allLoaded",43)],
+      ["Read a six-bit signal across sweep boundaries","The word 100011 appears in the ordinary head stream exactly on halting inputs of this example. The proof checks every position, including sweep crossings. This is a signal in the five-rule source.",fixedExecution("BobbinLogicReturnCyclerTwinLoaded","loaded",51)],
+    ]],
     ["Which instructions can reach the moving register?",[
       ["Deliver any finite list of guarded triples","A list of n commands from six possible three-site words reaches a moving interface in order. Three initial sites per command suffice. The encoder can combine earlier inputs.",cmdProof("ComplexityStrideScript","labels",102)],
       ["Run conditional complements on a single orbit","One raw site on each turn shows the running parity of the commands and the independently chosen initial register bit. This installation has a finite program.",cmdProof("ComplexityStrideParity","raw",79)],
@@ -1267,6 +1280,13 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A stationary signal after arithmetic",[
+      ["The original weighted break reaches two fixed sites","For a positive count with the specified first set digit, restoring the failed transition makes a difference at sites 0 and 1 at successive times. Earlier samples at zero agree.",fixedExecution("GridRevisitMajorityHigherTripleRelay","fixedSites",91)],
+      ["A shifted contact controls a 193-cell detector","On the shifted board with a positive even travel distance, the word starting at −194 appears exactly on the scheduled tick when the oscillator breaks. Silence holds at every other tick.",fixedExecution("GridRevisitMajorityHigherShiftDock","stationary",86)],
+      ["Test the emitted pair after the break","Both emitted cells are high on the positive branch. Restoring the pair in a diagnostic trial suppresses the later signal for all time.",fixedExecution("GridRevisitMajorityHigherShiftDock","reset",170)],
+      ["A signed program chooses a later calculation","The generated nonzero bit enters a new arithmetic program on the same orbit. Its output is high exactly when the stationary detector fires at the specified time.",fixedExecution("GridRevisitMajoritySignedZeroDock","alarm",88)],
+      ["The detector is silent on zero","For every legal signed program with even travel time and no extra arithmetic, a fixed 193-cell word appears at one prescribed time if the count is positive and never appears otherwise.",fixedExecution("GridRevisitMajoritySignedZeroDock","stationary",92)],
+    ]],
     ["Arithmetic after a signed-count contact",[
       ["Two higher digits feed the next operations","At a signed contact with the stated memory prefix, two higher digits meet the emitted bit. The first update is reversible and the next makes a gated copy. The proof also checks the effect of changing the emitted bit.",cmdProof("GridRevisitMajoritySignedZeroDigits","Contact.digits",68)],
       ["Enter a serial arithmetic program","With the specified western supply, a moving phase becomes the register for a list of jobs. This is a conditional interface theorem at the contact.",cmdProof("GridRevisitMajorityHigherShiftPhase","Entry.plan",30)],
