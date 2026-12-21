@@ -8710,3 +8710,6 @@ import Rule30.ComplexityStrideParity
 import Rule30.GridRevisitMajorityHigherTripleCross
 
 import Rule30.ComplexityStridePins
+
+import Rule30.GridRevisitMajorityHigherTripleProgram
+import Rule30.GridRevisitMajoritySignedZeroTrack

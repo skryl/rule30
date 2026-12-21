@@ -156432,3 +156432,23 @@ audit_batch {
 #print axioms Rule30.Complexity.Stride.Script.seventh
 #print axioms Rule30.Complexity.Stride.Script.two
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.transferAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.serialAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.decision
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Cross.timing
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.conditional
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Cross.selected
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.dispatch
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.progress
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.reached
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.sameTime
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.receives
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.instructions
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Contact.pulse
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Contact.breaks
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Contact.incoming
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Contact.motion
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Contact.replace
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Contact.reuse
+}

@@ -75,18 +75,18 @@ theorem Entry.repair (h : Entry x p b s) :
   rw [behind,put,if_neg (by omega)]
   exact congrFun h.stored i
 
-theorem Entry.transfer (h : Entry x p b s) :
+theorem transferAt (high : x p=true) (stored : behind x p=s) :
     behind (Rule30.run x 1) (p+1)=fill hot s := by
-  rw [←h.stored]
+  rw [←stored]
   funext i
   match i with
   | 0 =>
     simp only [behind,Rule30.run,Rule30.step,fill,Int.natCast_zero,Int.sub_zero,
-      show p+1-1=p by omega,h.lead]
+      show p+1-1=p by omega,high]
     rfl
   | 1 =>
     simp only [behind,Rule30.run,Rule30.step,fill,Int.natCast_zero,Int.sub_zero,
-      Int.natCast_one,show p+1-1=p by omega,show p-1+1=p by omega,h.lead]
+      Int.natCast_one,show p+1-1=p by omega,show p-1+1=p by omega,high]
     rfl
   | i+2 =>
     simp only [behind,Rule30.run,Rule30.step,fill,push,localRule]
@@ -94,9 +94,13 @@ theorem Entry.transfer (h : Entry x p b s) :
       show p+1-1-↑(i+2:Nat)+1=p-1-↑i by omega,
       show p+1-1-↑(i+2:Nat)=p-1-↑(i+1:Nat) by omega]
 
-theorem Entry.serial (h : Entry x p b (stock f)) :
+theorem Entry.transfer (h : Entry x p b s) :
+    behind (Rule30.run x 1) (p+1)=fill hot s := transferAt h.lead h.stored
+
+theorem serialAt (high : x p=true) (stored : behind x p=stock f) :
     readAt (Rule30.run x 1) p=f := by
-  have e : behind (Rule30.run x 1) (p+1)=cells f := h.transfer.trans (Repeat.packed [hot] _)
+  have e : behind (Rule30.run x 1) (p+1)=cells f :=
+    (transferAt high stored).trans (Repeat.packed [hot] _)
   have a (t : Nat) (i : Int) (l : i+t≤p) :
       Rule30.run (Rule30.run x 1) t i=Rule30.run (realize f) t (i-p) := by
     have c : Rule30.run (Rule30.run x 1) t i=Rule30.run (fun j => realize f (j-p)) t i := by
@@ -116,6 +120,9 @@ theorem Entry.serial (h : Entry x p b (stock f)) :
   have z : readAt (realize f) 0 t=f t := read_realize f 0 t
   rw [←z,readAt,readAt,a _ _ (by omega),a _ _ (by omega)]
   congr 2 <;> omega
+
+theorem Entry.serial (h : Entry x p b (stock f)) :
+    readAt (Rule30.run x 1) p=f := serialAt h.lead h.stored
 
 theorem Entry.pulse (h : Entry x p b s) :
     (Rule30.step x (p+1),Rule30.step x (p+2))=(b,b) := by
