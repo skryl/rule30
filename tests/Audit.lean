@@ -156299,3 +156299,19 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Motion.cut
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Motion.write
 }
+audit_batch {
+#print axioms Rule30.Complexity.Stride.formula
+#print axioms Rule30.Complexity.Stride.openEnd
+#print axioms Rule30.Complexity.Stride.Packed.raw
+#print axioms Rule30.Complexity.Stride.Packed.left
+#print axioms Rule30.Complexity.Stride.Packed.bits
+#print axioms Rule30.Complexity.Stride.Packed.correct
+#print axioms Rule30.Complexity.Stride.Bank.sequence
+#print axioms Rule30.Complexity.Stride.Bank.runPacked
+#print axioms Rule30.Complexity.Stride.Wide.cycle
+#print axioms Rule30.Complexity.Stride.Wide.opposed
+#print axioms Rule30.Complexity.Stride.Wide.separated
+#print axioms Rule30.Complexity.Stride.Wide.visible
+#print axioms Rule30.Complexity.Stride.Wide.physical
+#print axioms Rule30.Complexity.Stride.Wide.read
+}
