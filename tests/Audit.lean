@@ -156245,3 +156245,8 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Result.flip
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.operation
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.high
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.branch
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.restore
+}

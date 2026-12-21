@@ -8663,3 +8663,5 @@ import Rule30.ComplexityHistory
 
 import Rule30.GridRevisitMajorityHigherTriple
 import Rule30.GridRevisitMajorityHigherTripleGate
+
+import Rule30.GridRevisitMajorityHigherTripleBranch
