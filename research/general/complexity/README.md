@@ -16,6 +16,12 @@ local signal on one orbit from a finite change to fixed periodic
 backgrounds, equivalent to halting of a universal source. Finite
 complexity results test the mechanisms needed for such a proof.
 
+One [119-site layout](WEST.md) realizes every four-input Boolean
+function on blank backgrounds. The chosen location and tick give a raw
+result which repeats in a westbound frame. This is a finite family of
+external reads. The unbounded hierarchy on the same front still requires
+a way to compose more operations efficiently.
+
 The [moving clock](STRIDE.md) supplies 32 autonomous phases and
 uses a physical pulse train to complement a stored bit. A separate
 [finite transmission bound](WINDOW.md) limits how long count-preserving
