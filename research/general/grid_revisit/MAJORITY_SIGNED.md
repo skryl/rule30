@@ -101,3 +101,8 @@ digit for a final operation with an independently loaded operand.
 
 The [table lookup](MAJORITY_LOOKUP.md) uses W and V to combine two
 separate literal cells at the selected address, then increments the result.
+
+A [zero-sensitive continuation](MAJORITY_SIGNED_ZERO.md) now feeds
+the computed flag to serial arithmetic and a stationary all-time
+detector. A separate continuation selects a 24-tick memory clock.
+Neither turns the zero test into an arbitrary new signed instruction.

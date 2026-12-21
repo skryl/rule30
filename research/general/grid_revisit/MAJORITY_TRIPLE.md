@@ -149,3 +149,7 @@ the moving origin and it does not carry the shifted stationary receiver.
 python -m research.general.grid_revisit.grid_revisit_majority_triple 8 --original
 python -m research.general.grid_revisit.grid_revisit_majority_triple 8 --original --edit trigger
 ```
+
+The trigger also [switches a stationary instruction](MAJORITY_STATIONARY.md).
+On the [shifted board](MAJORITY_SHIFT.md) this coexists with a
+separate early positivity test and its all-time alarm.
