@@ -9091,3 +9091,6 @@ import Rule30.ComplexityWestProgram
 
 import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCascadeAmplify
 import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCascadeTest
+
+import Rule30.BobbinRelayRailTwinQuartetPinBackB
+import Rule30.BobbinRelayRailTwinQuartetPinBackC
