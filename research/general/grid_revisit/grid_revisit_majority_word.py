@@ -53,6 +53,31 @@ def install(word, jobs, r, weights, program, alarm):
     return signed.layout(program, 2*r+1, actions, alarm)
 
 
+def sites(board, n):
+    """Physical sites ordered by digit slot, from east to west."""
+    return tuple(board.origin-1-board.start-(2*board.radius+1+4*k) for k in range(n))
+
+
+def read(board, n, control=0):
+    row = board.row(control)
+    return "".join(str(row[j]) for j in sites(board, n))
+
+
+def encode(raw, jobs=(), *, r=0, program=None, weights=(1,), alarm=False):
+    """Choose one diagonal digit per initial site, leaving earlier sites unchanged.
+
+    Only tick-zero rows with all controller pins low are inspected. The
+    bits between these sites need not be the same for two raw operands.
+    """
+    n = len(binary(raw))
+    word = ["0"]*n
+    for j, bit in enumerate(raw):
+        board = install("".join(word), tuple(jobs), r, weights, program, alarm)
+        i = sites(board, n)[j]
+        word[j] = str(board.template[i] ^ int(bit))
+    return "".join(word)
+
+
 def replay(bits, word, jobs=(), *, r=0, program=None, weights=(1,), flip=None,
            alarm=False, scan=False, backend="auto"):
     """Read every beat. A diagnostic flip changes the western output of one slot."""
@@ -109,6 +134,7 @@ def main():
     ap.add_argument("word")
     ap.add_argument("jobs", nargs="*", type=script.parse)
     ap.add_argument("--r", type=int, default=0)
+    ap.add_argument("--raw", action="store_true", help="supply raw initial operand sites")
     src = ap.add_mutually_exclusive_group()
     src.add_argument("--program")
     src.add_argument("--weights", type=int, nargs="+", default=[1])
@@ -118,6 +144,19 @@ def main():
     ap.add_argument("--backend", default="auto")
     args = ap.parse_args()
     args.alarm = args.alarm or args.scan
+    if args.raw:
+        raw = args.word
+        args.word = encode(raw, args.jobs, r=args.r, program=args.program,
+                           weights=args.weights, alarm=args.alarm)
+        n = len(raw)
+        def make(w):
+            return install(w, args.jobs, args.r, args.weights, args.program, args.alarm)
+        row = make(args.word)
+        baseline = read(make("0"*n), n)
+        print("pins", sites(row, n), "baseline", baseline, "code", args.word)
+        if read(row, n, int(args.bits[::-1] or "0", 2)) != raw:
+            raise AssertionError("incorrect raw operand sites")
+    del args.raw
     print(replay(**vars(args)))
 
 

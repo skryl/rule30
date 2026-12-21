@@ -41,6 +41,36 @@ class WordTests(unittest.TestCase):
                     self.assertEqual([i+row.start for i, (x, z) in
                                       enumerate(zip(row.data, y.data)) if x != z], [p])
 
+    def test_initial_front(self):
+        for program in ("AS", None):
+            for first in ("", "01", "111", "00000"):
+                x = tape.install(first+"0110", (), 1, (1,), program, False)
+                y = tape.install(first+"1001", (), 1, (1,), program, False)
+                for control in (0, 1):
+                    u, v = x.row(control), y.row(control)
+                    pos = max(i+u.start for i, (a, b) in
+                              enumerate(zip(u.data, v.data)) if a != b)
+                    self.assertEqual(pos, tape.sites(x, len(first)+4)[len(first)])
+
+    def test_loading(self):
+        for program in ("AS", None):
+            n = 8
+            base = tape.read(tape.install("0"*n, (), 3, (1,), program, False), n)
+            for raw in (base, "01101011", base[:5]+str(1-int(base[5]))+"11"):
+                w = tape.encode(raw, r=3, program=program)
+                x = tape.install(w, (), 3, (1,), program, False)
+                self.assertEqual(len(w), n)
+                for control in (0, 1):
+                    self.assertEqual(tape.read(x, n, control), raw)
+                y = tape.replay("11" if program else "0", w, r=3, program=program)
+                if raw == base:
+                    self.assertEqual(w, "0"*n)
+                    self.assertFalse(y.failures)
+                else:
+                    j = next(k for k in range(n) if base[k] != raw[k])
+                    self.assertEqual(y.failures[0], y.begin+2*j)
+                self.assertEqual(y.states, str(int(raw != base)))
+
     @unittest.skipUnless(os.environ.get("RULE30_SHIFT_DOCK") and tape.EXE.is_file(),
                          "requires the native runner and RULE30_SHIFT_DOCK")
     def test_stationary(self):

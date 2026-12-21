@@ -16,6 +16,10 @@ slots have indices `0 ≤ j ≤ i`. Define
 b = [2j < N]       h = j mod 2       k = floor(j/2) mod 2.
 ```
 
+A [moving operand scan](MAJORITY_WORD.md) extends the first track.
+A failed transition at any digit can reach the fixed detector, with
+the first mismatch tracked back to a specific initial site.
+
 ## A zero-sensitive program and alarm
 
 For the first layout let `p` be the west site of the contact.

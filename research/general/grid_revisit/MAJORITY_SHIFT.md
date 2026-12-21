@@ -13,6 +13,10 @@ later failure identifies a valuation and controls a fixed-site gate.
 Its readout still uses a schedule. There is no identified route from
 the later failure to the first detector.
 
+A [moving operand scan](MAJORITY_WORD.md) extends the first track.
+A failed transition at any digit can reach the fixed detector, with
+the first mismatch tracked back to a specific initial site.
+
 ## Row and first contact
 
 Choose natural weights, one raw input pin per weight, a positive

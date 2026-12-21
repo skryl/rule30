@@ -77,7 +77,7 @@ checks candidate times externally and supplies no physical halt signal.
 When 27 divides the score, station j sits at site x = −n−216−324j.
 It uses the same 28-site, 27-tick packet test as the inhibit command.
 The incoming control is inverted before that test, so label 2 means a
-high incoming value. Label 3 gives a high result. The predicted first
+high incoming value. Label 3 gives a high result. The first
 match starts at t = T+768j+455. The cells at (t+14, x+15) and
 (t+16, x+16) then give the incoming control and the NOR result.
 
@@ -105,6 +105,7 @@ The namespace is `SixPulse.Command.Nor`.
 | Base, `Run`, `Walk`, `Orbit` | `period` returns the result as the next marker. `sensitivity` checks a single control intervention. |
 | `Input`, `Layout` | `Initial.projection`, `input`, `east`, `westSide`, `budget` give literal wiring, fixed exteriors and the expanded program bound. |
 | `Read` | `Initial.run`, `handoff`, `influence` cover all visits on ordinary Rule 30 rows, including visits beyond the finite data word. |
+| `Bits`, `Scan`, `First` | `Initial.first` and `read` prove the first match at every fixed station when 27 divides the score, including exclusion of all earlier matches. |
 
 ## Replay and intervention
 
