@@ -159227,3 +159227,14 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Binary.Nand.run
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Binary.Nand.cascade
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.pass30
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.pass118
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.transfer
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.passes
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.due
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.status
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.binary
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.carry
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Offers.binary
+}
