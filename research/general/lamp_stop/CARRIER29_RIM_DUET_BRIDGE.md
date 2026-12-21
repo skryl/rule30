@@ -155,3 +155,10 @@ covers the entire stationary alarm suffix. The detector replay of a
 single immediate bank samples the appointed reporting tick and its two
 neighbors. The proof covers every tick. The edit and toggle options
 are causal diagnostics in separate runs.
+
+## A gate without an appointment
+
+A separate [repeating Q construction](CARRIER29_RIM_DUET_FAN.md) lets
+the unknown expiry reach one fixed two-word receiver. A table indexed by
+the input weight controls the first answer and a fresh physical charge.
+It uses linear explicit space and has no preloaded test date.
