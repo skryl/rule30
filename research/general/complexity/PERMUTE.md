@@ -88,6 +88,10 @@ here starts with the matrix entries. With polynomially many labels
 and layers the explicit cost remains quasipolynomial. This leaves
 L-hardness of ordinary Rule 30 prediction open.
 
+When each permutation is a single [optional swap](SWITCHES.md),
+the number of possible predecessors bounds the work independently
+of the label count.
+
 ## Native replay and checks
 
 ```sh
@@ -110,3 +114,9 @@ check every short two- and three-label product in the indicated
 sizes, every pair of leaf bits and all register actions. The
 [direct index](permute.py) also handles individual addresses in a
 program longer than 2¹⁰²⁴ without constructing the row.
+
+
+In the four-layer test the input moves from 0 to 1, then 2, then 1.
+The final layer either exchanges 1 and 2 or leaves them alone.
+AVX-512 gave 1 and 0 respectively at site −2,401,959 and
+tick 5,803,692 for the target 2.

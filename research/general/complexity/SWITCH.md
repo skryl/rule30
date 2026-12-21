@@ -7,6 +7,10 @@ logarithmic space (L). The operation still needs to be found in
 Rule 30, with an efficient initial encoding. This does not establish
 L-hardness for ordinary Rule 30 prediction.
 
+A separate [unconditional construction](SWITCHES.md) implements any
+finite list of optional swaps using positive pins with quasipolynomial
+cost. The question here is how to achieve polynomial cost.
+
 ## What is already physical?
 
 The [weighted processor](../../bobbin/logic_return/Prime.md) holds a

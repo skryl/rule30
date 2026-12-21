@@ -103,3 +103,7 @@ a high on 0 → 1 → 2 and a low on 0 → 1 → 0 at the same site
 also check all partial functions on two and three vertices,
 changing layers in each of the six modes, and individual pin queries
 in programs too large to materialize.
+
+For the partial case on three vertices the same path to 2 gives a
+high at site −3,706,749 and tick 8,956,392. Removing the outgoing
+edge of 1 gives a low at that same time and site in the AVX-512 replay.
