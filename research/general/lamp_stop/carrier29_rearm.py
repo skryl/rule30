@@ -48,9 +48,12 @@ def preload(phase, t, payload):
     At each ray the initial cell plus all previous columns determine all
     later cells. Each column is an integer with bit zero the earliest.
     """
-    if not payload:
-        return ""
-    a, b = drive(phase % 29, t)
+    return preload_columns(drive(phase % 29, t), t, payload) if payload else ""
+
+
+def preload_columns(columns, t, payload):
+    """Rewind a western payload from two known eastern bit columns."""
+    a, b = columns
     mask = (1 << t)-1
     shifts = [1 << i for i in range(t.bit_length())]
     data = bytearray(len(payload))

@@ -105,3 +105,10 @@ with a zero bit. The optional intervention changes a generated zero at the
 second slot. It flips that first bit to one without changing the date or
 position. This last test is a separate edited simulation. The marker theorems
 above concern ordinary, unedited dynamics.
+
+## After register computations
+
+[Choice](CARRIER29_RIM_CHOICE.md) connects an arbitrary finite register
+program to a fixed detector and excludes earlier matches.
+[Return](CARRIER29_RIM_RETURN.md) sends a computed decision straight to
+another count operation on the same orbit.
