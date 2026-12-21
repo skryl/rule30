@@ -102,8 +102,16 @@ const cmdProof=(file,name,line)=>[file,name,"041bf75be4210bcb62e6c66027122771ca4
 
 const fixedExecution=(file,name,line)=>[file,name,"176154706c6bcb0674602c01a14c8ebed40abf29",line];
 
+const phaseWindow=(file,name,line)=>[file,name,"9e0892331ba6a90d3e64758a8ff0f863963d1f43",line];
+
 export const currentProofs={
   complexity:[
+    ["Cost of a zero test that returns the count",[
+      ["The whole-pulse layout stops by slot 94","Any trigger at any positive width admits at most 94 vertex slots under the original layout. Each slot must prepare the same trigger separately from the arithmetic that follows.",phaseWindow("ComplexityWindowLayout","budgetBound",68)],
+      ["Compare two clock trains on the same orbit","When the input and output pulses overlap for 47w + 22 ticks across w rays, all the intervening cells return after twelve ticks of the incoming clock. The clocks can start at different phases.",phaseWindow("ComplexityWindowOverlap","overlap",68)],
+      ["How long can a live count survive?","A sensor that returns counts zero and one with distinct flags must shorten either the incoming or outgoing clock interval below the overlap bound. No condition is imposed on the stock left after the test.",phaseWindow("ComplexityWindowDuration","short",21)],
+      ["Linear time even with arbitrary input preparation","At width n a trigger of d ticks must satisfy 24n < 95d + 880. The proof needs just the first two counts and the largest supported one. This still leaves room for polynomial time.",phaseWindow("ComplexityWindowDuration","linearTime",62)],
+    ]],
     ["What happens if a test changes the count?",[
       ["Even two widely separated inputs are constrained","Under the same exact two-placement conditions, a long enough preparation forces two responses to preserve count separation and emit the same bit. The two outputs must return the supplied continuation. Intermediate counts need no specification.",cmdProof("ComplexityWindowResponse","translate",49)],
       ["Charge the earlier countdown endpoint","If the controls differ, the earlier output endpoint bounds the field width by a light cone. Charging through that endpoint plus ten ticks again gives a doubling every 94 operations.",cmdProof("ComplexityWindowRange","doubling",56)],
@@ -354,6 +362,16 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Cyclic programs at every scale on one orbit",[
+      ["Every nonempty finite patch supplies arbitrarily many operations","For each power of two N above one, a cut within N rays of the far edge exposes N distinct operations on the remaining tape. They repeat in cyclic order, one every N + 1 ticks.",phaseWindow("BobbinLogicTailPrimeEpochCyclePatch","Patch.alphabet",83)],
+      ["Distinguish the two execution orders","Any two distinct operations fail to commute on a test operand of at most four command durations in bits. This describes the maps. The actual orbit follows its prescribed order.",phaseWindow("BobbinLogicTailPrimeEpochCycleWitness","Drive.order",73)],
+      ["A single initial bit shifts the command phase","Opposite phases on the same data have initial rows differing at one specified controller bit.",phaseWindow("BobbinLogicTailPrimeEpochCycleRun","Drive.switch",88)],
+      ["The first tick of the next command writes a bit","With a blank gap before two data bits a and b, the controller bit c toggles b exactly when c is high and a is low. The remaining data can be arbitrary.",phaseWindow("BobbinLogicTailPrimeEpochCycleGate","controlled",87)],
+    ]],
+    ["Which radices could allow unbounded execution?",[
+      ["A restriction on two-sided five-rule tables","If the radix of a finite passing Duo table is not a power of five, every run that halts does so within one common finite bound. Other five-rule encodings remain open.",phaseWindow("BobbinLogicReturnCyclerTwinBounded","bounded",38)],
+      ["A power of five is necessary","Arbitrarily long halting runs require a power-of-five radix for this table format. Existence of such a controller at radix five is unresolved.",phaseWindow("BobbinLogicReturnCyclerTwinBounded","required",48)],
+    ]],
     ["Every map on an eight-state register",[
       ["All 16,777,216 updates have one cost","The compiler implements any function from eight labels to eight labels. Each table takes 4,392 rays and 2,976 ticks, including irreversible updates that merge several labels.",fixedExecution("TrackSpoolSpindlePortalShadeLatchRotorMachine","geometry",38)],
       ["Read the entire register after any prefix","On one finite row, every selected table restores a nine-cell code for the next label. A further list of tables may already follow. The literal input guarantee covers the starting data and flag.",fixedExecution("TrackSpoolSpindlePortalShadeLatchRotorMachine","actual",83)],
