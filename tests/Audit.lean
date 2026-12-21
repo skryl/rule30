@@ -160438,3 +160438,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Quartet.Transducer.exterior
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Quartet.Transducer.running
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.padSize
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.width
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.positive
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.balance
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.length
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.lengthScript
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.ticks
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.smaller
+}

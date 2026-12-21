@@ -9457,3 +9457,5 @@ import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateInst
 import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateIssue
 
 import Rule30.BobbinRelayRailTwinQuartetTransducerWall
+
+import Rule30.ComplexityPermuteBound
