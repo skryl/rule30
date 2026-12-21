@@ -156819,3 +156819,33 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Alarm.alarm
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Alarm.tables
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.entry
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.pulse
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.position
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.program
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.arithmetic
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.reached
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.alarm
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.stationary
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.west
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.east
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.raw
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.single
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.replace
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.erase
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Receiver.terminal
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.finish
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.cut
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.Last.change
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.Last.next
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.check
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.quiet
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.high
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.Last.first
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.Last.interrupt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.Last.silent
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.Last.pin
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Sweep.Last.read
+}
