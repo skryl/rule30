@@ -1,7 +1,8 @@
 """Replay the score-controlled command on an unedited orbit and test one intervention.
 
-The monitor samples all candidate arrivals. The initializer does not know the
-score. Reading the selected time remains external to Rule 30.
+The initializer does not know the score. With weights divisible by 18, a
+fixed spatial patch reports the first result. The general replay uses
+externally scheduled probes. Neither reader is an all-time halt detector.
 """
 
 from argparse import ArgumentParser
@@ -37,6 +38,10 @@ class Board:
             raise ValueError("negative command index")
         return -(self.wall + 744*(self.base//18 + j) + 281)
 
+    @property
+    def receiver(self):
+        return -self.wall - 144
+
     def contact(self, score, j=0):
         """Start tick and physical origin of visit j after a possible arrival."""
         if not 0 <= score <= self.capacity or j < 0:
@@ -58,6 +63,39 @@ def install(program, values, pins):
     tape = prefix + PLATES[0]*(base//18) + "".join(PLATES[int(b)] for b in pins)
     row = Row(tape[::-1], 1-len(tape), left=PLATES[0])
     return Board(row, len(prefix), base, program.capacity, pins)
+
+
+def first_response(row, site, through, backend="auto"):
+    """Scan a fixed patch from tick zero, without a score or candidate times.
+
+    Return the first matching packet's start time, control, output and label.
+    The final sample is at through + 26 so even the longest packet can end.
+    """
+    if through < 0:
+        raise ValueError("negative time limit")
+    packets = (("0"+prime.Q+"21", 2),
+               ("0"+prime.Q+prime.Q+"21", 3),
+               ("0"+prime.Q+"2001", 4))
+    engine, data = sample(row, ((t, site, 28) for t in range(through+27)), backend)
+
+    def fits(t, packet):
+        for j, digit in enumerate(packet):
+            a = data[t+j]
+            if ("2" if a[j] == "1" else a[j+1]) != digit:
+                return False
+        return True
+
+    for t in range(through+1):
+        if not data[t].startswith("00"):
+            continue
+        for packet, label in packets:
+            if fits(t, packet):
+                control = 1-int(data[t+14][15])
+                output = control * int(data[t+16][16])
+                if (control, output) != (label != 2, label == 3):
+                    raise AssertionError((control, output, label))
+                return engine, (t, control, output, label)
+    return engine, None
 
 
 def _observe(board, count, backend, flip=None):
@@ -142,7 +180,10 @@ def main():
     parser.add_argument("--bit", action="append", nargs=2, metavar=("NAME", "VALUE"))
     parser.add_argument("--pins", type=binary, default="001")
     parser.add_argument("--count", type=int, default=4)
-    parser.add_argument("--intervention", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--intervention", action="store_true")
+    mode.add_argument("--listen", action="store_true",
+                      help="scan one fixed patch from tick zero (weights divisible by 18)")
     parser.add_argument("--backend", default="auto")
     args = parser.parse_args()
     if not EXE.is_file() and args.term and args.backend != "python":
@@ -150,6 +191,15 @@ def main():
     program = tally.compile_terms((s, int(w)) for s, w in args.term or ())
     values = {x: int(b) for x, b in args.bit or ()}
     board = install(program, values, args.pins)
+    if args.listen:
+        if any(n % 18 for _, n, _ in program.terms):
+            parser.error("--listen requires weights divisible by 18")
+        limit = board.contact(board.capacity)[0]+287
+        engine, result = first_response(board.row, board.receiver, limit, args.backend)
+        if result is None:
+            raise AssertionError("no command found")
+        print(engine, "site", board.receiver, "first tick, control, output, label", *result)
+        return
     results = replay(program, values, args.pins, count=args.count,
                      intervention=args.intervention, backend=args.backend)
     for kind, result in zip(("natural", "intervention"), results, strict=True):

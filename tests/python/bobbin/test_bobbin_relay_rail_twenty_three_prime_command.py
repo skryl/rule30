@@ -65,6 +65,26 @@ class PrimeCommand(TestCase):
             self.assertEqual(natural[2][0][2], (1-x)*(1-inhibit))
             self.assertEqual(edited[2][0][2], x)
 
+    def test_first_patch(self):
+        board = command.install(command.tally.compile_terms(()), {}, "1")
+        t = board.contact(0)[0]+287
+        engine, report = command.first_response(board.row, board.receiver, t)
+        self.assertEqual(report, (t, 0, 0, 2))
+        self.assertEqual(command.first_response(board.row, board.receiver, t-1)[1], None)
+        if EXE.is_file():
+            scalar = command.first_response(board.row, board.receiver, t, "scalar")
+            self.assertEqual(scalar[1], report)
+
+    @skipUnless(EXE.is_file() and getenv("RULE30_PRIME_COMMAND") == "1",
+                "set RULE30_PRIME_COMMAND=1 for the weighted patch replays")
+    def test_weighted_patch(self):
+        program = command.tally.compile_terms((("~x", 18),))
+        for x, d in product((0, 1), repeat=2):
+            board = command.install(program, {"x": x}, "1"+str(d))
+            through = board.contact(program.capacity)[0]+287
+            _, report = command.first_response(board.row, board.receiver, through)
+            self.assertEqual(report, (through-744*x, 1-x, (1-x)*(1-d), 2+(1-x)*(1+d)))
+
     def test_rejected(self):
         program = command.tally.compile_terms(())
         with self.assertRaises(ValueError):

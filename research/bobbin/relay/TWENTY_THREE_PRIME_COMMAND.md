@@ -75,6 +75,37 @@ address and time are used to check the result. There is no intrinsic
 halt detector here. The finite inhibit list is installed at launch.
 This five-state register does not simulate the five-rule Bobbin source.
 
+## Listening without a supplied contact time
+
+When 18 divides S, the first command has a local signature. Begin at
+site x = −n−144 on each tick t, including tick zero. At offset i read
+the two cells at x+i and x+i+1 on row t+i. The trit is 2 if the first
+cell is high. Otherwise it equals the second cell. Look for these
+three prefixes, where Q is the 12-trit pulse above.
+
+| Prefix | Control | Output | Label |
+|---|---:|---:|---:|
+| `0 Q 21` | 0 | 0 | 2 |
+| `0 Q Q 21` | 1 | 1 | 3 |
+| `0 Q 2001` | 1 | 0 | 4 |
+
+All tests use the same 28 sites over at most 27 ticks. The first match
+starts at T+287 for j = 0. Its cell at t+14, x+15 is the complement
+of b. When b is high, the cell at t+16, x+16 is the raw output. The
+monitor imposes no condition on later matches. In particular, it is
+an external first-response reader.
+
+With one term `~x` of weight 18 the entire listener stays at sites
+−377834 through −377807. AVX-512 replays sampled that patch on every
+tick up to the assignment-independent time bound, with no intervention.
+
+| x | Inhibit bits | First start | Control | Output | Label |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 10 | 919869 | 0 | 0 | 2 |
+| 1 | 11 | 919869 | 0 | 0 | 2 |
+| 0 | 10 | 920613 | 1 | 1 | 3 |
+| 0 | 11 | 920613 | 1 | 0 | 4 |
+
 ## Reproduction
 
 ```sh
@@ -82,6 +113,8 @@ make orbit_fast
 python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_command --intervention
 python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_command \
   --term '~x' 18 --term '~y' 1 --bit x 0 --bit y 1 --pins 001 --intervention
+python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_command \
+  --term '~x' 18 --bit x 0 --pins 10 --listen
 RULE30_PRIME_COMMAND=1 python -m unittest tests.python.bobbin.test_bobbin_relay_rail_twenty_three_prime_command
 ```
 
