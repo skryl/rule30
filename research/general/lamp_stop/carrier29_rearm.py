@@ -53,6 +53,8 @@ def preload(phase, t, payload):
 
 def preload_columns(columns, t, payload):
     """Rewind a western payload from two known eastern bit columns."""
+    if t == 0:
+        return payload
     a, b = columns
     mask = (1 << t)-1
     shifts = [1 << i for i in range(t.bit_length())]

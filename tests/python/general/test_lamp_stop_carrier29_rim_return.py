@@ -19,6 +19,13 @@ class RimReturn(TestCase):
             transfer.observe("1", commands, edit=2)
 
     @skipUnless(EXE.is_file(), "build orbit_fast")
+    def test_empty_bank_with_continuation(self):
+        self.assertEqual(transfer.reg.preload(0, 0, "101001"), "101001")
+        commands = [Banks("", ""), Banks("0", "1")]
+        _, observed, tally = transfer.observe("1", commands)
+        self.assertEqual((observed, tally), ("10", (1, 0, 1)))
+
+    @skipUnless(EXE.is_file(), "build orbit_fast")
     def test_composition(self):
         commands = [Banks("00", "11"), Banks("01", "11"), Banks("11", "10")]
         for bits, index, pins, counts in [
