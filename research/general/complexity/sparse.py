@@ -5,11 +5,12 @@ The software programmer assigns every destination a fixed charge. The
 counter selects its own branch at run time. All inverse histories are fixed.
 """
 from argparse import ArgumentParser
+from itertools import product
 
 from research.bobbin.logic_return import bobbin_logic_return_tail_prime_trigger as trigger
 from research.bobbin.relay import bobbin_relay_rail_twenty_three_logic_flow as flow
 from research.general.complexity.sweep import Branch, ON, PAD, DEBIT, trace
-from research.general.complexity.three import Segments, shifted, sample_marks
+from research.general.complexity.three import Segments, shifted, sample_marks, dependencies
 
 
 POSITIONS = (0, 1, 3, 4, 6, 7, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 23, 25)
@@ -95,8 +96,7 @@ def seed(layers, bits, backend="auto"):
     return shifted(builder, N*len(layers)*WIDTH, backend)
 
 
-def replay(layers, bits, backend="auto"):
-    row = seed(layers, bits, backend)
+def read(row, layers, bits, backend="auto"):
     slots = N*len(layers)
     engine, flags, answer = sample_marks(row, slots, TICKS, WIDTH, TRIGGER_TICKS,
                                          TRIGGER_WIDTH, 12*(CAP+1), backend)
@@ -106,11 +106,36 @@ def replay(layers, bits, backend="auto"):
     return engine, flags, answer
 
 
+def replay(layers, bits, backend="auto"):
+    return read(seed(layers, bits, backend), layers, bits, backend)
+
+
+def audit(backend="auto"):
+    """Check all multiplexer inputs on the raw orbit and test initial pin usage."""
+    words = []
+    for bits in product((0, 1), repeat=3):
+        row = seed(DEMO, bits, backend)
+        engine, flags, answer = read(row, DEMO, bits, backend)
+        if answer != bits[1+bits[0]]:
+            raise RuntimeError(("incorrect selection", bits, answer))
+        words.append(int(row.data, 2))
+        print(engine, "".join(map(str, bits)), "answer", answer, "verified", len(flags), "visits")
+    one, two, three = dependencies(words)
+    print("Vary with at least one, two, three inputs", *(m.bit_count() for m in (one, two, three)))
+    if two:
+        ray = (two & -two).bit_length()-1
+        print("First mixed site", -ray, "initial bits", "".join(str(w >> ray & 1) for w in words))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("bits", nargs="?", default="101")
     parser.add_argument("--backend", default="auto")
+    parser.add_argument("--audit", action="store_true", help="replay every input and check the wiring")
     args = parser.parse_args()
+    if args.audit:
+        audit(args.backend)
+        return
     if len(args.bits) != 3 or set(args.bits)-set("01"):
         parser.error("the example requires three binary digits")
     local()

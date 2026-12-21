@@ -359,3 +359,21 @@ positions remains open.
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_pilot
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_pilot.py
 ~~~
+
+### What repeats exactly
+
+The [pilot proof](../../../Rule30/BobbinLogicTailPrimePilot.lean) covers
+the late side of this interaction at every length. Four ticks after
+the reference cut the repeated pattern is the passive tile sequence
+`0022033`. The 28-cell prefix needs just one incoming pulse in phase
+eight to produce the short marker `1222` after two more pulses.
+Three copies of the pattern convert it to `2001220122012220212`.
+Each further copy transports that same marker by 206 rays in 156 ticks
+and preserves any preceding pulse count. The proof also restores an
+arbitrary prepared continuation.
+
+This is a saturation condition. Any two inputs still supplying a whole
+clock period at the cut give the same response from this part. The
+31-position sensor exploits earlier arrivals, when the pattern is
+still evolving toward that cut. The outstanding question is how to
+control those earlier arrivals across increasingly many copies.

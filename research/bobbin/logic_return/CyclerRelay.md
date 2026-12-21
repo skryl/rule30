@@ -14,9 +14,11 @@ The instruction writes itself again on every pass. Its size does not
 grow with k. A separate timing word still supplies k pulses, followed by
 one read. After 6k + 10 sweeps the **third binary cell from the end**
 is the table entry at the instruction bit and the resulting count
-modulo five. This is a fact about the cyclic-tag source. An unlimited
-timing source, fresh instruction selection from the updated register and
-a direct Rule 30 implementation remain open.
+modulo five. A second construction lets the **updated register select and write
+the next instruction** for a different live register under a two-residue
+promise. Both results concern the cyclic-tag source. Unlimited timing,
+a self-replenishing selector and a direct Rule 30 implementation
+remain open.
 
 ## One input, two outcomes
 
@@ -108,3 +110,65 @@ The [slot theorem](../../../Rule30/BobbinLogicReturnCyclerRelaySlots.lean)
 gives the same answer for this layout as for the compact one. Empty
 slots add ordinary low commands. The right-hand timing word depends
 only on k and the answer table. Its length still limits the run.
+
+
+## A computed instruction for the next register
+
+Start an increment register at n. Keep an independent second register
+of m highs in the same queue. After k increments the first register
+selects the next instruction by its **updated** count.
+
+| (n + k) mod 5 | Instruction written around m | After j more passes |
+|---:|---|---:|
+| 0 | Hold | m |
+| 2 | Increment | m + j |
+
+Other residues are outside this theorem. At sweep 6k + 41 the first
+register has disappeared, the second register is still m and the
+source itself has written the selected L and R or I in their correct
+positions. The second instruction then regenerates on each of its j
+passes. The shared answer table gives the third bit from the end at
+sweep 6(k + j) + 51.
+
+Use k = 2, j = 3 and m = 2. The following runs differ by two ordinary
+input highs in the first register. The command totals count individual
+cyclic-tag bits consumed since initialization.
+
+| n | n + k | At sweep 53 | At sweep 81 | Final result | Zero flag |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 5 | 13,575,402,145 | 13,578,627,688 | 2 | 0 |
+| 5 | 7 | 13,579,266,900 | 13,582,531,341 | 5 | 1 |
+
+For these k and j and this flag table the literal queues contain
+352,973,590 + 5(n + m) bits. The [replay](bobbin_logic_return_cycler_dispatch.py)
+stores repeated subwords by reference and evaluates the five binary
+rules on them. It checks the predicted branch only after the new
+instruction has appeared. Nothing is inserted into a running queue.
+
+```sh
+python -m research.bobbin.logic_return.bobbin_logic_return_cycler_dispatch 2 3 3 2
+python -m research.bobbin.logic_return.bobbin_logic_return_cycler_dispatch 2 5 3 2
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_cycler_dispatch
+lake build Rule30.BobbinLogicReturnCyclerRelayNext
+```
+
+### How the register writes the next instruction
+
+After the release pulse the [old controller](../../../Rule30/BobbinLogicReturnCyclerRelayBranch.lean)
+presents the four phases `4300` or `1430` to its right. There are
+[ten packet words](../../../Rule30/BobbinLogicReturnCyclerRelayPackets.lean),
+one for each branch and each possible symbol. A packet passes its four
+phases on unchanged. It emits its symbol on the selected branch and
+disappears on the other. Two fixed words around the second register
+preserve every one of its highs under both phase histories. The next
+31 sweeps clear the old controller and finish producing the selected
+instruction.
+
+This allows an arbitrary finite [array of live registers](../../../Rule30/BobbinLogicReturnCyclerRelayArray.lean)
+with either of two programs written between adjacent registers. Each
+operand appears once in the [initial layout](../../../Rule30/BobbinLogicReturnCyclerRelayDispatch.lean).
+The particular [two-register proof](../../../Rule30/BobbinLogicReturnCyclerRelayNext.lean)
+uses just one of these preserved registers. Both alternatives, their
+packet words and their pass counts are supplied at initialization.
+Repeating this branch without allocating another selection stage is
+still open.

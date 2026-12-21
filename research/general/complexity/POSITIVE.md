@@ -13,6 +13,10 @@ bit selects the complete action of a physical instruction. This
 statement concerns the input map. The predicted function itself can
 certainly be nonmonotone.
 
+A [uniform compiler](UNIFORM.md) also handles the uniform version of
+NC¹. It uses fixed-size leaf visits to compute any one wire from its
+address in logarithmic time.
+
 ## How one cell selects a permutation
 
 Start in state 2, with a fixed 36-cell header. Each command uses the

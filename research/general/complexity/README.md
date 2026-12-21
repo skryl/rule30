@@ -1,9 +1,11 @@
 # Computational complexity in Rule 30
 
-**[NC¹-hardness of ordinary Rule 30 prediction](POSITIVE.md)** is the
+**[NC¹-hardness of ordinary Rule 30 prediction](UNIFORM.md)** is the
 strongest general lower bound established here for a single explicit
 start and one raw output. The Lean proof covers logarithmic-depth
-circuits with shared gates.
+circuits with shared gates and [a uniform compiler](UNIFORM.md)
+from alternating logarithmic time. A cell address determines just
+one path through the source computation.
 
 What can one predict from one row, and what does the input encoder
 have to do first? The answer changes when a physical row is replaced
@@ -18,7 +20,7 @@ complexity results test the mechanisms needed for such a proof.
 
 | Problem | Established | Remaining |
 | --- | --- | --- |
-| Predict one cell after t ticks given 2t+1 initial bits | [NC¹-hard under nonuniform positive projections](POSITIVE.md). Direct simulation is in P. | Next targets include simulating logspace branching programs and P-hardness under logspace reductions. |
+| Predict one cell after t ticks given 2t+1 initial bits | [NC¹-hard under DLOGTIME-uniform positive projections](UNIFORM.md). Direct simulation is in P. | Next targets include simulating logspace branching programs and P-hardness under logspace reductions. |
 | Scan a branching program (L) | [Physical scans](SWEEP.md) at widths 3, 6 and [10](DRIFT.md) keep the zero decision on the orbit. The compiler admits deterministic changes in the count. | Supply polynomial-cost codes at growing widths and prove independent input wiring. |
 | Route through adjacent switches (L) | [A conditional compiler](SWITCH.md) needs one two-label exchange at zero. Physical signed updates and nondestructive readout work. | Build the count-dependent exchange with polynomial cost and an efficient input map. |
 | Evaluate a CNF or DNF | [Linear physical time and space](../../bobbin/relay/TWENTY_THREE_LOGIC.md). One unsigned pin per literal occurrence, unbounded fan-in at both layers, a single raw bit at site zero. | The [depth-three compiler](../../bobbin/relay/TWENTY_THREE_LOGIC_DEEP.md) also has linear cost. Can we retain this at every fixed depth? |
@@ -158,6 +160,7 @@ raw prediction, the same construction must meet both the input
 restriction and the cost bound. The [balanced compiler](BALANCED.md)
 meets both with four alternatives of identical size and delay. The
 [unsigned version](POSITIVE.md) uses one site per binary command.
+The [uniform version](UNIFORM.md) selects a literal by address.
 
 ## Replay
 

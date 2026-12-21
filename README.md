@@ -24,6 +24,12 @@ ordinary cell gives the answer. The [Lean proof](Rule30/ComplexityUnsigned.lean)
 checks the input restriction, output and polynomial cost. This gives
 a lower bound for predicting Rule 30 from arbitrary initial rows.
 
+[How much work does the encoder do?](research/general/complexity/UNIFORM.md)
+For uniform NC¹, a cell address and the input length suffice to name
+its source in logarithmic time. The [address proof](Rule30/ComplexityUniformAccess.lean)
+follows just one path and uses no input values. A binary command word
+also gives a fixed NC¹-complete language inside ordinary prediction.
+
 **[Can the number of states grow?](research/general/complexity/SWEEP.md)**
 A [ten-state machine](Rule30/ComplexityTen.lean) uses 19 distinct counts
 to run arbitrary finite branching programs of that width. A physical

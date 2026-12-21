@@ -12,6 +12,26 @@ class PilotTest(TestCase):
         _, rays, prelude = pilot.field()
         self.assertEqual((rays, len(prelude)), (1934, 1446))
 
+    def test_late_pump(self):
+        q = pilot.prime.Q
+        rotation = q[8:]+q[:8]
+        first = pilot.pivot(pilot.WORD)[len(pilot.SEED):]
+        _, rays = pilot.prime._feed(206, int(first[::-1], 2), tuple(map(int, rotation[:4])))
+        passive = ""
+        for c in "0022033":
+            size, raw = pilot.prime.FIELDS[int(c)]
+            passive += f"{raw:0{size}b}"[::-1]
+        self.assertEqual(rays, int(passive[::-1], 2))
+        seed = int(pilot.SEED[::-1], 2)
+        half = pilot.prime._piece(14, seed % (1 << 14), tuple(map(int, rotation)))
+        signal = "".join(map(str, pilot.prime._piece(14, seed >> 14, half)))
+        self.assertTrue(signal.startswith(rotation[:4]+2*q+"1222"))
+        marker = "2001220122012220212"
+        for entry, copies, cost in [("1222", 3, 38), (marker, 1, 13)]:
+            count, result = pilot.trigger._pass("0022033"*copies, entry)
+            self.assertEqual(count, cost)
+            self.assertTrue(result.startswith(marker))
+
     def test_open_edge(self):
         pilot.local()
 

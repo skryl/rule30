@@ -91,6 +91,7 @@ an efficient initial input map. Constructing such a family is open.
 make preload_fast orbit_fast
 python3 -m unittest tests.python.general.test_complexity_sparse
 python3 -m research.general.complexity.sparse 101
+python3 -m research.general.complexity.sparse --audit
 lake build Rule30.ComplexityTen
 ```
 
@@ -102,9 +103,17 @@ multiplexer. Bit 0 selects state 8 or 9, which tests bit 1 or bit 2.
 On 101 the logical countdown visits all 19 positions. The forward
 runner checks every intermediate sensor response and the final cell.
 
-On the AVX-512 replay of 101 we checked all 20 intermediate flags
-and counts. The 5,855,907-cell patch returned 1 at site −1,844,773
-after 4,011,133 ticks.
+The AVX-512 audit checked all 20 intermediate flags and counts on
+each of eight orbits. In binary input order 000 through 111, the
+5,855,907-cell patches returned `00110101` at site −1,844,773
+after 4,011,133 ticks. This is the expected multiplexer truth table.
+
+The audit also compares the **initial** patches. In total 4,096,499
+sites vary. Of these, 2,669,500 depend on at least two input bits and
+2,187,808 depend on all three. At site −2,998,799, for instance,
+the initial bits are `00111100` in the same assignment order. This
+is XOR of the first two bits. The present encoder fails the positive
+projection test even on this example. Another preparation might pass.
 
 ## Testing the initial encoding
 
