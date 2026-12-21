@@ -160601,3 +160601,13 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Live.mux
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Live.read
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.early
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.late
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.observe
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.State.read
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Live.watch
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.together
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Ready.effect
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Live.control
+}
