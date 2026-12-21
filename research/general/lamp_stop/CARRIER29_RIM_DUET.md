@@ -81,10 +81,11 @@ inverting the high bit of P at the handoff reverses this decision.
 That same physical change remains visible on the high ray at every
 later tick. The natural run contains no interventions.
 
-The detector reports a zero test at one installed checkpoint. It
-does not wait for an unknown final program step. Register samples
-move with the rays. A zero decision that can itself start another
-unbounded count on this same setup remains open.
+The detector reports a zero test at one installed checkpoint.
+Register samples move with the rays. A [199-ray receiver](CARRIER29_RIM_DUET_BRIDGE.md)
+can now route this computed decision into a new count on the same
+orbit. Indefinite reuse with unbounded working storage and an intrinsic
+halt signal remains open.
 
 ## Replays
 
