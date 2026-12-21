@@ -27,7 +27,7 @@ def AtLabel (x : Tape) (n i : Nat) (j : Label) :=
   Holds x n pulse (15*i+10) (marks j)
 
 inductive Op where
-  | swap | turn | carry
+  | swap | turn | carry | merge
   deriving DecidableEq, Repr
 
 def Op.bits : Op → Nat
@@ -35,21 +35,25 @@ def Op.bits : Op → Nat
   | .turn => 0x31026b696234dfd31026b696234dfd31026bfa5961901eb87ca4f503117
   | .carry =>
     0xf5767901eb87ca4f5767901eb87ca4f5767901eb87ca4f5767901eb87ca4f56d9e501eae1f2f76fb8760c2930efe15171e0c2930efe15171d830a8b8ec1854971a81bfa633bf1feb7105805261d830a8b8ec185261df
+  | .merge => 0xd2c469bfa6204d6d2c469bfa6204d6d2c51a6da3dd9e501eb87ca4f503117
 
 def Op.span : Op → Nat
   | .swap => 60
   | .turn => 235
   | .carry => 690
+  | .merge => 244
 
 def Op.time : Op → Nat
   | .swap => 45
   | .turn => 176
   | .carry => 511
+  | .merge => 182
 
 def Op.clock : Op → Trace
   | .swap => pulse
   | .turn => digits "021202021212121"
   | .carry => digits "202121212102120"
+  | .merge => digits "021212121021202"
 
 def Op.next : Op → Label → Label
   | .swap, .a => .a
@@ -64,6 +68,10 @@ def Op.next : Op → Label → Label
   | .carry, .b => .c
   | .carry, .c => .a
   | .carry, .d => .b
+  | .merge, .a => .b
+  | .merge, .b => .a
+  | .merge, .c => .b
+  | .merge, .d => .c
 
 def Op.plus : Op → Label → Nat
   | .carry, .d => 1
