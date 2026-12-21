@@ -159194,3 +159194,11 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.increment
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.forever
 }
+audit_batch {
+#print axioms Rule30.Complexity.West.Wheel.boundary
+#print axioms Rule30.Complexity.West.Wheel.edgeReady
+#print axioms Rule30.Complexity.West.Wheel.advanceReady
+#print axioms Rule30.Complexity.West.Wheel.initial
+#print axioms Rule30.Complexity.West.Wheel.extend
+#print axioms Rule30.Complexity.West.Wheel.four
+}
