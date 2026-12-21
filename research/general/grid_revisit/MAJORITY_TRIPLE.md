@@ -56,11 +56,39 @@ This table gives the exact conditions for the selected output to change.
 The ordinary run contains no such edit. A replacement can cancel in the
 selected output even when changing just the western cell has an effect.
 
+## A trigger that always matters
+
+One further tick removes that masking. The only extra guard is at
+`j=0`, where the shifted panel supplies zeros at `p+4,p+5`. For every
+positive distance both continuations remain arbitrary.
+
+Choose the site `i` that receives the trigger, namely `q` if `j` is odd
+and `q+1` otherwise. At tick `t+2` this bit equals `h` for odd `j` and
+`NOT h XOR c` for even `j`. In either case changing `h` from zero to one
+flips the trigger away from its normal value. Its eastern neighbors at
+`i+1,i+2` have high OR. One tick later `i+1` contains the complement of
+the trigger. The two-step [fixed-site XOR](../../../Rule30/GridWireHead.lean)
+at `i` consumes the trigger and its two western neighbors. At tick `t+4`
+the result at `i` equals
+
+| j mod 4 | Value at the trigger site |
+| ---: | --- |
+| 0 or 1 | NOT e XOR h |
+| 2 | e XOR (d AND NOT h) |
+| 3 | NOT e XOR (d AND NOT h) |
+
+In the original three memory digits the arithmetic has a mask for some
+inputs. In the *generated trigger* the sensitivity is unconditional.
+When `h=1`, restoring only that trigger to the value expected on an
+unbroken beat reverses both the eastern selector and this arithmetic
+result. This holds for all `d,e`, including count 8 below.
+
 ## Replays
 
 ```sh
 python -m research.general.grid_revisit.grid_revisit_majority_triple 3
 python -m research.general.grid_revisit.grid_revisit_majority_triple 3 --edit west
+python -m research.general.grid_revisit.grid_revisit_majority_triple 8 --edit trigger
 python -m research.general.grid_revisit.grid_revisit_majority_triple 1 --weights 1 --alarm
 RULE30_SHIFT_DOCK=1 python -m unittest discover -s tests/python/general -p test_grid_revisit_majority_triple.py
 ```
@@ -77,7 +105,7 @@ sweep. For the default weights 1, 2, 4, 8 the AVX-512 results are
 | 4 | 3 | 111 | 10 | 1 | 0 | 0 |
 | 8 | 5 | 111 | 11 | 1 | 1 | 1 |
 
-The example at count 8 is masked. The default observation chooses the
+At count 8 the first output is masked. The following arithmetic result changes from one to zero when the trigger is flipped. The default observation chooses the
 first nonzero pin, using pin zero when the count is zero. This positioning
 is external. The optional stationary marker is controlled by a separate,
 earlier transition on the same orbit. The later arithmetic has no proven
@@ -90,3 +118,34 @@ Under `Rule30.Grid.Revisit.Majority.Higher.Triple`, the arbitrary-row theorem
 proves the entire local transition. [`Track.firstFailure`,
 `Track.operation`, `Result.write`, `Result.repair` and `Result.flip`](../../../Rule30/GridRevisitMajorityHigherTripleGate.lean)
 give the first failure, physical operation and exact diagnostic criteria.
+
+[`Track.high`, `Track.branch` and `Track.restore`](../../../Rule30/GridRevisitMajorityHigherTripleBranch.lean)
+prove the two-step guard on the actual trajectory, identify the arithmetic
+value, and give the unconditional one-cell intervention theorem.
+
+## The original 48-tick panel
+
+The [original board](MAJORITY_SCAN.md) presents `1000` at `p` through
+`p+3`. A gap of at least two becomes the active-pair geometry after one
+tick. The gap drops by two and the transformed memory is
+`h,d XOR h,e XOR (d OR h)`. For zero gap a direct check suffices.
+The excluded gap one is between the first two pins of this clock.
+
+At tick `t+2` the original pair's trigger is at the same position `i`.
+For odd `j` the value there is `h`, for even `j` it is `h XOR c`.
+The trigger again controls its eastern neighbor and the arithmetic at
+its own site at tick `t+4`. With zero gap the result is `e`. With
+positive gap it is `NOT e XOR (d AND NOT h)` if `c=1` and
+`e XOR h XOR (j mod 2)` otherwise. Restoring just the failed bit
+always reverses both results. Gap zero demonstrates why this is distinct
+from dependence on the original memory bit `h`.
+
+[`Original.interrupt`, `Original.branch` and `Original.restore`](../../../Rule30/GridRevisitMajorityHigherTripleOriginal.lean)
+prove these facts for every raw row satisfying the original contact.
+To choose this board pass `--original`. Its observation still requires
+the moving origin and it does not carry the shifted stationary receiver.
+
+```sh
+python -m research.general.grid_revisit.grid_revisit_majority_triple 8 --original
+python -m research.general.grid_revisit.grid_revisit_majority_triple 8 --original --edit trigger
+```

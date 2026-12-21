@@ -47,7 +47,7 @@ private theorem oddHigh (g : Result x p true c h d e) : high (step (step x)) p :
 
 private theorem evenHigh (g : Result x p false c h d e)
     (b : (x (p+2) || x (p+3))=(!c))
-    (guard : x (p+2)=false ∨ (x (p+4) || x (p+5))=false) :
+    (guard : x (p+2)=false ∨ x (p+3)=false ∨ (x (p+4) || x (p+5))=false) :
     high (step (step x)) (p+1) := by
   have f (y : Row) (i : Int) : step y i=localRule (y (i-1)) (y i) (y (i+1)) := rfl
   rw [high,show p+1+1=p+2 by omega,show p+1+2=p+3 by omega,
@@ -55,13 +55,13 @@ private theorem evenHigh (g : Result x p false c h d e)
     show p+3-1=p+2 by omega,show p+3+1=p+4 by omega,g.1,g.2.1,step,step,
     show p+3-1=p+2 by omega,show p+3+1=p+4 by omega,
     show p+4-1=p+3 by omega,show p+4+1=p+5 by omega]
-  have u : ∀a b c d e : Bool,(a || b)=(!c) → (a=false ∨ (d || e)=false) →
+  have u : ∀a b c d e : Bool,(a || b)=(!c) → (a=false ∨ b=false ∨ (d || e)=false) →
       (localRule false c (localRule a b d) ||
         localRule c (localRule a b d) (localRule b d e))=true := by decide
   exact u _ _ _ _ _ b guard
 
-theorem Track.high (g : Track x p j true h d e)
-    (guard : j=0 → (x (p+4) || x (p+5))=false) :
+theorem Track.highWith (g : Track x p j true h d e)
+    (guard : j=0 → x (p+3)=false ∨ (x (p+4) || x (p+5))=false) :
     high (run x (j/2+2)) (station (p-↑(j/2:Nat)) (odd j)) := by
   have f : Track x p (j%2+2*(j/2)) true h d e := by rw [Nat.mod_add_div];exact g
   have b := f.advance.phase
@@ -89,6 +89,11 @@ theorem Track.high (g : Track x p j true h d e)
     rw [show p-↑(m+1:Nat)+2=p-↑m+1 by omega,step,
       show p-↑m+1-1=p-↑m by omega,y.lead,y.side]
     rfl
+
+theorem Track.high (g : Track x p j true h d e)
+    (guard : j=0 → (x (p+4) || x (p+5))=false) :
+    high (run x (j/2+2)) (station (p-↑(j/2:Nat)) (odd j)) :=
+  g.highWith (fun z => .inr (guard z))
 
 theorem Result.arithmetic (g : Result x p a c h d e)
     (l : high (step (step x)) (station p a)) :

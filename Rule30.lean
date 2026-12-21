@@ -8669,3 +8669,5 @@ import Rule30.GridRevisitMajorityHigherTripleBranch
 import Rule30.ComplexityStride
 import Rule30.ComplexityStrideCheck
 import Rule30.ComplexityStrideSixteen
+
+import Rule30.GridRevisitMajorityHigherTripleOriginal

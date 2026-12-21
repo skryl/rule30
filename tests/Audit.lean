@@ -156275,3 +156275,10 @@ audit_batch {
 #print axioms Rule30.Complexity.Stride.counter
 #print axioms Rule30.Complexity.Stride.finite
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.highWith
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Result.arithmetic
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Original.interrupt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Original.branch
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Original.restore
+}
