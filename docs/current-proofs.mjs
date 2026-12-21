@@ -98,8 +98,14 @@ const wideProof=(file,name,line)=>[file,name,"da7f1f7e884d5a9c53e5211d051a3d413b
 
 const clockLimits=(file,name,line)=>[file,name,"801cc86edad1bd6f98978f30d15545a1441f3aa1",line];
 
+const cmdProof=(file,name,line)=>[file,name,"041bf75be4210bcb62e6c66027122771ca44924d",line];
+
 export const currentProofs={
   complexity:[
+    ["What happens if a test changes the count?",[
+      ["Even two widely separated inputs are constrained","Under the same exact two-placement conditions, a long enough preparation forces two responses to preserve count separation and emit the same bit. The two outputs must return the supplied continuation. Intermediate counts need no specification.",cmdProof("ComplexityWindowResponse","translate",49)],
+      ["Charge the earlier countdown endpoint","If the controls differ, the earlier output endpoint bounds the field width by a light cone. Charging through that endpoint plus ten ticks again gives a doubling every 94 operations.",cmdProof("ComplexityWindowRange","doubling",56)],
+    ]],
     ["How long can the same clock prepare a live zero test?",[
       ["A finite return forces periodicity","A field w sites wide that transmits the reference clock in phase for 47w + 22 consecutive ticks has period dividing twelve on every intervening boundary. This holds from a single finite observation.",clockLimits("ComplexityWindowBound","segment",28)],
       ["Two placements determine the preparation history","When the same installed field gives the prescribed preload at two ages on every continuation, it must have transmitted the complete intervening clock word.",clockLimits("ComplexityWindowStock","transmitted",52)],
@@ -346,6 +352,12 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Which instructions can reach the moving register?",[
+      ["Deliver any finite list of guarded triples","A list of n commands from six possible three-site words reaches a moving interface in order. Three initial sites per command suffice. The encoder can combine earlier inputs.",cmdProof("ComplexityStrideScript","labels",102)],
+      ["Run conditional complements on a single orbit","One raw site on each turn shows the running parity of the commands and the independently chosen initial register bit. This installation has a finite program.",cmdProof("ComplexityStrideParity","raw",79)],
+      ["Two independent commands on eight sites","The east-to-west word 1 v 1 x x 0 x y updates v first by XOR with x and then by XOR with y. No assumptions are needed on either side.",cmdProof("ComplexityStridePins","two",49)],
+      ["Where the simple input wiring stops","For this encoder the seventh command-field cell equals x OR (NOT y). The third command already needs a cell that combines the two earlier inputs.",cmdProof("ComplexityStridePins","seventh",35)],
+    ]],
     ["How a clock doubles its period",[
       ["One raw bit updates a neighboring register","A pair of cells encodes a bit in alternating positions. Under a three-site guard, every two ticks the stored bit is XORed with a neighboring signal.",clockLimits("ComplexityStrideTwin","runPair",58)],
       ["A sixteen-turn clock supplies five pulses","A 5,067-site clock drives the two additional cells on one orbit. It complements the stored bit every sixteen turns. Both initial values work.",clockLimits("ComplexityStrideDrive","linked",91)],
@@ -1255,6 +1267,10 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Arithmetic after a signed-count contact",[
+      ["Two higher digits feed the next operations","At a signed contact with the stated memory prefix, two higher digits meet the emitted bit. The first update is reversible and the next makes a gated copy. The proof also checks the effect of changing the emitted bit.",cmdProof("GridRevisitMajoritySignedZeroDigits","Contact.digits",68)],
+      ["Enter a serial arithmetic program","With the specified western supply, a moving phase becomes the register for a list of jobs. This is a conditional interface theorem at the contact.",cmdProof("GridRevisitMajorityHigherShiftPhase","Entry.plan",30)],
+    ]],
     ["Which later write uses the trigger?",[
       ["A moving signal controls a stationary update","After a moving trigger reaches site zero, changing that trigger changes whether the next value at zero is used in the following write. Separate interventions test the causal dependence. A direct count reader still needs control of the other inputs.",clockLimits("GridRevisitMajorityHigherTripleSwitch","Arrival.fixed",55)],
     ]],
