@@ -9400,3 +9400,6 @@ import Rule30.ComplexityPermuteAddress
 
 import Rule30.BobbinLogicReturnCyclerTwinStreamShadow
 import Rule30.BobbinLogicReturnCyclerTwinStreamPeriod
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanAfter
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanRestart
