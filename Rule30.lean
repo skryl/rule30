@@ -8906,3 +8906,7 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeCascade
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeWake
 
 import Rule30.BobbinRelayRailTwinQuartetPinSchedule
+
+import Rule30.BobbinLogicTailPrimeEpochProgramCode
+import Rule30.BobbinLogicTailPrimeEpochProgramRun
+import Rule30.BobbinLogicTailPrimeEpochProgramLayers
