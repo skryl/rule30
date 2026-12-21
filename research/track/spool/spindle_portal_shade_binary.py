@@ -95,22 +95,38 @@ class Trace:
     trits: str
     loaded: str
     signs: str
+    neighbors: str
+    before: str
+    after: str
 
     @property
     def period(self):
         return 15 << self.k
 
 
-def replay(q: Layout, data: str, selector: int = 0, backend="auto") -> tuple[str, list[Trace]]:
+def replay(q: Layout, data: str, selector: int = 0, backend="auto",
+           *, edit=None) -> tuple[str, list[Trace]]:
     """Sample a common horizon, including unpromised post-terminal ticks.
 
     Only entries m satisfying 2**k * m <= the actual tally are certified.
     No inferred tally is used to set the horizon or generate a query.
     """
-    d = rank(q.limit)
-    stop = q.origin+15*q.count+(d-1)//2+3
+    change = None
+    if edit is not None:
+        what, k, m = edit
+        if what not in ("memory", "trigger") or not (1 <= k <= q.limit and 0 <= m << k <= q.count):
+            raise ValueError("expected (memory or trigger, rank, visit)")
+        j = rank(k)
+        gap = (j-1)//2
+        tick = q.origin+(15 << k)*m
+        if what == "trigger":
+            tick += gap+2
+            j = 2*gap
+        change = tick, tick-q.port-j
+    d = rank(q.limit)+1
+    stop = q.origin+15*q.count+(d-1)//2+4
     windows = [(t, t-q.port-d, d+3) for t in range(q.origin, stop)]
-    engine, run = sample(q.row(data, selector), windows, backend)
+    engine, run = sample(q.row(data, selector), windows, backend, flip=change)
     ordered = [s[::-1] for s in run]  # ray j occupies position j+2
     out = []
     for k in range(1, q.limit+1):
@@ -121,7 +137,10 @@ def replay(q: Layout, data: str, selector: int = 0, backend="auto") -> tuple[str
         visits = range(0, 15*q.count+1, period)
         signs = "".join(str(int(ordered[t+gap+2][2*gap+2]) ^ (gap % 2)) for t in visits)
         loaded = "".join(ordered[t][j+2] for t in visits)
-        out.append(Trace(k, j, gap+2, cut, loaded, signs))
+        neighbors = "".join(ordered[t+gap+2][2*gap+3] for t in visits)
+        before = "".join(ordered[t+gap+2][2*gap+4] for t in visits)
+        after = "".join(ordered[t+gap+3][2*gap+4] for t in visits)
+        out.append(Trace(k, j, gap+2, cut, loaded, signs, neighbors, before, after))
     return engine, out
 
 
@@ -136,11 +155,12 @@ def main():
     i = args.data.count(str(1-args.selector))
     print(f"{engine} at {q.origin}, {q.port+rank(q.limit)+1} initial sites")
     print(f"tally {i}, showing only samples within the certified intervals")
-    print("rank  distance  ticks  offset  complete  written   aligned end")
+    print("rank  distance  ticks  offset  complete  written   aligned end   cell changes")
     for t in traces:
         m = i >> t.k
         print(f"{t.k:4}  {t.ray:8}  {t.period:5}  {t.offset:6}  {m:8}  "
-              f"{t.loaded[:m+1]:8}  {t.signs[:m+1]}")
+              f"{t.loaded[:m+1]:8}  {t.signs[:m+1]:12}  "
+              +" ".join(f"{x}→{y}" for x, y in zip(t.before[:m+1], t.after[:m+1])))
 
 
 if __name__ == "__main__":

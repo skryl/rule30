@@ -30,12 +30,15 @@ its source in logarithmic time. The [address proof](Rule30/ComplexityUniformAcce
 follows just one path and uses no input values. A binary command word
 also gives a fixed NC¹-complete language inside ordinary prediction.
 
-[An answer without a timer](Rule30/BobbinLogicTailPrimeRotorBarrington.lean)
-is also possible. Watch sites −10,984 through −10,970 on every tick
-for `010100011111001`. At the first match, site −8,953 gives the
-answer to the circuit. Both true and false answers produce a match.
-A halt signal would also have to stay absent forever on nonhalting
-inputs.
+**[A fixed alarm for NC¹](Rule30/BobbinLogicTailPrimeRotorAcceptance.lean)**
+works without a timer. Watch sites 0 through 14 for `010100011111001`.
+A true circuit produces this pattern. On a false circuit, a checkerboard
+advances up to site zero and locks it high before the late signal
+can arrive. Lean proves silence at **every tick**. See the
+[construction and replay](research/bobbin/logic_return/Prime.md).
+A separate [first-arrival version](Rule30/BobbinLogicTailPrimeRotorBarrington.lean)
+reports both answers. The computation still has finite length set at
+launch. An unbounded program that can drive the alarm remains open.
 
 A [five-state instruction](research/general/complexity/MERGE.md)
 can now choose between any two transition tables, including merges

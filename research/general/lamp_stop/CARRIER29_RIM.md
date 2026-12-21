@@ -112,3 +112,5 @@ above concern ordinary, unedited dynamics.
 program to a fixed detector and excludes earlier matches.
 [Return](CARRIER29_RIM_RETURN.md) sends a computed decision straight to
 another count operation on the same orbit.
+[Controlled carry](CARRIER29_RIM_ADJUST.md) keeps the magnitude in the
+outgoing signal while optionally rounding an odd count up to even.

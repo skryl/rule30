@@ -78,7 +78,41 @@ lake build Rule30.ComplexityRouteFunctional
 
 On two vertices, the raw cell at site −227,309 at tick 549,192
 distinguishes the edge 0 → 1 from the self-loop 0 → 0. The
-three-vertex example runs two doublings and takes 9,769,992 ticks.
+three-vertex example runs two doublings. In the AVX-512 replay,
+site −4,043,469 at tick 9,769,992 was high on 0 → 1 → 2 and low
+on 0 → 1 → 0, with the same target 2 in both runs.
 The [tests](../../../tests/python/general/test_complexity_route.py)
 also check the permutation library on every entering state, all
 two-vertex partial functions, and larger layered products.
+
+## A stationary alarm
+
+In the standard experiment a final fixed zero makes the register
+end at label 2 exactly when the answer is yes. Remove that instruction.
+The identity permutation on a negative instance now leaves label 2
+unchanged. A positive instance moves it away from 2. The same trick
+works for the [odd-path test](PARITY.md).
+
+The [alarm wiring](../../../Rule30/ComplexityAlarm.lean) prepares
+one initial row from constants and unaltered edge bits between a
+checkerboard on the left and zeros on the right. The [graph
+theorems](../../../Rule30/ComplexityAlarmGraph.lean) say that
+`010100011111001` appears at sites 0 through 14 at some time
+if and only if the answer is yes. Even paths cancel for the parity
+test. A directed cycle missing the target stays silent in the
+deterministic test. These are statements about the entire future.
+
+Try [both cases](graph_alarm.py) on a two-layer graph.
+
+```sh
+make orbit_fast hidden_tile_pin
+python3 -m research.general.complexity.graph_alarm
+python3 -m unittest tests.python.general.test_complexity_graph_alarm
+lake build Rule30.ComplexityAlarmGraph
+```
+
+The replay checks the first match through a cutoff determined by
+command count. On rejection Lean proves site zero is permanently
+high from then on. This gives a fixed detector for these finite
+programs. Their quasipolynomial cost and dependence on a finite
+initial program remain.

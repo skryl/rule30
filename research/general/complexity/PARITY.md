@@ -107,3 +107,7 @@ The second layer always connects 0 to 1. Adding the edge from 1 to
 −339,549 at tick 820,392 changed from 1 to 0. Translating the row
 places the answer at the center. Both runs evolve the starting bits
 directly, without an external counter or a change to the running row.
+
+The [stationary alarm](ROUTE.md#a-stationary-alarm) removes the
+final fixed command and uses a 15-cell word at the origin to
+signal an odd number of paths. An even count stays silent forever.
