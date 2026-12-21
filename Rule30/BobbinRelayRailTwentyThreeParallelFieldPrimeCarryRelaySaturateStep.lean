@@ -47,8 +47,8 @@ def tapeAt (w : Instruction α) (p : Cascade.Point) (r : α → Bool) (s : Tape)
 variable {p : Cascade.Point} {r : α → Bool} {w : Instruction α}
 
 theorem growth (w : Instruction α) (p : Cascade.Point) :
-    (w.advance p).age=10*p.age+5910+3340*w.ops.length ∧
-    (w.advance p).wall=p.wall+109700+168*p.age+61962*w.ops.length := by
+    (w.advance p).age=4*p.age+2379+1336*w.ops.length ∧
+    (w.advance p).wall=p.wall+46144+60*p.age+25890*w.ops.length := by
   simp only [advance,Cascade.Point.fee,origin,depth,space,cover];omega
 
 theorem room (w : Instruction α) (p : Cascade.Point) : (w.advance p).valid := by

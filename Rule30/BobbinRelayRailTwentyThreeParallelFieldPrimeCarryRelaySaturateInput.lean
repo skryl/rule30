@@ -42,11 +42,11 @@ theorem valid (h : Reader α) : h.point.valid := by
   simp only [Cascade.Point.valid,point,Cascade.Header.boundary,origin,depth];omega
 
 theorem budget (h : Reader α) :
-    h.point.wall≤107312+140956*Tally.work h.head.formula+2416*h.head.pins.length ∧
-    h.point.tick≤69358+91440*Tally.work h.head.formula+1560*h.head.pins.length := by
-  have e := h.head.budget
-  simp only [point,Cascade.Point.tick,space,origin,cover,depth,Cascade.Header.point,Cascade.width,Cascade.origin,
-    Cascade.cover,Cascade.depth] at e ⊢
+    h.point.wall≤45160+58660*Tally.work h.head.formula+1012*h.head.pins.length ∧
+    h.point.tick≤27922+36576*Tally.work h.head.formula+624*h.head.pins.length := by
+  obtain ⟨g,q,-⟩ := Tally.estimates h.head.formula
+  simp only [point,Cascade.Point.tick,Cascade.Header.boundary,space,origin,cover,depth,
+    Cascade.Header.fee,Cascade.Head.boundary,Cascade.Head.age,Flag.Stem.width,Flag.Stem.fee]
   omega
 
 theorem lead (h : Reader α) (r : α → Bool) (s : Tape) :

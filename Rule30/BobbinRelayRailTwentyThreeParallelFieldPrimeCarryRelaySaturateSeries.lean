@@ -51,7 +51,7 @@ theorem last (e : p.valid) (v : Series α) : (finish p v).valid := by
   | cons w v ih => exact ih (w.room p)
 
 theorem cost (p : Cascade.Point) (v : Series α) :
-    10^v.length*p.age≤(finish p v).age ∧ p.wall≤(finish p v).wall := by
+    4^v.length*p.age≤(finish p v).age ∧ p.wall≤(finish p v).wall := by
   induction v generalizing p with
   | nil => simp [finish]
   | cons w v ih =>

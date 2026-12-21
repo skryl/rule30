@@ -63,9 +63,11 @@ def plate(table, fee, backend="auto"):
     twelve.append_trigger(builder)
     for _ in range(13-sum(code)):
         trigger.append_fields(builder, IDLE, 8)
-    builder.parts.append((f"{0x3e28:014b}"*(12*(575+fee)), ""))
+    k = 575+fee
+    # Segments stores binary words most significant bit first.
+    builder.parts.append((f"{0x3e28:014b}"*4+f"{0xf8ba8:020b}"*(3*k), ""))
     raw = builder.build(backend)
-    if len(raw) != 9992+168*(575+fee):
+    if len(raw) != 9992+60*k+56:
         raise AssertionError("table and shield width")
     v = int(raw, 2)
     for mask in (3, 0):
@@ -80,11 +82,11 @@ class Point(cascade.Point):
 
     @property
     def age(self):
-        return 10*(575+self.fee)+20
+        return 4*(575+self.fee)+23
 
     @property
     def wall(self):
-        return self.start+107108+168*self.fee
+        return self.start+45064+60*self.fee
 
     def sites(self):
         """Incoming score, jump results, final register and shield output."""
@@ -96,6 +98,7 @@ class Point(cascade.Point):
             t, n = t+402+96*r, n+582+152*r
             yield t, n, 12
         yield t+306, n+450, 1
+        yield self.contact()[0]-276, self.wall-392, 1
         yield self.contact()[0]-240, self.wall-336, 1
 
 
@@ -147,7 +150,7 @@ def observe(board, visits=2, backend="auto", at=None):
     last = len(board.points)-1
     for j, p in enumerate(board.points):
         for u, (t, n, limit) in enumerate(p.sites()):
-            for i in range(12*limit+12):
+            for i in range(12*limit+13):
                 probes["score", j, u, i] = t+i, t+i-n+1, 2
         count = len(p.ops)+(visits if j == last else 0)
         for i in range(count+1):
@@ -188,9 +191,10 @@ def observe(board, visits=2, backend="auto", at=None):
         for r in compile_table(p.table):
             k = min(12, k)-1 if k else r
             states.append((k, 0))
-        states.extend([(k, 1-k)]*2)
+        states.extend([(k, 1-k)]*3)
         for u, (v, marker) in enumerate(states, 1):
-            expected = prime.Q*v+trigger.REGISTER[marker]
+            mark = "2002020001220" if u == 16 and not marker else trigger.REGISTER[marker]
+            expected = prime.Q*v+mark
             observed = trits(("score", j, u), len(expected))
             if expected != observed:
                 raise AssertionError(("physical jump", j, u, v, marker, observed))

@@ -45,9 +45,9 @@ theorem ready (hn : 2≤n) (h : Weight.State x n (k+i) (label b))
   have g := equalize (by omega) u v
   have e : (bit f i ^^ f 0)=f (min i 12) := by
     rw [bit,Table.normalized];cases f (min i 12) <;> cases f 0 <;> rfl
-  rw [e,←steps_add,←steps_add,show 12*(k+10)+((6780+108*(565+(j+k+10)))+240)=
+  rw [e,←steps_add,←steps_add,show 12*(k+10)+((6780+12*(3*(565+(j+k+10))+3))+240)=
       12*(origin (j+k)-j) by unfold origin depth;omega,
-    show n+180+9992+168*(565+(j+k+10))+336=n+space (j+k) by unfold space cover;omega] at g
+    show n+180+9992+(60*(565+(j+k+10))+56)+336=n+space (j+k) by unfold space cover;omega] at g
   exact g
 
 end Field.Pair.Prime.SixPulse.Command.Saturate

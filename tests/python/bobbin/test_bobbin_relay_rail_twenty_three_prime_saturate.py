@@ -27,9 +27,9 @@ class PrimeSaturate(TestCase):
     def test_sizes(self):
         points = list(lookup.schedule(self.program, 4, PAIR))
         p, q = points
-        self.assertEqual((p.wall, q.wall), (116976, 1347038))
-        self.assertEqual(q.age, 10*p.age+5910+3340)
-        self.assertEqual(q.wall, p.wall+109700+168*p.age+61962)
+        self.assertEqual((p.wall, q.wall), (49208, 273342))
+        self.assertEqual(q.age, 4*p.age+2379+1336)
+        self.assertEqual(q.wall, p.wall+46144+60*p.age+25890)
         for field in ("0", "2"*13, "1"*14):
             with self.assertRaises(ValueError):
                 lookup.compile_table(field)

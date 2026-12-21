@@ -1,3 +1,4 @@
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayFastWall
 import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateLookup
 import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateGate
 
@@ -49,18 +50,18 @@ theorem clear_ok (b : Bool) :
 
 variable (f : Nat → Bool)
 
-def depth (j : Nat) := 10*(565+(j+10))
-def cover (j : Nat) := 180+(9992+168*(565+(j+10)))
+def depth (j : Nat) := 4*(565+(j+10))+3
+def cover (j : Nat) := 180+(9992+(60*(565+(j+10))+56))
 def origin (j : Nat) := depth j+20
 def space (j : Nat) := cover j+336
 
 def prep (f : Nat → Bool) (j : Nat) (s : Tape) :=
-  reserve (j+10) (sensor f (Shield.barrier (565+(j+10)) (Cascade.hold (depth j) s)))
+  reserve (j+10) (sensor f (Shield.Fast.barrier (565+(j+10)) (Cascade.hold (depth j) s)))
 def stock (f : Nat → Bool) (j : Nat) (s : Tape) :=
   tape clear (prep f j (tape (emit (f 0)) s))
 
-theorem shield (j : Nat) : Prefix (prep f j) (9992+168*(565+(j+10))) := by
-  obtain ⟨p,q,h⟩ := (alignment f).install (j+10)
+theorem shield (j : Nat) : Prefix (prep f j) (9992+(60*(565+(j+10))+56)) := by
+  obtain ⟨p,q,h⟩ := Shield.Fast.install (alignment f) (j+10)
   have e : prep f j=p := by
     funext s
     rw [prep,h,reserve,Cascade.hold,depth,Repeat.unpacked]
@@ -73,16 +74,16 @@ theorem size (j : Nat) : Prefix (stock f j) (space j) := by
   exact e
 
 theorem cancel (j : Nat) (s : Tape) :
-    Cascade.hold (j+10) (prep f j s)=sensor f (Shield.barrier (565+(j+10)) (Cascade.hold (depth j) s)) := by
+    Cascade.hold (j+10) (prep f j s)=sensor f (Shield.Fast.barrier (565+(j+10)) (Cascade.hold (depth j) s)) := by
   rw [Cascade.hold,prep,reserve,Repeat.packed]
 
 theorem repair (hn : 2≤n) (h : Running x n i false) (v : drop x n=Cascade.hold (j+10) (prep f j s)) :
-    Running (steps x (6780+108*(565+(j+10)))) (n+9992+168*(565+(j+10)))
+    Running (steps x (6780+12*(3*(565+(j+10))+3))) (n+9992+(60*(565+(j+10))+56))
       (bit f i).toNat (!(bit f i)) ∧
-      drop (steps x (6780+108*(565+(j+10)))) (n+9992+168*(565+(j+10)))=Cascade.hold (depth j) s := by
+      drop (steps x (6780+12*(3*(565+(j+10))+3))) (n+9992+(60*(565+(j+10))+56))=Cascade.hold (depth j) s := by
   obtain ⟨g,p⟩ := test f hn h (v.trans (cancel f j s))
   rw [steps_add]
-  exact Shield.repair (565+(j+10)) (by omega) g p
+  exact Shield.Fast.repair (565+(j+10)) (by omega) g p
 
 end Field.Pair.Prime.SixPulse.Command.Saturate
 end Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel

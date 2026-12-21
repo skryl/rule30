@@ -71,6 +71,37 @@ fill unused slots. Every table occupies 9,992 rays and takes 6,780
 ticks before shielding. The compiler uses the same layout for all
 input scores, including scores far above the cap.
 
+## Three twenty-ray tiles correct one period
+
+The preparation uses a [shield](../../general/complexity/SHIELD.md)
+after the full table. A new, shorter shield works after any fixed
+duration field with the same history interface. In increasing ray
+order use 3k copies of `00010101110100011111` and then four copies
+of `00010100011111`. The whole shield occupies 60k + 56 rays.
+
+During reverse preparation the incoming 12k symbols may be completely
+arbitrary. The first three long tiles constrain the following prefixes.
+
+| Long tiles traversed | Reverse history prefix |
+|---:|---|
+| 1 | `02210` or `02221` |
+| 2 | `0221022100`, `0221022102` or `0221022120` |
+| 3 | `022102212002` |
+
+The last line is a reversed clock period. It leaves the long tile in
+its original state. This lets the next three tiles correct the next
+period, and induction handles any k. Lean verifies the first two rows
+using 243 parallel cases for the next five symbols. The final step
+needs only the next two symbols.
+
+In forward execution each long tile gains one pulse. After the
+first, the low register travels as `2002020001220` and the high
+register stays `200212200020`. The four short tiles restore the low
+register and gain three more pulses on either branch. Waiting for
+all 3k + 3 new pulses to pass leaves the original count and control
+in front of the literal continuation. The next preparation therefore
+begins with 4k + 3 complete periods.
+
 ## Issuing the next instruction
 
 Measure time in twelve-tick periods. Let N be the incoming boundary
@@ -82,8 +113,8 @@ equalizes the latency and releases the live control on the standard
 [arithmetic interface](TWENTY_THREE_PRIME_MOTION.md).
 
 ```
-A = 10(J + 575) + 20
-R = N + 107,108 + 168J
+A = 4(J + 575) + 23
+R = N + 45,064 + 60J
 t = 12A − 2
 z = t − R
 control tick = t + 9
@@ -99,8 +130,8 @@ nonnegative. Both final control labels are accepted.
 ```
 N′ = R + 5,850m + 240
 J′ = A + 334m + 14
-A′ = 10A + 5,910 + 3,340m
-R′ = R + 109,700 + 168A + 61,962m
+A′ = 4A + 2,379 + 1,336m
+R′ = R + 46,144 + 60A + 25,890m
 ```
 
 The final table can instead start any finite arithmetic sequence and
@@ -117,16 +148,23 @@ python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_saturate --
 RULE30_PRIME_SATURATE=1 python -m unittest tests.python.bobbin.test_bobbin_relay_rail_twenty_three_prime_saturate
 ```
 
-In the second example the first score is two. At tick 75,607 the
-cell at −41,379 is high, inhibiting the increment at x. The second
-score is zero, so the control at tick 867,007 and site −480,041 is
+In the second example the first score is two. At tick 30,427 the
+cell at −18,791 is high, inhibiting the increment at x. The second
+score is zero, so the control at tick 166,267 and site −107,085 is
 low. A separate replay that reverses the first control at its time
 of use yields second score one and a high second control. The
 AVX-512 natural orbit and AVX2 intervention both checked the incoming
-scores, all twenty-six jump counts, the markers at both shields,
+scores, all twenty-six jump counts, the markers inside and after both shields,
 the independent operation and the periodic growth records.
 
 ## Lean proofs
+
+For the faster shield, use
+`Rule30/BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayFast`
+in namespace `Field.Shield.Fast`. The modules `Parallel`, `Cases`,
+`Edge` and `Wash` prove the reverse correction in `twelve` and `clean`.
+The modules `Panel` and `Wall` supply the forward `repair` and the
+general preparation theorem `install`.
 
 Use the module prefix
 `Rule30/BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturate`
