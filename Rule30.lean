@@ -9290,3 +9290,5 @@ import Rule30.BobbinLogicReturnCyclerTwinStreamFan
 import Rule30.BobbinLogicReturnCyclerTwinStreamShape
 import Rule30.BobbinLogicReturnCyclerTwinStreamTree
 import Rule30.BobbinLogicReturnCyclerTwinStreamInk
+
+import Rule30.ComplexitySharedProbe

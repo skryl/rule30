@@ -159629,3 +159629,9 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Stream.Parallel.Switch.rawBound
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Stream.Parallel.Switch.budget
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Shared.inactive
+#print axioms Rule30.Complexity.Uniform.Route.Shared.active
+#print axioms Rule30.Complexity.Uniform.Route.Shared.shared
+#print axioms Rule30.Complexity.Uniform.Route.Shared.existsAt
+}
