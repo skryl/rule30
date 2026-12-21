@@ -761,3 +761,12 @@ noncommuting suffix operations for every $N=2,4,8,\ldots$.
 A single initial cell selects the opposite phase. With a blank
 gap this bit also controls a write on the first tick of the next
 command. Each installed cycle has a prescribed order.
+
+### Selectable short programs and a generated interrupt
+
+A [finite instruction library](PrimeProgram.md) gives all binary
+four- and eight-command schedules from two noncommuting pairs, and
+all 65,536 sixteen-slot hold or flip schedules on one data bit.
+A separate weighted front can interrupt an alternating controller,
+transfer a current quotient digit into the tag and use it in the
+next operation without replacing the register.

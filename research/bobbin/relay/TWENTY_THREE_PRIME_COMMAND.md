@@ -1,6 +1,6 @@
 # A generated score bit controls the next command
 
-**Experimental.** A 744-ray period advances a live bit, uses it with one
+A 744-ray period advances a live bit, uses it with one
 independent input cell and returns the bit toggled. The starting row
 contains a finite sequence of inhibit bits, followed by a fixed periodic
 supply with the inhibit cleared. The east exterior is zero. Every
@@ -91,7 +91,8 @@ three prefixes, where Q is the 12-trit pulse above.
 | `0 Q 2001` | 1 | 0 | 4 |
 
 All tests use the same 28 sites over at most 27 ticks. The first match
-at each monitor starts at T+287 with T as above for that j. Its cell at t+14, x+15 is the complement
+at each monitor starts at T+287 with T as above for that j. Its cell at
+t+14, x+15 is the complement
 of b. When b is high, the cell at t+16, x+16 is the raw output. The
 monitor imposes no condition on later matches. In particular, it is
 an external first-response reader.
@@ -112,6 +113,27 @@ empty formula program and inhibit word `100111010001`. It recovered
 all 31 expected reports, including 19 responses beyond the supplied
 word. The station displacements span all 31 possible starting offsets
 because gcd(216,744) = 24.
+
+## Lean proofs
+
+The module prefix is
+`Rule30/BobbinRelayRailTwentyThreeParallelFieldPrimeCarry`.
+The suffix `Contact` proves the earlier shifted score intervention,
+`SixPulse.Input.acts`. The command series uses the namespace
+`SixPulse.Command` and the following modules.
+
+| Module suffixes | Main results |
+|---|---|
+| `RelayPin`, `RelayHold`, `RelaySwitch` | `signal`, `restore`, `select`, `toggle`, `store`, `relay` for the local fields |
+| `RelayRun`, `RelayAddress` | `Ready.repeat`, `Waiting.arrive` for indefinite propagation and the selected address |
+| `RelaySetup`, `RelayInput`, `RelayLayout` | `Start.projection`, `input`, `budget`, `westSide`, `east` for literal initial sites and fixed backgrounds |
+| `RelayView`, `RelayOrbit` | `Start.run`, `control`, `force`, `acts` for all ordinary outputs and the separate control intervention |
+| `RelayScan`, `RelayStation`, `RelayFirst` | `Start.first` excludes every earlier match at every station when 18 divides S. `Monitor.localPatch`, `cells`, `label` justify reading the signatures. |
+
+The input size bound in `Start.budget` uses the expanded formula
+program's work measure. It allows one additional 744-ray record per
+supplied inhibit bit. All propagation and first-match statements quantify
+over every natural index j, including indices beyond the finite list.
 
 ## Reproduction
 
