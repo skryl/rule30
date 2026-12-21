@@ -63,6 +63,12 @@ uses six to determine whether a layered graph has an odd number
 of paths. [Deterministic reachability](research/general/complexity/ROUTE.md)
 uses four when each vertex has at most one outgoing edge.
 
+[Shared parity tests](research/general/complexity/MIX.md) now handle
+arbitrary branching. They cut the leading term of log₂ time in half
+at large sizes. Every graph with the same size and endpoints uses
+the same masks. Choosing those masks is nonuniform and executing
+the program is still quasipolynomial.
+
 With [address generators](research/general/complexity/ADDRESSED.md)
 a small description can specify an exponentially long row. Predicting
 one bit of these four-field layouts is P-complete reading addresses

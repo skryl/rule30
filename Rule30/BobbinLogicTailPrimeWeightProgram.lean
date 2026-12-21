@@ -44,7 +44,7 @@ theorem span_layout (v : List Op) : span (layout v)=width v := by
     rw [layout,List.flatMap_cons,span_append,Op.span_tiles,←layout,ih]
     rfl
 
-private theorem whole (v : List Op) (l : Safe v a i) :
+theorem whole (v : List Op) (l : Safe v a i) :
     ∃ k, i+k=cost v+amount v a i ∧
       Trio.Panel (pattern a) (pattern (mode v a)) (tape (layout v)) (width v) k := by
   induction v generalizing a i with

@@ -9,7 +9,7 @@ def size(n, depth, visits):
     return 10*(visits*n)**depth + 1
 
 
-def command(n, depth, x, z, j, codes):
+def command(n, depth, x, z, j, codes, *, mode=0):
     """Return 0, 1 or an edge address (layer, from, to). Reads no data."""
     visits = len(codes[0][2])
     count = size(n, depth, visits)
@@ -17,7 +17,9 @@ def command(n, depth, x, z, j, codes):
         raise ValueError("invalid endpoint or command")
     if j == count-1:
         return 0
-    mode = layer = 0
+    if not 0 <= mode < len(codes):
+        raise ValueError("invalid product mode")
+    layer = 0
     stride = count-1
     for _ in range(depth):
         stride //= visits*n

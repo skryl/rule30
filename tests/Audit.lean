@@ -155311,3 +155311,65 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.next
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.count
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.apply
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.step
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.finish
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.running
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.answer
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.width
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.charge
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.fixed
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.per
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.total
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.cost
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.read
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.grid_size
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.every
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.result
+#print axioms Rule30.Complexity.Uniform.Mix.Collect.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.Carries.thenDo
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.plan
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.add
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.restored
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.one
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.all
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.bounded
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.area
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.length
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.estimates
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.projection
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.outside
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.probe
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.report
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.first
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.threshold
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.budget
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Ripple.increment
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Ripple.cycles
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Ripple.works
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Ripple.physical
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Ripple.pin
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Ripple.trial
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Ripple.run
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.extent
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.range
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.inside
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.outside
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.inRange
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.literal
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.single
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.launch
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.tap
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.edited
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.add
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Board.increment
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Weight.whole
+}
