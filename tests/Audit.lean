@@ -160209,3 +160209,30 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Tile.Fresh.quiet
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Tile.Fresh.response
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.run
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.period
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.low
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.same
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Fits.input
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Fits.step
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Fits.go
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Holds.initial
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Covers.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Holds.later
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Holds.extend
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Holds.trim
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.settles
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.selects
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.cycle
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.repeats
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.report
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.transfer
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.outputs
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.free
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.operation
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.layout
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.mux
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.physical
+}
