@@ -155569,3 +155569,126 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.operate
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.independent
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Capped.range
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Capped.payload
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.Quota.excess
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.Quota.timing
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Tally.Quota.payload
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.weighted
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.start
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.stay
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.arrive
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.bits
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.validSite
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.literal
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.last
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.outside
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.single
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.operand
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.original
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.assigned
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.branch
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.doubles
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.right
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.next
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.boundary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.zero
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.small
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.same
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.identify
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.readout
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.distinct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.tabulate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.append
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.exposeAppend
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.displayed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.measured
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.visible
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Five.Compact.separates
+}
+audit_batch {
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.inc
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.decoded
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.eight
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Data.decoded
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Data.next
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Data.run
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Data.until
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.activate
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Active.increment
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Active.add
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Active.process
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Active.update
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.fitted
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.clear
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.taking
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.changed
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Active.used
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Active.causal
+#print axioms Rule30.Complexity.Packed.Binary.block
+#print axioms Rule30.Complexity.Packed.Binary.length
+#print axioms Rule30.Complexity.Packed.Binary.product
+#print axioms Rule30.Complexity.Packed.Binary.filtered
+#print axioms Rule30.Complexity.Packed.Binary.padded
+#print axioms Rule30.Complexity.Packed.Binary.label
+#print axioms Rule30.Complexity.Packed.Binary.timed
+#print axioms Rule30.Complexity.Packed.Binary.read
+#print axioms Rule30.Complexity.Packed.Binary.occurs
+}
+audit_batch {
+#print axioms Rule30.Complexity.Packed.Binary.filled
+#print axioms Rule30.Complexity.Packed.Binary.keep
+#print axioms Rule30.Complexity.Packed.Binary.uniform
+#print axioms Rule30.Complexity.Packed.Binary.silent
+#print axioms Rule30.Complexity.Packed.Binary.chunks
+#print axioms Rule30.Complexity.Packed.Binary.chunksMap
+#print axioms Rule30.Complexity.Packed.Binary.zeros
+#print axioms Rule30.Complexity.Packed.Binary.Top.digit
+#print axioms Rule30.Complexity.Packed.Binary.Top.size
+#print axioms Rule30.Complexity.Packed.Binary.Top.idlePath
+#print axioms Rule30.Complexity.Packed.Binary.Top.preserve
+#print axioms Rule30.Complexity.Packed.Binary.Top.count
+#print axioms Rule30.Complexity.Packed.Binary.Top.circuit
+#print axioms Rule30.Complexity.Packed.Binary.Bottom.size
+#print axioms Rule30.Complexity.Packed.Binary.Bottom.preserve
+#print axioms Rule30.Complexity.Packed.Binary.Bottom.count
+#print axioms Rule30.Complexity.Packed.Binary.Bottom.quantified
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Returns.more
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Returns.widen
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Returns.strip
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Returns.later
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.eastStep
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.eastReturns
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Covers.trit_eq
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Covers.shifted
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Active.same
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Returns.same
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Active.recurs
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Echo.cover
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Echo.blank
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Echo.stock
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Echo.live
+}
+audit_batch {
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Echo.returns
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Register.Echo.writes
+}
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.tail
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.ready
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.reset
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.transfer
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.active
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.editedActive
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.shield
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.blocked
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.interpret
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.route
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.program
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Repeat.trial
+}

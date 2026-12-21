@@ -6,7 +6,8 @@ high sample for each unit of the weighted sum and then one low. All samples
 come from one ordinary run. The low marks the end of the answer, with no
 promise about later samples.
 
-A fixed threshold of one takes a single bit. For a general threshold
+For a stationary all-time detector see the [capped tally](TWENTY_THREE_PRIME_TALLY_CAP.md).
+A fixed threshold of one on this simpler device takes a single bit. For a general threshold
 `m`, the first `m` samples must all be high. This comparison is an external
 window test. This result alone gives neither a general threshold in one
 raw bit nor an instruction which branches on the computed sum.
