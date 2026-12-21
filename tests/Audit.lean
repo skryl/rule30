@@ -158589,3 +158589,27 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Release.Wave.reversal
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Release.Wave.firstStrobe
 }
+audit_batch {
+#print axioms Rule30.Complexity.West.earlier
+#print axioms Rule30.Complexity.West.unique
+#print axioms Rule30.Complexity.West.order
+#print axioms Rule30.Complexity.West.four
+#print axioms Rule30.Complexity.West.stable
+#print axioms Rule30.Complexity.West.step
+#print axioms Rule30.Complexity.West.gate
+#print axioms Rule30.Complexity.West.ready
+#print axioms Rule30.Complexity.West.levels
+#print axioms Rule30.Complexity.West.back
+#print axioms Rule30.Complexity.West.west
+#print axioms Rule30.Complexity.West.retained
+#print axioms Rule30.Complexity.West.sameWest
+#print axioms Rule30.Complexity.West.forcedLow
+#print axioms Rule30.Complexity.West.responds
+#print axioms Rule30.Complexity.West.recurring
+#print axioms Rule30.Complexity.West.unchanged
+#print axioms Rule30.Complexity.West.realizes
+#print axioms Rule30.Complexity.West.separates
+#print axioms Rule30.Complexity.West.together
+#print axioms Rule30.Complexity.West.opposite
+#print axioms Rule30.Complexity.West.program
+}
