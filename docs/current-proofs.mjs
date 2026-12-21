@@ -118,8 +118,17 @@ const entryBound=(file,name,line)=>[file,name,"5055b2a4a774604069559a016fe976ae0
 
 const tallyEvent=(file,name,line)=>[file,name,"1ca6b595090c0d17f8f32ac882911b4c3c2e8aeb",line];
 
+const liveRoute=(file,name,line)=>[file,name,"ece06c1d55ea5c253013367470effdb0ac4c79d1",line];
+
 export const currentProofs={
   complexity:[
+    ["Routing switches with a cost independent of label count",[
+      ["A positive enable pin selects either action","Thirteen commands cover every ordered pair of the identity, a chosen permutation and its inverse. Disabled tests need no negated pins.",liveRoute("ComplexityPermuteGate","exactBits",62)],
+      ["Skip impossible intermediate labels","A list of s optional swaps has at most s + 2 possible predecessors of a pair of targets. The candidate list is computed from the switch locations alone.",liveRoute("ComplexityPermuteSupport","bounded",147)],
+      ["Locate an input without evaluating the switches","Each pin query descends through one child per doubling. The selected command is a constant or a copy of an enable bit.",liveRoute("ComplexityPermuteLookup","atPin",83)],
+      ["Route any finite list of switches","Fix the topology. One orbit answers at a single timed cell. A separate layout makes a stationary word appear exactly on successful routes.",liveRoute("ComplexityPermuteSwitches","both",72)],
+      ["A quasipolynomial upper bound for this construction","For at most 2ᵈ swaps, the tick bound is 6,792 + 2,379,780 × 2^(d(d+1)/2) regardless of label count. L-hardness of explicit prediction remains open.",liveRoute("ComplexityPermuteSwitches","bound",84)],
+    ]],
     ["Shorter programs for deterministic paths",[
       ["Share one test across every midpoint","After a common check that the left half has a destination, each candidate takes just three calls. A dead end makes all candidates neutral.",tallyEvent("ComplexitySharedProbe","shared",38)],
       ["Use a timed cell or an all-time receiver","For graphs with at most one successor per vertex, either physical layout decides reachability from copies of the adjacency bits.",tallyEvent("ComplexitySharedGraph","both",36)],
@@ -401,6 +410,18 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Repeated decisions on an unbounded incoming score",[
+      ["Choose any of 8,192 predicates","A thirteen-entry table distinguishes scores zero through eleven and groups every larger score at twelve.",liveRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateTable","lookup",112)],
+      ["Supply a fresh computation with the decision","The selected control bit enters the following signed arithmetic with the prepared continuation restored. The original score is consumed.",liveRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateIssue","ready",39)],
+      ["Continue through more score tables","Any finite list of safe signed computations and table choices runs on one orbit. The table data are prepared in advance.",liveRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateSeries","follow",70)],
+      ["The preparation cost still grows geometrically","For each extra table the nominal age grows by at least a factor of ten.",liveRoute("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelaySaturateSeries","cost",53)],
+    ]],
+    ["A scored transducer between eight-state programs",[
+      ["Arbitrary three-state transitions on two input bits","Each step accepts two positive operands. For every entering state and pair of bits it chooses a next state and whether to increment the score.",liveRoute("BobbinRelayRailTwinQuartetTransducerRun","run",51)],
+      ["Run a fixed controller after the input ends","The live state and accumulated score enter a repeated controller on periodic stock.",liveRoute("BobbinRelayRailTwinQuartetTransducerWall","running",80)],
+      ["Return the count to another eight-state program","A first test initializes an adder or transducer. A clipped count then enters the second sequence of eight-state maps.",liveRoute("TrackSpoolSpindlePortalShadeLatchRotorCircuit","tables",90)],
+      ["Use the second decision for every later update","The final predicate controls the unbounded terminal loop between common periodic exteriors. The two preceding instruction lists are finite.",liveRoute("TrackSpoolSpindlePortalShadeLatchRotorCircuitCycle","running",66)],
+    ]],
     ["Arithmetic on the five-phase and four-state registers",[
       ["Two independent cells beside a score comparison","For thresholds through eight, the calibrated initial row supplies both operands as individual positive pins.",tallyEvent("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCutoffProjection","projection",66)],
       ["A score controls the very next tick","After a fixed-date comparison, the next Rule 30 update writes e XOR (d AND [score ≥ k]).",tallyEvent("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCutoffGate","gate",59)],
@@ -931,6 +952,13 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["The first physical answer controls another instruction",[
+      ["Recognize either answer without a scheduled read","One stationary word has twelve sites and the other thirteen. The earliest occurrence of either gives the selected bit. Both are absent forever on a quiet input.",liveRoute("LampStopCarrier29RimQuarterDuetBridgeFanAnswer","Fresh.response",166)],
+      ["Select a table entry by counting ones","The first response gives the first bit of the pair at the computed address. Both its timing and its value are proved on the orbit.",liveRoute("LampStopCarrier29RimQuarterDuetBridgeFanMemory","answerAt",112)],
+      ["Use that first answer at a second fixed site","With stored pair a and b, site −1,571 writes (NOT a) AND b exactly 2,639 ticks after the first answer. Changing only the first answer cell in a diagnostic copy reverses the condition.",liveRoute("LampStopCarrier29RimQuarterDuetBridgeFanCommand","command",66)],
+      ["Transform a live marker every 573 ticks","On the marker interface one physical stage replaces a by (NOT a) AND b with a common duration and displacement for all inputs.",liveRoute("LampStopCarrier29RimQuarterDuetBridgeLogicGates","step",97)],
+      ["Add the final decision to the old delay","A prepared list of gates returns a countdown whose delay includes the computed bit. Unbounded choice of later instructions remains open.",liveRoute("LampStopCarrier29RimQuarterDuetBridgeLogicGates","execute",118)],
+    ]],
     ["A stationary tally that starts another operation",[
       ["Use the actual departure to charge a new bank","Each stage adds its bit to an arbitrary incoming delay. A prepared list can reuse the full machine without scheduling the instant when the countdown ends.",tallyEvent("LampStopCarrier29RimQuarterDuetBridgeFanPay","reuse",85)],
       ["Detect the tally with a fixed twelve-cell pattern","The pattern on sites −480 through −469 occurs at some time exactly when the initial control bit is high. The other branch stays silent forever.",tallyEvent("LampStopCarrier29RimQuarterDuetBridgeFanBoard","receiver",129)],
@@ -1451,6 +1479,17 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A formula chooses which register to write",[
+      ["Three literal inputs select a recurring bit","A 78-cell patch uses one selector to choose between two independent inputs. The selected result and its complement alternate every six ticks.",liveRoute("BobbinLogicTailPrimeEpochForkBoard","physical",53)],
+      ["A generated bit selects a permanent hold or flip","A formula chooses which of two addresses will complement indefinitely, regardless of the eastern continuation after contact.",liveRoute("BobbinLogicTailPrimeEpochForkSource","decision",60)],
+      ["The choice moves a third protected address","The first three digital positions are 9, 121, 1,706 or 9, 115, 6,185 in the moving frame. Both branches retain indefinitely many higher digits.",liveRoute("BobbinLogicTailPrimeEpochForkThird","third",43)],
+      ["Apply any binary gate at the selected digit","An independent operand and the formula value determine a new bit at the second protected address. These are moving observations.",liveRoute("BobbinLogicTailPrimeEpochForkGate","write",72)],
+    ]],
+    ["An autonomous four-state carrier",[
+      ["Continue on a common eventual period","The west has an eventually periodic supply shared by all four starting values. The east is zero beyond a finite patch.",liveRoute("GridRevisitMajorityHigherShiftStoreTurnLoop","periodic",122)],
+      ["Advance forever at thirteen-tick intervals","The register moves nine sites west per turn. Its two low bits increment together modulo four.",liveRoute("GridRevisitMajorityHigherShiftStoreTurnLoop","Live.every",79)],
+      ["Observe a generated control during every turn","Seven ticks after each turn begins, the two state bits and a copy of the high bit are available to the next operation.",liveRoute("GridRevisitMajorityHigherShiftStoreTurnLoop","Live.visit",89)],
+    ]],
     ["Feed a selected register and retain two independent operands",[
       ["Drive a sixteen-gate register from a formula","A NAND fold produces an output that persists on the moving register.",tallyEvent("BobbinLogicTailPrimeEpochReleaseNand","forever",49)],
       ["Select a pair of lower register bits","At a chosen higher address a computed formula enters an XOR with a signed AND four ticks later. The lower word is set by phase calibration.",tallyEvent("BobbinLogicTailPrimeEpochReleaseWakeGate","selectable",61)],
