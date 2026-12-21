@@ -54,6 +54,22 @@ def install(program, values, pins):
                  len(prefix), base, program.capacity)
 
 
+def reports(board, count, backend="auto"):
+    """First local packets at the fixed NOR stations, starting at tick zero.
+
+    The score must be divisible by 27. The scan bound uses only the program
+    capacity. The common packet contains the complemented incoming control.
+    """
+    if count < 1:
+        raise ValueError("need a positive station count")
+    sites = [board.station(j) for j in range(count)]
+    through = board.contact(board.capacity, count-1)[0]+455
+    engine, data = command.reports(board.row, sites, through, backend)
+    if any(entry is None for entry in data):
+        raise AssertionError("missing first response")
+    return engine, [(t, 1-b, y, label) for t, b, y, label in data]
+
+
 def _observe(board, count, backend, forced=None):
     windows = {}
 
@@ -151,15 +167,30 @@ def main():
     parser.add_argument("--term", action="append", nargs=2, metavar=("FORMULA", "WEIGHT"))
     parser.add_argument("--bit", action="append", nargs=2, metavar=("NAME", "VALUE"))
     parser.add_argument("--pins", type=binary, default="00101")
-    parser.add_argument("--count", type=int, default=6)
+    parser.add_argument("--count", type=int, help="visits (default 1 with --listen, else 6)")
     parser.add_argument("--backend", default="auto")
-    parser.add_argument("--flip", type=int, help="also reverse the control at this visit")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--flip", type=int, help="also reverse the control at this visit")
+    mode.add_argument("--listen", action="store_true",
+                      help="scan fixed patches from tick zero (weights divisible by 27)")
     args = parser.parse_args()
     if not EXE.is_file() and args.term and args.backend != "python":
         raise SystemExit("Run make orbit_fast for a weighted replay")
     program = tally.compile_terms((s, int(w)) for s, w in args.term or ())
     values = {x: int(b) for x, b in args.bit or ()}
     board = install(program, values, args.pins)
+    if args.count is None:
+        args.count = 1 if args.listen else 6
+    if args.count <= 0:
+        parser.error("--count must be positive")
+    if args.listen:
+        if any(n % 27 for _, n, _ in program.terms):
+            parser.error("--listen requires weights divisible by 27")
+        engine, data = reports(board, args.count, args.backend)
+        print(engine, "site, first tick, incoming control, NOR, label")
+        for j, entry in enumerate(data):
+            print(board.station(j), *entry)
+        return
     results = replay(program, values, args.pins, count=args.count,
                      at=args.flip, backend=args.backend)
     for kind, result in zip(("natural", "intervention"), results, strict=True):

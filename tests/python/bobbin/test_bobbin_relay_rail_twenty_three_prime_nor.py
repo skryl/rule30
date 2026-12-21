@@ -53,6 +53,21 @@ class PrimeNor(TestCase):
             self.assertEqual(natural[2][1][2], (1-x)*(1-y))
             self.assertEqual(edited[2][1][2], x)
 
+    @skipUnless(EXE.is_file(), "compile orbit_fast for the all-tick scans")
+    def test_listen(self):
+        program = nor.tally.compile_terms(())
+        pins = "101100010101"
+        board = nor.install(program, {}, pins)
+        _, results = nor.reports(board, 15)
+        b = 0
+        for j, (tick, incoming, output, label) in enumerate(results):
+            self.assertEqual(tick, board.contact(0, j)[0]+455)
+            d = int(pins[j]) if j < len(pins) else 0
+            self.assertEqual(incoming, b)
+            self.assertEqual(label, 2+(1-b)*(1+d))
+            b = 1-int(b or d)
+            self.assertEqual(output, b)
+
     def test_rejected(self):
         program = nor.tally.compile_terms(())
         with self.assertRaises(ValueError):
