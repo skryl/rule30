@@ -156639,3 +156639,29 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Wave.allLoaded
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Wave.Watch.loaded
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Ready.panel
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.order
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.pulse
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.align
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Ready.clock
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Ready.transfer
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Panel.advance
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Ready.sample
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.guard
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.skip
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.delivered
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.triple
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.branch
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.causal
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.room
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.preserved
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.code
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.extension
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.operand
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.input
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.connected
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.latency
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.arrivalAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.fixedSites
+}

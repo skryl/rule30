@@ -8752,3 +8752,8 @@ import Rule30.BobbinLogicReturnCyclerTwinWatchRows
 import Rule30.BobbinLogicReturnCyclerTwinWatchRun
 import Rule30.BobbinLogicReturnCyclerTwinWatchFire
 import Rule30.BobbinLogicReturnCyclerTwinLoaded
+
+import Rule30.GridRevisitMajorityHigherShift
+import Rule30.GridRevisitMajorityHigherTripleGuard
+import Rule30.GridRevisitMajorityHigherTripleBoard
+import Rule30.GridRevisitMajorityHigherTripleRelay
