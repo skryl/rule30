@@ -106,6 +106,8 @@ const phaseWindow=(file,name,line)=>[file,name,"9e0892331ba6a90d3e64758a8ff0f863
 
 const simultaneousPhases=(file,name,line)=>[file,name,"36400f17f970e9bbbdcc632c4e64e65bcbe5d8df",line];
 
+const duetBridgeLaunch=(file,name,line)=>[file,name,"87209fa4ece374707433cd2bf64dc18af1b45857",line];
+
 export const currentProofs={
   complexity:[
     ["Which fixed sensors can retain an unbounded count?",[
@@ -849,6 +851,19 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A computed zero decision starts the next bank",[
+      ["The 199-ray bridge","A single 199-ray plate accepts the two working cases. After 148 more ticks it delivers the generated bit to the arithmetic input and exposes the prescribed continuation. The terminal case uses marker C.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeGate","receive",83)],
+      ["The old countdown and the new instruction coexist","For every count r, the old register executes its rounds while its nonzero bit selects a new tally. The next machine receives 16 times that tally plus one, with the rest of the tape intact.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeBank","preserve",123)],
+      ["Change just the generated operand","In a separate diagnostic trial, inverting the high bit at contact selects the opposite tally. The working computation has no edits.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeBank","diagnostic",134)],
+      ["Repeat one bank indefinitely","Each visit on the moving clock exposes another countdown, a new decision bit and the next ready machine. The repeated bank occupies a fixed supply.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeLoop","visit",64)],
+      ["One pair of periodic backgrounds for every starting count","For a fixed bank the initial rows for all counts share a periodic western tail and the same eastern period of 35. The finite region between them can grow with the input.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeWall","backgrounds",134)],
+      ["What is lost at handoff","Two old counts with the same zero status give identical later bank values. Other parts of the orbit still contain the old work. This loop alone cannot carry arbitrary count values forward.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeLoop","forget",103)],
+    ]],
+    ["A finite chain ending in a fixed physical alarm",[
+      ["Every stage actually consumes the previous decision","On one translated orbit each bank sees the generated sign of its predecessor, starts a new countdown and exposes the rest of the finite program.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeDock","stages",70)],
+      ["A stationary alarm on the final zero result","A fixed 193-cell detector fires exactly at the designated tick if the last count is zero. Otherwise it stays silent for all time. This construction has a finite program and a separate ending from the repeating bank.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeDock","alarm",104)],
+      ["Trace a single intervention to the final alarm","Changing a generated decision in a diagnostic trial gives the alarm law for the alternative execution through all remaining stages.",duetBridgeLaunch("LampStopCarrier29RimQuarterDuetBridgeTest","toggled",117)],
+    ]],
     ["Zero detection without spending the countdown",[
       ["A stationary zero alarm and a working counter","Start with sixteen copies of a binary word. A fixed local pattern appears exactly once if the word has no ones. The same run has one arithmetic round per one, followed by a terminal program.",checkpointProof("LampStopCarrier29RimQuarterDuetZero","Sensor.combined",57)],
       ["The alarm is exact at every tick","The 193 cells starting at site −194 recognize zero at one installed checkpoint. A positive count keeps this detector silent for the entire future.",checkpointProof("LampStopCarrier29RimQuarterDuetZero","Sensor.exactZero",29)],
