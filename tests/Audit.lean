@@ -158922,3 +158922,41 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Buffer.openFinish
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Buffer.connectAny
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.positive
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.later
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.protectedAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.close
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.put
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Stored.deliver
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.rewind
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Stored.background
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Stored.register
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.delay
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.locate
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.observe
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.receive
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.west
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.lower
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.live
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.station
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Station.execute
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Station.write
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.read
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.toggle
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.gate
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.change
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.repeats
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Serving.extends
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.regular
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.runScript
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Wired.actual
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Wired.serve
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Offers.wired
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Offers.serve
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Offers.west
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Offers.station
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.corrected
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.timetable
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.program
+}
