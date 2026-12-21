@@ -9268,3 +9268,5 @@ import Rule30.BobbinLogicTailPrimeEpochReleaseLadder
 import Rule30.GridRevisitMajorityHigherShiftStoreAttach
 
 import Rule30.ComplexityBoundary
+
+import Rule30.ComplexityBoundaryClock
