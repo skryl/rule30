@@ -721,3 +721,34 @@ make orbit_fast
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_epoch
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_prime_epoch
 ~~~
+
+### One orbit with registers of unbounded size
+
+The [infinite version](../../../Rule30/BobbinLogicTailPrimeEpochInfinite.lean)
+uses one row. On the east it has the phase-four, period-20 source. On
+the west, in increasing ray order, it has the 14 bits of 6248, then
+six zeros, then `101001` repeated forever. At tick 7 the register
+starting on ray 14 is entirely zero. At ticks 7 + 24j it stores epoch
+j. For every p = 16, 32, 64, … some fixed width m ≤ 48p gives the
+same first m cells exactly when two epochs agree modulo p. The width
+bound is linear in the number of states. The proof uses the advance
+of the outermost high and the fact that adding a cell leaves the
+period unchanged or doubles it.
+
+The [first four rays](../../../Rule30/BobbinLogicTailPrimeEpochInfiniteGate.lean)
+apply one fixed nonlinear update on every visit.
+
+~~~text
+A' = NOT A
+B' = B XOR A
+C' = NOT C
+D' = D XOR NAND(A, B XOR C)
+~~~
+
+With a finite pulse train the [first terminal](../../../Rule30/BobbinLogicTailPrimeEpochFirst.lean)
+can be identified by testing the two short trit words every tick at the
+moving exit. Eight ticks after its start, a single raw site selects the
+low bit. The [other register cells](../../../Rule30/BobbinLogicTailPrimeEpochMemoryRun.lean)
+retain the quotient. This gives a growing family of physically distinct
+states and a fixed update. Arbitrary instructions on those large
+registers and a transition back to Q for another count remain open.

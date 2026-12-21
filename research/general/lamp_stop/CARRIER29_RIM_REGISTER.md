@@ -80,3 +80,7 @@ at ages 8, 12, 14 and 16 change from 1, 1, 0, 0 to 0, 0, 1, 1.
 The runner locates the first marker in the raw trace to schedule
 that comparison. It simulates the initial writes. The unbounded
 repetition claim comes from the period proof.
+
+[An extended eleven-ray register](CARRIER29_RIM_DUET.md) adds
+conditional two-bit arithmetic at every fourth period and can drive
+a stationary zero alarm while preserving the remaining count.

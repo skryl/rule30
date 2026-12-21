@@ -215,6 +215,11 @@ every cell for a four-command example and runs a pair of rows
 differing in one bit through 33,912 ticks.
 
 Lean checks the transformation products, grouped address expansions,
-exact lengths, physical layout and answers. The table size arguments,
-implementations of single-bit address transitions and complexity
-classifications use the reasoning above and standard source results.
+exact lengths, physical layout and answers. The [low-first divider](../../../Rule30/ComplexityBinaryDivision.lean)
+and [high-first divider](../../../Rule30/ComplexityBinaryLong.lean)
+prove the arithmetic that supplies a raw cell from a command address
+table. The [full-row theorem](../../../Rule30/ComplexityBinaryEnd.lean)
+combines these maps with both source reductions. The cost bounds,
+conversion of grouped tables into individual bit transitions, and
+complexity classifications use the reasoning above and standard
+source results.
