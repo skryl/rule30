@@ -9276,3 +9276,5 @@ import Rule30.ComplexityBoundaryOrbit
 import Rule30.ComplexityBoundaryBreak
 
 import Rule30.ComplexityBoundaryOverlap
+
+import Rule30.ComplexityBoundaryEntry
