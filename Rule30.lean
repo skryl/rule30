@@ -8985,3 +8985,7 @@ import Rule30.GridRevisitMajorityHigherShiftWordRoute
 import Rule30.GridRevisitMajorityHigherShiftWordRaw
 import Rule30.GridRevisitMajorityHigherShiftWordDock
 import Rule30.GridRevisitMajorityHigherShiftWordWeighted
+
+import Rule30.BobbinLogicReturnCyclerTwinLanes
+import Rule30.BobbinLogicReturnCyclerTwinCosts
+import Rule30.BobbinLogicReturnCyclerTwinTilt

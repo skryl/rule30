@@ -158086,3 +158086,24 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Weighted.real
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Weighted.corrected
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.runEq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.rowInj
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.runJoin
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.followEmpty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.followJoin
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.costEmpty
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.costJoin
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.cover
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.casesShift
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.subtotal
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.unpack
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.rollsEq
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.rotateCost
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.boardOf
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.Certificate.price
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.Certificate.avoid
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.Certificate.excludes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.Certificate.lowerBound
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Cut.Lanes.Certificate.scanner
+}
