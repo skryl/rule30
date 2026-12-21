@@ -16,8 +16,8 @@ There is no new data source, reset or intervention after initialization.
 The source score is **consumed** by the first test. The growing count
 is a fresh register. Its scheduled zero report does not branch the next
 instruction. The periodic controller eventually holds one bit and does
-not implement an unbounded program. The claims below describe the
-construction and AVX-512 replays pending Lean verification.
+not implement an unbounded program. Lean proofs quantify over arbitrary
+program lengths and every later visit.
 
 ## Physical record
 
@@ -59,6 +59,33 @@ nonnegative pulse count and requires no prior underflow. Neither is an
 intrinsic halt alarm. In a separate diagnostic, changing only the live
 control cell changes both the table row and the elapsed time when the
 charges differ. All subsequent operations use the ordinary rule.
+
+## An all-time intervention comparison
+
+With an empty finite arithmetic program, change only the first control
+cell at T + 9 in a separate run. The zero report at visit zero is high
+in both runs. At every positive visit the two reports are opposite at
+the **same site and tick**. These reports compare the ordinary count
+with the count on the trajectory after one change. No intervention or
+second trajectory participates in executing the ordinary program.
+
+## Lean proofs and cost
+
+The module prefix is
+`Rule30/BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayMotion`.
+The namespace is `SixPulse.Command.Motion`.
+
+| Module suffixes | Results |
+|---|---|
+| `Bridge`, `Stream`, `Pins` | Equal-duration adapters, infinite stream, literal site and periodic stock |
+| `Run`, `Visit`, `Read` | `LiveAt.run` on legal prefixes, `timing` and `progress` with signed offsets, `intervention` on the marker clock |
+| `Input`, `Layout`, `Orbit` | `Input.start`, `projection`, `budget`, `run`, `observe`, `signed`, `read`, `force` on ordinary rows |
+| `Grow`, `Reverse` | `Input.autonomous`, `report`, `choose`, `forceReport`, `reversal` for every visit on the periodic tail |
+
+The [initial count test](TWENTY_THREE_PRIME_FLAG.md) cost bound applies
+with 5,850 rays per finite arithmetic instruction in place of the NOR
+data charge. The bound includes the weighted score and compact count
+literals. The periodic tail is fixed.
 
 ## Checks
 
