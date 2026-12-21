@@ -160065,3 +160065,13 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Tile.Board.onset
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Tile.Board.exactly
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.compose
+#print axioms Rule30.Complexity.Uniform.Route.Permute.slide
+#print axioms Rule30.Complexity.Uniform.Route.Permute.unique
+#print axioms Rule30.Complexity.Uniform.Route.Permute.total
+#print axioms Rule30.Complexity.Uniform.Route.Permute.start
+#print axioms Rule30.Complexity.Uniform.Route.Permute.move
+#print axioms Rule30.Complexity.Uniform.Route.Permute.exchange
+#print axioms Rule30.Complexity.Uniform.Route.Permute.remove
+}

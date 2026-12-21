@@ -9376,3 +9376,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanTrail
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanCuts
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanRace
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanFirst
+
+import Rule30.ComplexityPermuteSum
