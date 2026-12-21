@@ -8989,3 +8989,6 @@ import Rule30.GridRevisitMajorityHigherShiftWordWeighted
 import Rule30.BobbinLogicReturnCyclerTwinLanes
 import Rule30.BobbinLogicReturnCyclerTwinCosts
 import Rule30.BobbinLogicReturnCyclerTwinTilt
+
+import Rule30.BobbinRelayRailTwinQuartetPinSlot
+import Rule30.BobbinRelayRailTwinQuartetPinAlgebra
