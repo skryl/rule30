@@ -156219,3 +156219,14 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.endless
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.passing
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.initial
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.travels
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.size
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.distinguish
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.last
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.reverse
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.faithful
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.preloads
+}

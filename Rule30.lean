@@ -8658,3 +8658,5 @@ import Rule30.BobbinLogicTailPrimeEpochInfinite
 import Rule30.BobbinLogicTailPrimeEpochInfiniteGate
 
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorWall
+
+import Rule30.ComplexityHistory
