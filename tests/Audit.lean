@@ -156315,3 +156315,15 @@ audit_batch {
 #print axioms Rule30.Complexity.Stride.Wide.physical
 #print axioms Rule30.Complexity.Stride.Wide.read
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Original.atStation
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.atStation
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.receiver
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.appended
+}
+audit_batch {
+#print axioms Rule30.Complexity.Stride.Twin.transition
+#print axioms Rule30.Complexity.Stride.Twin.change
+#print axioms Rule30.Complexity.Stride.Twin.runPair
+#print axioms Rule30.Complexity.Stride.Twin.opposite
+}

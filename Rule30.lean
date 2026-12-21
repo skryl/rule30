@@ -8677,3 +8677,7 @@ import Rule30.GridRevisitMajorityHigherShiftMotion
 
 import Rule30.ComplexityStridePacked
 import Rule30.ComplexityStrideWide
+
+import Rule30.GridRevisitMajorityHigherTripleFront
+
+import Rule30.ComplexityStrideTwin
