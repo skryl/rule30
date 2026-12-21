@@ -208,9 +208,13 @@ python -m research.general.complexity.binary x all:x --stream
 python -m research.general.complexity.binary x exists:x --stream
 ~~~
 
-The graph size check gives 24 pin copies and cutoff 9,265,822.
-Omitting `--size` runs a long physical replay. Use `--stream` on
-large binary tables unless you intend to allocate the expanded row.
+The [two-vertex alarm replay](../../general/complexity/MIX.md#exact-costs-and-checks)
+uses 24 pin copies and a fixed detector at sites 0–14. On AVX-512
+the self-loop gave no match through tick 9,265,822. The edge to the
+target first matched at tick 9,265,774. Omit `--size` to repeat the full physical
+check, which took about 43 minutes. The all-time claim comes from
+[Lean](../../../Rule30/ComplexityMixAlarm.lean). Use `--stream` on large
+binary tables unless you intend to allocate the expanded row.
 
 ~~~sh
 lake build

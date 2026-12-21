@@ -150,12 +150,14 @@ explicit row of each size, with no mask synthesis time included.
 | 1,024 | 236.90 | 199.95 |
 
 ~~~sh
-make orbit_fast
+make orbit_fast hidden_tile_pin
 python3 -m research.general.complexity.mix --vertices 4
 python3 -m research.general.complexity.mix --cost 256
 python3 -m research.general.complexity.mix --replay
 python3 -m unittest tests.python.general.test_complexity_mix
 python3 -m research.general.complexity.merge_alarm --graph --size
+# Optional long physical replay of both inputs
+python3 -m research.general.complexity.merge_alarm --graph
 lake build Rule30.ComplexityMixAlarm
 ~~~
 
@@ -164,3 +166,18 @@ On the AVX-512 runner, site −1,361,981 at tick 3,290,784 was low
 for the single edge 0 → 0 and high for 0 → 1. The
 [replay](mix.py) also checks the intermediate five-state markers
 against the commanded transitions on those runs.
+
+The [stationary version](merge_alarm.py) uses the same two input graphs
+with the final output conversion omitted. The AVX-512 replay checked
+the word `010100011111001` at sites 0 through 14 from tick zero.
+Both inputs used one layout with 24 pin copies and cutoff 9,265,822.
+
+| Single edge | First match |
+| --- | --- |
+| 0 → 0 | None through tick 9,265,822 |
+| 0 → 1 | Tick 9,265,774, exactly 48 ticks before cutoff |
+
+The full check took about 43 minutes including preparation of the
+guard. Use `--size` to skip the guard and both trajectories. The replay
+tests this finite example. The [Lean proof](../../../Rule30/ComplexityMixAlarm.lean)
+establishes the all-time event equivalence for the compiled family.
