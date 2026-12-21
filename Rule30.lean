@@ -8860,3 +8860,7 @@ import Rule30.ComplexityWindowDichotomy
 
 import Rule30.GridRevisitMajorityHigherShiftOrbit
 import Rule30.GridRevisitMajorityHigherShiftStation
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridge
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeGate
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeBank
