@@ -32,6 +32,17 @@ class CrystalRelayTest(unittest.TestCase):
                     _, raw = sample(row, windows, flip=edit)
                     self.assertEqual(raw, [str(z), str(1-forced), tail[::-1], str(forced)])
 
+    def test_live_pair(self):
+        tail = "101100111001010"
+        for a, b, c in product((0, 1), repeat=3):
+            raw = relay.dual(a, b, tail)
+            baseline = relay.dual(0, 0, tail)
+            self.assertEqual(int(raw[::-1], 2) ^ int(baseline[::-1], 2), (a << 4) | (b << 5))
+            _, low, high, restored, signal = relay.pair(a, b, c, tail=tail)
+            self.assertEqual(restored, tail)
+            self.assertEqual(int(high+low, 2), a+b+c)
+            self.assertTrue(signal.startswith(relay.LABELS[(1+a+b+c) % 4]))
+
     def test_plain(self):
         for x, y in [("01", "11"), ("101000", "011101"), ("10011111", "01100001")]:
             row = relay.install(x, y, carry=1)

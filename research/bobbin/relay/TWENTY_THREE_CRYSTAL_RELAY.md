@@ -37,6 +37,27 @@ becomes M carrying `z` with exactly the same requested suffix.
 This checks that the tapped carry drives subsequent behavior. The
 addition result uses the untouched run.
 
+## A second step that preserves both results
+
+A different 146-ray gate with pins at offsets 4 and 5 delivers the
+entire two-bit answer as a reusable Pair marker. Start with M carrying
+`c` and let `r = a+b+c`. At tick 41 ray `n + 55` carries the low bit.
+At tick 96 the following table holds at cut `n + 146`, together with
+the requested suffix. At tick 98 ray `n + 145` carries the high bit.
+Both output cells are from the same untouched trajectory.
+
+| r | Marker | Pair bits | Chronological trits |
+| --- | --- | --- | --- |
+| 0 | O1 | 01 | 200212200020 |
+| 1 | O2 | 00 | 20020201222 |
+| 2 | O3 | 10 | 202121212 |
+| 3 | O0 | 11 | 12202122 |
+
+The two Pair bits are the carry and its equality with the sum bit.
+This is a genuine four-way input to all subsequent Pair commands.
+The ordinary M relay above remains useful when only the carry is
+needed for the next step.
+
 ## Two ways to connect arbitrarily many digits
 
 The initial 16 rays are `0xf47f` or `0xf67f` in the same bit order. Only
@@ -75,6 +96,7 @@ All Lean files below have prefix
 | Files | Main results |
 | --- | --- |
 | `Isolate{,Flow,Mark}` | Three raw inputs and the Q-entry intervention |
+| `Dual{,Mark,Read}` | Complete two-bit output as a Pair marker and both raw taps |
 | `Relay{,Flow,Mark}` | Two inputs and M-entry, `RelayAdder.run` and `intervention` |
 | `RelayShield`, `RelayLine` | Shielded composition, delivered marker and exact suffix |
 | `RelayBoard`, `RelaySum` | Finite board, local wiring, raw answer positions and binary addition |

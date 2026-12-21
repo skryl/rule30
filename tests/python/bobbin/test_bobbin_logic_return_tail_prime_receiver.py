@@ -2,7 +2,7 @@ from unittest import TestCase, skipUnless
 
 from research import REPO_ROOT
 from research.bobbin.logic_return import bobbin_logic_return_tail_prime_receiver as rx
-from research.general.orbits.orbits import EXE
+from research.general.orbits.orbits import EXE, first
 
 
 class ReceiverTest(TestCase):
@@ -36,3 +36,18 @@ class ReceiverTest(TestCase):
                 v = sum(a*((x >> j) & 1) for j, a in enumerate(w))
                 self.assertEqual(first, v)
                 self.assertEqual(outputs, tuple((f >> (v%4)) & 1 for f in range(16)))
+
+    @skipUnless(EXE.is_file(), "all-tick comparison requires orbit_fast")
+    def test_continuous(self):
+        for w, x in [((), 0), ((0, 3, 1), 1), ((1, 2, 4, 8), 13),
+                     ((1, 2), 2), ((1, 2), 3)]:
+            r = rx.compile_row(w, continuous=True)
+            self.assertEqual(len(r.template), 102939+2550*len(w)+3616*sum(w))
+            deadline = 65740+1656*len(w)+2376*sum(w)
+            self.assertEqual(r.tick+rx.STEP*sum(w), deadline)
+            _, tick, outputs = r.read(x)
+            v = sum(a*((x >> j) & 1) for j, a in enumerate(w))
+            self.assertEqual(tick, r.tick+rx.STEP*v)
+            self.assertEqual(outputs, tuple((f >> (v%4)) & 1 for f in range(16)))
+            _, matched = first(r.row(x), rx.BELL, deadline, site=rx.LEFT)
+            self.assertEqual(matched, tick)

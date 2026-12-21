@@ -9,6 +9,8 @@ from research.general.rule30.rule30 import Row, binary
 
 RELAY = "2020212022"[::-1] + "0222221020202022121202221"[::-1]
 ISOLATE = "121212121021222102020002"[::-1] + "2121212102210221202020212002212121210212"[::-1]
+PRIOR = "200212212000002020212221200020201222"
+LABELS = ("12202122", "200212200020", "20020201222", "202121212")
 BRIDGE = field("11010000")
 
 
@@ -57,6 +59,24 @@ def relay(a: int, b: int, tail: str) -> str:
     """Incoming M control. Two independent raw inputs at 1 and 6."""
     x = 0x4da7a0ac52cac | (a << 1) | (b << 6)
     return _word(x, 51) + _receiver(RELAY, tail)
+
+
+def dual(a: int, b: int, tail="") -> str:
+    """Deliver both result bits in one Pair marker after 96 ticks."""
+    x = 0xf7d5ba4443554c | (a << 4) | (b << 5)
+    return _word(x, 56) + prewind(PRIOR, field("010000") + prewind(5*Q, tail))
+
+
+def pair(a: int, b: int, c: int, *, tail="", backend="auto"):
+    """Measure two raw cells, surviving continuation and full Pair signal."""
+    row = board(_word(HEAD[c], 16) + dual(a, b, tail))
+    windows = [(41, 41-16-55, 1)]
+    if tail:
+        windows.append((96, 96-162-len(tail)+1, len(tail)))
+    windows += [(t, t-161, 2) for t in range(96, 108)]
+    engine, data = sample(row, windows, backend)
+    signal = "".join(str(min(2, int(bits, 2))) for bits in data[-12:])
+    return engine, data[0], data[-10][0], data[1][::-1] if tail else "", signal
 
 
 def board(bits: str) -> Row:

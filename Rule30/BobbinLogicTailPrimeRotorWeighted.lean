@@ -106,7 +106,7 @@ theorem outside (w : List Nat) (a : Tape) (p : Int)
   · rfl
   exact if_neg (by omega)
 
-private theorem literal (w : List Nat) (p : Int) :
+theorem literal (w : List Nat) (p : Int) :
     Wire (wire (times w) p) (fun a => RingScan.row (installed w a) p) := by
   unfold wire installed RingScan.row seed
   by_cases e : p>0

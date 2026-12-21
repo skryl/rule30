@@ -584,3 +584,37 @@ truth bits in ascending table order are 0011001100110011.
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_receiver --value 13
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_receiver.py
 ~~~
+
+### Finding the answer row without a clock
+
+An alternative launch uses a longer field. From tick zero, watch
+sites −10,984 through −10,970 for the single word
+**010100011111001**. Its first occurrence picks out the answer row.
+The sixteen truth bits are at the very same fixed sites listed above.
+
+[Live.earliest](../../../Rule30/BobbinLogicTailPrimeRotorLive.lean)
+proves this with the repository's ordinary `Detector`. Even just the
+two ends of the word suffice. They agree on every earlier tick, and
+the first disagreement produces the entire word. On a pure spatially
+periodic field of period fourteen the word is impossible at all times.
+For a weighted input there is no restriction on later occurrences.
+Every input gives an answer, so this detector locates a result and
+does not signal acceptance or halting.
+
+[Start](../../../Rule30/BobbinLogicTailPrimeRotorStart.lean) checks
+the initial boundary through warmup.
+[Break](../../../Rule30/BobbinLogicTailPrimeRotorBreak.lean) proves
+equality while the incoming pulse train is still present, then checks
+the final approach one tick at a time. The total board width is
+102,939 + 2,550n + 3,616S. The first word occurs at tick
+65,740 + 1,656n + 2,208S + 168V. Both input positions and the fixed
+budget use the weights alone.
+
+The same example with weights 1,2,4,8 and input 13 now takes 107,668
+ticks. The replay requests the two stationary windows at every tick
+through the worst-case bound, then takes the first disagreement. A
+second AVX check searches directly for the literal fifteen-cell word.
+
+~~~sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_receiver --continuous --value 13
+~~~

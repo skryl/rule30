@@ -15,6 +15,9 @@ from research.general.orbits.orbits import sample
 from research.general.rule30.rule30 import Row
 
 POST = -10967
+LEFT = -10984
+RIGHT = -10970
+BELL = "010100011111001"
 LOW = -8972
 HIGH = -8948
 STEP = 168
@@ -55,8 +58,31 @@ class Receiver:
         raise AssertionError("no low by the programmed deadline")
 
 
+@dataclass(frozen=True)
+class LiveReceiver(Receiver):
+    """Detect the first unequal pair by observing both sites from tick zero."""
+
+    def sample(self, value, backend="auto"):
+        row = self.row(value)
+        deadline = self.tick + STEP*sum(self.weights)
+        windows = [(t, p, w) for t in range(deadline+1)
+                   for p, w in ((LEFT, RIGHT-LEFT+1), (LOW, HIGH-LOW+1))]
+        engine, words = sample(row, windows, backend)
+        return engine, zip(words[::2], words[1::2])
+
+    def read(self, value, backend="auto"):
+        """Return the first disagreement tick and the raw 16-bit answer."""
+        engine, samples = self.sample(value, backend)
+        for t, (pair, bits) in enumerate(samples):
+            if pair[0] != pair[-1]:
+                if pair != BELL:
+                    raise AssertionError("unexpected first-break word")
+                return engine, t, tuple(int(bits[HIGH-LOW-j]) for j in PINS)
+        raise AssertionError("no disagreement by the programmed deadline")
+
+
 @lru_cache(maxsize=8)
-def compile_row(weights):
+def compile_row(weights, *, continuous=False):
     """Compile the board without knowing the data or the sum it will select."""
     if any(not isinstance(w, int) or w < 0 for w in weights):
         raise ValueError("expected nonnegative integer weights")
@@ -66,6 +92,11 @@ def compile_row(weights):
     wall = 578+534*k+760*bound
     shift = wall-delay
     width = 30122+534*k+928*bound
+
+    extra = (316+delay//40) if continuous else 0
+    if continuous:
+        shift += 80*extra
+        width += 17+224*extra
 
     parts = [START]
     inputs = []
@@ -100,7 +131,8 @@ def compile_row(weights):
     start = shift+1-width
     if any(data[p-start] != 48 for p in inputs):
         raise AssertionError("expected zero input template")
-    return Receiver(weights, delay+18576, start, data, tuple(inputs))
+    cls = LiveReceiver if continuous else Receiver
+    return cls(weights, delay+18576+144*extra, start, data, tuple(inputs))
 
 
 def main():
@@ -108,15 +140,25 @@ def main():
     parser.add_argument("--weights", default="1,2,4,8")
     parser.add_argument("--value", type=lambda s: int(s, 0), default=13)
     parser.add_argument("--backend", default="auto")
+    parser.add_argument("--continuous", action="store_true")
     args = parser.parse_args()
     weights = tuple(int(w) for w in args.weights.split(","))
-    receiver = compile_row(weights)
-    engine, m, result = receiver.read(args.value, args.backend)
+    receiver = compile_row(weights, continuous=args.continuous)
+    engine, when, result = receiver.read(args.value, args.backend)
+    if args.continuous:
+        m, rem = divmod(when-receiver.tick, STEP)
+        if rem:
+            raise AssertionError("off-beat first event")
+    else:
+        m = when
     expected = sum(w*((args.value >> i) & 1) for i, w in enumerate(weights))
     if m != expected or result != tuple((f >> (m%4)) & 1 for f in range(16)):
         raise AssertionError((m, result))
     print(engine, len(receiver.template), "cells, input sites", *receiver.inputs)
-    print("First scheduled low at site", POST, "tick", receiver.tick+STEP*m)
+    if args.continuous:
+        print("First disagreement at sites", LEFT, RIGHT, "tick", when)
+    else:
+        print("First scheduled low at site", POST, "tick", receiver.tick+STEP*m)
     print("Weighted sum", m, "truth bits", "".join(map(str, result)))
 
 
