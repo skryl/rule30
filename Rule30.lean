@@ -9204,3 +9204,7 @@ import Rule30.ComplexityWestSync
 
 import Rule30.BobbinLogicTailPrimeEpochCascadeRepeat
 import Rule30.BobbinLogicTailPrimeEpochCascadeLive
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeLiteralNand
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeNandLine
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeNandBank
