@@ -159761,3 +159761,17 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Cutoff.Kit.threshold
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Cutoff.Kit.coupledWrite
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.shift
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.together
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.perform
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.arriveAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.visit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.changed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Beacon.reached
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Beacon.detect
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Beacon.widths
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Beacon.edited
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Beacon.attach
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Beacon.allTime
+}
