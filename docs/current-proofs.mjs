@@ -88,8 +88,21 @@ const routeProof=(file,name,line)=>[file,name,"cbb3f712cdc35a12bc8ba308602e76173
 
 const laneProof=(file,name,line)=>[file,name,"4a661e2aee111f7148ac294b9806a058d67f0a34",line];
 
+const bitProof=(file,name,line)=>[file,name,"c7714612b16ed59121278b1dc41c093e47858278",line];
+
 export const currentProofs={
   complexity:[
+    ["One bit for each command",[
+      ["Can a short table describe the entire row?","Yes. Read a binary cell address and emit one bit. Every field of 9,586 cells has a single switch. There is one starter, one fixed last field and zero padding.",bitProof("ComplexityBinaryRow","Patch.prediction",90)],
+      ["What changes when the bits of an address are reversed?","Read the high bits first to expand a circuit with shared gates. The resulting prediction problem on tables is P-complete. Both orders visit the cells in the same order.",bitProof("ComplexityBinaryHigh","Top.circuit",76)],
+      ["One orbit checks a quantified formula","Read the low bits first to compile nested choices into the initial row. This gives PSPACE-completeness for the table problem. The physical row may be exponentially long.",bitProof("ComplexityBinaryLow","Bottom.quantified",75)],
+      ["Are all input bits independent?","Command i appears at site −6591 − 9586i in the timed board. No other starting cell in the field depends on the command.",bitProof("ComplexityBinaryRow","Patch.pin",29)],
+      ["How four instructions fit into binary fields","Eight bits implement each letter of the five-state permutation program. The same relabeling works on every starting state.",bitProof("ComplexityBinaryCode","block",31)],
+      ["What a spare address prints","Unused addresses emit a fixed sequence of eight commands whose combined action is the identity. It is safe to insert them even between noncommuting operations.",bitProof("ComplexityBinaryCode","padded",58)],
+      ["An untimed option for both reductions","For compiled yes inputs, a separate installation displays the same 15-site word. It never appears on no inputs. This option uses a guard prepared from the command count.",bitProof("ComplexityBinaryCode","occurs",86)],
+      ["Timing a weighted threshold hit","On acceptance, every extra unit of score moves the first alarm 168 ticks earlier. The threshold is chosen when the machine is built.",bitProof("BobbinRelayRailTwentyThreeParallelFieldPrimeTallyCapTime","timing",42)],
+      ["Sixteen answers beside the threshold alarm","At that first hit, 16 cells give every Boolean function of the two low bits of threshold minus score.",bitProof("BobbinRelayRailTwentyThreeParallelFieldPrimeTallyCapTime","payload",48)],
+    ]],
     ["Reachability with arbitrary branching",[
       ["One pass over shared path tests","The same initial wiring works for every graph of a given size with fixed endpoints. The center bit tells whether any directed path exists. The choice of masks is nonuniform and the runtime is quasipolynomial.",laneProof("ComplexityMixCollect","Collect.physical",72)],
       ["A fixed alarm even when many paths merge","Watch 010100011111001 at sites 0 through 14. On a reachable graph this word appears 48 ticks before the cutoff. Otherwise it never appears. The row contains only constants and copies of edge bits.",laneProof("ComplexityMixAlarm","Collect.occurrence",59)],
@@ -311,6 +324,21 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["A count and a six-cell signal",[
+      ["At a fixed location, watch for 111101","A repeating strip accepts a count of pulses. Its first six-cell signal occurs after 240 ticks per full group of six plus an offset. Every finite count gives a signal.",bitProof("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryReport","Slots.first",75)],
+      ["No two pulse counts ring together","The offset identifies the remainder and the parity of the number of full groups. Recovering the whole count still requires timing the first signal.",bitProof("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryReport","Slots.injective",94)],
+      ["What the time alone reveals","Subtract 87 from the first hit and divide by 240, rounding down. The answer is the number of full groups of six.",bitProof("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryReport","Slots.quotient",90)],
+      ["A control bit changes a two-bit update","Split the input count into pairs and a remainder. At contact the remainder chooses between adding one and reflecting the current two-bit value.",bitProof("BobbinLogicTailPrimeEpochPair","Half.update",87)],
+      ["Change one bit of the stored pair","An intervention after contact changes the arithmetic exactly as the corresponding register edit would. This checks the path from the working cells to the result.",bitProof("BobbinLogicTailPrimeEpochPair","Half.assign",80)],
+      ["Load the count with literal inputs","Weighted input records supply the count for the arithmetic test. The time of the final read depends on that count.",bitProof("BobbinLogicTailPrimeEpochBoard","Half.physical",41)],
+    ]],
+    ["Five-rule Bobbin · what survives a sweep?",[
+      ["Divide a population and keep the quotient live","At phase four, 25n+1 copies of 303 and a fixed suffix become 2n copies and a new suffix after twenty sweeps. The phase is again four.",bitProof("BobbinLogicReturnCyclerFiveCompact","boundary",43)],
+      ["Check zero on the same queue","At the next sweep the third bit is high precisely when n is zero. This observation is on the abstract tag queue.",bitProof("BobbinLogicReturnCyclerFiveCompact","zero",48)],
+      ["Read another base-25 digit","Seven raw queue bits at sweeps 23 and 24 distinguish every residue of n modulo 25.",bitProof("BobbinLogicReturnCyclerFiveCompactWindow","separates",95)],
+      ["Reduce a proposed controller to six cases","For this proposed repeating construction, all six low-digit choices must preserve one common front after normalization.",bitProof("BobbinLogicReturnCyclerTwinCanon","universalCondition",75)],
+      ["A necessary condition at the stopped phase","Any table passing the proposed test has to satisfy the same front and tail equations in the stopped state. Finding such a table is still open.",bitProof("BobbinLogicReturnCyclerTwinStop","mandatory",131)],
+    ]],
     ["Checking recurring source controls",[
       ["A necessary prefix for writing to the right","In the selected rightward memory test, a pair of controls must share an initial string of zeros followed by 2323434 after normalization. The rest of both words still has to work.",laneProof("BobbinLogicReturnCyclerTwinRoot","Front.drift",94)],
       ["Test the two tails beyond the shared prefix","For a rightward writer the proposed controller must satisfy further equations on both tails. These constrain a search for a cycle without assuming a cycle exists.",laneProof("BobbinLogicReturnCyclerTwinWriter","Front.writer",31)],
@@ -715,6 +743,12 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A probe leaves the count in use",[
+      ["A stationary alarm on a working pair","At a chosen probe round and for the allowed register states, the alarm occurs at exactly one time if the tested bit is high. It is absent at all times otherwise.",bitProof("LampStopCarrier29RimQuarterDuetDock","Sensor.alarm",86)],
+      ["The remaining delay is preserved","The very same construction retains the working pair and its full pending delay. Later arithmetic continues after the probe.",bitProof("LampStopCarrier29RimQuarterDuetDock","Sensor.still",98)],
+      ["Choose a terminal program from the low bits","For a delay divisible by four the controller runs a sequence of paired updates, then the generated low bits select its final arithmetic.",bitProof("LampStopCarrier29RimQuarterDuetBoard","Duet.live",70)],
+      ["One generated high bit affects every return","In a related design an edit propagates to three separate writes on every later visit. These visits move and grow exponentially farther apart.",bitProof("LampStopCarrier29RimQuarterEcho","Echo.writes",100)],
+    ]],
     ["A second operation on an unbounded count",[
       ["Send the rounded count to another divider","The first operation rounds a count up to even and encodes half of that value as a delay. A second operation reacts to the next digit without an external observation.",laneProof("LampStopCarrier29RimQuarterBoard","Quarter.attached",60)],
       ["Retain both a digit and a delay","For the incoming quotient q and a chosen phase d, twice the new lag plus the outgoing bit is q + d. Every increase of two in q adds 116 ticks.",laneProof("LampStopCarrier29RimQuarterRun","Quarter.sum",65)],
@@ -1170,6 +1204,17 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Two moving bits · all 256 update tables",[
+      ["Every two-bit function in 47 ticks","Each of four input states can go to any of four outputs. The 256 choices all fit into 68 rays, with the register ready for another instruction.",bitProof("TrackSpoolSpindlePortalShadeLatchMap","correct",106)],
+      ["Use computed bits as the next inputs","After any number of 47-tick slots, the two outer cells of a five-cell window show the current pair. All commands are installed before launch.",bitProof("TrackSpoolSpindlePortalShadeLatchSlots","useAt",67)],
+      ["Change either register halfway through","A diagnostic flip of either live bit changes the rest of the run exactly as executing the remaining instructions on the edited pair.",bitProof("TrackSpoolSpindlePortalShadeLatchSlots","changeAt",78)],
+      ["Program length and timing","With m input records and k commands the patch contains 224 + 713m + 68k cells. The last pair appears at tick 161 + 495m + 47k.",bitProof("TrackSpoolSpindlePortalShadeLatchSlots","geometry",60)],
+      ["A full adder feeds the register","The loader classifies the count as zero, one, two, or at least three. On three input bits it gives the sum and carry, in either order.",bitProof("TrackSpoolSpindlePortalShadeLatchPort","launch",67)],
+    ]],
+    ["What survives a sequence of writes?",[
+      ["Keep a generated bit moving indefinitely","On the zero-count branch a single change to the generated marker is visible at every later odd write. The observation moves with the computation.",bitProof("GridRevisitMajorityHigherScanReuse","Sweep.forever",79)],
+      ["Distinguish all low digits after the writes","For the same initial marker, the first k selected samples agree exactly when two counts agree modulo two to the power k. The samples are progressively farther apart.",bitProof("GridRevisitMajorityHigherScanRead","Sweep.read",66)],
+    ]],
     ["A count can choose the next carry",[
       ["Run a finite list of three-way decisions","Each step counts fresh data and the previous carry. It distinguishes zero, one and at least two, then applies any Boolean function of those three cases. One raw cell reports the final carry.",laneProof("TrackSpoolSpindlePortalShadeJunctionPadList","Pad.answer",107)],
       ["Keep each new operand independent","A fresh input occupies its own field of 713 sites. Changing that bit changes its record without changing the choices in other records.",laneProof("TrackSpoolSpindlePortalShadeJunctionPadOrbit","Pad.record",48)],
