@@ -159056,3 +159056,8 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Binary.combine
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Binary.nandThree
 }
+audit_batch {
+#print axioms Rule30.Complexity.West.Wheel.checked
+#print axioms Rule30.Complexity.West.Wheel.allReset
+#print axioms Rule30.Complexity.West.Wheel.full
+}
