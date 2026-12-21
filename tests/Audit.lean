@@ -159167,3 +159167,9 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Feed.Weighted.Cycle.running
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Feed.Weighted.Cycle.count
 }
+audit_batch {
+#print axioms Rule30.Complexity.West.Wheel.fromLeft
+#print axioms Rule30.Complexity.West.Wheel.describe
+#print axioms Rule30.Complexity.West.Wheel.blanks
+#print axioms Rule30.Complexity.West.Wheel.start
+}
