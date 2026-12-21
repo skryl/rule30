@@ -112,8 +112,17 @@ const operandsDecember=(file,name,line)=>[file,name,"a3096388ba324b79c4e74970eb0
 
 const receiverProgram=(file,name,line)=>[file,name,"4223aca117fa00588dd12d125f8ef1ac1b53ca4a",line];
 
+const clockRead=(file,name,line)=>[file,name,"611532fc5ac5133ac06c29770f00d972f0bde3fc",line];
+
 export const currentProofs={
   complexity:[
+    ["One starting layout for every four-input truth table",[
+      ["A positive input on 119 sites","Each site is a constant or a copy of one of four ordinary input bits. Both tails are blank. The requested function changes only the external read.",clockRead("ComplexityWestSeed","projection",49)],
+      ["Sixteen inputs select sixteen phases","At tick 512 the first 401 westbound columns sit on a common cycle. The four input bits determine the phase.",clockRead("ComplexityWestStart","start",47)],
+      ["Extend the clock to 34,861 columns","A high in the preceding column erases uncertainty in the next one. At most 16 ticks per further column suffice.",clockRead("ComplexityWestSync","extend",55)],
+      ["Cover all 65,536 temporal words","The checked archive contains every 16-bit word after allowing cyclic shifts.",clockRead("ComplexityWestLookup","lookup",59)],
+      ["Read one cell for any four-input function","The answer occurs by tick 551,887 and repeats 16 sites farther west every 16 ticks. This finite lookup leaves L-hardness open.",clockRead("ComplexityWestSync","four",74)],
+    ]],
     ["Which fixed sensors can retain an unbounded count?",[
       ["One long response forces commutation","Fix the first w cells independently of the continuation and return every continuation unchanged. Sufficiently long overlapping Q pulse trains then force every full pulse to commute with the installation.",simultaneousPhases("ComplexityWindowTransport","commuting",80)],
       ["Even sparse response tables have a ceiling","If two input counts change their separation or produce different flags for the same input bit, then every input k with 12k ≥ d + 47w + 22 has output j satisfying 12j < 47w + 22. This includes the other input bit.",simultaneousPhases("ComplexityWindowDichotomy","cap",65)],
@@ -375,6 +384,15 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Branch on the result of a signed count",[
+      ["Select a later equality test","A computed zero chooses between two comparisons of unbounded vote counts. Only the selected arithmetic must be legal.",clockRead("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCascadeSelect","forced",50)],
+      ["When does a one-bit change matter?","When both options are legal a diagnostic flip changes a later report exactly when the two comparisons disagree. The length of the prepared sequence remains finite.",clockRead("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCascadeSelect","sensitivity",67)],
+    ]],
+    ["Back from the parity counter to eight labels",[
+      ["Load the eight labels in binary order","Three independent positive inputs determine the label at tick eight and can then enter arbitrary eight-state tables.",clockRead("TrackSpoolSpindlePortalShadeLatchRotorBits","tables",70)],
+      ["Use the returned count and parity","The updated tally and flag determine a new state which can run further programmed operations.",clockRead("TrackSpoolSpindlePortalShadeLatchRotorFeedReturn","tablesAgain",61)],
+      ["Run the chosen increment or hold indefinitely","A common 713-ray supply restores the flag and the stock every 495 ticks. Only this final behavior is repeated indefinitely.",clockRead("TrackSpoolSpindlePortalShadeLatchRotorFeedCycle","running",67)],
+    ]],
     ["Use a tally to run later instructions",[
       ["The low count bit reaches a second gate","A 559-ray plate releases a bit into an independent selector and target. A diagnostic flip changes the next result exactly when the selector is high, and always changes another result one tick later.",receiverProgram("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayReleaseOrbit","acts",80)],
       ["The released bit continues through fresh receivers","The same two payloads arrive at every later station, with a displacement of 41 rays in 27 ticks per stage. This is repeated transmission.",receiverProgram("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayReleaseWaveOrbit","run",66)],
@@ -874,6 +892,13 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A countdown with a reusable NAND gate",[
+      ["Compute a pair of successive NANDs","Three independently supplied operands enter the first two gates. The result is a raw cell at tick 12.",clockRead("LampStopCarrier29RimQuarterDuetBridgeDouble","two",93)],
+      ["Pass each output to the next NAND","For any finite list of prepared operands the answer advances by one gate every three ticks.",clockRead("LampStopCarrier29RimQuarterDuetBridgeNandLine","circuit",81)],
+      ["Use the final result in arithmetic","The computed answer determines a tally delivered to another bank with the continuation in place.",clockRead("LampStopCarrier29RimQuarterDuetBridgeNandBank","cascade",47)],
+      ["Receive each test of the unscaled count","The same four-ray field computes a NAND every 29 ticks through the actual departure. The terminal zero is included.",clockRead("LampStopCarrier29RimQuarterDuetBridgeQGate","all",93)],
+      ["Feed a chosen visit into another bank","One selected visit can drive the longer chain and the paired counter. This preparation still specifies the visit in advance.",clockRead("LampStopCarrier29RimQuarterDuetBridgeQSelect","run",87)],
+    ]],
     ["From one ordinary cell to a new instruction",[
       ["Read one bit with the entire eastern side unrestricted","After 102 ticks, 204 prepared cells to the west turn the input into the same 40-symbol signal for every possible eastern continuation. The value comes from one site on the transfer row.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeClean","singleCell",37)],
       ["Start the next arithmetic operation","With 438 prepared cells the bit reaches the arithmetic flag in 279 ticks. The receiver exposes its chosen continuation on that same orbit.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeClean","flag",47)],
@@ -1374,6 +1399,16 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Two computed outputs become the next two inputs",[
+      ["Operate on two address bits and two data bits","A 45-cell layout supplies two independent truth tables and four literal input bits. The first write changes the operand for the second.",clockRead("BobbinLogicTailPrimeEpochCascadeBoard","physical",71)],
+      ["Choose among 4,096 pairs of tables","The first control has two arguments and the second has three. Both controls recur on a power-of-two schedule. Intervening data can change.",clockRead("BobbinLogicTailPrimeEpochCascadeReturn","compiler",72)],
+      ["Return both outputs unchanged","One special program preserves both computed outputs through the intervening 126 operations. The next invocation increments this pair modulo four again.",clockRead("BobbinLogicTailPrimeEpochCascadeLive","live",54)],
+    ]],
+    ["An oscillator break becomes the high bit of a physical counter",[
+      ["An indefinitely repeating increment","The three rails of a marked carrier perform a binary increment every four ticks once their phases agree.",clockRead("GridRevisitMajorityHigherShiftStoreClock","increment",56)],
+      ["All three raw bits pass through site zero","With a common delay, the two low inputs arrive after 30 and 118 ticks. The break arrives after 214,124. These are scheduled observations.",clockRead("GridRevisitMajorityHigherShiftStorePass","Serving.passes",81)],
+      ["Use the generated bit in the carry","Four ticks after the last arrival the actual high bit at site −4 is the break bit XOR the AND of the lower two bits.",clockRead("GridRevisitMajorityHigherShiftStoreAdd","Serving.carry",41)],
+    ]],
     ["Westbound registers on every seed with a westernmost one",[
       ["An unbounded series of controlled writes","Each register flips after twice the preceding delay. At every pair of consecutive levels a four-state cycle uses the lower bit to control a write to the higher bit. All registers are on one ordinary orbit.",receiverProgram("ComplexityWest","levels",107)],
       ["Prescribe a hold or flip at each selected level","For n consecutive levels choose a separate delay and a desired write or stored bit at each. Exactly one of the next 2ⁿ phases works after settling. Phase selection can cost exponential time.",receiverProgram("ComplexityWestProgram","program",122)],
