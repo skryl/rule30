@@ -752,3 +752,12 @@ low bit. The [other register cells](../../../Rule30/BobbinLogicTailPrimeEpochMem
 retain the quotient. This gives a growing family of physically distinct
 states and a fixed update. Arbitrary instructions on those large
 registers and a transition back to Q for another count remain open.
+
+### A growing cycle of suffix operations
+
+On any one nonempty patch between blank tails the
+[cycle construction](PrimeCycle.md) supplies $N$ pairwise
+noncommuting suffix operations for every $N=2,4,8,\ldots$.
+A single initial cell selects the opposite phase. With a blank
+gap this bit also controls a write on the first tick of the next
+command. Each installed cycle has a prescribed order.
