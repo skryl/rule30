@@ -8,6 +8,11 @@ between an alternating western background and a blank eastern background.
 A second run with a single-cell change tests the causal role of a selected
 digit.
 
+The [protected-register variant](MAJORITY_STORE.md) routes the same
+live computation into two persistent cells. Both bits pass a fixed
+receiver and control later arithmetic on that orbit. This variant
+uses a different western background and scheduled observations.
+
 ## One example
 
 The [signed](MAJORITY_SIGNED_ZERO.md) program `AS` with inputs `11`

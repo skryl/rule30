@@ -781,3 +781,12 @@ using that result and the incremented address. All 4,096 pairs work
 on four literal input cells. At every program return the gates act
 on the current operands. Program 994 at address 1 feeds both outputs
 back intact after 128 beats.
+
+### A generated high digit controls a later operation
+
+The [indexed release](PrimeIndexed.md) turns the weighted score into a
+two-bit address and an independently masked carry. Every higher
+digit can also select a signed AND on two literal cells. The same
+initial row repeats this operation with possibly different signs for
+a guaranteed interval. The receiver and source sizes are linear in
+the number of represented states for a fixed source formula.
