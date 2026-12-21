@@ -160356,3 +160356,18 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.thirteen
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.short
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.twice
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.bij
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.memberAdd
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.addForm
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.growForm
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.keep
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.prior
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.small
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.seeded
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.covers
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.size
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.bounded
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.reach
+}
