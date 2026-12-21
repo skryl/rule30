@@ -38,9 +38,9 @@ theorem exactWrite (n : Nat) {s w t v : Tape} (g : Sends s w t v) :
 
 theorem stage {h : Nat} {left : Bool} {o : Op} {r : Digit} {c d u v : Tape}
     (hc : Writes h c (middleIn left r o) (middleOut left r o) (midTarget left o u))
-    (hd : Writes h d (lastIn left r o) (close left r o) (lastTarget left o v))
+    (hd : Writes h d (lastIn left r o) (close r o) (lastTarget left o v))
     (e : Legal r) (x y : Nat) :
-    Writes h (layout left c d (25*x+r.val) y) (enter left r o) (close left r o)
+    Writes h (layout left c d (25*x+r.val) y) (enter left r o) (close r o)
       (layout (!left) u v y (value o x)) := by
   cases left <;>
     simp only [middleIn,middleOut,lastIn,enter,layout,midTarget,lastTarget,
@@ -52,38 +52,61 @@ theorem stage {h : Nat} {left : Bool} {o : Op} {r : Digit} {c d u v : Tape}
       (exactWrite h (load false o e y))) hd
     simpa only [value,Reel.ticks_add,List.append_assoc] using g
 
+structure Control where
+  front : Tape
+  mid : Tape
+  last : Tape
+
+def plan (left : Bool) (c : Control) (n y : Nat) :=
+  c.front ++ layout left c.mid c.last n y
+
+def Ready (left : Bool) (o : Op) (r : Digit) (h : Nat) (c v : Control) :=
+  Writes h c.front (marker r o) (enter left r o) v.front ∧
+  Writes h c.mid (middleIn left r o) (middleOut left r o) (midTarget left o v.mid) ∧
+  Writes h c.last (lastIn left r o) (close r o) (lastTarget left o v.last)
+
+theorem Ready.sends {left : Bool} {o : Op} {r : Digit} {h : Nat} {c v : Control}
+    (t : Ready left o r h c v) (e : Legal r) (x y : Nat) :
+    Writes h (plan left c (25*x+r.val) y) (marker r o) (close r o)
+      (plan (!left) v y (value o x)) :=
+  join t.1 (stage t.2.1 t.2.2 e x y)
+
+theorem build (left : Bool) (o : Digit → Op) (n : Digit → Nat) (v : Digit → Control) :
+    ∃ c, ∀r, Ready left (o r) r (n r) c (v r) := by
+  obtain ⟨a,ha⟩ := inlet left o n (fun r => (v r).front)
+  obtain ⟨c,hc⟩ := middle left o n (fun r => midTarget left (o r) (v r).mid)
+  obtain ⟨d,hd⟩ := rear left o n (fun r => lastTarget left (o r) (v r).last)
+  exact ⟨⟨a,c,d⟩,fun r=>⟨ha r,hc r,hd r⟩⟩
+
 variable {σ : Type} (code : σ → Digit → Op) (f : σ → Digit → σ)
 
 def Plays : Nat → σ → Bool → Nat → Nat → Tape → Prop
   | 0,_,_,_,_,_ => True
   | k+1,s,left,n,y,w => ∀r x, Legal r → n=25*x+r.val →
-      act w (enter left r (code s r))=close left r (code s r) ∧
-      Plays k (f s r) (!left) y (value (code s r) x) (below w (enter left r (code s r)))
+      act w (marker r (code s r))=close r (code s r) ∧
+      Plays k (f s r) (!left) y (value (code s r) x) (below w (marker r (code s r)))
 
 theorem prepare (k : Nat) (s : σ) (left : Bool) :
-    ∃ b c d, ∀ n y w, Same b w (layout left c d n y) → Plays code f k s left n y w := by
+    ∃ b c, ∀ n y w, Same b w (plan left c n y) → Plays code f k s left n y w := by
   induction k generalizing s left with
-  | zero => exact ⟨0,[],[], fun _ _ _ _=>True.intro⟩
+  | zero => exact ⟨0,⟨[],[],[]⟩, fun _ _ _ _=>True.intro⟩
   | succ k ih =>
     let b r := Classical.choose (ih (f s r) (!left))
     have h r := Classical.choose_spec (ih (f s r) (!left))
-    let u r := Classical.choose (h r)
-    have j r := Classical.choose_spec (h r)
-    let v r := Classical.choose (j r)
-    have child r := Classical.choose_spec (j r)
-    obtain ⟨c,hc⟩ := middle left (code s) b (fun r => midTarget left (code s r) (u r))
-    obtain ⟨d,hd⟩ := rear left (code s) b (fun r => lastTarget left (code s r) (v r))
-    obtain ⟨m,l⟩ := Uniform.Reach.common (fun r => (enter left r (code s r)).length+b r)
-    refine ⟨m,c,d,fun n y w same => ?_⟩
+    let v r := Classical.choose (h r)
+    have child r := Classical.choose_spec (h r)
+    obtain ⟨c,hc⟩ := build left (code s) b v
+    obtain ⟨m,l⟩ := Uniform.Reach.common (fun r => (marker r (code s r)).length+b r)
+    refine ⟨m,c,fun n y w same => ?_⟩
     rw [Plays]
     intro r x e a
     subst n
-    have g := (stage (hc r) (hd r) e x y).transfer same (l r)
+    have g := ((hc r).sends e x y).transfer same (l r)
     exact ⟨g.1,child r _ _ _ g.2⟩
 
 theorem existsControl (k : Nat) (s : σ) (left : Bool) :
-    ∃ c d, ∀ n y, Plays code f k s left n y (layout left c d n y) := by
-  obtain ⟨_,c,d,h⟩ := prepare code f k s left
-  exact ⟨c,d,fun n y => h n y _ (fun _ _ => rfl)⟩
+    ∃ c, ∀ n y, Plays code f k s left n y (plan left c n y) := by
+  obtain ⟨_,c,h⟩ := prepare code f k s left
+  exact ⟨c,fun n y => h n y _ (fun _ _ => rfl)⟩
 
 end Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin

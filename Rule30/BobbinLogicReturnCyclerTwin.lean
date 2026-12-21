@@ -114,17 +114,24 @@ def middleOut (left : Bool) (r : Digit) (o : Op) :=
   if left then passive false r o else active r o
 def lastIn (left : Bool) (r : Digit) (o : Op) :=
   if left then passive false r o else result r o
-def close (left : Bool) (r : Digit) (o : Op) :=
-  (enter left r o).tail ++ [4]
+def marker (r : Digit) (o : Op) :=
+  wait true r ++ (tell o.showBit ++ idle (5+(factor o.scale).length))
+def close (r : Digit) (o : Op) := (marker r o).tail ++ [4]
+
+theorem markerSize (r : Digit) (o : Op) : (marker r o).length=cost o := by
+  have l : (tell o.showBit).length=2 := by cases o.showBit <;> rfl
+  rw [marker,List.length_append,(labels r).1,List.length_append,l,idle,List.length_replicate,cost]
+  omega
+
 
 theorem fit (left : Bool) (r : Digit) (o : Op) :
     (enter left r o).length=cost o ∧ (middleIn left r o).length=cost o ∧
     (middleOut left r o).length=cost o ∧ (lastIn left r o).length=cost o ∧
-    (close left r o).length=cost o := by
+    (close r o).length=cost o := by
   obtain ⟨i,j,p⟩ := sizes r o
   have t : (enter left r o).length=cost o := by cases left;exact p _;exact i
-  have h : (close left r o).length=cost o := by
-    rw [close,List.length_append,List.length_tail,t,cost]
+  have h : (close r o).length=cost o := by
+    rw [close,List.length_append,List.length_tail,markerSize,cost]
     simp only [List.length_cons,List.length_nil]
     omega
   cases left
@@ -132,17 +139,34 @@ theorem fit (left : Bool) (r : Digit) (o : Op) :
   · exact ⟨t,j,p _,p _,h⟩
 
 theorem openings (left : Bool) (r : Digit) (o : Op) :
-    4::close left r o=enter left r o++[4] ∧
-    close left r o=Five.put r::(close left r o).tail ∧
+    4::close r o=marker r o++[4] ∧
+    close r o=Five.put r::(close r o).tail ∧
     lastIn left r o=Five.key r::(lastIn left r o).tail := by
-  obtain ⟨_,_,i,j⟩ := Five.headers r
+  obtain ⟨_,_,_,j⟩ := Five.headers r
   obtain ⟨_,_,x,y⟩ := labels r
+  refine ⟨?_,?_,?_⟩
+  · rw [close,marker,x];rfl
+  · rw [close,marker,x];rfl
+  · cases left
+    · change result r o=Five.key r::(result r o).tail; rw [result,j];rfl
+    · change passive false r o=Five.key r::(passive false r o).tail;rw [passive,y];rfl
+
+theorem startPassive (r : Digit) (o : Op) :
+    passive true r o=4::Five.put r::(passive true r o).drop 2 := by
+  rw [passive,(labels r).2.2.1];rfl
+
+theorem startActive (r : Digit) (o : Op) :
+    active r o=4::Five.put r::(active r o).drop 2 := by
+  rw [active,(Five.headers r).2.2.1];rfl
+
+theorem startMarker (r : Digit) (o : Op) :
+    marker r o=4::Five.put r::(marker r o).drop 2 := by
+  rw [marker,(labels r).2.2.1];rfl
+
+theorem startEnter (left : Bool) (r : Digit) (o : Op) :
+    enter left r o=4::Five.put r::(enter left r o).drop 2 := by
   cases left
-  · simp only [close,enter,lastIn,Bool.false_eq_true,if_false,passive,result]
-    rw [x,j]
-    exact ⟨rfl,rfl,rfl⟩
-  · simp only [close,enter,lastIn,if_true,active,passive]
-    rw [i,y]
-    exact ⟨rfl,rfl,rfl⟩
+  · exact startPassive _ _
+  · exact startActive _ _
 
 end Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin

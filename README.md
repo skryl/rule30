@@ -30,6 +30,13 @@ its source in logarithmic time. The [address proof](Rule30/ComplexityUniformAcce
 follows just one path and uses no input values. A binary command word
 also gives a fixed NC¹-complete language inside ordinary prediction.
 
+[An answer without a timer](Rule30/BobbinLogicTailPrimeRotorBarrington.lean)
+is also possible. Watch sites −10,984 through −10,970 on every tick
+for `010100011111001`. At the first match, site −8,953 gives the
+answer to the circuit. Both true and false answers produce a match.
+A halt signal would also have to stay absent forever on nonhalting
+inputs.
+
 A [five-state instruction](research/general/complexity/MERGE.md)
 can now choose between any two transition tables, including merges
 and resets. Each bit that varies in the initial row is an unchanged
@@ -39,14 +46,19 @@ copy of one input. All 9,765,625 pairs are covered by the same proof.
 A [thirty-state machine](research/general/complexity/THIRTY.md) uses
 59 distinct pulse counts. Every vertex can ask its own input question.
 A physical zero test drives the next operation. The [Lean theorem](Rule30/ComplexityThirty.lean)
-covers any finite number of layers. Scaling to deterministic logspace
-still requires growing widths and efficient input wiring.
+covers any finite number of layers. A [clock spacer](research/general/complexity/SHIELD.md)
+keeps input bits independent at exponential cost. We still need a
+polynomial-cost construction as the number of states grows.
 
 [Directed reachability](research/general/complexity/REACH.md) takes
 another route. For a graph of any size, each starting cell copies one
 edge bit or a constant. One cell answers whether a path exists between
 two vertices. The cost is quasipolynomial in the vertex count, so
-NL-hardness for explicit rows remains open.
+NL-hardness for explicit rows remains open. Two refinements reduce
+the number of calls per possible midpoint. [Path parity](research/general/complexity/PARITY.md)
+uses six to determine whether a layered graph has an odd number
+of paths. [Deterministic reachability](research/general/complexity/ROUTE.md)
+uses four when each vertex has at most one outgoing edge.
 
 With [address generators](research/general/complexity/ADDRESSED.md)
 a small description can specify an exponentially long row. Predicting
@@ -110,6 +122,14 @@ queues of polynomial length. True empties the queue. False reaches
 a cycle that never empties. Predicting emptiness at a unary command
 time is P-complete. This result concerns the cyclic tag system.
 Its transfer to ordinary Rule 30 at polynomial cost is open.
+
+[A two-symbol Turing tape](Rule30/BobbinLogicReturnCyclerTwinHalt.lean)
+now runs on this five-rule source up to **any chosen step limit**.
+One set of control words works across all finite input tapes.
+After 244n + 91 whole sweeps, the third queue bit says whether the
+machine halted by step n. The control words depend on the limit.
+This sample needs an observer that tracks the source sweeps. We
+still need an unbounded controller and a local Rule 30 alarm.
 
 The **five-rule Bobbin program** can also [simulate a cyclic-tag
 queue](research/bobbin/logic_return/Rack.md) for **any prescribed

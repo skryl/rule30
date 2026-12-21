@@ -43,6 +43,18 @@ class CrystalRelayTest(unittest.TestCase):
             self.assertEqual(int(high+low, 2), a+b+c)
             self.assertTrue(signal.startswith(relay.LABELS[(1+a+b+c) % 4]))
 
+    def test_two_result_bits_drive_another_gate(self):
+        tail = "1100101001"
+        raw0, raw1 = [int(relay.toggle(e, tail)[::-1], 2) for e in (0, 1)]
+        self.assertEqual(raw0 ^ raw1, 2)
+        for a, b, c, e in product((0, 1), repeat=4):
+            _, low, high, restored, signal = relay.pair(a, b, c, control=e, tail=tail)
+            self.assertEqual(restored, tail)
+            k = a+b+c
+            self.assertEqual(int(high+low, 2), k)
+            changed = k ^ e if k < 2 else k
+            self.assertTrue(signal.startswith(relay.LABELS[(1+changed) % 4]))
+
     def test_plain(self):
         for x, y in [("01", "11"), ("101000", "011101"), ("10011111", "01100001")]:
             row = relay.install(x, y, carry=1)

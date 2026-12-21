@@ -35,7 +35,7 @@ theorem keyed (x y v : Digit → Tape) (n : Digit → Nat) (k l : Digit → Digi
   exact a
 
 theorem rear (left : Bool) (o : Digit → Op) (n : Digit → Nat) (v : Digit → Tape) :
-    ∃ d, ∀ r, Writes (n r) d (lastIn left r (o r)) (close left r (o r)) (v r) := by
+    ∃ d, ∀ r, Writes (n r) d (lastIn left r (o r)) (close r (o r)) (v r) := by
   refine keyed _ _ _ _ Five.key Five.inverse 1 Five.recover ?_
   intro r
   obtain ⟨_,_,_,i,j⟩ := fit left r (o r)
@@ -53,37 +53,47 @@ theorem front (o : Digit → Op) (n : Digit → Nat) (v : Digit → Tape) :
   · rw [result,a];rfl
   · rw [passive,b,(show ∀d : Digit,d+0=d from by decide)];rfl
 
-theorem first (o : Digit → Op) (n : Digit → Nat) (v : Digit → Tape) :
-    ∃ c, ∀ r, Writes (n r) c (passive true r (o r)) (active r (o r)) (v r) := by
-  let x r := (passive true r (o r)).tail
-  let y r := (active r (o r)).tail
+theorem common (u w : Digit → Tape) (n : Digit → Nat) (v : Digit → Tape)
+    (a : ∀r, u r=4::Five.put r::(u r).drop 2)
+    (b : ∀r, w r=4::Five.put r::(w r).drop 2)
+    (l : ∀r, (u r).length=(w r).length ∧ 2<(u r).length) :
+    ∃ c, ∀ r, Writes (n r) c (u r) (w r) (v r) := by
+  let x r := (u r).tail
+  let y r := (w r).tail
   have h r : (x r).length=(y r).length ∧ 1<(x r).length ∧
       x r=Five.put r::(x r).tail ∧ y r=(Five.put r+0)::(y r).tail := by
-    obtain ⟨i,_,p⟩ := sizes r (o r)
-    obtain ⟨_,_,a,_⟩ := Five.headers r
-    obtain ⟨_,_,b,_⟩ := labels r
+    obtain ⟨e,g⟩ := l r
     dsimp only [x,y]
-    refine ⟨by rw [List.length_tail,List.length_tail,i,p],?_,?_,?_⟩
-    · rw [List.length_tail,p,cost];omega
-    · rw [passive,b];rfl
-    · rw [active,a,(show ∀d : Digit,d+0=d from by decide)];rfl
-  obtain ⟨w,t⟩ := keyed x y v n Five.put (fun i => Five.inverse (i-1)) 0
+    refine ⟨by rw [List.length_tail,List.length_tail,e],?_,?_,?_⟩
+    · rw [List.length_tail];omega
+    · rw [a r];rfl
+    · rw [b r,(show ∀d : Digit,d+0=d from by decide)];rfl
+  obtain ⟨d,t⟩ := keyed x y v n Five.put (fun i => Five.inverse (i-1)) 0
     (by decide) h
-  obtain ⟨k,l⟩ := Uniform.Reach.common (fun r => (x r).length+n r)
-  obtain ⟨c,j,_,z⟩ := Uniform.Reach.one k 0 0 4 w
-  have u : (send 4 c).write=4 := by
+  obtain ⟨k,f⟩ := Uniform.Reach.common (fun r => (x r).length+n r)
+  obtain ⟨c,j,_,z⟩ := Uniform.Reach.one k 0 0 4 d
+  have g : (send 4 c).write=4 := by
     rw [Affine.endAt,show Affine.totalOf Affine.jump c=0 from j]
     rfl
   refine ⟨c,fun r => ?_⟩
-  have g := Writes.up u ((t r).transfer z (l r))
-  have s : 4::x r=passive true r (o r) := by
-    dsimp only [x]
-    rw [passive,(labels r).2.2.1];rfl
-  have a : 4::y r=active r (o r) := by
-    dsimp only [y]
-    rw [active,(Five.headers r).2.2.1];rfl
-  rw [a,s] at g
-  exact g
+  have p := Writes.up g ((t r).transfer z (f r))
+  have q : 4::x r=u r := by dsimp only [x];rw [a r];rfl
+  have e : 4::y r=w r := by dsimp only [y];rw [b r];rfl
+  rw [q,e] at p
+  exact p
+
+theorem first (o : Digit → Op) (n : Digit → Nat) (v : Digit → Tape) :
+    ∃ c, ∀ r, Writes (n r) c (passive true r (o r)) (active r (o r)) (v r) := by
+  refine common _ _ _ _ (fun r => startPassive _ _) (fun r => startActive _ _) ?_
+  intro r
+  obtain ⟨i,_,p⟩ := sizes r (o r)
+  exact ⟨(p _).trans i.symm,by rw [p,cost];omega⟩
+
+theorem inlet (left : Bool) (o : Digit → Op) (n : Digit → Nat) (v : Digit → Tape) :
+    ∃ c, ∀ r, Writes (n r) c (marker r (o r)) (enter left r (o r)) (v r) := by
+  refine common _ _ _ _ (fun r => startMarker _ _) (fun r => startEnter _ _ _) ?_
+  intro r
+  exact ⟨(markerSize _ _).trans (fit left r (o r)).1.symm,by rw [markerSize,cost];omega⟩
 
 theorem middle (left : Bool) (o : Digit → Op) (n : Digit → Nat) (v : Digit → Tape) :
     ∃ c, ∀ r, Writes (n r) c (middleIn left r (o r)) (middleOut left r (o r)) (v r) := by

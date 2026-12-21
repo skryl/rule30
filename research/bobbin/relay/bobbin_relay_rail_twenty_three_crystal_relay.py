@@ -67,16 +67,28 @@ def dual(a: int, b: int, tail="") -> str:
     return _word(x, 56) + prewind(PRIOR, field("010000") + prewind(5*Q, tail))
 
 
-def pair(a: int, b: int, c: int, *, tail="", backend="auto"):
+def toggle(e: int, tail="") -> str:
+    """Bare control in this gate's own frame. Feed a raw Pair marker."""
+    word = 0x68ae14f1c4 | (e << 1)
+    history = "012120122020202020202020"
+    return _word(word, 42) + prewind(history, field("010000") + prewind(5*Q, tail))
+
+
+def pair(a: int, b: int, c: int, *, tail="", backend="auto", control=None):
     """Measure two raw cells, surviving continuation and full Pair signal."""
-    row = board(_word(HEAD[c], 16) + dual(a, b, tail))
+    stock = tail if control is None else toggle(control, tail)
+    row = board(_word(HEAD[c], 16) + dual(a, b, stock))
+    t0, ray = (96, 162) if control is None else (180, 294)
     windows = [(41, 41-16-55, 1)]
+    if control is not None:
+        windows.append((98, 98-161, 1))
     if tail:
-        windows.append((96, 96-162-len(tail)+1, len(tail)))
-    windows += [(t, t-161, 2) for t in range(96, 108)]
+        windows.append((t0, t0-ray-len(tail)+1, len(tail)))
+    windows += [(t, t-ray+1, 2) for t in range(t0, t0+12)]
     engine, data = sample(row, windows, backend)
     signal = "".join(str(min(2, int(bits, 2))) for bits in data[-12:])
-    return engine, data[0], data[-10][0], data[1][::-1] if tail else "", signal
+    high = data[-10][0] if control is None else data[1]
+    return engine, data[0], high, data[-13][::-1] if tail else "", signal
 
 
 def board(bits: str) -> Row:

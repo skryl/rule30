@@ -72,12 +72,12 @@ theorem correct (c : Config σ) (n : Nat) :
       exact ih _
 
 theorem halts (k : Nat) (s : σ) :
-    ∃ c d, ∀ (b : Bool) (west east : List Bool) (n : Nat), n≤k →
-      let w := start k c d b west east
+    ∃ c, ∀ (b : Bool) (west east : List Bool) (n : Nat), n≤k →
+      let w := start c b west east
       (line source w (stamp w (244*n+91)))[2]?=some true ↔
         HaltsBy p ⟨s,b,west,east⟩ n := by
-  obtain ⟨c,d,h⟩ := observe (total p) (report p) k (some s)
-  refine ⟨c,d,fun b west east n l => ?_⟩
+  obtain ⟨c,h⟩ := observe (total p) (report p) k (some s)
+  refine ⟨c,fun b west east n l => ?_⟩
   dsimp only
   rw [h b west east n l,Option.some.injEq]
   exact correct p ⟨s,b,west,east⟩ n

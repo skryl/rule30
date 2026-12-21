@@ -1,7 +1,7 @@
 import Rule30.BobbinLogicReturnCyclerTwinTape
 
 /-!
-A single pair of finite control words for a machine, observation bound
+Three finite control words for a machine, observation bound
 and initial state. The entire finite initial tape, including the symbol
 under the head, is supplied in two independent unary populations.
 All the reported bits come from one binary FIFO run at a common
@@ -41,8 +41,8 @@ theorem visits (c : Config σ) (n : Nat) :
     · rw [run,Nat.mul_succ]
       exact g.append (twice m test _)
 
-def start (k : Nat) (c d : Tape) (b : Bool) (west east : List Bool) :=
-  input (2*k+2) false c d (encode (b::east)) (encode west)
+def start (c : Control) (b : Bool) (west east : List Bool) :=
+  input false c (encode (b::east)) (encode west)
 
 theorem initial (c : Config σ) :
     Walk (code m test) (nextPhase m) (.take c.state)
@@ -60,12 +60,12 @@ theorem output (s : σ) (b : Bool) (r : Digit) :
   split <;> rfl
 
 theorem observe (k : Nat) (s : σ) :
-    ∃ c d, ∀ (b : Bool) (west east : List Bool) (n : Nat), n≤k →
-      let w := start k c d b west east
+    ∃ c, ∀ (b : Bool) (west east : List Bool) (n : Nat), n≤k →
+      let w := start c b west east
       let z := run m ⟨s,b,west,east⟩ n
       (line source w (stamp w (244*n+91)))[2]?=some (test z.state z.head) := by
-  obtain ⟨c,d,g⟩ := binary (positive m test) (nextPhase m) (2*k+2) (.take s) false
-  refine ⟨c,d,fun b west east n l => ?_⟩
+  obtain ⟨c,g⟩ := binary (code m test) (nextPhase m) (2*k+2) (.take s) false
+  refine ⟨c,fun b west east n l => ?_⟩
   let a : Config σ := ⟨s,b,west,east⟩
   obtain ⟨rs,j,t⟩ := visits m test a n
   have h := (initial m test a).append t

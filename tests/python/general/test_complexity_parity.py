@@ -4,11 +4,12 @@ from unittest import TestCase, skipUnless
 
 from research.general.complexity import parity
 from research.general.orbits.orbits import EXE
+from research.bobbin.logic_return import bobbin_logic_return_tail_prime_finger as finger
 
 
 def apply(commands, i):
     for b in commands:
-        i = parity.finger.UPDATE[int(b)][i]
+        i = finger.UPDATE[int(b)][i]
     return i
 
 

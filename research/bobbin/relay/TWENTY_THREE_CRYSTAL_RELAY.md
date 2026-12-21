@@ -58,6 +58,15 @@ This is a genuine four-way input to all subsequent Pair commands.
 The ordinary M relay above remains useful when only the carry is
 needed for the next step.
 
+The `Toggle` gate consumes that generated Pair without replacing the
+stock. Its own 132-ray block has a single raw control bit `e` at offset
+1. On inputs `(x,y)` it emits `(x, y XOR ((!x) AND e))`. Following the
+arithmetic step, the generated carry controls this gate. The effective
+result becomes `r XOR e` for `r < 2` and stays `r` otherwise. The exit is
+at tick 180 and cut `n + 278` with the requested continuation intact.
+The isolated toggle has one literal site. With the preceding arithmetic
+step in place its input can affect several prewound time-zero sites.
+
 ## Two ways to connect arbitrarily many digits
 
 The initial 16 rays are `0xf47f` or `0xf67f` in the same bit order. Only
@@ -97,6 +106,7 @@ All Lean files below have prefix
 | --- | --- |
 | `Isolate{,Flow,Mark}` | Three raw inputs and the Q-entry intervention |
 | `Dual{,Mark,Read}` | Complete two-bit output as a Pair marker and both raw taps |
+| `Toggle{,Mark,Live}` | One-control Toffoli and its use on the earlier generated Pair |
 | `Relay{,Flow,Mark}` | Two inputs and M-entry, `RelayAdder.run` and `intervention` |
 | `RelayShield`, `RelayLine` | Shielded composition, delivered marker and exact suffix |
 | `RelayBoard`, `RelaySum` | Finite board, local wiring, raw answer positions and binary addition |

@@ -1,8 +1,7 @@
 """Count paths in a layered graph mod 2 using one ordinary Rule 30 row."""
 from argparse import ArgumentParser
 
-from research.bobbin.logic_return import bobbin_logic_return_tail_prime_finger as finger
-from research.general.orbits.orbits import sample
+from research.general.complexity import matrix
 
 # Ten commands for an edge, double transposition, six child modes.
 CODES = (
@@ -25,33 +24,11 @@ CODES = (
 
 
 def size(n, depth):
-    if n < 1 or depth < 0:
-        raise ValueError("expected positive width and nonnegative depth")
-    return 10*(6*n)**depth + 1
+    return matrix.size(n, depth, 6)
 
 
 def command(n, depth, x, z, j):
-    """Return 0, 1 or an edge address (layer, from, to). Reads no data."""
-    count = size(n, depth)
-    if not (0 <= x < n and 0 <= z < n and 0 <= j < count):
-        raise ValueError("invalid endpoint or command")
-    if j == count-1:
-        return 0
-    mode = layer = 0
-    stride = count-1
-    for _ in range(depth):
-        stride //= 6*n
-        digit, j = divmod(j, stride)
-        y, visit = divmod(digit, 6)
-        mode = CODES[mode][2][visit]
-        right = visit % 2
-        layer = 2*layer + right
-        if right:
-            x = y
-        else:
-            z = y
-    token = CODES[mode][0][j]
-    return (layer, x, z) if token == "X" else int(token)
+    return matrix.command(n, depth, x, z, j, CODES)
 
 
 def commands(n, depth, x, z, edges):
@@ -62,12 +39,7 @@ def commands(n, depth, x, z, edges):
 
 def predict(n, depth, x, z, edges, backend="auto"):
     """Install literal fields and observe a single ordinary cell."""
-    data = "".join(map(str, commands(n, depth, x, z, edges)))
-    t = 12 + finger.TICKS*len(data)
-    site = -23-2806*len(data)
-    row = finger.install(data)
-    engine, [value] = sample(row, [(t, site, 1)], backend)
-    return engine, t, site, int(value)
+    return matrix.run(commands(n, depth, x, z, edges), backend)
 
 
 def ways(n, depth, x, z, edges):

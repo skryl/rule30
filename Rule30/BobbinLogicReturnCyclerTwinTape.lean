@@ -90,13 +90,6 @@ def nextPhase : Phase σ → Digit → Phase σ
   | .save s b _,_ => .head s b
   | .take s,r => .head s (sense r)
 
-theorem positive : Positive (code m test) := by
-  intro s r
-  cases s <;> rw [code]
-  · split <;> exact Nat.zero_lt_succ _
-  · exact Nat.zero_lt_succ _
-  · exact Nat.zero_lt_succ _
-
 def atHead (c : Config σ) : Phase σ := .head c.state c.head
 def probes (c : Config σ) := [peek c.west,peek c.east]
 

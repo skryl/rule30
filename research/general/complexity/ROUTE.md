@@ -1,0 +1,84 @@
+# Faster deterministic reachability
+
+Follow edges from x in a directed graph in which every vertex has at
+most one outgoing edge. Does the path visit z? The path can enter
+a cycle, end at a dead end, or start at z. The [Lean theorem](../../../Rule30/ComplexityRouteFunctional.lean)
+gives one ordinary Rule 30 answer for all such graphs of any fixed
+size. Only copies of adjacency bits and constants go into the initial
+row. The address of each copy is independent of the graph.
+
+For N vertices, choose d with 2ᵈ ≥ N. After **6,792 + 67,800 (4N)ᵈ**
+ticks the center cell is high if and only if z is reachable from x.
+Take the least such d to minimize the time. The physical size and
+runtime are quasipolynomial. With the graph as input, this family
+gives an L-complete problem under the usual weak reductions for
+deterministic reachability. Computing every wire does not require
+first solving reachability. For L-hardness of explicit prediction we
+still need to reduce the physical cost to polynomial.
+
+## What changes with a unique successor?
+
+Divide a path into two halves and try every intermediate vertex y.
+The path starting at x has at most one position after the first
+half. Only that midpoint can give a successful pair of paths. If
+the computation stopped earlier, every candidate fails.
+
+The [product compiler](../../../Rule30/ComplexityRouteProduct.lean)
+takes time-dependent transition matrices, including partial functions.
+For reachability, replace the outgoing row at z with the single
+self-loop z → z. Once the path arrives it can stay there indefinitely.
+This costs no work on the graph. All the bits of that row are
+constants. Every other row is copied unchanged. [Cycle deletion](../../../Rule30/ComplexityWalk.lean)
+shows that a successful path can already reach the target within N
+steps.
+
+A successful test performs a particular five-cycle, a permutation
+that moves every state. A failed test changes nothing. To require
+both halves, alternate four calls. The second pair undoes the actions
+of the first pair when either test was false. When both are true,
+the actions fail to commute and leave the desired five-cycle.
+[Six choices of the cycle](../../../Rule30/ComplexityRouteData.lean)
+suffice for this construction. A single edge costs ten commands
+including four unchanged copies of its bit.
+
+Concatenate all midpoint programs. At most one pair succeeds, so
+[the concatenation](../../../Rule30/ComplexityRouteList.lean)
+gives exactly the five-cycle for success, or the identity if every
+pair failed. A final constant command converts that distinction to
+the physical output. This reasoning would be invalid if several
+different midpoints could succeed.
+
+| Problem on N states | Child visits per doubling | Output |
+| --- | ---: | --- |
+| Partial functions | 4N | Destination reached |
+| [Paths modulo two](PARITY.md) | 6N | Odd number of paths |
+| [General directed graph](REACH.md) | 4N² for N a power of two | Some path exists |
+
+For instance, on 16 vertices four doublings cost 64⁴ edge visits in
+this construction, compared with 1,024⁴ in the general reachability
+construction. This is a factor of 65,536 in the number of visits.
+The exponent still grows with the number of doublings.
+
+## Random access and replay
+
+[The address proof](../../../Rule30/ComplexityRouteAddress.lean)
+locates any one input without building the list of commands. A digit
+in radix 4N chooses both a midpoint and a call. Read the digits in
+order and keep just the two endpoints, a layer index and one of
+six modes. A final digit selects the command in the ten-command
+edge test. All commands are installed before evolution.
+
+```sh
+make orbit_fast
+python3 -m research.general.complexity.route
+python3 -m research.general.complexity.route --three
+python3 -m unittest tests.python.general.test_complexity_route
+lake build Rule30.ComplexityRouteFunctional
+```
+
+On two vertices, the raw cell at site −227,309 at tick 549,192
+distinguishes the edge 0 → 1 from the self-loop 0 → 0. The
+three-vertex example runs two doublings and takes 9,769,992 ticks.
+The [tests](../../../tests/python/general/test_complexity_route.py)
+also check the permutation library on every entering state, all
+two-vertex partial functions, and larger layered products.
