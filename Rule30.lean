@@ -9201,3 +9201,6 @@ import Rule30.GridRevisitMajorityHigherShiftStoreConverge
 import Rule30.GridRevisitMajorityHigherShiftStoreClock
 
 import Rule30.ComplexityWestSync
+
+import Rule30.BobbinLogicTailPrimeEpochCascadeRepeat
+import Rule30.BobbinLogicTailPrimeEpochCascadeLive
