@@ -3,6 +3,7 @@ from unittest import TestCase
 
 from research.track.spool.spindle_portal_shade_binary import record
 from research.track.spool.spindle_portal_shade_latch_rotor import state
+from research.track.spool.spindle_portal_shade_latch_rotor_control import compile_map
 from research.track.spool.spindle_portal_shade_latch_rotor_drive import install, replay
 
 
@@ -36,6 +37,18 @@ class DriveTest(TestCase):
         self.assertEqual(y[0].row.left, y[1].row.left)
         for i, drive in enumerate(y):
             self.assertEqual(replay(drive, 16)[3], str(i)*16)
+
+    def test_tables(self):
+        f = "35476102"
+        code = compile_map(f)
+        for b, q in ((0, 2), (1, 7)):
+            d = install("110", b, code, 1 << 2)
+            _, words, decision, visits, last = replay(d, 3)
+            self.assertEqual(state(words[0]), q)
+            self.assertEqual(state(words[len(code)]), int(f[q]))
+            self.assertEqual(int(decision), b)
+            self.assertEqual(visits, str(b)*3)
+            self.assertEqual(last.index("0"), 3*b)
 
     def test_scalar(self):
         d = install("", 1, "AP", 0x80)

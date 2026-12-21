@@ -203,10 +203,19 @@ def frame(m, j):
     return tick, tick-ray-8, 9
 
 
-def replay(data, flag, maps, backend="auto"):
+def replay(data, flag, maps, backend="auto", *, flip=None):
+    """Optional diagnostic (stage, offset) changes one live bit after sampling."""
     maps = tuple(maps)
     row = install(data, flag, maps)
-    return sample(row, [frame(len(data), j) for j in range(len(maps)+1)], backend)
+    edit = None
+    if flip is not None:
+        stage, offset = flip
+        if not 0 <= stage < len(maps) or offset not in (0, 1):
+            raise ValueError("expected an input stage and offset 0 or 1")
+        t, x, _ = frame(len(data), stage)
+        edit = (t, x+8-offset)
+    return sample(row, [frame(len(data), j) for j in range(len(maps)+1)],
+                  backend, flip=edit)
 
 
 def main():
@@ -214,13 +223,19 @@ def main():
     p.add_argument("data")
     p.add_argument("flag", type=int, choices=(0, 1))
     p.add_argument("maps", nargs="*")
+    p.add_argument("--flip", type=int, nargs=2, metavar=("STAGE", "OFFSET"),
+                   help="separate diagnostic, offset 1 for even labels, 0 for odd")
     p.add_argument("--backend", default="auto")
     args = p.parse_args()
-    engine, words = replay(args.data, args.flag, args.maps, args.backend)
+    engine, words = replay(args.data, args.flag, args.maps, args.backend, flip=args.flip)
     print(engine)
     for j, w in enumerate(words):
         t, x, _ = frame(len(args.data), j)
-        print("tick", t, "sites", x, "to", x+8, "word", w, "state", state(w))
+        try:
+            label = state(w)
+        except ValueError:
+            label = "outside the register"
+        print("tick", t, "sites", x, "to", x+8, "word", w, "state", label)
 
 
 if __name__ == "__main__":

@@ -13,8 +13,9 @@ from research.general.grid_revisit.grid_revisit_clock_rail_restart import KEEP
 from research.general.orbits.orbits import sample
 from research.general.rule30.rule30 import Row
 from research.track.spool.spindle_portal_shade_binary import record
-from research.track.spool.spindle_portal_shade_latch_rotor import (
-    COMMANDS, frames, prepare, state,
+from research.track.spool.spindle_portal_shade_latch_rotor import state
+from research.track.spool.spindle_portal_shade_latch_rotor_control import (
+    ACTS, compile_map, prepare,
 )
 from research.track.spool.spindle_portal_shade_latch_rotor_decision import append
 
@@ -36,13 +37,23 @@ class Drive:
         return t, t-(self.ray+713*k-1), 1
 
 
+def frames(m, code):
+    t, d = 203+495*m, 281+713*m
+    yield t, t-d-8, 9
+    for key in code:
+        op = ACTS[key]
+        t += len(op.trace)
+        d += op.width
+        yield t, t-d-8, 9
+
+
 def install(data, flag, code, mask):
     if set(data)-set("01"):
         raise ValueError("expected binary data")
-    if set(code)-COMMANDS.keys():
-        raise ValueError("expected commands in AP")
+    if set(code)-ACTS.keys():
+        raise ValueError("expected commands in APQTR")
     m = len(data)
-    elapsed = sum(len(COMMANDS[x].trace) for x in code)
+    elapsed = sum(len(ACTS[x].trace) for x in code)
     # A full turn is an identity on all states and adds 16 ticks.
     padded = code+"A"*(8*((-elapsed) % 15))
     c = prepare(m, flag, padded)
@@ -80,11 +91,19 @@ def main():
     p.add_argument("code")
     p.add_argument("mask", type=lambda s: int(s, 0))
     p.add_argument("visits", type=int)
+    p.add_argument("--tables", action="store_true",
+                   help="read code as a comma-separated list of eight-digit maps")
     p.add_argument("--flip", action="store_true")
     p.add_argument("--backend", default="auto")
     args = p.parse_args()
-    d = install(args.data, args.flag, args.code, args.mask)
+    code = "".join(map(compile_map, args.code.split(","))) if args.tables else args.code
+    d = install(args.data, args.flag, code, args.mask)
     engine, words, bit, visits, last = replay(d, args.visits, flip=args.flip, backend=args.backend)
+    if args.tables:
+        cuts = [0]
+        for f in args.code.split(","):
+            cuts.append(cuts[-1]+len(compile_map(f)))
+        words = [words[i] for i in cuts]
     print(engine, "states", *map(state, words))
     print("decision at", d.decision, bit, "flip after sample", args.flip)
     print("visits", visits, "final count through first low", last[:last.index("0")+1])

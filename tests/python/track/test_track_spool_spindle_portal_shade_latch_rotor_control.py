@@ -65,6 +65,17 @@ class ControlTest(TestCase):
             t, x, _ = frame(len(data), len(maps))
             self.assertEqual(x, t+row.start)
 
+    def test_diagnostic(self):
+        maps = ("35476102", "54241203", "20561473")
+        for data, flag in product(("000", "100", "110", "111"), (0, 1)):
+            q = int(maps[0][ENCODE[flag][data.count("1")]])
+            _, raw = replay(data, flag, maps, flip=(1, 1-(q & 1)))
+            self.assertEqual(raw[1], f"{WORDS[q]:09b}")
+            q ^= 4
+            for f, word in zip(maps[1:], raw[2:]):
+                q = int(f[q])
+                self.assertEqual(word, f"{WORDS[q]:09b}")
+
     def test_full_compiler(self):
         for f in (LABELS, LABELS[::-1], "00000000", "00077177", "02143567",
                   "75316402", "20306436"):
