@@ -116,8 +116,17 @@ const clockRead=(file,name,line)=>[file,name,"611532fc5ac5133ac06c29770f00d972f0
 
 const entryBound=(file,name,line)=>[file,name,"5055b2a4a774604069559a016fe976ae02594da5",line];
 
+const tallyEvent=(file,name,line)=>[file,name,"1ca6b595090c0d17f8f32ac882911b4c3c2e8aeb",line];
+
 export const currentProofs={
   complexity:[
+    ["Shorter programs for deterministic paths",[
+      ["Share one test across every midpoint","After a common check that the left half has a destination, each candidate takes just three calls. A dead end makes all candidates neutral.",tallyEvent("ComplexitySharedProbe","shared",38)],
+      ["Use a timed cell or an all-time receiver","For graphs with at most one successor per vertex, either physical layout decides reachability from copies of the adjacency bits.",tallyEvent("ComplexitySharedGraph","both",36)],
+      ["Count the units for partial functions","At depth d on N vertices the number of ten-command units is at most twice (3N + 1)ᵈ. Total transitions permit a smaller schedule.",tallyEvent("ComplexitySharedCost","bound",50)],
+      ["Pair the left tests of neighboring candidates","If each layer is a permutation, one signed test can close a conjugation and open the next. The right halves contribute a known total that one fixed word removes.",tallyEvent("ComplexityPermuteSweep","product",66)],
+      ["Follow a sequence of permutations from unsigned inputs","A single timed output and a separate stationary detector each identify an exact destination. Every doubling has 2N + 1 recursive calls and a fifteen-command correction. Explicit size remains quasipolynomial.",tallyEvent("ComplexityPermuteAddress","both",71)],
+    ]],
     ["Limits on moving a transition into a clock train",[
       ["Compare two cuts on the ordinary orbit","Each boundary symbol comes from two neighboring physical sites. Positive delay determines earlier input symbols from later ones.",entryBound("ComplexityBoundaryOrbit","ordinary",58)],
       ["A single delayed transition has a length bound","After an actual deviation, a clock of period p can be copied with delay d across w rays for fewer than p × 2ʷ + d ticks.",entryBound("ComplexityBoundaryBreak","ends",27)],
@@ -392,6 +401,18 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Arithmetic on the five-phase and four-state registers",[
+      ["Two independent cells beside a score comparison","For thresholds through eight, the calibrated initial row supplies both operands as individual positive pins.",tallyEvent("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCutoffProjection","projection",66)],
+      ["A score controls the very next tick","After a fixed-date comparison, the next Rule 30 update writes e XOR (d AND [score ≥ k]).",tallyEvent("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCutoffGate","gate",59)],
+      ["Add two bit streams and a live carry","Binary addition is proved for every finite length. The register also accumulates the number of high bits in the sum.",tallyEvent("BobbinRelayRailTwinQuartetAdderRun","run",34)],
+      ["Read a generated sum bit on the orbit","The physical read time depends on the preceding tally. A downstream consumer must handle that timing.",tallyEvent("BobbinRelayRailTwinQuartetAdderRun","read",48)],
+    ]],
+    ["Polynomial preparation of repeated source choices",[
+      ["Release dormant data with a cubic timer","The five-rule source preserves bank symbols during a variable wait. A balanced construction bounds the timer length.",tallyEvent("BobbinLogicReturnCyclerTwinStreamCubic","cubic",37)],
+      ["Make a scheduled list of live choices","The explicit source starts with polynomially many symbols. Each test uses the updated bank on the same queue. The list of test addresses is fixed.",tallyEvent("BobbinLogicReturnCyclerTwinStreamPolynomial","plain",42)],
+      ["A limitation of this source controller","Two counts modulo five predict every branch for a given address sequence, even when the bank keeps growing.",tallyEvent("BobbinLogicReturnCyclerTwinStreamShadow","finite",46)],
+      ["Repeated addresses give periodic decisions","At address zero a period of sixteen works after one test. At other addresses eighteen works after three. This statement concerns the choices only.",tallyEvent("BobbinLogicReturnCyclerTwinStreamPeriod","periodic",47)],
+    ]],
     ["Return to eight states with two fresh inputs",[
       ["Apply a new list of tables after the parity register","The outcome of the first computation enters the register along with two fresh operands. A neutral section preserves both label and count for the return.",entryBound("TrackSpoolSpindlePortalShadeLatchRotorBitsField","tables",74)],
       ["Check every initial site","Three initial label bits and the two later operands are positive pins. The other sites depend only on the chosen program.",entryBound("TrackSpoolSpindlePortalShadeLatchRotorBitsWiring","projection",81)],
@@ -910,6 +931,13 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A stationary tally that starts another operation",[
+      ["Use the actual departure to charge a new bank","Each stage adds its bit to an arbitrary incoming delay. A prepared list can reuse the full machine without scheduling the instant when the countdown ends.",tallyEvent("LampStopCarrier29RimQuarterDuetBridgeFanPay","reuse",85)],
+      ["Detect the tally with a fixed twelve-cell pattern","The pattern on sites −480 through −469 occurs at some time exactly when the initial control bit is high. The other branch stays silent forever.",tallyEvent("LampStopCarrier29RimQuarterDuetBridgeFanBoard","receiver",129)],
+      ["Determine the first hit to the tick","On the active branch the first match is at 1,025 + 3,741 × (93 × input length + number of ones). Every intervening tick is covered.",tallyEvent("LampStopCarrier29RimQuarterDuetBridgeFanFirst","exactly",105)],
+      ["Start another register after an unknown arrival time","For a selected entry j the live gate produces a fresh delay of zero or 29 ticks. After 1,620 ticks the complete unused sequence is ready in the same phase.",tallyEvent("LampStopCarrier29RimQuarterDuetBridgeFanRestart","Fresh.reached",111)],
+      ["Test the role of the stationary cell","A separate intervention on site −469 reverses the new bit while keeping the same remaining supply. The unedited run needs no intervention.",tallyEvent("LampStopCarrier29RimQuarterDuetBridgeFanRestart","Fresh.restart",103)],
+    ]],
     ["A second bank at the actual departure",[
       ["One receiver serves input words of any length","The entire western section is shared. The far west is blank and the east has period 35. Scaling the input is exponential in the receiver aperture.",entryBound("LampStopCarrier29RimQuarterDuetBridgeQBoard","common",59)],
       ["Feed the live departure into the next tally","At every scaled visit through departure the physical decision enters a NAND gate, then a prepared list and a new counter. No visit number is chosen for release.",entryBound("LampStopCarrier29RimQuarterDuetBridgeQBoard","onTime",86)],
@@ -1423,6 +1451,13 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Feed a selected register and retain two independent operands",[
+      ["Drive a sixteen-gate register from a formula","A NAND fold produces an output that persists on the moving register.",tallyEvent("BobbinLogicTailPrimeEpochReleaseNand","forever",49)],
+      ["Select a pair of lower register bits","At a chosen higher address a computed formula enters an XOR with a signed AND four ticks later. The lower word is set by phase calibration.",tallyEvent("BobbinLogicTailPrimeEpochReleaseWakeGate","selectable",61)],
+      ["Read two independent input cells repeatedly","A prepared sequence of any finite length supplies both raw values every sixteen ticks.",tallyEvent("GridRevisitMajorityHigherShiftStoreGated","operands",77)],
+      ["A stationary alarm for the retained operands","After the programmed delay a fixed receiver fires exactly once on NAND and remains silent on the other assignment.",tallyEvent("GridRevisitMajorityHigherShiftStoreGated","stationary",60)],
+      ["Trace the influence of a single stored bit","At any earlier programmed read, changing one cell affects the alarm precisely when the other operand is high. This is a diagnostic comparison.",tallyEvent("GridRevisitMajorityHigherShiftStoreGated","changed",81)],
+    ]],
     ["Use a generated score at any register height",[
       ["A formula and a literal input enter a half adder","The low address controls a masked carry. The same target holds a masked sum one tick later.",entryBound("BobbinLogicTailPrimeEpochReleaseAction","halfAdder",94)],
       ["An address for each higher digit","For each height k there is a suitable ray between k + 5 and 82 + 96 × 2ᵏ. The weighted score selects that digit.",entryBound("BobbinLogicTailPrimeEpochReleaseLadder","ladder",42)],
