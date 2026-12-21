@@ -160448,3 +160448,11 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.ticks
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.smaller
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.exactGrowth
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.less
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.factor
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.inductionStep
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.telescope
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.uniform
+}
