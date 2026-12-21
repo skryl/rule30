@@ -46,10 +46,10 @@ def _initial(r: int, width: int) -> int:
     return int(f"{word % (1 << width):0{width}b}"[::-1], 2)
 
 
-@lru_cache(maxsize=8)
-def _install(program: str, r: int):
-    if set(program)-STEPS.keys() or r < 0:
-        raise ValueError("expected Restart commands and a nonnegative preload")
+def controller(program: str) -> _Compiler:
+    """Partially compile the Restart script before choosing a receiver."""
+    if set(program)-STEPS.keys():
+        raise ValueError("expected a Restart program")
     c = _Compiler()
     c.append(KEEP, 19, PULSE[:4])
     for op in program:
@@ -61,6 +61,14 @@ def _install(program: str, r: int):
             if op in "?!":
                 c.append(FORK, 11, "")
             c.append(PLUS if op in "!0" else MINUS, 713, PULSE*33)
+    return c
+
+
+@lru_cache(maxsize=8)
+def _install(program: str, r: int):
+    if r < 0:
+        raise ValueError("expected a nonnegative preload")
+    c = controller(program)
     cut = c.width+3
     budget = 15*len(program)+24
     c.append(SEED, 32, "")
