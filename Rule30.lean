@@ -9413,3 +9413,6 @@ import Rule30.BobbinLogicTailPrimeEpochForkPrefix
 import Rule30.BobbinLogicTailPrimeEpochForkState
 import Rule30.BobbinLogicTailPrimeEpochForkOutput
 import Rule30.BobbinLogicTailPrimeEpochForkBoard
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanMemory
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanCommand
