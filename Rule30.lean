@@ -9194,3 +9194,5 @@ import Rule30.TrackSpoolSpindlePortalShadeLatchRotorFeedReturn
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorFeedCycle
 
 import Rule30.ComplexityWestStart
+
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorBits
