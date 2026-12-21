@@ -80,8 +80,32 @@ const addressProof=(file,name,line)=>[file,name,"8c8cb9ec99eda19635c4777fcc0f758
 
 const uniformProof=(file,name,line)=>[file,name,"b96c8f069d2e6f736f9fbfed00f9c76a5c6a7a3d",line];
 
+const reachProof=(file,name,line)=>[file,name,"24f74825c28456a75e617714f28babcf5020f6c3",line];
+
 export const currentProofs={
   complexity:[
+    ["Directed paths · how much time buys a larger graph?",[
+      ["One edge or a constant at every input","Ask whether a path joins two vertices of a directed graph. The address calculation selects one edge bit or a constant. The graph is never consulted to choose the wires.",reachProof("ComplexityReachAddress","Reach.direct",73)],
+      ["Why cycles do not need a longer run","Delete the segment between two visits to the same vertex. Repeating this leaves a simple path short enough to check with N steps for N vertices.",reachProof("ComplexityWalk","Reach.bounded",59)],
+      ["Two short paths make a longer one","For each possible midpoint, require a path to that vertex and another path from there to the destination. An OR over the midpoints doubles the covered distance.",reachProof("ComplexityReach","Reach.square",65)],
+      ["Read the center for unrestricted reachability","With N equal to 2 to the power k, k rounds of doubling suffice for every path length. One physical row answers the question.",reachProof("ComplexityReach","Reach.allPaths",86)],
+      ["The remaining cost for NL","Each doubling multiplies the number of command visits by 4N². This gives a quasipolynomial row. We still need polynomial cost to transfer the NL lower bound to explicit prediction.",reachProof("ComplexityReach","Reach.cost",77)],
+      ["Negate a subprogram for free","An internal control mode exchanges true and false. An AND or OR can use the same four child visits as NAND while keeping all input copies unsigned.",reachProof("ComplexityGate","Gate.computes",54)],
+    ]],
+    ["Thirty states · 59 physical counter positions",[
+      ["One cell tests the final state of a 30-state program","Every vertex can query a different bit. Two paths may merge. After d layers, site −95,607,480d − 13 is high at tick 207,832,320d + 13 exactly when the program ends in state zero. The initial packing can combine inputs.",reachProof("ComplexityThirty","Drift.thirty",98)],
+      ["How to represent a jump of 58","A live vertex can leave 29 vertices in this layer and skip another 29 in the next. The count uses a table of 59 positions, with 917 pulses for that longest jump.",reachProof("ComplexityThirty","Thirty.checkedRows",24)],
+      ["Four labels undo the drift","A label chooses an addition of 0, 0, 137 or 10 pulses. At zero the result is five with an active control. All other entries return the previous code plus 31.",reachProof("ComplexityThirtyProgram","Thirty.table",25)],
+      ["Feed the marker into the next stage","After 30,252 ticks the corrected count and its control reach the following signed instructions. The proof carries the unused data into that next operation.",reachProof("ComplexityThirtyActive","Thirty.stage",57)],
+      ["Keep a count through the entrance","The same fixed field extends a 40-symbol marker to 2,100 symbols. It works with an arbitrary number of incoming clock pulses.",reachProof("ComplexityThirtyEntrance","Thirty.receive",76)],
+      ["Check a wide field one row at a time","After the known input runs out, discard one or two cells per tick. The resulting output holds for every possible continuation.",reachProof("ComplexityHorizonCheck","Horizon.checked",44)],
+    ]],
+    ["Five states · merges with independent input bits",[
+      ["Any pair of five-state maps","One input selects between any two maps. The 9,765,625 possible pairs include merges, swaps, constant resets and the identity.",reachProof("ComplexityJoinMap","SelectMap.any_pair",107)],
+      ["Install one variable at a time","Every initial site is a constant or an unchanged copy of the bit requested by an instruction.",reachProof("ComplexityJoinBoard","SelectMap.literal_wires",71)],
+      ["Return to state two after arbitrary merges","Read a single raw cell at a time determined by the program to test whether the state returned to two.",reachProof("ComplexityJoinBoard","SelectMap.physical",91)],
+      ["Linear cost for complete transition tables","The number of ticks and the width of the starting patch are both bounded by linear functions of program length.",reachProof("ComplexityJoinCost","SelectMap.linear",79)],
+    ]],
     ["Uniform NC¹ · find one wire using its address",[
       ["From alternating choices to one cell","A step can query an input, then require either successor or both. Unfold a logarithmic number of steps and the initial row has polynomial length. One ordinary center cell gives the answer.",uniformProof("ComplexityUniformAccess","Alternating.physical",72)],
       ["Read just one path","Four routing bits encode a hypothetical answer, whether to stop and which branch to take. The encoder only needs to resolve the input address when it reaches a query leaf.",uniformProof("ComplexityAlternatingAddress","locate",50)],
@@ -231,6 +255,10 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Five-rule queue · arithmetic with no copied operands",[
+      ["Weighted sums as literal queue contents","The source queue can multiply each of two unary values by a chosen positive coefficient and store their sum as a new unary register. The schedule is finite.",reachProof("BobbinLogicReturnCyclerMergeWeights","Merge.binary",120)],
+      ["The next decision can inspect the sum","The residue of an arithmetic result selects the next source bank. Transferring this repeated behavior to a physical Rule 30 program remains open.",reachProof("BobbinLogicReturnCyclerMergeRun","Merge.bank",100)],
+    ]],
     ["Eight phases · converting a delay to a clock signal",[
       ["Receive a pulse count on an alternating clock","A 32-ray converter gives a first departure after 15 ticks per pulse, plus 23 for an even count or 24 for an odd count. The departure value records parity.",uniformProof("TrackSpoolSpindlePortalRun","report",79)],
     ]],
@@ -621,6 +649,17 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["One stationary detector for an unbounded count",[
+      ["Find the first arrival without knowing the time","A 14-cell alignment word and two live cells distinguish the first arrival. Earlier ticks cannot produce that readout.",reachProof("LampStopCarrier29RimLook","Rim.noEarlier",95)],
+      ["An idle board stays silent","When the launch input is off, the pattern never fires. The launch bit is supplied independently of the computed count.",reachProof("LampStopCarrier29RimLook","Rim.dormant",67)],
+      ["A raw parity payload at site zero","With 70 copies of each bit, one extra bit and padding, the same stationary detector gives parity XOR the extra bit. A zero payload still arrives.",reachProof("LampStopCarrier29RimParity","Rim.receive",71)],
+      ["Thirty-five positions and one bit","With two copies of the word, the first position and a payload bit determine its count modulo 70. The table also uses the length modulo 35.",reachProof("LampStopCarrier29RimCode","Rim.doubleRead",88)],
+      ["An oscillator breaks arbitrarily late","Compare two fixed cells with those same cells 16,994 ticks earlier. A continuing wave forces disagreements arbitrarily late.",reachProof("LampStopCarrier29RimAlarm","Wave.verticalFires",76)],
+    ]],
+    ["A four-bit moving clock",[
+      ["Read all four digits of the clock","Every nine ticks, four moving cells display the low four bits of the step number plus eleven. Their sites shift five places west per report.",reachProof("BobbinLogicTailPrimeRotorRun","Rotor.count",84)],
+      ["A physical carry on wraparound","A single moving bit goes high when the count wraps to zero. This is a repeating event with no program halt condition.",reachProof("BobbinLogicTailPrimeRotorRun","Rotor.wrap",93)],
+    ]],
     ["One count and a retained control bit",[
       ["Reuse one operand","A physical job holds a bit b through r increments. The count starting at k reaches k plus r times b, with the control bit still available.",uniformProof("LampStopCarrier29PairBoard","contact",85)],
       ["Release the result to the next job","Each job can choose a fresh bit. The full contribution of every earlier job remains in the arrival time.",uniformProof("LampStopCarrier29PairBoard","result",76)],
@@ -1048,6 +1087,10 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["New input after a computed result",[
+      ["A receiver that returns after each prefix","At very widely separated times a shared receiver gets the complement of the parity seen so far and restores its finite continuation. The spacing grows extremely quickly.",reachProof("GridRevisitMajorityTrailSparseAdapter","Sparse.recurring",78)],
+      ["The next operation uses an earlier output","At each positive rank, a controlled change to a generated bit interchanges a later toggle and hold. This causal test is separate from the unedited program.",reachProof("TrackSpoolSpindlePortalCadenceSwitch","Scan.exchange",58)],
+    ]],
     ["Moving reports from a three-bit register",[
       ["One initial pin per command","The instruction operands occupy designated raw sites. Other initial cells can stay fixed.",uniformProof("GridRevisitMajorityTrailRotorPins","operand",94)],
       ["A recurring comparison","After any finite script the same computed Boolean repeats on one moving path. High reports are 348 ticks apart. Low reports are 336 ticks apart.",uniformProof("GridRevisitMajorityTrailRotorGuard","reporter",71)],
@@ -1214,6 +1257,12 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["A carry that drives a second addition",[
+      ["Add four raw inputs with weights 1, 1, 1 and 2","The three answer bits are at rays 13 and 16 on one tick and ray 16 on the next. The result recurs every 3,072 ticks.",reachProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialAddOutput","Chain.total",74)],
+      ["Use the first carry again","The low three inputs create a majority bit. This carry combines with the fourth input to form both the next sum and its carry.",reachProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialAddOutput","Chain.physical",64)],
+      ["When the generated carry matters","A separate intervention flips the first carry. Lean checks precisely when the final carry changes.",reachProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialAddOutput","Chain.change",85)],
+      ["A nonlinear term of every degree","With more independent single-cell inputs, a moving output can have a Boolean polynomial term involving every variable. Other terms may still be present.",reachProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialDegreeChain","Degree.physical",94)],
+    ]],
     ["All 256 updates of a pair of bits",[
       ["Exchange which bit leads","A 64-tick rotation sends (L,H) to (NOT H,L). Four rotations restore the two bits. A high bit can now change the next low bit.",addressProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadCrossTurn","cycle",56)],
       ["Trace the two signals","Six physical readings track the old high bit through arithmetic inversion and recover the old low bit at the new high position.",addressProof("TrackSpoolSpindleAxleDialMeterFoldBeatWestAdderLoopLoomQuadCrossTurn","channels",62)],

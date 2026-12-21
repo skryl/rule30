@@ -31,6 +31,11 @@ checks all ways of choosing the vertex in the middle. At tick 7,810,572
 the center bit is 1 for the first graph and 0 for the second. Two rounds
 would also cover paths with three edges, at a cost of 499,875,852 ticks.
 
+Both one-round examples were replayed with the AVX-512 runner on
+15,621,145 initial cells. The first center bit was 1 and the second
+was 0. The longer example was checked at the instruction level.
+The proof covers the physical result for any number of rounds.
+
 ## How one orbit does the work
 
 1. A leaf asks whether two vertices are equal or a directed edge

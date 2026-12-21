@@ -457,10 +457,11 @@ The three schedules use (u, v) = (35, 137), (9, 126) and (3, 298)
 in table order.
 
 All 191 entries were checked with open continuations and replayed on
-ordinary Rule 30 orbits with a following payload. The active fields are
-experimental. These are candidate sensors for widths 29, 30 and 37 using
-the sparse scan criterion. There is no general construction here for
-arbitrary widths.
+ordinary Rule 30 orbits with a following payload. The 59-position
+schedule is now [verified in Lean](../../../Rule30/ComplexityThirty.lean)
+and supports arbitrary finite layered 30-state programs with precomputed
+initial fields. The 58- and 74-position schedules are still experimental.
+There is no general construction here for arbitrary widths.
 
 ~~~sh
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_scan --all
@@ -468,3 +469,72 @@ python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_scan --med
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_scan --long --all
 python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_scan.py
 ~~~
+
+### A four-bit count on a periodic supply
+
+The [rotor](../../../Rule30/BobbinLogicTailPrimeRotor.lean) needs 3,012
+specified cells, zeros to their right and repetitions of field A to
+their left. Field A is the 14-bit word `0x3e28`, read low bit first
+toward the left. The [readout proof](../../../Rule30/BobbinLogicTailPrimeRotorRun.lean)
+gives these five cells on the same ordinary orbit for every i ≥ 0.
+
+| Signal | Tick | Physical site |
+| --- | --- | --- |
+| Wrap | 1,401 + 9i | −1,915 − 5i |
+| Bit 0 | 1,463 + 9i | −2,421 − 5i |
+| Bit 1 | 1,463 + 9i | −2,046 − 5i |
+| Bit 2 | 1,463 + 9i | −2,127 − 5i |
+| Bit 3 | 1,463 + 9i | −1,554 − 5i |
+
+The four simultaneous cells carry the ordinary binary representation
+of (11 + i) mod 16. The wrap cell is high precisely when those four
+bits will be zero 62 ticks later. This moves five sites left every
+nine ticks. The wrap repeats forever. It gives a timing reference,
+with no program-dependent stop condition.
+
+The proof checks the first 1,506 trits from the literal cells. After
+16 copies of A the outlet presents 12 clock pulses followed by the
+same 1,506 trits. All unused repetitions of A are restored at tick 144.
+This closes the induction. A separate local calculation verifies each
+of the 80 individual samples that suffice for one period.
+
+[The search](tail_charge.cpp) starts with the 40-trit output of the
+same short entrance used above. It repeats A until the available
+trits and partial final ray repeat, then inserts one B, the 20-ray
+field. The search finds periods 4, 8 and 16. Twenty-two insertions
+produce the 1,506-trit marker. [The replay](bobbin_logic_return_tail_prime_rotor.py)
+recovers all 3,012 initial cells from tick 41,652 of the longer
+64,764-cell board. This gives the origin of the seed independently
+of the Lean proof, which checks the compact orbit directly.
+
+Exchanging A and B in the search reaches 150,000 known trits after
+112,450 pulses beyond the entrance. A long known prefix alone does
+not give a register of that many independent bits. Unbounded growth
+and usable control of higher digits remain open.
+
+~~~sh
+g++ -std=c++17 -O3 -march=native research/bobbin/logic_return/tail_charge.cpp -o /tmp/tail-charge
+/tmp/tail-charge A 23
+/tmp/tail-charge B 19 150000
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_rotor --extended --count 1234
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_rotor.py
+~~~
+
+### Why a fixed delayed copy has a limit
+
+[Invariant.rigid](../../../Rule30/BobbinLogicTailPrimeInvariant.lean)
+covers any fixed word of the five passive tiles. Suppose the output
+starts with g clock periods, g positive, and thereafter copies the
+input exactly with that delay forever. Then the input was pure clock.
+
+To see why, divide time into blocks of 12g ticks. Store just the raw
+bits in the field and the most recent input block. The inverse scan
+recovers the previous raw bits. The output at that cut recovers the
+previous input block under the delayed-copy assumption. Each snapshot
+therefore has a unique predecessor, and the pure clock snapshot
+precedes itself. Once a trace leaves that snapshot it cannot return
+or cycle. A finite field has only finitely many snapshots.
+`Invariant.escape` bounds the number of matching blocks for either
+register marker by 2^width times 3^(12g). The rotor returns a
+**finite** prefix with a recurring wrap pulse. Its later trits can
+differ freely.
