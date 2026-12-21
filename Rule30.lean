@@ -9219,3 +9219,6 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeQSelect
 import Rule30.BobbinRelayRailTwinQuartetNeutral
 import Rule30.BobbinRelayRailTwinQuartetNeutralRun
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorNeutral
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeQProgram
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeQPhase
