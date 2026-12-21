@@ -1,6 +1,6 @@
 # The next control cell carries the preceding NOR result
 
-**Experimental.** A 1092-ray record uses a live bit b and an independent
+A 1092-ray record uses a live bit b and an independent
 data cell d. It produces y = NOR(b,d) and passes y to the next record as
 its live bit. An unmodified Rule 30 trajectory runs through all the given
 data bits and then continues on periodic zero data. No switch is operated
@@ -72,11 +72,46 @@ longer chain. At a given record the propagation is always in order.
 The formula score changes **when** its marker arrives. The replay
 checks candidate times externally and supplies no physical halt signal.
 
+## Monitoring the handoff
+
+When 27 divides the score, station j sits at site x = −n−216−324j.
+It uses the same 28-site, 27-tick packet test as the inhibit command.
+The incoming control is inverted before that test, so label 2 means a
+high incoming value. Label 3 gives a high result. The predicted first
+match starts at t = T+768j+455. The cells at (t+14, x+15) and
+(t+16, x+16) then give the incoming control and the NOR result.
+
+The optional `--listen` replay scans every tick from zero at every
+requested station on one trajectory. It uses only the maximum program
+capacity to bound its recording. For the empty formula program and
+data `00101` the first five AVX-512 results were
+
+| Station site | First match | Incoming | Result | Label |
+|---:|---:|---:|---:|---:|
+| −2936 | 7005 | 0 | 1 | 3 |
+| −3260 | 7773 | 1 | 0 | 2 |
+| −3584 | 8541 | 0 | 0 | 4 |
+| −3908 | 9309 | 0 | 1 | 3 |
+| −4232 | 10077 | 1 | 0 | 2 |
+
+## Lean proofs
+
+The module prefix is
+`Rule30/BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayNor`.
+The namespace is `SixPulse.Command.Nor`.
+
+| Module suffixes | Results |
+|---|---|
+| Base, `Run`, `Walk`, `Orbit` | `period` returns the result as the next marker. `sensitivity` checks a single control intervention. |
+| `Input`, `Layout` | `Initial.projection`, `input`, `east`, `westSide`, `budget` give literal wiring, fixed exteriors and the expanded program bound. |
+| `Read` | `Initial.run`, `handoff`, `influence` cover all visits on ordinary Rule 30 rows, including visits beyond the finite data word. |
+
 ## Replay and intervention
 
 ```sh
 make orbit_fast
 python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_nor --flip 1
+python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_nor --listen --count 5
 python -m research.bobbin.relay.bobbin_relay_rail_twenty_three_prime_nor \
   --term '~x' 27 --bit x 0 --pins 001 --flip 1
 RULE30_PRIME_NOR=1 python -m unittest tests.python.bobbin.test_bobbin_relay_rail_twenty_three_prime_nor

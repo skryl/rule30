@@ -10,8 +10,8 @@ starting gate participates in execution.
 
 This construction consumes the score. It has no intrinsic halt signal.
 One unbounded count followed by a two-state stream does not simulate
-an unbounded counter machine. The result below is an AVX-512 experiment
-pending Lean verification.
+an unbounded counter machine. The proof in Lean covers every input and
+every subsequent gate index.
 
 ## How the pulse count controls the register
 
@@ -74,6 +74,25 @@ After the finite program, a fixed period of 1,092 cells supplies low
 data forever. The opposite background is zero. A separate diagnostic
 may invert the control once. That changes successive results exactly
 until the next high data bit, which forces both results low.
+
+## Lean proofs and cost
+
+The module prefix is
+`Rule30/BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayFlag`.
+The namespace is `SixPulse.Command.Flag`.
+
+| Module suffixes | Results |
+|---|---|
+| `Count`, `Balance` | `add` and `balance` give the literal counter and the two equalizer paths. |
+| `Active`, `Reserve`, `Stock` | `test`, `aligned`, `deliver`, `historyAt`, `start` give the destructive zero test, the common history and the exact supplied suffix. |
+| `Stem`, `Lead`, `Pins`, `Layout` | `launch`, `literal`, `input`, `projection`, `east`, `westSide` establish a single initial board with fixed backgrounds. |
+| `Read` | `decision`, `run`, `handoff`, `influence` give raw cells on ordinary rows, causal reuse and the separate intervention. |
+
+Let A be the original expanded `Tally.work` and D the number of supplied
+NOR data bits. By `budget` the initial patch length is at most
+16,768 + 704,780 A + 5,786 L + 1,092 D. The first gate starts by
+10,918 + 457,200 A + 3,720 L. The work measure charges the compiled
+formula structure and unary weights.
 
 ## Replay
 
