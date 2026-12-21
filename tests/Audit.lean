@@ -156395,3 +156395,10 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Window.Proof.allBack
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Lift.Window.Proof.verified
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.keep_eq
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.action
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.trial
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.switch
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Arrival.fixed
+}

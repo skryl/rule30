@@ -8701,3 +8701,5 @@ import Rule30.ComplexityWindowSensor
 import Rule30.ComplexityWindowSpan
 import Rule30.ComplexityWindowStock
 import Rule30.ComplexityWindowVerify
+
+import Rule30.GridRevisitMajorityHigherTripleSwitch
