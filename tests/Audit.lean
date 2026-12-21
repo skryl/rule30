@@ -156998,3 +156998,26 @@ audit_batch {
 #print axioms Rule30.Complexity.Sweep.Trigger.ticksFor
 #print axioms Rule30.Complexity.Sweep.Trigger.linearTime
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.size
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.clock
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.double
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.block
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.trained
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.same
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.count
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.scan
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.read
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.selected
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.independent
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.traceAt
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.rawMemory
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.loaded
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.outside
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.pin
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.common
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.install
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.apply
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.compare
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.residue
+}

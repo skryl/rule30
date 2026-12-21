@@ -8811,3 +8811,8 @@ import Rule30.BobbinLogicTailPrimeEpochCycleWitness
 
 import Rule30.ComplexityWindowOverlap
 import Rule30.ComplexityWindowDuration
+
+import Rule30.GridRevisitMajoritySignedZeroDrive
+import Rule30.GridRevisitMajoritySignedZeroMemory
+import Rule30.GridRevisitMajoritySignedZeroLoad
+import Rule30.GridRevisitMajoritySignedZeroBank
