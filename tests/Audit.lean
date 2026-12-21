@@ -158313,3 +158313,12 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Mediator.signal
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Mediator.transfer
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.aligned
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Installed.location
+#print axioms Rule30.Selector.Weighted.commonPayload
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Weighted.panel
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Word.Weighted.location
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.panel
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Word.location
+}
