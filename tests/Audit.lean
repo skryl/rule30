@@ -160134,3 +160134,9 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Stream.Parallel.Switch.Store.polynomial
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Stream.Parallel.Switch.Store.plain
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.perm
+#print axioms Rule30.Complexity.Uniform.Route.Permute.value
+#print axioms Rule30.Complexity.Uniform.Route.Permute.runProgram
+#print axioms Rule30.Complexity.Uniform.Route.Permute.answer
+}
