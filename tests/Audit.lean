@@ -160778,3 +160778,20 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Station.shift
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Station.appointments
 }
+audit_batch {
+#print axioms Rule30.Complexity.Gap.atTick
+#print axioms Rule30.Complexity.Gap.legal
+#print axioms Rule30.Complexity.Gap.issued
+#print axioms Rule30.Complexity.Gap.idle
+#print axioms Rule30.Complexity.Gap.packet
+#print axioms Rule30.Complexity.Gap.step
+#print axioms Rule30.Complexity.Gap.count
+#print axioms Rule30.Complexity.Gap.drop
+#print axioms Rule30.Complexity.Gap.release
+#print axioms Rule30.Complexity.Gap.patch
+#print axioms Rule30.Complexity.Gap.boundary
+#print axioms Rule30.Complexity.Gap.installed
+#print axioms Rule30.Complexity.Gap.allTime
+#print axioms Rule30.Complexity.Gap.execute
+#print axioms Rule30.Complexity.Gap.keep
+}

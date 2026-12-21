@@ -9526,3 +9526,6 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRoutePatch
 import Rule30.GridRevisitMajorityHigherShiftStoreTurnExit
 import Rule30.GridRevisitMajorityHigherShiftStoreTurnBeacon
 import Rule30.GridRevisitMajorityHigherShiftStoreTurnStation
+
+import Rule30.ComplexityGapWord
+import Rule30.ComplexityGapStock
