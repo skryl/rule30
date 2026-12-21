@@ -160870,3 +160870,25 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Shield.Fast.separate
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Shield.Fast.install
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Returns.closed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.force
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.locked
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.reached
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.ready
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.display
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.ports
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.low
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.tick
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.carry
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.flip
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.lap
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.visit
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.states
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.bank
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.literal
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.formula
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.independent
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochFork.Bank.script
+}
