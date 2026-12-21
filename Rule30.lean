@@ -9397,3 +9397,6 @@ import Rule30.ComplexityPermuteProgram
 import Rule30.ComplexityPermuteSize
 
 import Rule30.ComplexityPermuteAddress
+
+import Rule30.BobbinLogicReturnCyclerTwinStreamShadow
+import Rule30.BobbinLogicReturnCyclerTwinStreamPeriod
