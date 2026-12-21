@@ -100,3 +100,36 @@ reported count of quiet commands is a finite sample.
 python -m research.bobbin.logic_return.bobbin_logic_return_cycler_twin_wave --n 1 --y 2 --cycles 4
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_cycler_twin_wave
 ~~~
+
+## How to find the return
+
+The [native search](duo_arcs.cpp) starts with no supplied words.
+For a period h, a vertex is a history of h phases. A directed edge
+from s to t carries a nonempty word W such that sending W through s
+gives the same word and exits at t. Edge words concatenate.
+
+To generate edges, choose a single label d at any vertex and try
+each occurrence of d in its own descendants. Suppose those descendants
+are `a d b`. To retain the same letter at the same position,
+expand a backward on the left and b forward on the right. Each
+step consumes the next required letter and queues its descendants.
+For backward traversal subtract the number of threes on each sweep
+from the exiting phase to find the entering phase. If both queues
+drain, the consumed words in their original order, with d between
+them, form a returning word.
+
+Take h=7 and limit each expansion to eight letters on each side.
+Look for paths beginning with a 2 from a history `4 s` to `s 4`.
+At each cut where the input and output prefixes have the same
+length, seek a nonempty loop returning to that cut. Insert a pulse
+of one to four threes and test for a leading 1. Finally take a
+power of the loop that preserves the new history too. The program
+prints the candidates tied for the smallest bank unit it found.
+It takes one path per endpoint pair and caps the expansions, so
+the result makes no global minimality or exclusion claim.
+
+~~~sh
+g++ -std=c++17 -O3 -march=native research/bobbin/logic_return/duo_arcs.cpp -o /tmp/duo-arcs
+/tmp/duo-arcs 7 8
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_duo_arcs
+~~~
