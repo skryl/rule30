@@ -9355,3 +9355,8 @@ import Rule30.GridRevisitMajorityHigherShiftStoreHold
 import Rule30.GridRevisitMajorityHigherShiftStoreLiteral
 import Rule30.GridRevisitMajorityHigherShiftStorePins
 import Rule30.GridRevisitMajorityHigherShiftStoreGated
+
+import Rule30.BobbinRelayRailTwinQuartetLine
+import Rule30.BobbinRelayRailTwinQuartetLines
+import Rule30.BobbinRelayRailTwinQuartetAdder
+import Rule30.BobbinRelayRailTwinQuartetAdderRun
