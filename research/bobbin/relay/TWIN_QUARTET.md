@@ -112,6 +112,38 @@ loader field as its low bit. The upper count is `B` on a high predicate
 and zero otherwise. The input sites above shift by the difference
 between this ray and 1,223. Each step still occurs on the original row.
 
+## A recurring update chosen by the new parity
+
+The [weighted stream](bobbin_relay_rail_twin_quartet_weight.py)
+starts with the low field fixed to zero. Two fixed high instructions
+map the initial A or C to A or B. Write A as parity zero and B as
+parity one. After every binary instruction run the seven fixed gates
+`STTTCTS`. The new state obeys
+
+```text
+parity(k+1) = parity(k) XOR input(k)
+count(k+1)  = count(k) + parity(k+1).
+```
+
+This uses the parity computed by the current instruction. A complete
+instruction has 4,376 rays and 3,270 ticks and retains the same
+positive input offsets 222 and 225. An all-high background toggles
+the control forever. After every two instructions it restores both
+the control and the unread supply, with one additional pulse. For
+the stand-alone machine this gives count `k` at tick `4821 + 6540 k`,
+ray `6475 + 8752 k`. The repeating part starts at ray 6,475 and has
+period 4,376 from initialization. In the combined machine the parity
+starts at the generated predicate, and the count starts at the result
+of the MINUS interval.
+
+There is a literal reading rule for a general cut at tick `t`, ray
+`n`. Sample ray `n−2` at times `t + 15r + 10` for successive `r`
+starting at zero. The first low occurs at exactly the count `i`.
+On ray `n−1`, offsets 13, 16 and 18 after tick `t + 15i` test
+membership in {A,C}, {D} and {B,C,D} respectively. On the weighted
+stream the last reading is the parity bit. The observations do not
+modify, enable or stop any operation.
+
 ## Replay
 
 ```sh
@@ -119,11 +151,13 @@ make orbit_fast
 python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet STSTSCTT --data 0 --flag 0
 python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_binary 011010 --period 10
 python -m research.track.spool.spindle_portal_shade_latch_rotor_feed 110 1 APAA 0x10 010
+python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_weight 100110 --period 1
+python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_weight 010 --rotor 110 1 APAA 0x10
 python -m unittest discover -s tests/python/bobbin -p 'test_bobbin_relay_rail_twin_quartet*.py'
 python -m unittest tests.python.track.test_track_spool_spindle_portal_shade_latch_rotor_feed
 ```
 
-In the last replay the eight-state register ends at 4. The predicate
+In the feed replay the eight-state register ends at 4. The predicate
 is high. The four-state register starts in C with 19 full pulses at
 tick 12,351, ray 17,736. The first three commands send C through
 D, B and A. The remaining program repeats 10. Changing the first
@@ -142,11 +176,13 @@ The quartet modules use the prefix `Rule30.BobbinRelayRailTwinQuartet`.
 | Phase, Stream | Initial phase, preservation under a whole pulse and unbounded prepared streams |
 | Port, PortEnter, PortPair, PortSingle, Start, Read | Entry and exit, computed predicates and count updates |
 | Pin, PinSchedule, PinSlot, PinAlgebra | Positive initial sites, periodicity, continuation and logical action |
+| PinLowA–D, PinHighA–D, PinBackA–D, PinRun | Both physical actions on all markers, the common return and every command boundary |
+| PinChoice, PinWeight, PinWeighted, Sample | All 576 pairs, weighted updates, autonomous repetition and literal output cells |
 
 Under `Rule30.TrackSpoolSpindlePortalShadeLatchRotor`, the modules
-FeedSync, FeedBuffer, Feed and FeedProjection prove the general
-synchronization bound, the count through that interval and the
-whole-row wiring for the combined machine.
+FeedSync, FeedBuffer, Feed, FeedProjection and FeedRun prove the
+synchronization bound, the count through that interval, the
+whole-row wiring and the execution of the later program.
 
 The scripts are prescribed. The one-way stream and its unbounded
 count leave open how to select a new program from stored unbounded

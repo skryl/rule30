@@ -1,7 +1,7 @@
 from unittest import TestCase, skipUnless
 
 from research.bobbin.relay.bobbin_relay_rail_twin_quartet_weight import (
-    SPAN, connected, direct, observe, record,
+    SPAN, connected, direct, observe, readings, record,
 )
 from research.general.orbits.orbits import EXE
 
@@ -43,6 +43,13 @@ class WeightTest(TestCase):
             self.assertEqual(w.bound, 19)
             self.assertEqual(len(w.row.left), 2*SPAN)
             self.assertEqual(observe(w, 7)[1], expected(19*b, b, "0101010"))
+
+    @skipUnless(EXE.is_file(), "build orbit_fast to sample the literal cells")
+    def test_cells(self):
+        for x in range(2):
+            w = connected("110", x, "APAA", 0x10, "0110", "1")
+            expected_bits = [(i, int(label == "B")) for i, label in expected(19*x, x, "01101111")]
+            self.assertEqual(readings(w, 8)[1], expected_bits)
 
     def test_invalid(self):
         with self.assertRaises(ValueError):

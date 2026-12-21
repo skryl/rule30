@@ -11,6 +11,7 @@ from functools import lru_cache
 from research.bobbin.relay import bobbin_relay_rail_twin_quartet as quartet
 from research.bobbin.relay import bobbin_relay_rail_twin_quartet_binary as binary
 from research.general.lamp_stop.quint_digit import traces
+from research.general.orbits.orbits import sample
 from research.general.rule30.rule30 import Row
 
 SUFFIX = "STTTCTS"
@@ -71,6 +72,28 @@ def observe(machine, count, *, backend="auto"):
     return engine, [quartet.decode(t) for t in raw]
 
 
+def readings(machine, count, *, backend="auto"):
+    """Read just the scheduled first-low and parity sites on one orbit."""
+    if count < 0:
+        raise ValueError("expected a nonnegative instruction count")
+    groups = []
+    for k in range(count+1):
+        t, n = machine.port(k)
+        group = []
+        for r in range(machine.bound+k+1):
+            tick = t+15*r+10
+            group.append(((tick, tick-n+2, 1), (tick+8, tick+8-n+1, 1)))
+        groups.append(group)
+    windows = sorted({q for group in groups for pair in group for q in pair})
+    engine, raw = sample(machine.row, windows, backend)
+    values = dict(zip(windows, raw, strict=True))
+    result = []
+    for group in groups:
+        i = next((r for r, (c, _) in enumerate(group) if values[c] == "0"), None)
+        result.append(None if i is None else (i, int(values[group[i][1]])))
+    return engine, result
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("program")
@@ -79,6 +102,7 @@ def main():
     cli.add_argument("--period", default="1")
     cli.add_argument("--rounds", type=int, default=3)
     cli.add_argument("--backend", default="auto")
+    cli.add_argument("--cells", action="store_true", help="sample only the single-cell probes")
     args = cli.parse_args()
     if args.rounds < 0:
         cli.error("expected a nonnegative number of rounds")
@@ -88,9 +112,10 @@ def main():
     else:
         w = direct(args.parity, args.program, args.period)
     n = len(args.program)+len(args.period)*args.rounds
-    backend, samples = observe(w, n, backend=args.backend)
+    reader = readings if args.cells else observe
+    backend, samples = reader(w, n, backend=args.backend)
     print(backend, "first instruction sites", *w.pins(0))
-    print("count and parity label", *samples)
+    print("count and parity bit" if args.cells else "count and parity label", *samples)
 
 
 if __name__ == "__main__":
