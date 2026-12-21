@@ -8660,3 +8660,6 @@ import Rule30.BobbinLogicTailPrimeEpochInfiniteGate
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorWall
 
 import Rule30.ComplexityHistory
+
+import Rule30.GridRevisitMajorityHigherTriple
+import Rule30.GridRevisitMajorityHigherTripleGate

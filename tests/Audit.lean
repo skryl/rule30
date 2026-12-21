@@ -156230,3 +156230,18 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.faithful
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.History.preloads
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.reduce
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.toggle
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.advance
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.compute
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.regular
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Result.detect
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.detect
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.firstFailure
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.inspect
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Result.write
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Result.repair
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Result.flip
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Triple.Track.operation
+}
