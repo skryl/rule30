@@ -67,3 +67,16 @@ python -m research.bobbin.logic_return.bobbin_logic_return_cycler_twin_sync '' 0
 python -m research.bobbin.logic_return.bobbin_logic_return_cycler_twin_sync 2323434 '' ''
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_cycler_twin_sync
 ~~~
+
+## Lean
+
+[Front.bothHeads](../../../Rule30/BobbinLogicReturnCyclerTwinRecover.lean)
+recovers the head profiles from a common take.
+[Front.synchronized](../../../Rule30/BobbinLogicReturnCyclerTwinSync.lean)
+proves that any table passing the original Twin criterion must pass
+the common width and remainder tests computed from that take.
+This necessary condition leaves the search for the take open.
+
+~~~sh
+lake build Rule30.BobbinLogicReturnCyclerTwinSync
+~~~

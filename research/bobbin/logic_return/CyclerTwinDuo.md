@@ -121,3 +121,21 @@ period, radix and table still have to be chosen.
 ~~~sh
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_cycler_twin_duo
 ~~~
+
+## Lean
+
+* [Duo.full](../../../Rule30/BobbinLogicReturnCyclerTwinDuo.lean)
+  proves the four-sample equivalence. [Duo.arrives](../../../Rule30/BobbinLogicReturnCyclerTwinFirst.lean)
+  lifts a passing transition to the actual FIFO.
+* [Duo.unbounded, shared and eventually](../../../Rule30/BobbinLogicReturnCyclerTwinReport.lean)
+  relate the binary observations to the partial Turing table,
+  conditional on passing frames.
+* [Duo.menuLength and complete](../../../Rule30/BobbinLogicReturnCyclerTwinSuccessor.lean)
+  give the count and completeness for one successor.
+  [Duo.finite](../../../Rule30/BobbinLogicReturnCyclerTwinFinite.lean)
+  proves that a finite list search succeeds exactly when a full
+  controller exists for the specified parameters and covered graph.
+
+~~~sh
+lake build Rule30.BobbinLogicReturnCyclerTwinFinite
+~~~

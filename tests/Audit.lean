@@ -156692,3 +156692,35 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Control.execute
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Control.visit
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.raw
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.single
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.east
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.ready
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.read
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.issued
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.sameTest
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.test
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.first
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Layout.size
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.switched
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.higher
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.literal
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.chain
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.Gap.rewind
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.hiddenTable
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.recoverEdge
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.charge
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.highLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.reconstruct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.seedForm
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.trimmed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.bothHeads
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.opening
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.stripZero
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.sameRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.afterTake
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.pairedCuts
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.synchronized
+}

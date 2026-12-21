@@ -133,3 +133,20 @@ g++ -std=c++17 -O3 -march=native research/bobbin/logic_return/duo_arcs.cpp -o /t
 /tmp/duo-arcs 7 8
 python -m unittest tests.python.bobbin.test_bobbin_logic_return_duo_arcs
 ~~~
+
+## Lean
+
+* [Wave.accepted](../../../Rule30/BobbinLogicReturnCyclerTwinDemo.lean)
+  checks the table. [Wave.allTapes and retained](../../../Rule30/BobbinLogicReturnCyclerTwinWitness.lean)
+  give the observation theorem and the exact returning bank.
+* [Watch.silent](../../../Rule30/BobbinLogicReturnCyclerTwinWatchRun.lean)
+  and [Watch.fire and detects](../../../Rule30/BobbinLogicReturnCyclerTwinWatchFire.lean)
+  prove the command-level detector for arbitrary populations in
+  the two residue classes and its halting interpretation at state 0.
+* [Wave.positive and Watch.loaded](../../../Rule30/BobbinLogicReturnCyclerTwinLoaded.lean)
+  prove success of the finite search by witness and the same
+  detector's correctness with the shared loader at state 1.
+
+~~~sh
+lake build Rule30.BobbinLogicReturnCyclerTwinLoaded
+~~~
