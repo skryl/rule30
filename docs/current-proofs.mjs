@@ -96,8 +96,16 @@ const strideProof=(file,name,line)=>[file,name,"12490fea3b03ec2d2bb78ac09a7945a6
 
 const wideProof=(file,name,line)=>[file,name,"da7f1f7e884d5a9c53e5211d051a3d413b04a130",line];
 
+const clockLimits=(file,name,line)=>[file,name,"801cc86edad1bd6f98978f30d15545a1441f3aa1",line];
+
 export const currentProofs={
   complexity:[
+    ["How long can the same clock prepare a live zero test?",[
+      ["A finite return forces periodicity","A field w sites wide that transmits the reference clock in phase for 47w + 22 consecutive ticks has period dividing twelve on every intervening boundary. This holds from a single finite observation.",clockLimits("ComplexityWindowBound","segment",28)],
+      ["Two placements determine the preparation history","When the same installed field gives the prescribed preload at two ages on every continuation, it must have transmitted the complete intervening clock word.",clockLimits("ComplexityWindowStock","transmitted",52)],
+      ["An age limit for a count-preserving sensor","A test working on zero and one in d ticks must have been placed before age 94d + 868 under these conditions. The width and the contents can vary between tests.",clockLimits("ComplexityWindowStock","latest",58)],
+      ["A doubling bound every 94 tests","Assuming those two placements at each test and at least ten further ticks per operation, elapsed time plus one doubles at least every 94 operations. Different clock arrangements remain open.",clockLimits("ComplexityWindowSchedule","elapsed",28)],
+    ]],
     ["Which clock histories can prepare the same tape?",[
       ["Recover every symbol of a preload","If two inverse histories give exactly the same initial tape for every continuation, their lengths and all their boundary symbols agree. The proof uses the two outermost cells in a growing cone.",strideProof("ComplexityHistory","preloads",95)],
     ]],
@@ -338,6 +346,10 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["How a clock doubles its period",[
+      ["One raw bit updates a neighboring register","A pair of cells encodes a bit in alternating positions. Under a three-site guard, every two ticks the stored bit is XORed with a neighboring signal.",clockLimits("ComplexityStrideTwin","runPair",58)],
+      ["A sixteen-turn clock supplies five pulses","A 5,067-site clock drives the two additional cells on one orbit. It complements the stored bit every sixteen turns. Both initial values work.",clockLimits("ComplexityStrideDrive","linked",91)],
+    ]],
     ["Doubling the moving period",[
       ["A 32-phase orbit on a four-site supply","A finite patch of 5,069 sites advances by one phase every two ticks. Each update moves the register west by one site. Its eastern neighbors can vary freely.",wideProof("ComplexityStrideWide","physical",67)],
       ["Where to distinguish all 32 phases","Seventeen consecutive sites at the eastern edge determine the phase on every visit. This readout follows the moving frame and does not give a fixed halt event.",wideProof("ComplexityStrideWide","read",72)],
@@ -1243,6 +1255,9 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Which later write uses the trigger?",[
+      ["A moving signal controls a stationary update","After a moving trigger reaches site zero, changing that trigger changes whether the next value at zero is used in the following write. Separate interventions test the causal dependence. A direct count reader still needs control of the other inputs.",clockLimits("GridRevisitMajorityHigherTripleSwitch","Arrival.fixed",55)],
+    ]],
     ["What happens after the oscillator misses a beat?",[
       ["The first deviation for every gap","With the shifted contact and a block of j zeros before a high, the pair departs from its alternating rhythm after the first ⌊j/2⌋+1 transitions.",strideProof("GridRevisitMajorityHigherTripleGate","Track.firstFailure",55)],
       ["The departing bit changes two subsequent values","At the shifted contact, restoring just the interrupted bit in a separate trial reverses the next selector and the following arithmetic result. A gap of zero needs a guard on two sites.",strideProof("GridRevisitMajorityHigherTripleBranch","Track.restore",139)],
