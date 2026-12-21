@@ -159709,3 +159709,8 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.ready
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.charges
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Shared.indexed
+#print axioms Rule30.Complexity.Uniform.Route.Shared.select
+#print axioms Rule30.Complexity.Uniform.Route.Shared.direct
+}
