@@ -9272,3 +9272,5 @@ import Rule30.ComplexityBoundary
 import Rule30.ComplexityBoundaryClock
 
 import Rule30.ComplexityBoundaryOrbit
+
+import Rule30.ComplexityBoundaryBreak
