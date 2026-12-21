@@ -41,7 +41,7 @@ theorem input (t : Nat) : port t=Commands.pair (ray seed t) 0 := by
   rw [Nat.mod_add_div] at v
   rw [port,← v,Commands.pair,Commands.pair,u _ (by decide),u _ (by decide)]
 
-private theorem padded (x : Row) (r : Nat) (q : Op) (h : ∀ j : Nat, r.testBit j=x (j+1))
+theorem padded (x : Row) (r : Nat) (q : Op) (h : ∀ j : Nat, r.testBit j=x (j+1))
     (e : q=Commands.pair x 0) (j : Nat) : (inject r q).testBit j=x (j-1 : Int) := by
   have sm : q.1.toNat+2*q.2.toNat<2^2 := by cases q with | mk u v => cases u <;> cases v <;> decide
   rw [inject,Nat.testBit_or,Nat.testBit_shiftLeft]

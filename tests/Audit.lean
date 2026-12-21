@@ -159115,3 +159115,27 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Cascade.Compare.forced
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Cascade.Compare.sensitivity
 }
+audit_batch {
+#print axioms Rule30.Transit.Wake.calibrated_clock
+#print axioms Rule30.Transit.Wake.counter
+#print axioms Rule30.Transit.Wake.Example.input
+#print axioms Rule30.Transit.Wake.Example.padded
+#print axioms Rule30.Transit.Wake.Example.bit
+#print axioms Rule30.Transit.Wake.Example.address
+#print axioms Rule30.Transit.Wake.Example.cells
+#print axioms Rule30.Transit.Wake.Example.space
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.mark
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.first
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.second
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.third
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.coverage
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.bits
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.marked
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.bit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.mask_bit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.check
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.firstRail
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.secondRail
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.thirdRail
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.lights
+}
