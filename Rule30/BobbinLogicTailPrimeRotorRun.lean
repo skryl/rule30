@@ -26,11 +26,11 @@ def value (i : Nat) := (i+11)%16
 def bit (i : Nat) (a : Fin 5) :=
   if a=4 then decide (value i=0) else (value i).testBit a.val
 
-private def roll (w a u : Nat) : Nat → Nat
+def roll (w a u : Nat) : Nat → Nat
   | 0 => a
   | t+1 => roll w (Horizon.masked w a (u%4)) (u >>> 2) t
 
-private theorem rolled {x : Tape} {n w a t u : Nat} (l : 2≤w)
+theorem rolled {x : Tape} {n w a t u : Nat} (l : 2≤w)
     (f : Window x n w a.testBit) (h : Horizon.Seen x n t u) :
     Window (steps x t) n w (roll w a u t).testBit := by
   induction t generalizing x a u with

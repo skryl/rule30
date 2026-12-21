@@ -10,7 +10,8 @@ exactly when the final state is zero.
 The observer needs one bit at a predetermined time. The input encoder
 still uses inverse evolution to combine fields. This can make several
 input variables contribute to the same initial cell. The result does
-not establish L-hardness of ordinary prediction.
+not establish L-hardness of ordinary prediction. A [clock spacer](SHIELD.md) achieves
+independent input wiring for this same schedule with exponential cost.
 
 ## How the scan works
 

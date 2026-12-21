@@ -22,6 +22,8 @@ has no edits, reloads or intermediate readings. The initial preparation
 does use inverse evolution. The [ten-state example](DRIFT.md) shows
 how this method can combine multiple variables at one initial site.
 The thirty-state theorem makes no independence assumption on those sites.
+A [second construction](SHIELD.md) keeps each initial site constant
+or equal to a single input bit, at exponential cost.
 
 ## Following a branch
 

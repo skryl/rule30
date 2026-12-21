@@ -15,8 +15,9 @@ The [ten-state scan](DRIFT.md) uses a separate coding method. It only
 needs 19 selected counts and the sensor can change their values. A
 layer takes 2,005,560 ticks. The [thirty-state scan](THIRTY.md) needs 59
 selected counts. Its sensor takes 30,252 ticks and a whole layer takes
-207,832,320 ticks. Keeping the ordinary inputs independent remains open
-for all four scans.
+207,832,320 ticks. The [clock spacer](SHIELD.md) provides
+independent inputs at widths 10 and 30 at exponential cost. Keeping
+the inputs independent with polynomial cost remains open for these scans.
 
 The [larger count-preserving trigger](../../../Rule30/BobbinLogicTailPrimeWeightTwelve.lean)
 uses 450 rays in total. Its 162-ray active region was found by looking

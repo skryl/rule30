@@ -538,3 +538,49 @@ or cycle. A finite field has only finitely many snapshots.
 register marker by 2^width times 3^(12g). The rotor returns a
 **finite** prefix with a recurring wrap pulse. Its later trits can
 differ freely.
+
+### A stationary receiver with sixteen simultaneous outputs
+
+[Receiver](../../../Rule30/BobbinLogicTailPrimeRotorWeighted.lean)
+connects the weighted literal input stage to that moving register. Each
+input bit appears at one raw cell on a finite board with zeros on both
+sides. The weights are nonnegative integers. Write n for the number of
+inputs, S for the sum of all weights, and V for the sum of the weights
+of the high inputs. The board has 30,122 + 534n + 928S cells.
+
+Start at tick 18,940 + 360n + 480S and sample site −10,967 every
+168 ticks. The first V samples are high. The next is low, **and at
+that same tick** all 16 Boolean functions of the two low bits of V
+are visible on sites −8,972 through −8,948. For a truth table f,
+its bit numbered V mod 4 is at site −8,948 minus the offset below.
+
+| Truth table in hex | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | A | B | C | D | E | F |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Offset | 2 | 6 | 24 | 21 | 20 | 18 | 9 | 22 | 4 | 3 | 5 | 0 | 7 | 10 | 1 | 19 |
+
+For instance, XOR of the two bits is at site −8,957, and AND at
+−8,952. Both are raw cells. The observation still uses a scheduled
+first low. The theorem leaves off-clock and later readings unrestricted.
+It does not give a halt detector or a command that consumes those bits.
+
+[Feed](../../../Rule30/BobbinLogicTailPrimeRotorFeed.lean)
+takes an unbounded incoming train of 5V pulses followed by the ordinary
+false carry marker. The same passive supply turns it into a delayed
+rotor. To see where the fixed locations come from, increase V by four.
+This adds 240 ticks of input delay. Three full rotor turns add another
+432 ticks and move the cut by 672 rays. The total time and ray changes
+agree, so the physical sites stay fixed. [Table.first and Table.read](../../../Rule30/BobbinLogicTailPrimeRotorTable.lean)
+handle the four residual phases and every earlier scheduled check.
+The simpler [Post](../../../Rule30/BobbinLogicTailPrimeRotorPost.lean)
+timing variant also exposes a divisibility bit 62 ticks ahead of the
+binary result, using a longer interval.
+
+The [AVX replay](bobbin_logic_return_tail_prime_receiver.py) samples
+the entire fixed schedule through S before finding the first low. With
+weights 1,2,4,8 and input 13, the first low is at tick 29,764. The
+truth bits in ascending table order are 0011001100110011.
+
+~~~sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_receiver --value 13
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_receiver.py
+~~~
