@@ -160758,3 +160758,23 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Table.silent
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Table.selectBit
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.lengths
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.extracted
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.State.high
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.State.roll
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.deliver
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.highChange
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.compare
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Beacon.received
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Beacon.cycle
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Beacon.background
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Beacon.reached
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Beacon.detects
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Beacon.repair
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Beacon.attach
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Beacon.allTime
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Station.receives
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Station.shift
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Turn.Station.appointments
+}
