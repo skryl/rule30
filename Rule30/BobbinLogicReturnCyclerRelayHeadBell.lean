@@ -122,8 +122,9 @@ theorem span {w : Word} {s m : Nat}
   rw [l] at z
   exact ⟨a.trans f,b.symm,_,z⟩
 
-theorem strikes (h : Hits k n true) (m d N : Nat) :
-    ∃t,N≤t ∧ Bell d (seed k n m) t := by
+theorem sourcePrefix (h : Hits k n true) (m d N : Nat) :
+    ∃t,N≤t ∧ phase t=4 ∧ ∃x,
+      line source (seed k n m) t=children (ticks 1 d)++(birth 0++x) := by
   let w := seed k n m
   let j := N+d
   let s := stamp w (launch k+(3*j+1)+1)
@@ -144,8 +145,13 @@ theorem strikes (h : Hits k n true) (m d N : Nat) :
     rfl
   obtain ⟨_,q,v,g⟩ := span p f
   rw [List.append_assoc] at g
+  exact ⟨s+5*(m+N),by omega,q,v,g⟩
+
+theorem strikes (h : Hits k n true) (m d N : Nat) :
+    ∃t,N≤t ∧ Bell d (seed k n m) t := by
+  obtain ⟨s,l,q,v,g⟩ := sourcePrefix h m d N
   obtain ⟨a,c,r,o⟩ := span q g
-  refine ⟨s+5*(m+N),by omega,a,c,?_⟩
+  refine ⟨s,l,a,c,?_⟩
   rw [o]
   rfl
 

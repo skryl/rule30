@@ -172,3 +172,7 @@ uses just one of these preserved registers. Both alternatives, their
 packet words and their pass counts are supplied at initialization.
 Repeating this branch without allocating another selection stage is
 still open.
+
+A [different continuation](CyclerHead.md) removes the second pass budget
+entirely. It gives a permanent choice of register rates or a hold/increment
+mode with a fixed command-head pattern that reports the choice.
