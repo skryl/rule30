@@ -121,6 +121,10 @@ def observe(bits, program, *, alarm=False, edit=None, backend="auto"):
     if edit is not None and not 0 <= edit < len(program):
         raise ValueError("expected the index of a stage with an outgoing bridge")
     row = board(bits, program, alarm=alarm)
+    return _scan(row, stages, len(program), alarm, edit, backend)
+
+
+def _scan(row, stages, bridges, alarm, edit, backend):
     final = stages[-1]
     shift = dock.port(final.start+8)-final.window(8, -10, 1)[1] if alarm else 0
     date = dock.date(final.start+8) if alarm else None
@@ -131,7 +135,7 @@ def observe(bits, program, *, alarm=False, edit=None, backend="auto"):
         windows.add(stage.window(8, -10, 1))
         for j in range(stage.bound+1):
             windows.update(stage.window(464*j+age, -10, 13) for age in (0, 44))
-        if i < len(program):
+        if i < bridges:
             windows.add(stage.window(8, -209, 199))
             windows.update(stage.window(8+j, -209, 2)
                            for j in range(LEAD+max(map(len, q.pair.MARK))))
@@ -160,7 +164,7 @@ def observe(bits, program, *, alarm=False, edit=None, backend="auto"):
         terminal = read(464*j+44)[0]
         high = int(raw[stage.window(8, -10, 1)])
         selected = None
-        if i < len(program):
+        if i < bridges:
             if raw[stage.window(8, -209, 199)] != PLATE:
                 raise AssertionError("plate at contact")
             out = "".join(str(min(2, int(raw[stage.window(8+k, -209, 2)], 2)))
@@ -176,7 +180,10 @@ def observe(bits, program, *, alarm=False, edit=None, backend="auto"):
 
 def check(report, bits, program, edit=None):
     """Compare to the source operations only after completing the Rule 30 run."""
-    count = bits.count("1")
+    _check(report, bits.count("1"), program, edit)
+
+
+def _check(report, count, program, edit):
     if len(report.registers) != len(program)+1:
         raise AssertionError("wrong number of registers")
     for i, record in enumerate(report.registers):
