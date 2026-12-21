@@ -92,8 +92,15 @@ const bitProof=(file,name,line)=>[file,name,"c7714612b16ed59121278b1dc41c093e478
 
 const checkpointProof=(file,name,line)=>[file,name,"ebb6eade6bfc7db72f0938446b84005aa8f110da",line];
 
+const strideProof=(file,name,line)=>[file,name,"12490fea3b03ec2d2bb78ac09a7945a6a10b6f56",line];
+
+const wideProof=(file,name,line)=>[file,name,"da7f1f7e884d5a9c53e5211d051a3d413b04a130",line];
+
 export const currentProofs={
   complexity:[
+    ["Which clock histories can prepare the same tape?",[
+      ["Recover every symbol of a preload","If two inverse histories give exactly the same initial tape for every continuation, their lengths and all their boundary symbols agree. The proof uses the two outermost cells in a growing cone.",strideProof("ComplexityHistory","preloads",95)],
+    ]],
     ["From a raw address to one answer cell",[
       ["High bits first, including all the fixed cells","Read the cell address by long division. Each input switch gets the command bit for its position. Running Rule 30 on that entire row gives the circuit value.",checkpointProof("ComplexityBinaryEnd","Serial.circuit",30)],
       ["Low bits first, including all the fixed cells","Read from the other end of each address to build a single row for a quantified formula. A counter can enumerate the addresses in polynomial space, even if the row requires exponential space.",checkpointProof("ComplexityBinaryEnd","Serial.quantified",41)],
@@ -331,6 +338,17 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Doubling the moving period",[
+      ["A 32-phase orbit on a four-site supply","A finite patch of 5,069 sites advances by one phase every two ticks. Each update moves the register west by one site. Its eastern neighbors can vary freely.",wideProof("ComplexityStrideWide","physical",67)],
+      ["Where to distinguish all 32 phases","Seventeen consecutive sites at the eastern edge determine the phase on every visit. This readout follows the moving frame and does not give a fixed halt event.",wideProof("ComplexityStrideWide","read",72)],
+      ["One bit persists through every half-turn","Start sixteen phases apart. The two frames differ at exactly one cell, alternating between the two easternmost positions as they advance.",wideProof("ComplexityStrideWide","opposed",29)],
+    ]],
+    ["A sixteen-state register on a four-site background",[
+      ["A register that moves one site west every two ticks","An explicit 32-cell pattern advances cyclically through sixteen phases on the same orbit. Every possible eastern continuation works. The motion currently repeats one operation.",strideProof("ComplexityStrideSixteen","turn16",81)],
+      ["One cell separates opposite phases","The patterns eight steps apart differ at exactly one of their first two sites. Which site carries the difference alternates every two ticks.",strideProof("ComplexityStrideSixteen","apart",58)],
+      ["Read four binary digits at the same instant","A second pattern uses 341 sites. Start it in phase j. After 2t ticks, four individual cells in the moving frame give j+t modulo sixteen, with no inverted digits. This is a scheduled observation.",strideProof("ComplexityStrideSixteen","finite",94)],
+      ["Why no further supply is needed","For the repeating four-site tail, the shift after two ticks is exact at every distance from the frame. One local condition isolates the front from arbitrary material on the other side.",strideProof("ComplexityStride","period",67)],
+    ]],
     ["Eight states and two reusable commands",[
       ["Read the whole eight-state register after each step","A four-way count and an independent bit enter a nine-cell register. Two instructions move the eight states in different orders, and the next instruction uses the result.",checkpointProof("TrackSpoolSpindlePortalShadeLatchRotorScript","Rotor.visit",107)],
       ["A moving register can travel forever","On a separate periodic supply a register already in place advances by one state modulo eight every two ticks and moves one site west. Loading it from the finite script still needs a proof.",checkpointProof("TrackSpoolSpindlePortalShadeLatchRotorWall","Rotor.passing",82)],
@@ -1225,6 +1243,11 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["What happens after the oscillator misses a beat?",[
+      ["The first deviation for every gap","With the shifted contact and a block of j zeros before a high, the pair departs from its alternating rhythm after the first ⌊j/2⌋+1 transitions.",strideProof("GridRevisitMajorityHigherTripleGate","Track.firstFailure",55)],
+      ["The departing bit changes two subsequent values","At the shifted contact, restoring just the interrupted bit in a separate trial reverses the next selector and the following arithmetic result. A gap of zero needs a guard on two sites.",strideProof("GridRevisitMajorityHigherTripleBranch","Track.restore",139)],
+      ["The original contact can also feed arithmetic","Given the original four-site contact and any gap except one, the changed cell participates in a second operation two ticks later. This theorem starts at the contact.",strideProof("GridRevisitMajorityHigherTripleOriginal","Original.branch",125)],
+    ]],
     ["One orbit with increasingly long registers",[
       ["Registers of every power-of-two period from 16 onward","On one initial row, sample the moving register from tick 7 every 24 ticks. For each period p there is a width at most 48p whose values agree exactly on sample numbers equal modulo p.",checkpointProof("BobbinLogicTailPrimeEpochInfinite","Memory.hierarchy",104)],
       ["The first four bits execute a recurring gate","Two bits toggle, one XORs with its neighbor and the fourth XORs with a NAND of computed inputs. The update repeats forever. Selecting another operation on a larger register is open.",checkpointProof("BobbinLogicTailPrimeEpochInfiniteGate","Memory.again",40)],
