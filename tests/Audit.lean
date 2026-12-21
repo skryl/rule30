@@ -156749,3 +156749,35 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.polarityTest
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.output
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.position
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.issued
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.breaks
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.track
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.phaseAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.program
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.launched
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.alarm
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.ever
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.stationary
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.arithmetic
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.west
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.east
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.raw
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.single
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.repair
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.erase
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.replacePair
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.reset
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Receiver.intervene
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Layout.east
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Layout.input
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Layout.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Layout.one
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Layout.ready
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Layout.issued
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Layout.first
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Layout.last
+#print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Layout.terminal
+}
