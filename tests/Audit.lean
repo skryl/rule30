@@ -160024,3 +160024,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Cutoff.Duplex.Wheel.verify
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.SixPulse.Command.Cutoff.Duplex.Wheel.Batch.thenDo
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.commute
+#print axioms Rule30.Complexity.Uniform.Route.Permute.cancel
+#print axioms Rule30.Complexity.Uniform.Route.Permute.swap
+#print axioms Rule30.Complexity.Uniform.Route.Permute.undo
+#print axioms Rule30.Complexity.Uniform.Route.Permute.conjugate
+#print axioms Rule30.Complexity.Uniform.Route.Permute.root
+#print axioms Rule30.Complexity.Uniform.Route.Permute.exactBits
+#print axioms Rule30.Complexity.Uniform.Route.Permute.run
+}
