@@ -159448,3 +159448,31 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Free.initial
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Free.forever
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.beginAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.pad
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.Loaded.next
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.evolve
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.openPort
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.size
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.held
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.valueAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.sync
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.fit
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.aligned
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.correct
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.plain
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.round
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.flowing
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.follows
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.depart
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.deposited
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.releaseAt
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.window
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.matched
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.padding
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.high
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.arrive
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.pair
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Fan.triple
+}

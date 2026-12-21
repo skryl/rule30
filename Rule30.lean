@@ -9251,3 +9251,9 @@ import Rule30.BobbinLogicTailPrimeEpochReleaseAction
 import Rule30.BobbinLogicTailPrimeEpochReleaseLevels
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeQQuiet
+
+import Rule30.GridRevisitMajorityHigherShiftStoreFan
+import Rule30.GridRevisitMajorityHigherShiftStorePair
+import Rule30.GridRevisitMajorityHigherShiftStorePhase
+import Rule30.GridRevisitMajorityHigherShiftStoreSeed
+import Rule30.GridRevisitMajorityHigherShiftStoreSplit
