@@ -9165,3 +9165,5 @@ import Rule30.BobbinLogicTailPrimeEpochCascadeData
 import Rule30.BobbinLogicTailPrimeEpochCascadeRun
 import Rule30.BobbinLogicTailPrimeEpochCascadeBoard
 import Rule30.BobbinLogicTailPrimeEpochCascadeReturn
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeJoin
