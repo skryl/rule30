@@ -9196,3 +9196,6 @@ import Rule30.TrackSpoolSpindlePortalShadeLatchRotorFeedCycle
 import Rule30.ComplexityWestStart
 
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorBits
+
+import Rule30.GridRevisitMajorityHigherShiftStoreConverge
+import Rule30.GridRevisitMajorityHigherShiftStoreClock

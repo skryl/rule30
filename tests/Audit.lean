@@ -159180,3 +159180,17 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Bits.launch
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Bits.tables
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.Aligned.after
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.Aligned.branch
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.Aligned.next
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.converge
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.settled
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.positions
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.addresses
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.Adds.copy
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.state
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.count
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.increment
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Chart.forever
+}
