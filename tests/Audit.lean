@@ -155245,3 +155245,69 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Mix.survives
 #print axioms Rule30.Complexity.Uniform.Mix.many
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Hybrid.decode
+#print axioms Rule30.Complexity.Uniform.Mix.card
+#print axioms Rule30.Complexity.Uniform.Mix.allBits
+#print axioms Rule30.Complexity.Uniform.Mix.size
+#print axioms Rule30.Complexity.Uniform.Mix.includes
+#print axioms Rule30.Complexity.Uniform.Mix.exists_bit
+#print axioms Rule30.Complexity.Uniform.Mix.sound
+#print axioms Rule30.Complexity.Uniform.Mix.cover
+}
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.tail
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Front.writer
+#print axioms Rule30.Grid.Revisit.Majority.Higher.follows
+#print axioms Rule30.Grid.Revisit.Majority.Higher.start
+#print axioms Rule30.Grid.Revisit.Majority.Higher.report
+#print axioms Rule30.Grid.Revisit.Majority.Higher.change
+#print axioms Rule30.Grid.Revisit.Majority.Higher.blocks
+#print axioms Rule30.Grid.Revisit.Majority.Higher.length
+#print axioms Rule30.Grid.Revisit.Majority.Higher.transport
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Adder.cycles
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Adder.works
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Adder.physical
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Adder.pin
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Adder.trial
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Adder.run
+#print axioms Rule30.Complexity.Uniform.Mix.distribute
+#print axioms Rule30.Complexity.Uniform.Mix.factor
+#print axioms Rule30.Complexity.Uniform.Mix.zeros
+#print axioms Rule30.Complexity.Uniform.Mix.exchange
+#print axioms Rule30.Complexity.Uniform.Mix.bottom
+#print axioms Rule30.Complexity.Uniform.Mix.one
+#print axioms Rule30.Complexity.Uniform.Mix.double
+#print axioms Rule30.Complexity.Uniform.Mix.first
+#print axioms Rule30.Complexity.Uniform.Mix.layers
+#print axioms Rule30.Complexity.Uniform.Mix.paths
+#print axioms Rule30.Complexity.Uniform.Mix.either_value
+#print axioms Rule30.Complexity.Uniform.Mix.either_size
+#print axioms Rule30.Complexity.Uniform.Mix.leaves
+#print axioms Rule30.Complexity.Uniform.Mix.tree_size
+#print axioms Rule30.Complexity.Uniform.Mix.reduce_value
+#print axioms Rule30.Complexity.Uniform.Mix.reduce_size
+}
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Mix.loaded
+#print axioms Rule30.Complexity.Uniform.Mix.output
+#print axioms Rule30.Complexity.Uniform.Mix.value
+#print axioms Rule30.Complexity.Uniform.Mix.cost
+#print axioms Rule30.Complexity.Uniform.Mix.correct
+#print axioms Rule30.Complexity.Uniform.Mix.enough_calls
+#print axioms Rule30.Complexity.Uniform.Mix.physical
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.none
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.single
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.plural
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.send
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.presents
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.exposed
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.table
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.check
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.present
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.returning
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.restore
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.next
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Junction.count
+}
