@@ -8805,3 +8805,6 @@ import Rule30.ComplexityWindowLayout
 import Rule30.GridRevisitMajoritySignedZeroMode
 import Rule30.GridRevisitMajoritySignedZeroImage
 import Rule30.GridRevisitMajoritySignedZeroControl
+
+import Rule30.BobbinLogicTailPrimeEpochCycleGate
+import Rule30.BobbinLogicTailPrimeEpochCycleWitness

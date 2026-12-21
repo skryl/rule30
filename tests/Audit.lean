@@ -156974,3 +156974,15 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.changed
 #print axioms Rule30.Grid.Revisit.Majority.Signed.Zero.Mode.influence
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.update
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Gap.front
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Gap.wait
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Gap.write
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.installedGap
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.controlled
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.bounded
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Drive.witness
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Drive.order
+}
