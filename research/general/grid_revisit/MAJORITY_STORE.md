@@ -14,6 +14,10 @@ bits also control the carry into a third. The same Rule 30 row runs
 throughout. Every time and place for the observations below is fixed
 before the processor inputs are loaded.
 
+A [second exit](MAJORITY_NAND.md) uses the finite two-bit profile
+to compute NAND and restore an arbitrary stream of further inputs.
+That exit can feed a fixed all-time alarm.
+
 ## Example
 
 A signed `AS` launch with no added operand or serial arithmetic
