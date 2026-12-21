@@ -9211,3 +9211,7 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeNandBank
 
 import Rule30.GridRevisitMajorityHigherShiftStorePass
 import Rule30.GridRevisitMajorityHigherShiftStoreAdd
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeRings
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeQGate
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeQSelect
