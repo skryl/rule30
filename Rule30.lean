@@ -9440,3 +9440,5 @@ import Rule30.BobbinLogicTailPrimeEpochForkThird
 import Rule30.ComplexityPermuteGate
 
 import Rule30.ComplexityPermuteSupport
+
+import Rule30.ComplexityPermuteShort

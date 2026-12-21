@@ -160371,3 +160371,9 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.bounded
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.reach
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.onSet
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.off
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.cancelOn
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.result
+}
