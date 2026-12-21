@@ -87,7 +87,8 @@ reduction tree for the sum. Starting from ten commands gives
 
 ## Raw replay
 
-The [address calculator](parity.py) divides a command index into
+The [address theorem](../../../Rule30/ComplexityParityAddress.lean) and its
+[executable version](parity.py) divide a command index into
 successive digits in radix 6N and a last digit in radix ten. Each
 digit chooses a midpoint, a half and a new permutation. This selects
 one edge or a constant without examining the graph. The first and
@@ -97,7 +98,7 @@ last vertices update as the address is read.
 make orbit_fast
 python3 -m research.general.complexity.parity
 python3 -m unittest tests.python.general.test_complexity_parity
-lake build Rule30.ComplexityParityWalk
+lake build Rule30.ComplexityParityAddress
 ```
 
 In the example the first layer connects vertex 0 to both 0 and 1.

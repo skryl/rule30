@@ -71,13 +71,18 @@ theorem returnUnit : Sends renew [2] renew unit := by
 def factor : Nat → Tape
   | 0 => Calls.Tail.jump ++ [2,0]
   | 1 => []
-  | j+2 => [4] ++ Merge.route j ++ [2]
+  | j+2 => if j+2=625 then Calls.Tail.shifts 4 else [4] ++ Merge.route j ++ [2]
 
 theorem scalar (a : Nat) : Sends (factor a) [2] (factor a) (ticks 2 a) := by
   match a with
   | 0 => exact Calls.Tail.five.thenRun (show Sends [2,0] (ticks 2 5) [2,0] [] from ⟨rfl,rfl⟩)
   | 1 => exact ⟨rfl,rfl⟩
   | j+2 =>
+    rw [factor]
+    by_cases h : j+2=625
+    · rw [if_pos h,h]
+      exact Calls.Tail.scaled 4
+    rw [if_neg h]
     have e : Sends [4] [2] [4] [0] := ⟨rfl,rfl⟩
     have f : Sends [2] [0] [2] [2] := ⟨rfl,rfl⟩
     exact (e.thenRun (Merge.scale j)).thenRun (Reel.copies f _)
