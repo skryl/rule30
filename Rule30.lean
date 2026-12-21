@@ -8791,3 +8791,11 @@ import Rule30.BobbinLogicTailPrimeEpochCycleTrace
 import Rule30.BobbinLogicTailPrimeEpochCycle
 import Rule30.BobbinLogicTailPrimeEpochCycleRun
 import Rule30.BobbinLogicTailPrimeEpochCyclePatch
+
+import Rule30.BobbinLogicReturnCyclerTwinExcursion
+import Rule30.BobbinLogicReturnCyclerTwinSlope
+import Rule30.BobbinLogicReturnCyclerTwinFactor
+import Rule30.BobbinLogicReturnCyclerTwinLost
+import Rule30.BobbinLogicReturnCyclerTwinWindow
+import Rule30.BobbinLogicReturnCyclerTwinRadius
+import Rule30.BobbinLogicReturnCyclerTwinBounded

@@ -156895,3 +156895,47 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Patch.finite
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.EpochCycle.Patch.alphabet
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.compensate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.insert
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Extended.next
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.square
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.replay
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.law
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.sideLaw
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.sizeSide
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.active
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.width
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.length
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.divides
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.productMod
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.powerMod
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.stripFive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.stripPower
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.splitRadix
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.factor
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.vanish
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.vanished
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.reduced
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.matchNumber
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.align
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Extended.read
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Extended.answer
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.matchMemory
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.erased
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Share.push
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.append
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.goLeft
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.goRight
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Path.window
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.localQuery
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.bitUniform
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.finUniform
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.Uniform.prod
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.stackUniform
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.height
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.radius
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.uniformTime
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.bounded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Duo.required
+}

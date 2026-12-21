@@ -12,6 +12,9 @@ test for the specified machine**. The [example](CyclerTwinWave.md)
 has a genuine cycle and decides between returning and stopping.
 Its head only visits two cells. A passing universal controller and
 a Rule 30 implementation remain open.
+For any table with arbitrarily long finite halting runs,
+[a necessary condition](CyclerTwinBounded.md) is that the radix be
+a power of five.
 
 ## The four inputs
 
