@@ -160377,3 +160377,9 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.cancelOn
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.result
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.base
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.idle
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.runProgram
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.answer
+}
