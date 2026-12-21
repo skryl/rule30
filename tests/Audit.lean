@@ -159085,3 +159085,12 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Cascade.extended
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Cascade.levels
 }
+audit_batch {
+#print axioms Rule30.Complexity.West.Wheel.partBit
+#print axioms Rule30.Complexity.West.Wheel.partialHit
+#print axioms Rule30.Complexity.West.Wheel.found
+#print axioms Rule30.Complexity.West.Wheel.matchAt
+#print axioms Rule30.Complexity.West.Wheel.lookup
+#print axioms Rule30.Complexity.West.Wheel.truthSmall
+#print axioms Rule30.Complexity.West.Wheel.truthBit
+}

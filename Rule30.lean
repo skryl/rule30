@@ -9175,3 +9175,5 @@ import Rule30.ComplexityWestColumn
 import Rule30.GridRevisitMajorityHigherShiftStoreBoard
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorFeedClose
 import Rule30.BobbinLogicTailPrimeEpochCascadeLevels
+
+import Rule30.ComplexityWestLookup
