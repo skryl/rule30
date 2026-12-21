@@ -18,6 +18,10 @@ A [second exit](MAJORITY_NAND.md) uses the finite two-bit profile
 to compute NAND and restore an arbitrary stream of further inputs.
 That exit can feed a fixed all-time alarm.
 
+A [compact register](MAJORITY_TURN.md) accepts a generated sign
+command on a two-bit operand, advances four rays at a time, and
+feeds Boolean operations to each newly reached stationary site.
+
 ## Example
 
 A signed `AS` launch with no added operand or serial arithmetic
