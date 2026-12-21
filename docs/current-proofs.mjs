@@ -104,8 +104,15 @@ const fixedExecution=(file,name,line)=>[file,name,"176154706c6bcb0674602c01a14c8
 
 const phaseWindow=(file,name,line)=>[file,name,"9e0892331ba6a90d3e64758a8ff0f863963d1f43",line];
 
+const simultaneousPhases=(file,name,line)=>[file,name,"36400f17f970e9bbbdcc632c4e64e65bcbe5d8df",line];
+
 export const currentProofs={
   complexity:[
+    ["Which fixed sensors can retain an unbounded count?",[
+      ["One long response forces commutation","Fix the first w cells independently of the continuation and return every continuation unchanged. Sufficiently long overlapping Q pulse trains then force every full pulse to commute with the installation.",simultaneousPhases("ComplexityWindowTransport","commuting",80)],
+      ["Even sparse response tables have a ceiling","If two input counts change their separation or produce different flags for the same input bit, then every input k with 12k ≥ d + 47w + 22 has output j satisfying 12j < 47w + 22. This includes the other input bit.",simultaneousPhases("ComplexityWindowDichotomy","cap",65)],
+      ["Bounded output or translation","For a fixed incoming bit, a total sensor under this contract has bounded output or adds a constant and emits one fixed bit. Width and duration are fixed. The result uses no preparation schedule.",simultaneousPhases("ComplexityWindowDichotomy","classify",118)],
+    ]],
     ["Cost of a zero test that returns the count",[
       ["The whole-pulse layout stops by slot 94","Any trigger at any positive width admits at most 94 vertex slots under the original layout. Each slot must prepare the same trigger separately from the arithmetic that follows.",phaseWindow("ComplexityWindowLayout","budgetBound",68)],
       ["Compare two clock trains on the same orbit","When the input and output pulses overlap for 47w + 22 ticks across w rays, all the intervening cells return after twelve ticks of the incoming clock. The clocks can start at different phases.",phaseWindow("ComplexityWindowOverlap","overlap",68)],
@@ -362,6 +369,16 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["All higher register words on the same orbit",[
+      ["Every phase sees every higher word","For each positive power-of-two cycle length above one, select m additional carry rays. Every m-bit word occurs exactly once per block of 2ᵐ cycles at every command phase.",simultaneousPhases("BobbinLogicTailPrimeEpochCycleCarry","Stations.once",52)],
+      ["Each command permutes the live words","Every m-bit word at one phase has a unique successor at the next. The following phase also visits all words, so the correspondence is a permutation.",simultaneousPhases("BobbinLogicTailPrimeEpochCycleCarry","Stations.permutation",57)],
+      ["A phase choice changes the next stored digit","For a pair of opposite phases, every common nonempty word leads to different next values of its lowest selected digit. The unobserved cells between digits may differ.",simultaneousPhases("BobbinLogicTailPrimeEpochCycleSelect","Stations.select",70)],
+    ]],
+    ["Four labels over a fifteen-tick counter",[
+      ["All 256 functions within nine commands","Each label function takes at most 2,142 rays and 1,602 ticks.",simultaneousPhases("BobbinRelayRailTwinQuartetTable","bound",72)],
+      ["A program retains the upper count","Every one of those functions acts on four physical labels. The output keeps the full pulse count and restores the supplied continuation.",simultaneousPhases("BobbinRelayRailTwinQuartetTable","physical",86)],
+      ["A chosen label increments the counter","An additional command sequence raises the count exactly on a chosen label. It preserves all four labels.",simultaneousPhases("BobbinRelayRailTwinQuartetSync","chargeAt",26)],
+    ]],
     ["Cyclic programs at every scale on one orbit",[
       ["Every nonempty finite patch supplies arbitrarily many operations","For each power of two N above one, a cut within N rays of the far edge exposes N distinct operations on the remaining tape. They repeat in cyclic order, one every N + 1 ticks.",phaseWindow("BobbinLogicTailPrimeEpochCyclePatch","Patch.alphabet",83)],
       ["Distinguish the two execution orders","Any two distinct operations fail to commute on a test operand of at most four command durations in bits. This describes the maps. The actual orbit follows its prescribed order.",phaseWindow("BobbinLogicTailPrimeEpochCycleWitness","Drive.order",73)],
@@ -1298,6 +1315,11 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Two stationary receivers on one weighted board",[
+      ["An alarm and a scheduled instruction","The first comparison drives the all-time 193-cell detector through arithmetic. A later dyadic failure controls a one- or two-tick instruction at a second site. That second gate still requires a scheduled observation.",simultaneousPhases("GridRevisitMajorityHigherShiftStation","both",67)],
+      ["A generated comparison influences every later write","Changing the first generated comparison in a diagnostic run reverses one output at every subsequent slot. A higher digit controls whether the other output changes.",simultaneousPhases("GridRevisitMajoritySignedZeroControl","influence",91)],
+      ["Choose the clock of an independently loaded bank","After a legal signed program, each full group of four pulses allows 24 ticks on a bank of any finite width. One mode holds the low bit and the other toggles it.",simultaneousPhases("GridRevisitMajoritySignedZeroBank","apply",68)],
+    ]],
     ["A stationary signal after arithmetic",[
       ["The original weighted break reaches two fixed sites","For a positive count with the specified first set digit, restoring the failed transition makes a difference at sites 0 and 1 at successive times. Earlier samples at zero agree.",fixedExecution("GridRevisitMajorityHigherTripleRelay","fixedSites",91)],
       ["A shifted contact controls a 193-cell detector","On the shifted board with a positive even travel distance, the word starting at −194 appears exactly on the scheduled tick when the oscillator breaks. Silence holds at every other tick.",fixedExecution("GridRevisitMajorityHigherShiftDock","stationary",86)],
