@@ -97,6 +97,27 @@ def rewind(commands, terminal, width, backend="auto", *, drive_east=False):
     return cells.decode("ascii")
 
 
+def rewind_moving(west, east, terminal, width, backend="auto"):
+    """Recover sites -width through -1 from histories at -1-t and -t.
+
+    Histories run from tick 0 through T-1. The terminal row gives the
+    left-moving addresses 0, -1, -2, ... at tick T, repeated as needed.
+    Requires the native runner.
+    """
+    if (width < 0 or not terminal or len(west) != len(east) or
+            any(set(s) - {"0", "1"} for s in (west, east, terminal))):
+        raise ValueError("expected two equal binary histories, a terminal row and a width")
+    if backend == "python" or not EXE.is_file():
+        raise ValueError("build orbit_fast for moving inverse strips")
+    proc = run([EXE, backend, "--west-moving", str(width)],
+               input=west+"\n"+east+"\n"+terminal+"\n",
+               text=True, capture_output=True, check=True)
+    name, result = proc.stdout.splitlines()
+    if len(result) != width or (backend != "auto" and name != backend):
+        raise RuntimeError("incomplete moving inverse strip from orbit_fast")
+    return result
+
+
 def first(row, word, through, backend="auto", *, site=0, flip=None, flips=(), vertical=False):
     """Check a stationary detector every tick from 0 through the given time.
 

@@ -49,12 +49,19 @@ constexpr auto avx2 = scalar, avx512 = scalar;
 // Restore a western strip given the column at zero and a terminal row.
 // Each lane holds 64 successive ticks. The unknown left column is the
 // next-time center XOR (center OR right), including word boundaries.
+// With moving addresses j-t, replace next-time center by next-time
+// right. The last row then begins at address zero, one step to the
+// right of the first output column.
 template<class V>
 __attribute__((always_inline)) inline void inverse(
-        U *a, U *b, U ticks, const std::string &terminal, std::string &out) {
+        U *a, U *b, U ticks, const std::string &terminal, std::string &out, bool moving) {
     constexpr U lanes = sizeof(V)/sizeof(U);
     const U word = ticks/64, high = U(1) << (ticks%64);
     U r = 0;
+    if (moving) {
+        if (terminal[0] == '1') b[word] |= high;
+        r = 1 % terminal.size();
+    }
     for (U j = out.size(); j > 0; --j) {
         a[word] = (a[word] & (high-1)) | (terminal[r] == '1' ? high : 0);
         if (++r == terminal.size()) r = 0;
@@ -62,26 +69,27 @@ __attribute__((always_inline)) inline void inverse(
         for (U i = 0; i <= word; i += lanes) {
             V now, later, right;
             std::memcpy(&now, a+i, sizeof(V));
-            std::memcpy(&later, a+i+1, sizeof(V));
+            std::memcpy(&later, (moving ? b : a)+i+1, sizeof(V));
             std::memcpy(&right, b+i, sizeof(V));
-            V left = ((now >> 1) | (later << 63)) ^ (now | right);
+            V earlier = moving ? right : now;
+            V left = ((earlier >> 1) | (later << 63)) ^ (now | right);
             std::memcpy(b+i, &left, sizeof(V));
         }
         std::swap(a,b);
     }
 }
 
-void west(U *a, U *b, U t, const std::string &last, std::string &out) {
-    inverse<U>(a,b,t,last,out);
+void west(U *a, U *b, U t, const std::string &last, std::string &out, bool moving) {
+    inverse<U>(a,b,t,last,out,moving);
 }
 #ifdef X86_DISPATCH
 __attribute__((target("avx2"))) void west2(
-        U *a, U *b, U t, const std::string &last, std::string &out) {
-    inverse<V256>(a,b,t,last,out);
+        U *a, U *b, U t, const std::string &last, std::string &out, bool moving) {
+    inverse<V256>(a,b,t,last,out,moving);
 }
 __attribute__((target("avx512f"))) void west512(
-        U *a, U *b, U t, const std::string &last, std::string &out) {
-    inverse<V512>(a,b,t,last,out);
+        U *a, U *b, U t, const std::string &last, std::string &out, bool moving) {
+    inverse<V512>(a,b,t,last,out,moving);
 }
 #else
 constexpr auto west2 = west, west512 = west;
@@ -137,19 +145,24 @@ U first_port(const Row &row, U base, U count, const std::string &word, const Row
     return count;
 }
 
-int rewind_strip(std::string backend, U width, bool driven) {
+int rewind_strip(std::string backend, U width, bool driven, bool moving) {
     auto fill = select_backend(backend, west, west2, west512);
-    std::string commands, terminal;
-    if (!std::getline(std::cin, commands) || !std::getline(std::cin, terminal) ||
+    std::string commands, terminal, neighbor;
+    if (!std::getline(std::cin, commands) ||
+        (moving && (!std::getline(std::cin, neighbor) || neighbor.size() != commands.size() ||
+                    neighbor.find_first_not_of("01") != std::string::npos)) ||
+        !std::getline(std::cin, terminal) ||
         commands.find_first_not_of("01") != std::string::npos || terminal.empty() ||
         terminal.find_first_not_of("01") != std::string::npos || width > std::string().max_size())
         throw std::invalid_argument("expected binary drive and nonempty terminal row");
     Row a(commands.size()/64+9), b(a.size());
     for (U t = 0; t < commands.size(); ++t)
         if (commands[t] == '1') a[t/64] |= U(1) << (t%64);
+    for (U t = 0; t < neighbor.size(); ++t)
+        if (neighbor[t] == '1') b[t/64] |= U(1) << (t%64);
     if (driven) drive_east(backend, commands, b);
     std::string out(width,'0');
-    fill(a.data(), b.data(), commands.size(), terminal, out);
+    fill(a.data(), b.data(), commands.size(), terminal, out, moving);
     std::cout << backend << '\n' << out << '\n';
     return 0;
 }
@@ -158,8 +171,12 @@ int rewind_strip(std::string backend, U width, bool driven) {
 int main(int argc, char **argv) try {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
-    if (argc == 4 && (std::string(argv[2]) == "--west" || std::string(argv[2]) == "--west-driven"))
-        return rewind_strip(argv[1],natural(argv[3]),std::string(argv[2]) == "--west-driven");
+    if (argc == 4) {
+        const std::string mode(argv[2]);
+        if (mode == "--west" || mode == "--west-driven" || mode == "--west-moving")
+            return rewind_strip(argv[1], natural(argv[3]), mode == "--west-driven",
+                                mode == "--west-moving");
+    }
     const bool temporal = argc >= 4 && std::string(argv[2]) == "--column";
     const bool rays = argc >= 4 && std::string(argv[2]) == "--rays";
     const bool scan = temporal || rays || (argc >= 4 && std::string(argv[2]) == "--first");
@@ -167,7 +184,7 @@ int main(int argc, char **argv) try {
     const bool ports = argc >= 3 && std::string(argv[2]) == "--ports";
     int pos_arg = ports ? 5 : (wires ? 3 : (scan ? 4 : 2));
     if (argc < pos_arg || (argc-pos_arg)%3 != 0)
-        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word | --rays word | --ports count word] [--flip tick ray]... or backend (--west|--west-driven) width or backend --wires");
+        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word | --rays word | --ports count word] [--flip tick ray]... or backend (--west|--west-driven|--west-moving) width or backend --wires");
     struct Edit { U tick, ray; };
     std::vector<Edit> changes;
     for (int i = pos_arg; i < argc; i += 3) {

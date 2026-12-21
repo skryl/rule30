@@ -53,3 +53,27 @@ class TestWest(TestCase):
             expected = spatial(commands, terminal, width)
             for backend in ("auto", "scalar", "python"):
                 self.assertEqual(rewind(commands, terminal, width, backend), expected)
+
+    @skipUnless(EXE.is_file(), "build orbit_fast to compare moving inverse strips")
+    def test_moving(self):
+        from research.general.orbits.orbits import rewind_moving
+        gen = Random(1691)
+        for n in (0, 1, 2, 63, 64, 65, 127, 128, 255, 256, 511, 512, 513, 1025):
+            west, east = ("".join(gen.choices("01", k=n)) for _ in range(2))
+            terminal = "".join(gen.choices("01", k=19))
+            width = n + 17
+            row = [int(terminal[j % len(terminal)]) for j in range(width+1)]
+            for i in reversed(range(n)):
+                layer = [int(east[i]), int(west[i])]
+                for cell in row[:-2]:
+                    layer.append(cell ^ (layer[-1] | layer[-2]))
+                row = layer
+            expected = "".join(map(str, row[:0:-1]))
+            for backend in ("auto", "scalar"):
+                self.assertEqual(rewind_moving(west, east, terminal, width, backend),
+                                 expected)
+        self.assertEqual(rewind_moving("", "", "0", 0), "")
+        self.assertEqual(rewind_moving("10", "11", "0", 1), "1")
+        for args in (("1", "10", "1", 4), ("0", "x", "1", 3), ("", "", "", 0)):
+            with self.assertRaises(ValueError):
+                rewind_moving(*args)
