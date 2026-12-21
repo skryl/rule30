@@ -160456,3 +160456,9 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.telescope
 #print axioms Rule30.Complexity.Uniform.Route.Permute.Link.uniform
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.filler
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.traverse
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.indexed
+#print axioms Rule30.Complexity.Uniform.Route.Permute.Link.atPin
+}
