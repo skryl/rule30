@@ -159068,3 +159068,20 @@ audit_batch {
 #print axioms Rule30.Complexity.West.Wheel.active
 #print axioms Rule30.Complexity.West.Wheel.high
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Weighted.offers
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Weighted.input
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Weighted.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Weighted.east
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Counter.offers
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Counter.input
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Counter.fixed
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Shift.Store.Counter.east
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Feed.Weighted.shape
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Feed.Weighted.original
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Feed.Weighted.openPatch
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Feed.Weighted.field
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Decision.Drive.Feed.Weighted.launch
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Cascade.extended
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Cascade.levels
+}
