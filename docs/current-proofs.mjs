@@ -114,8 +114,16 @@ const receiverProgram=(file,name,line)=>[file,name,"4223aca117fa00588dd12d125f8e
 
 const clockRead=(file,name,line)=>[file,name,"611532fc5ac5133ac06c29770f00d972f0bde3fc",line];
 
+const entryBound=(file,name,line)=>[file,name,"5055b2a4a774604069559a016fe976ae02594da5",line];
+
 export const currentProofs={
   complexity:[
+    ["Limits on moving a transition into a clock train",[
+      ["Compare two cuts on the ordinary orbit","Each boundary symbol comes from two neighboring physical sites. Positive delay determines earlier input symbols from later ones.",entryBound("ComplexityBoundaryOrbit","ordinary",58)],
+      ["A single delayed transition has a length bound","After an actual deviation, a clock of period p can be copied with delay d across w rays for fewer than p × 2ʷ + d ticks.",entryBound("ComplexityBoundaryBreak","ends",27)],
+      ["Allow the clock to change at the output","Even if the two patterns differ, long overlapping trains force the downstream clock to start no later than the upstream one. This applies to entering a clock.",entryBound("ComplexityBoundaryEntry","monotone",24)],
+      ["A linear bound for independent Q phases","After 47w + 33 downstream ticks the same ordering holds for the 12-tick Q clock. No simultaneous phase or particular preparation is required.",entryBound("ComplexityBoundaryEntry","qMonotone",69)],
+    ]],
     ["One starting layout for every four-input truth table",[
       ["A positive input on 119 sites","Each site is a constant or a copy of one of four ordinary input bits. Both tails are blank. The requested function changes only the external read.",clockRead("ComplexityWestSeed","projection",49)],
       ["Sixteen inputs select sixteen phases","At tick 512 the first 401 westbound columns sit on a common cycle. The four input bits determine the phase.",clockRead("ComplexityWestStart","start",47)],
@@ -384,6 +392,16 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Return to eight states with two fresh inputs",[
+      ["Apply a new list of tables after the parity register","The outcome of the first computation enters the register along with two fresh operands. A neutral section preserves both label and count for the return.",entryBound("TrackSpoolSpindlePortalShadeLatchRotorBitsField","tables",74)],
+      ["Check every initial site","Three initial label bits and the two later operands are positive pins. The other sites depend only on the chosen program.",entryBound("TrackSpoolSpindlePortalShadeLatchRotorBitsWiring","projection",81)],
+      ["Continue on the fixed periodic supply","The final state controls every subsequent increment. Only the terminal loop is unbounded.",entryBound("TrackSpoolSpindlePortalShadeLatchRotorBitsCycle","running",67)],
+    ]],
+    ["Repeated choices by the five-rule source",[
+      ["Feed the entire updated bank into another scan","A generated length selects another input and then continues on the same updated binary word. This is a result about the source queue.",entryBound("BobbinLogicReturnCyclerTwinStreamRepeat","resume",30)],
+      ["Compile a finite stack of choices","Each prepared round consumes the preceding result. Successive instructions are ordinary sweeps of one binary queue.",entryBound("BobbinLogicReturnCyclerTwinStreamRepeat","many",54)],
+      ["Why this selector still has a horizon","For r compiled continuations this design needs at least 501ʳ − 1 initial copies of the bank. The bound belongs to this compiler.",entryBound("BobbinLogicReturnCyclerTwinStreamBudget","lowerBound",106)],
+    ]],
     ["Branch on the result of a signed count",[
       ["Select a later equality test","A computed zero chooses between two comparisons of unbounded vote counts. Only the selected arithmetic must be legal.",clockRead("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCascadeSelect","forced",50)],
       ["When does a one-bit change matter?","When both options are legal a diagnostic flip changes a later report exactly when the two comparisons disagree. The length of the prepared sequence remains finite.",clockRead("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCascadeSelect","sensitivity",67)],
@@ -892,6 +910,12 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A second bank at the actual departure",[
+      ["One receiver serves input words of any length","The entire western section is shared. The far west is blank and the east has period 35. Scaling the input is exponential in the receiver aperture.",entryBound("LampStopCarrier29RimQuarterDuetBridgeQBoard","common",59)],
+      ["Feed the live departure into the next tally","At every scaled visit through departure the physical decision enters a NAND gate, then a prepared list and a new counter. No visit number is chosen for release.",entryBound("LampStopCarrier29RimQuarterDuetBridgeQBoard","onTime",86)],
+      ["One initial cell distinguishes the quiet run","The two setups agree everywhere outside a single cell. Readout follows moving rays.",entryBound("LampStopCarrier29RimQuarterDuetBridgeQQuiet","switch",31)],
+      ["Keep executing on the quiet trajectory","With the active bit off, each later epoch delivers the programmed bank again. An intrinsic stationary halt for this version remains open.",entryBound("LampStopCarrier29RimQuarterDuetBridgeQQuiet","forever",94)],
+    ]],
     ["A countdown with a reusable NAND gate",[
       ["Compute a pair of successive NANDs","Three independently supplied operands enter the first two gates. The result is a raw cell at tick 12.",clockRead("LampStopCarrier29RimQuarterDuetBridgeDouble","two",93)],
       ["Pass each output to the next NAND","For any finite list of prepared operands the answer advances by one gate every three ticks.",clockRead("LampStopCarrier29RimQuarterDuetBridgeNandLine","circuit",81)],
@@ -1399,6 +1423,16 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Use a generated score at any register height",[
+      ["A formula and a literal input enter a half adder","The low address controls a masked carry. The same target holds a masked sum one tick later.",entryBound("BobbinLogicTailPrimeEpochReleaseAction","halfAdder",94)],
+      ["An address for each higher digit","For each height k there is a suitable ray between k + 5 and 82 + 96 × 2ᵏ. The weighted score selects that digit.",entryBound("BobbinLogicTailPrimeEpochReleaseLadder","ladder",42)],
+      ["Two independent input cells beside the selected digit","The formula uses single-bit pins. The target and an independent operand occupy the next two initial sites beyond the detector.",entryBound("BobbinLogicTailPrimeEpochReleaseLadder","Ladder.wiring",65)],
+      ["Repeat the signed AND on the same inputs","Every other tick in the guaranteed interval gives a signed AND update. The signs can change and the release time can depend on the formula result.",entryBound("BobbinLogicTailPrimeEpochReleaseLadder","Ladder.repeated",89)],
+    ]],
+    ["Program two persistent outputs of a break",[
+      ["Choose any one-bit to two-bit function","After the prior arithmetic, the live answer sets two rails according to a selected table. This includes duplicating the answer or loading an independent second bit.",entryBound("GridRevisitMajorityHigherShiftStoreAttach","split",84)],
+      ["Use the pair in another carry","With sufficient padding the two outputs also control an update of a third rail. The incoming third bit need not be independent.",entryBound("GridRevisitMajorityHigherShiftStoreAttach","carry",93)],
+    ]],
     ["Two computed outputs become the next two inputs",[
       ["Operate on two address bits and two data bits","A 45-cell layout supplies two independent truth tables and four literal input bits. The first write changes the operand for the second.",clockRead("BobbinLogicTailPrimeEpochCascadeBoard","physical",71)],
       ["Choose among 4,096 pairs of tables","The first control has two arguments and the second has three. Both controls recur on a power-of-two schedule. Intervening data can change.",clockRead("BobbinLogicTailPrimeEpochCascadeReturn","compiler",72)],
