@@ -30,6 +30,11 @@ its source in logarithmic time. The [address proof](Rule30/ComplexityUniformAcce
 follows just one path and uses no input values. A binary command word
 also gives a fixed NC¹-complete language inside ordinary prediction.
 
+A [five-state instruction](research/general/complexity/MERGE.md)
+can now choose between any two transition tables, including merges
+and resets. Each bit that varies in the initial row is an unchanged
+copy of one input. All 9,765,625 pairs are covered by the same proof.
+
 **[Can the number of states grow?](research/general/complexity/SWEEP.md)**
 A [ten-state machine](Rule30/ComplexityTen.lean) uses 19 distinct counts
 to run arbitrary finite branching programs of that width. A physical

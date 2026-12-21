@@ -78,8 +78,22 @@ const tableProof=(file,name,line)=>[file,name,"88ca43027b0ffdcf3fa4da29f5a9b0e1e
 
 const addressProof=(file,name,line)=>[file,name,"8c8cb9ec99eda19635c4777fcc0f758793a5fcec",line];
 
+const uniformProof=(file,name,line)=>[file,name,"b96c8f069d2e6f736f9fbfed00f9c76a5c6a7a3d",line];
+
 export const currentProofs={
   complexity:[
+    ["Uniform NC¹ · find one wire using its address",[
+      ["From alternating choices to one cell","A step can query an input, then require either successor or both. Unfold a logarithmic number of steps and the initial row has polynomial length. One ordinary center cell gives the answer.",uniformProof("ComplexityUniformAccess","Alternating.physical",72)],
+      ["Read just one path","Four routing bits encode a hypothetical answer, whether to stop and which branch to take. The encoder only needs to resolve the input address when it reaches a query leaf.",uniformProof("ComplexityAlternatingAddress","locate",50)],
+      ["Four NAND levels per step","A pair of NAND gates on each path combines the two possible successors. Another pair selects which answer to the input query matters.",uniformProof("ComplexityAlternating","simulates",78)],
+      ["A cost independent of the answers","For T alternating steps the number of ticks is 12 plus 122,040 times 256 raised to T. This grows polynomially with input size for T logarithmic.",uniformProof("ComplexityAlternating","bound",89)],
+      ["Which command goes in this slot?","The address selects a sequence of child visits. The result matches the command in the fully expanded program.",uniformProof("ComplexityUniform","address",27)],
+      ["Every leaf visit takes 18 commands","All four visits below a NAND have the same length. A depth-d tree has four to the power d visits, counting repetitions.",uniformProof("ComplexityUniformTree","amount",67)],
+      ["The 90 modes of the NAND compiler","For each mode, the four child actions combine into the correct result on every entering state and both values of each child.",uniformProof("ComplexityUniformData","nand",141)],
+      ["Negation without a negative wire","Exchange the meanings of false and true using another mode. Every variable cell can still copy its source bit unchanged.",uniformProof("ComplexityUniformData","inverted",137)],
+      ["Return to state two","For an explicit binary command word this is a fixed five-state language. The same test is also the raw middle bit of the corresponding Rule 30 row.",uniformProof("ComplexityRegular","regular",61)],
+      ["Where each command bit goes","Count cells from the west starting at zero. The last command lands at cell 3,030. Earlier commands are spaced 9,586 cells apart.",uniformProof("ComplexityRegular","port",80)],
+    ]],
     ["Ten states with a changing count",[
       ["Run any ten-state branching program","A node can read a different input at each visit and choose either of two destinations. One fixed cell reports acceptance after 2,005,560 ticks per layer plus 13. Input positions may depend on more than one bit.",addressProof("ComplexityTen","ten",38)],
       ["Why 19 counts suffice","After a choice, at most nine nodes remain in this layer and at most nine precede the destination in the next. A sensor uses 19 selected pulse counts from 0 to 25.",addressProof("BobbinLogicTailPrimeWeightSparse","used",784)],
@@ -217,6 +231,9 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Eight phases · converting a delay to a clock signal",[
+      ["Receive a pulse count on an alternating clock","A 32-ray converter gives a first departure after 15 ticks per pulse, plus 23 for an even count or 24 for an odd count. The departure value records parity.",uniformProof("TrackSpoolSpindlePortalRun","report",79)],
+    ]],
     ["Hold or increment on the five-rule source",[
       ["An instruction renews itself","A chosen control word reproduces itself and holds or increments a population through any prescribed number of rounds on the source queue. An outer clock is still supplied.",addressProof("BobbinLogicReturnCyclerRelay","run",42)],
       ["Read the resulting residue","The third bit from the rear gives any predicate of the instruction and the updated count modulo five. The observation uses a source sweep boundary.",addressProof("BobbinLogicReturnCyclerRelaySensor","bit",48)],
@@ -604,6 +621,12 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["One count and a retained control bit",[
+      ["Reuse one operand","A physical job holds a bit b through r increments. The count starting at k reaches k plus r times b, with the control bit still available.",uniformProof("LampStopCarrier29PairBoard","contact",85)],
+      ["Release the result to the next job","Each job can choose a fresh bit. The full contribution of every earlier job remains in the arrival time.",uniformProof("LampStopCarrier29PairBoard","result",76)],
+      ["Read a generated control","A raw bit 94 ticks into the relevant stage changes from the complement of the input bit to the input bit itself.",uniformProof("LampStopCarrier29PairPinRoute","value",51)],
+      ["Follow the effect of an intervention","Flipping one generated bit in a diagnostic run changes the later charges and travels through the following jobs.",uniformProof("LampStopCarrier29PairPinRoute","downstream",69)],
+    ]],
     ["A delayed break on the clock strip",[
       ["A 28-tick window at one fixed position","A finite countdown avoids the alarm through its initial protected interval. There is a hit inside a specified window of 28 ticks and arbitrarily late hits thereafter. The detector starts at site −821.",complexityProof("LampStopCrystalAnswer","fixed",40)],
       ["The same clock can remain quiet forever","With the perpetual initialization there is no alarm at the detector at any tick. Connecting these two behaviors to an unbounded program remains open.",complexityProof("LampStopCrystalAnswer","silent",50)],
@@ -1025,6 +1048,12 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Moving reports from a three-bit register",[
+      ["One initial pin per command","The instruction operands occupy designated raw sites. Other initial cells can stay fixed.",uniformProof("GridRevisitMajorityTrailRotorPins","operand",94)],
+      ["A recurring comparison","After any finite script the same computed Boolean repeats on one moving path. High reports are 348 ticks apart. Low reports are 336 ticks apart.",uniformProof("GridRevisitMajorityTrailRotorGuard","reporter",71)],
+      ["Change the next comparison","In a diagnostic run with the last two bits at 1 and 0, setting a single live cell sets every later report and the interval between them.",uniformProof("GridRevisitMajorityTrailRotorPhysical","causal",69)],
+      ["A longer clock path","After a fixed start, each added body of 206 rays moves a stable marker another 156 ticks. Material beyond the last body is free.",uniformProof("BobbinLogicTailPrimePilot","late",134)],
+    ]],
     ["A table output becomes a new address",[
       ["Any count becomes one bit","A physical delay of H clock periods becomes a fresh count of zero or one. Either the zero or nonzero test can supply this bit. The previous count is lost.",addressProof("LampStopCarrier29RearmRun","test",46)],
       ["Select zero, one or many","Choose any bit for each of these three cases. Each table consumes 3,566 rays and 2,581 ticks and leaves the selected bit as the new count.",addressProof("LampStopCarrier29SelectTable","Table.correct",45)],

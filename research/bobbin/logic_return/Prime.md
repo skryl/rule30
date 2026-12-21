@@ -377,3 +377,50 @@ clock period at the cut give the same response from this part. The
 31-position sensor exploits earlier arrivals, when the pattern is
 still evolving toward that cut. The outstanding question is how to
 control those earlier arrivals across increasingly many copies.
+
+### A 48-ray alternative with two boundaries
+
+The shorter word `010` also transports a pair of markers at a common
+speed. [Wave.pump](../../../Rule30/BobbinLogicTailPrimeWave.lean) proves
+that each copy adds three pulses, or 36 ticks, to either
+`2002020202122` or `20020200212212`. Fixed exits of 124 rays restore
+the two ordinary register labels in either orientation. `Wave.output`
+allows arbitrary counts and preserves the next instruction. On the
+late side the seed's `1222` marker enters the first class after two
+copies.
+
+There is a companion finite-state calculation on the early side.
+Take the reference cut four ticks after the seed is specified, when
+the clock has reached phase zero. Use the 48 literal bits of `010`
+in each repeated section. Let R be the reversal of Q and H its first
+eight trits. The reverse trace at section k, starting with k = 1,
+has prefix
+
+```
+R^(k−1) H u
+```
+
+where u belongs to a fixed set of 287 strings of length 13. In
+particular the trace matches the clock for at least 12k−4 ticks
+backward. This gives a linear bound on how much of a rewind can affect
+the initial cells.
+
+[The verifier](bobbin_logic_return_tail_prime_wave.py) derives the
+starting u directly from the seed. Rewinding the next section by R
+leaves its raw cells intact and produces R. For each u, rewinding by
+H followed by u produces R followed by H and one extra trit. All
+possible twelve earlier trits give a new thirteen-trit residual when
+combined with that extra trit. The verifier computes these images using
+two bit masks per temporal word, merging identical images at each ray.
+It exhausts the 3¹² possible continuations without any legality
+assumption. The resulting graph closes after 2,478 edges.
+
+The reverse calculation is an executable finite certificate, separate
+from the forward Lean theorem. The earlier data arrival may interact
+with the field before it reaches the two stable classes. A general
+law preserving the timing data in this interaction remains open.
+
+~~~sh
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_wave
+python -m unittest tests/python/bobbin/test_bobbin_logic_return_tail_prime_wave.py
+~~~
