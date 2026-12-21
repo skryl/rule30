@@ -1,5 +1,11 @@
 # Rule 30 universality research handoff
 
+**[21 December handoff](december21.md)** · All six tracks are paused.
+Start with the stationary zero test that retains a live countdown,
+the saved candidate for its next instruction and the growing register.
+The [archive](../../../wip/finish-dec21/README.md) contains restart
+instructions and exploratory work. Universality remains open.
+
 **[20 December update](december20.md)** · The
 [universal source](../../track/spool/forecast.md) has a one-bit
 stop signal and a stationary alarm for each separately installed

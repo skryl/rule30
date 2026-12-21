@@ -6,7 +6,8 @@
 **[Universality approaches](https://rule30.computer/#proof)** ·
 **[Complexity](https://rule30.computer/#proof?route=complexity)** ·
 **[Book (PDF)](https://rule30.computer/rule30-computer.pdf)** ·
-**[Book source (TeX)](https://rule30.computer/rule30-book-source.tar.gz)**
+**[Book source (TeX)](https://rule30.computer/rule30-book-source.tar.gz)** ·
+**[Research handoff · 21 December](research/project/handoff/december21.md)**
 
 Can the same rule that draws a triangle from a single black cell run a
 program? [Watch a two-bit register print `RULE 30`](https://rule30.computer/).
@@ -69,11 +70,11 @@ at large sizes. Every graph with the same size and endpoints uses
 the same masks. Choosing those masks is nonuniform and executing
 the program is still quasipolynomial.
 
-With [address generators](research/general/complexity/ADDRESSED.md)
-a small description can specify an exponentially long row. Predicting
-one bit of these four-field layouts is P-complete reading addresses
-high digit first and PSPACE-complete reading low digit first. Both
-use one Rule 30 orbit. [Ordinary prediction](research/general/complexity/README.md)
+With [binary address tables](research/general/complexity/BINARY.md)
+a small description can specify every cell of an exponentially long
+row. Predicting one bit on this template is P-complete reading addresses
+high bit first and PSPACE-complete reading low bit first. Both use one
+Rule 30 orbit. [Ordinary prediction](research/general/complexity/README.md)
 on explicit binary rows still has a gap between NC¹-hardness and P.
 
 ## Is Rule 30 universal?
@@ -542,9 +543,11 @@ A smaller eight-rule program with payload `0101` has a
 [recurring physical alarm](research/general/lamp_stop/SHUTTLE.md)
 on a mixed-input family. Lean now [decides its halting problem](research/track/spool/settle.md)
 for every Weave input at phase 0 or 4. That rules out a universal
-halting reduction to these starts. The [current research checkpoint](research/project/handoff/december20.md)
-tracks the larger payload, five-rule controller tests and work on
-reusable memory.
+halting reduction to these starts. The [current research checkpoint](research/project/handoff/december21.md)
+tracks the larger source, the five-rule controller and a
+[stationary zero alarm](research/general/lamp_stop/CARRIER29_RIM_DUET.md)
+that leaves its countdown running. The next step is to use the
+same decision to start another operation.
 
 [Compare the constructions](guide/universality.md#where-does-the-computation-happen) ·
 [Examine the reader](https://rule30.computer/#simulator?computer=eight&study=current-row) ·

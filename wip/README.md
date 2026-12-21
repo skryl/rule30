@@ -5,7 +5,11 @@ and [handoff](../research/project/handoff/README.md). This folder preserves earl
 experiments. To reproduce a dated checkpoint with its original filenames
 and imports, use the revision linked below.
 
-**Paused on 16 December 2026.** Start with
+**Paused on 21 December 2026.** Read the [new handoff](../research/project/handoff/december21.md)
+and [saved research](finish-dec21/README.md) for six tracks, verification
+commands and the candidate transfer from a live zero decision.
+
+**Earlier pause on 16 December 2026.** Start with
 [GitHub issue #9](https://github.com/skryl/rule30/issues/9) and the
 [December 16 checkpoint](https://github.com/skryl/rule30/blob/52f58b65c4c024cb6dd6ddf817bfcdabb7fe5061/wip/2026-12-16/README.md) for the six assignments,
 proof status, outstanding drafts and restart commands. The

@@ -1,0 +1,771 @@
+﻿Submission,Opened UTC,Submitting account,Public title,Description available,Public link
+1,2026-10-23,Troyusrex2,Exclude five- and six-bit white-padding families and arbitrary-prefix suffix families,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/1
+2,2026-10-23,DesignerEE,"Data round 2: correct the 2-adic grid claim, extend BM profile, block coverage and period p-extent",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/2
+3,2026-10-23,AIOvernight,Rule30: exclude the eventual words 0000000001 and 00000001011,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/3
+4,2026-10-23,AIOvernight,Rule30: white padding before 10111 for every q ≥ 9,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/4
+5,2026-10-23,AIOvernight,"Rule30: Sparse16, 56 even-time black observations force 17 black cells",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/5
+6,2026-10-23,Troyusrex2,"Add general trace separation, edge recovery reduction, and finite ambiguity results",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/6
+7,2026-10-24,Troyusrex2,"Add general reconstruction identity, packed soundness, and limits of iterating the return",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/7
+8,2026-10-24,lperezmo,Rule30CenterRuns: runs of the center column are at most linear in time,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/8
+9,2026-10-24,Troyusrex2,Characterize controlled right-half responses and certify finite-support limits,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/9
+10,2026-10-24,lperezmo,Rule30EtherThreeErosion: the period-3 ether has no wall of any width,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/10
+11,2026-10-24,Troyusrex2,Extend period-three ether erosion to white right tails,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/11
+12,2026-10-24,AIOvernight,Rule30XorRigidity: exact XOR superposition rigidity for Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/12
+13,2026-10-24,Troyusrex2,Prove stripe trace preservation and exclude delayed first meetings,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/13
+15,2026-10-24,Troyusrex2,Complete the omitted stripe-prefix tail-13 family,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/15
+16,2026-10-24,Troyusrex2,Complete stripe tail 13 with sparse return-map certificates,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/16
+17,2026-10-25,calculuscalculus,Contribute parametric strip certificates and coupled empty-right exclusions,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/17
+18,2026-10-25,topics-ledger-framework,Rule30ZeroBoundaryStripeFour: five-cell stripe-tail family and completion on cycle13_complete,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/18
+19,2026-10-25,eelbaz,Contribute single-cell and high-support period-4 absorption for 0001,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/19
+20,2026-10-25,eelbaz,Draft: Contribute full two-cell period-4 absorption for 0001 (heavy certificate),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/20
+21,2026-10-25,Troyusrex2,Classify integer four-step local conservation at every window width,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/21
+22,2026-10-25,eelbaz,Contribute Problem 2 scale-sequence and first-passage equivalent forms,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/22
+23,2026-10-25,Troyusrex2,Expand the dyadic center into deeper run-boundary sources,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/23
+24,2026-10-25,Troyusrex2,Prove uniform spatial period lifting for sideways reconstruction,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/24
+25,2026-10-25,Troyusrex2,Prove unbounded spatial periods from a single delayed defect,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/25
+26,2026-10-25,Troyusrex2,Connect divided-difference observers to EdgeObservable,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/26
+27,2026-10-25,Troyusrex2,Classify product Rule 30 parity conservation at every width,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/27
+28,2026-10-25,Troyusrex2,Common-field rigidity and escape for the auxiliary observer route,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/28
+29,2026-10-26,Wanderkind,Rule30PeriodThirtyTwoShielding: shielded period-32 finite states return after two steps,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/29
+30,2026-10-26,ewinners,Add recurring right-germ constraints for coupled Rule 30 histories,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/30
+31,2026-10-26,AIOvernight,Rule30WhiteEndNine: one pumped mode certificate for every q ≥ 9,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/31
+32,2026-10-26,TristanWillcox,Prove a sharp finite deadline for XOR superposition failure,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/32
+33,2026-10-26,Troyusrex2,Characterize eight-step return for every finite triangular state,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/33
+34,2026-10-26,Troyusrex2,Exclude arbitrary blocks and finite mixtures with white padding,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/34
+35,2026-10-26,Troyusrex2,Formalize positive state freeness and infinite least-return sections,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/35
+36,2026-10-27,AIOvernight,"Rule30White17Runs, Rule30GrammarRuns: long white runs and four-category block grammars",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/36
+37,2026-10-27,Troyusrex2,Recover older diagonal observations across a clock birth,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/37
+38,2026-10-27,Troyusrex2,Bound physical mismatch episodes and count distinct births,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/38
+39,2026-10-27,Troyusrex2,Refute alternating ether absorption for the empty right half,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/39
+40,2026-10-27,Troyusrex2,Prove arbitrarily late pair differences in the 001 trap,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/40
+41,2026-10-27,Troyusrex2,Bound birth inheritance and rule out local birth potentials,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/41
+42,2026-10-27,ghywel,"Add Rule30FrozenRuler, Rule30EdgeStaircases and Rule30PrefixMerger",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/42
+43,2026-10-27,AIOvernight,Rule30ResetMixtures: reset mixtures of isolated ones,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/43
+44,2026-10-27,AIOvernight,Rule30RightPeriods: half-rate bound on right-diagonal periods,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/44
+45,2026-10-28,topics-ledger-framework,"Rule30ZeroBoundaryStripeStructure: clone rays, backward avalanche dichotomy, and survivor pullback laws for stripe front windows",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/45
+46,2026-10-28,AIOvernight,"Rule30SettledBarrierEffective, Rule30WhiteSpacing: log log margins for center runs",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/46
+47,2026-10-28,Troyusrex2,Prove inverse coalescence and all-length closing for periodic gate tails,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/47
+48,2026-10-29,Troyusrex2,Prove edge-clock restrictions and limits of finite observations,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/48
+49,2026-10-29,ghywel,Rule30PairedColumnRuns: white runs beside two periodic columns are at most 2P - 2,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/49
+50,2026-10-29,ghywel,"Rule30TemporalProfiles: pulse holes, source weights and rooted returns for periodic left-diagonal profiles",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/50
+51,2026-10-29,ghywel,"Rule30RightProfiles: the 101 shift law for right diagonals, with its mod-4 forms",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/51
+52,2026-10-29,Troyusrex2,Prove arbitrary-future gate-past closing through seven bits,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/52
+53,2026-10-29,Troyusrex2,Prove reset-free tail periodicity and sharp three-row reset production,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/53
+54,2026-10-29,ghywel,"Rule30UniversalStart: the universal start of the right diagonals, with a kernel-checked 256-case certificate",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/54
+55,2026-10-29,Troyusrex2,"Prefix clocks, front returns, and sharp escape from period 32",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/55
+56,2026-10-29,ghywel,Rule30RingOrbits: light-speed periodic rings of rule 30 as closed walks of periodic profiles,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/56
+57,2026-10-29,Troyusrex2,Characterize effective-boundary transport for arbitrary drivers,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/57
+58,2026-10-30,Troyusrex2,Classify finite-range local group connections for Rule30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/58
+59,2026-10-30,topics-ledger-framework,"Rule30ZeroBoundaryStripePrimitiveRoots: constructive backward operators, period-3 NOR wave trichotomy, and projective orbit laws for stripe primitive roots",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/59
+60,2026-10-30,Troyusrex2,Prove inverse-cascade closing for arbitrary infinite reference rows,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/60
+61,2026-10-30,Troyusrex2,Bound right-edge clocks and recurrent defect escape,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/61
+62,2026-10-30,ghywel,Rule30GateClocks: the half-rate prefix-period bound for every two-input gate,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/62
+63,2026-10-30,topics-ledger-framework,"Rule30ZeroBoundaryStripeCascade: backward wave cascade, clone-ray disjointness, and 16-ray all-length mortality",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/63
+64,2026-10-31,giraudsa,"Rule30GateTrap: a closed trap for the gate of the alternating-driven right half, and CQ01Empty from Q01Gap",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/64
+65,2026-10-31,giraudsa,"Rule30Ether, Rule30EtherWallWitness: Lock, weaker than Absorption, and witnesses with a periodic left half",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/65
+66,2026-10-31,giraudsa,Rule30BlackRuns: self-shielded Theorems B and D; Rule30ZeroBoundary: Q01 as an integer iteration,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/66
+67,2026-10-31,giraudsa,"Rule30ZeroBoundaryPeriodLanes: the bit-sliced checker for every period P, and QP P for the words 0^(P-1) 1",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/67
+68,2026-10-31,topics-ledger-framework,"Add Rule30Problem3Bounds: head-cone locality, 2-adic transient elimination, and unconditional step lower bounds (R30-20261031-b58e66)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/68
+69,2026-10-31,Troyusrex2,Exclude eventual one-in-four ether pairs at every right-edge depth,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/69
+70,2026-10-31,topics-ledger-framework,Rule30Problem3Bounds: canonical-window periodicity and diagonal window step lower bounds (R30-20261031-781b70),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/70
+71,2026-10-31,ghywel,Rule30EtherEpisode: the exact length of a one-in-four ether episode behind a black right edge,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/71
+72,2026-11-01,topics-ledger-framework,"Rule30Problem3Bounds: right-head horizon (ScansBelow), RightSpan, and time-space collapse (R30-20261101-18ba2f)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/72
+73,2026-11-01,topics-ledger-framework,Add Rule30LeftAntiPeriod: left-diagonal anti-periodicity and asymptotic density 1/2 (R30-20261101-5da074),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/73
+74,2026-11-01,topics-ledger-framework,"Rule30ZeroBoundaryStripeCascade: 010-synchronizing complement waves, 2-step period-doubling, and win3pow mod-3 shifts (R30-20261101-f0127e)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/74
+75,2026-11-01,dcondrey,"Rule30P2Bridge, Rule30SurvivalBridge, Rule30AlternatingTraceBridge: Problem 2 energy forms, a repeat budget is mortality, mortality excludes a period-two center",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/75
+76,2026-11-01,dcondrey,"Rule30WedgeBridge, Rule30SeparatorBridge, Rule30SeparatorEquivalences, Rule30SEPToPeriodTwo: BWH, RW and SEP each exclude a nonconstant period-two center (stacked on #75)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/76
+77,2026-11-01,dcondrey,Rule30WedgeParity: the zero-wedge count of every left-permutive elementary rule has parity α ⊕ r for quadratic rules (A400898 is odd),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/77
+78,2026-11-01,topics-ledger-framework,"Rule30LeftAntiPeriod: two-diagonal period descent, 9-diagonal white neighborhood, sharp gap 5, and right-diagonal density 1/2 (R30-20261101-0f0c09)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/78
+79,2026-11-01,topics-ledger-framework,"Rule30ZeroBoundaryStripeCascade: 010 causal firewall, 00 period-doubling, and 6L backward transducer bounds (R30-20261101-c6ff55)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/79
+80,2026-11-01,topics-ledger-framework,"Rule30Problem3Bounds: unvisited-cell tape invariance, finite-box repeat periodicity, and dyadic ray non-halting (R30-20261101-c646f6)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/80
+81,2026-11-02,topics-ledger-framework,"Rule30P2Bridge: antiperiodic spin-momentum annihilation, block-energy vanishing, and diagonal energy forms (R30-20261101-a2fefb)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/81
+82,2026-11-02,topics-ledger-framework,"Rule30SurvivalBridge: left-prefix autonomy, 1-step memory erasure, and front/terminal causal cone collision (R30-20261102-715db1)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/82
+83,2026-11-02,topics-ledger-framework,Rule30SurvivalBridge: exact conjugacy between pureScan and Rule 30 left diagonals D j (R30-20261102-121ada),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/83
+84,2026-11-02,topics-ledger-framework,"Rule30WedgeBridge, Rule30SEPToPeriodTwo: prove SmallRW and discharge SmallRW from BWH to PeriodTwoExcluded (R30-20261102-f48894)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/84
+85,2026-11-02,topics-ledger-framework,"Rule30AlternatingTraceBridge: unify with Rule30SurvivalBridge, prove universal pin and column-(-2) repeat bounds (R30-20261102-b8e784)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/85
+86,2026-11-02,topics-ledger-framework,"Rule30SeparatorEquivalences: prove global invertibility of inverse, 4-symbol peel-rank exclusion, and small-word orbit separators (R30-20261102-bf1582)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/86
+87,2026-11-02,topics-ledger-framework,"Rule30ZeroBoundaryStripeCascade: prove idempotent period preservation, Stages 6-9 cascade, and Stage-8 attractor bifurcation (R30-20261102-924d87)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/87
+88,2026-11-02,topics-ledger-framework,Rule30Problem3Bounds: prove unconditional canonical-window RightSpan bounds for center and bidirectional excursion turnaround inequalities (R30-20261102-fefa7e),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/88
+89,2026-11-02,topics-ledger-framework,"Rule30Problem3Bounds: prove finite inverse light-cone triangles, Cherenkov residual-time wavefront bounds, and write-energy coupling (R30-20261102-a535cf)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/89
+90,2026-11-02,topics-ledger-framework,"Rule30SurvivalBridge: prove ANF decomposition, marginal causal influence census, and spacetime retrodiction (R30-20261102-075afb)Fundamental causal logic anf",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/90
+91,2026-11-02,topics-ledger-framework,"Rule30P2Bridge: prove spin-shield negotiation conservation laws, cross-correlation orthogonality, and energy-form transfer (R30-20261102-eb2e05)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/91
+92,2026-11-02,topics-ledger-framework,"Rule30CoupledGerms: prove white-corridor germ transmission, u R factorization, and drought clock bounds (R30-20261102-6824d5)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/92
+93,2026-11-02,topics-ledger-framework,"Rule30LeftAntiPeriod: prove post-white twin-diagonal conservation, HalfDensity invariance, and leastExp bounds (R30-20261102-0f4b7a)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/93
+94,2026-11-02,dcondrey,"Rule30Rule180LoneSeed: the lone-seed orbit of Rule 180 has support {t} or {t - 1, t}, and its center column is 1, 1, 0, 0, …",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/94
+95,2026-11-02,dcondrey,Rule30TopCoefficient: the top coefficient of the center function of a quadratic left-permutive rule is 1 ⊕ α ⊕ β,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/95
+96,2026-11-02,topics-ledger-framework,"Rule30Problem3Bounds: write-energy trajectory injectivity, 1-pass periodic deciders, and core-Lean-4 Problem3 -> Problem1 (R30-20261102-fee9ad)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/96
+97,2026-11-02,topics-ledger-framework,"Rule30CoupledGerms: prove even-germ 11-freeness, dual even-step white corridor, and u R drought bounds (R30-20261102-75bd53)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/97
+98,2026-11-03,topics-ledger-framework,"Rule30LightCone: prove light-cone boundary sensitivity, triangular left-permutivity, and blockStep left injectivity (R30-20261103-ea30e7)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/98
+99,2026-11-03,topics-ledger-framework,Rule30LeftAntiPeriod: prove complement discrepancy symmetry and odd-stride subsampling HalfDensity (R30-20261103-750fd6),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/99
+100,2026-11-03,topics-ledger-framework,"Rule30AlternatingTraceBridge: prove all-step terminal pin, shifted repeat bounds, and depth-2/3/4 FG laws (R30-20261103-d6e898)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/100
+101,2026-11-03,topics-ledger-framework,Rule30SeparatorEquivalences: prove inverse_uninverse bijectivity and OrbitSeparator for length <= 3 (R30-20261103-bfefea),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/101
+102,2026-11-03,topics-ledger-framework,"Rule30RightPeriods: prove stroboscopic alternation, multi-period half-black balance, and wall_return_mul (R30-20261103-efd2bd)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/102
+103,2026-11-03,ghywel,Rule30HealingBound: the universal healing bound for every background orbit (R30-20261103-e660e4),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/103
+104,2026-11-03,ghywel,"Rule30EtherEdgeZero, Rule30RootedFront: the classic ether absorbs a black edge, right tails beyond 87 (R30-20261103-3742dc)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/104
+105,2026-11-03,topics-ledger-framework,Rule30WhiteSpacing: prove gap_five_iff_eq_two and sharp whiteCount values through index 12 (R30-20261103-0d8a71),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/105
+106,2026-11-03,topics-ledger-framework,Rule30SettledBarrierEffective: prove exact whiteCount witnesses and sub-linear color window existence (R30-20261103-1c93e6),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/106
+107,2026-11-03,topics-ledger-framework,Rule30ZeroBoundaryStripeCascade: prove 2-step absorbing period preservation and Stage 9 period-12 doubling (R30-20261103-e1cb85),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/107
+108,2026-11-03,topics-ledger-framework,Rule30BlackRunErosion: prove parity-resolved boundary collisions and sharp a / 5 erosion bounds (R30-20261103-1a6e64),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/108
+109,2026-11-03,topics-ledger-framework,Rule30SettledBarrier: prove single-pair white-run parity obstruction and constant-diagonal barriers (R30-20261103-462dc9),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/109
+110,2026-11-03,topics-ledger-framework,Rule30FrontLaw: prove exact small-depth frontBounds and 2^k - 27 periodicity onset (R30-20261103-050b68),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/110
+111,2026-11-03,topics-ledger-framework,Rule30LeftReset: prove whiteCount j <= j / 2 and 2^(j / 2) eventual periodicity (R30-20261103-0ad6ff),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/111
+112,2026-11-03,topics-ledger-framework,Rule30LeftUnbounded: prove explicit quantitative bounds on whiteCount and next settled diagonals (R30-20261103-0a9bde),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/112
+113,2026-11-03,topics-ledger-framework,Rule30DefectClockBudget: prove 6-window general escape and 5-window isolated-defect bounds (R30-20261103-e742c0),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/113
+114,2026-11-03,ghywel,Rule30ClosingLaw: the closing law of prefix doublings for every quadratic gate (R30-20261103-20f058),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/114
+115,2026-11-03,ghywel,Rule30MovingWall: exact front speeds 5/19 and 2/9 of an inserted edge on two ring backgrounds (R30-20261103-87ba7a),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/115
+116,2026-11-03,ghywel,"Rule30EpisodeBridge: episodes and eternal tails behind a black right edge, with a finite criterion (R30-20261103-d37d24)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/116
+117,2026-11-03,ghywel,Rule30LeftCoincidence: the farther parent and the coincidence criterion of the left reset recurrence (R30-20261103-3cf160),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/117
+118,2026-11-04,topics-ledger-framework,"Rule30EdgeClock: prove two-color window bounds, black-wall shielding, and 12-state apex algebra (R30-20261103-7aa2bf)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/118
+119,2026-11-04,topics-ledger-framework,"Rule30RightProfiles: prove 11011/01011 doubling exclusions, 8q-periodicity, and q=4 antiperiod-16 (R30-20261103-e25300)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/119
+120,2026-11-04,topics-ledger-framework,"Rule30AgedLeftDiagonals: prove explicit resetAge bounds, monotonicity, and Ld erosion laws (R30-20261103-867d04)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/120
+121,2026-11-04,topics-ledger-framework,"Rule30Problem3: prove output uniqueness, negation closure, and bounded-time exclusion (R30-20261103-08bd8c)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/121
+122,2026-11-04,topics-ledger-framework,"Rule30LeftAntiPeriod: prove periodic window balance, odd-period exclusion, and core-Lean-4 progression bridge to Problem1 (R30-20261104-3349f8)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/122
+123,2026-11-04,topics-ledger-framework,"Rule30P2Bridge: prove energy-form negation invariance, stroboscopic spin-shield negotiation, and odd-stride diagonal energy forms (R30-20261104-08395b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/123
+124,2026-11-04,topics-ledger-framework,"Rule30Problem3: prove 1-step parity locality, unconditional 1-step center exclusion, and complexity witnesses (R30-20261104-60b490)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/124
+125,2026-11-04,topics-ledger-framework,"Rule30CoupledGerms: prove double 2-cell white corridor, 101 free-bit sandwich law, and cofinal free-bit oscillation (R30-20261104-0bca28)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/125
+126,2026-11-04,topics-ledger-framework,"Rule30LeftCoincidence: prove 4-diagonal coincidence exclusion, Lemma E duality, and period transfer (R30-20261104-30d8ae)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/126
+127,2026-11-04,topics-ledger-framework,Rule30ClosingLaw: prove multi-block 3/5-slope prefixExp bounds and OR-gate specializations (R30-20261104-6f3186),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/127
+128,2026-11-04,topics-ledger-framework,Rule30EpisodeBridge: prove quantitative horizon episode ceilings and phase time-shift invariance (R30-20261104-efb6e4),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/128
+129,2026-11-04,topics-ledger-framework,"Rule30HealingBound: prove recruitment counting, arbitrary-anchor healing, and stationary wall shielding (R30-20261104-7c7878)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/129
+130,2026-11-04,topics-ledger-framework,"Rule30EtherGrounding: prove exact depth-k phase descent, 8-tick edge exclusion, and diagonal shift symmetry (R30-20261104-776689)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/130
+131,2026-11-04,topics-ledger-framework,Rule30PeriodTwoCoupled: prove single-variable Theta CQ01 equivalence and infinite support of ether halves (R30-20261104-8a3480),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/131
+132,2026-11-04,topics-ledger-framework,Rule30P2Bridge: prove energy-form odd-period exclusions and progression bridges to Problem1 (R30-20261104-d69636),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/132
+133,2026-11-04,topics-ledger-framework,"Rule30EtherThreeLeft: prove period-3 normalization, C3w w001 exclusion, and full period-3 exclusion (R30-20261104-32621a)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/133
+134,2026-11-04,topics-ledger-framework,Rule30EtherThreeSkeleton: prove C3w w001 -> C3s001 and all-phase neighbor complementarity under 011 (R30-20261104-7bfbbd),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/134
+135,2026-11-04,topics-ledger-framework,"Rule30CoupledGerms: prove Psi CQ01 equivalence, prefix injectivity, and etherRight witness (R30-20261104-bc49cf)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/135
+136,2026-11-04,topics-ledger-framework,"Rule30EtherThreeReach: prove light-cone bit bounds, semigroup law, and EncF bridge for rowN (R30-20261104-174d46)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/136
+137,2026-11-04,topics-ledger-framework,Rule30PeriodTwoLanguage: prove simMask semigroup law and forbidden-prefix propagation (R30-20261104-53931f),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/137
+138,2026-11-04,topics-ledger-framework,"Rule30CoupledGerms: prove stationary right-wall shielding, RightEdgeTwin invariance, and Psi non-injectivity (R30-20261104-bdf6e7)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/138
+139,2026-11-04,topics-ledger-framework,"Rule30ZeroBoundary: prove IntegerForm zero fixed points, light-cone bit bounds, and 1-step parity laws (R30-20261104-aafda6)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/139
+140,2026-11-04,topics-ledger-framework,"Rule30PeriodFourSkeleton: prove 4-bit necklace classification, period-4 normalization, and reduction to period 2 under C3 (R30-20261104-9a23bb)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/140
+141,2026-11-04,ghywel,"Rule30UniversalLeftSide: one left side through wheel 53,207 for every configuration with a leftmost black cell, and the first fork realized (R30-20261104-309041)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/141
+142,2026-11-04,topics-ledger-framework,"Rule30ZeroBoundarySmall: prove IntegerForm isomorphism, prun semiflow, and 1-step bit bounds (R30-20261104-6d3f27)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/142
+143,2026-11-04,topics-ledger-framework,"Rule30CoupledEmptyRight: prove all-black CQ, strict period-4 empty-right exclusion, and finite center divergence (R30-20261104-22737b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/143
+144,2026-11-04,topics-ledger-framework,Rule30BlackRunBlocks: prove complete center exclusion for all white-bounded blocks of length <= 4 (R30-20261104-6888b8),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/144
+145,2026-11-04,ghywel,"Rule30FourLeftSides: exactly four left sides through wheel 87,866 (R30-20261104-458f3b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/145
+146,2026-11-04,topics-ledger-framework,"Rule30WhiteSeed: prove global cell135/cellW conjugacy, column periodicity equivalences, and period-1 exclusion (R30-20261104-ec9b47)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/146
+147,2026-11-04,topics-ledger-framework,"Rule30TraceEdge: prove left-edge uniqueness, arbitrary-column edge recovery, and Problem1 iff SeedTraceShiftFree (R30-20261104-522431)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/147
+148,2026-11-04,topics-ledger-framework,"Rule30SixTailReduction: prove intrinsic sixCores characterization, core disjointness, and seed specialization (R30-20261104-b96a01)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/148
+149,2026-11-04,topics-ledger-framework,"Rule30Coupled: prove CQ phase-shift invariance, constant-column CQ, and canonical reduction of Problem 1 (R30-20261104-6e09cc)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/149
+150,2026-11-04,topics-ledger-framework,"Rule30FiveTailReduction: prove intrinsic fiveCores characterization, shortCores disjointness, and seed specialization (R30-20261104-f36544)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/150
+151,2026-11-04,topics-ledger-framework,Rule30ShortTail: prove unconditional core certificates and periodic short-complement exclusions for center (R30-20261104-ff16e2),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/151
+152,2026-11-04,topics-ledger-framework,"Rule30FiveTail: prove periodic five-complement exclusions for finite configs, cell columns, and center (R30-20261104-3bbd62)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/152
+153,2026-11-04,topics-ledger-framework,Rule30DividedDifference: prove universal gauge invariance of common modes and left-of-edge observability (R30-20261104-55a44b),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/153
+154,2026-11-04,topics-ledger-framework,Rule30PeriodFourSkeleton: exclude w0001 and w0111 under Problem2 and reduce period 4 via C3 w0011 alone (R30-20261104-a28cdd),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/154
+155,2026-11-04,topics-ledger-framework,Rule30Coupled: reduce Problem 1 under Problem 2 to canonical half-balanced even-period CQ (R30-20261104-f2ff3c),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/155
+156,2026-11-04,ghywel,"Rule30FourFronts: an explicit settling tick on the four left strips through wheel 87,866 (R30-20261104-9aa447)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/156
+157,2026-11-05,topics-ledger-framework,"Rule30DrivenLeft: prove semiflow, all-white driver injection, bounded nonperiodicity, and free-phase oscillation (R30-20261105-cf9582)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/157
+158,2026-11-05,topics-ledger-framework,Rule30PeriodFourSkeleton: prove deep left-column closed forms (-1..-7) and cofinal black runs (R30-20261105-ac2baa),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/158
+159,2026-11-05,topics-ledger-framework,Rule30PeriodTwoCoupled: prove phase-3 coupled ether witness and all-phase infinite support (R30-20261105-1cfa4c),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/159
+160,2026-11-05,topics-ledger-framework,Rule30P2Bridge: prove five-form progression closures and simultaneous Problem1/Problem2 reductions (R30-20261105-de353b),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/160
+161,2026-11-05,topics-ledger-framework,Rule30Problem3: prove 2-step locality and unconditional 2-step exclusion (R30-20261105-6329b2),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/161
+162,2026-11-05,topics-ledger-framework,Rule30EtherThreeSkeleton: prove free-phase aperiodicity and deep left columns (-1..-6) (R30-20261105-18062e),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/162
+163,2026-11-05,topics-ledger-framework,Rule30LeftAntiPeriod: prove subsequence period inheritance and drop Problem2 from even-stride bridge (R30-20261105-96c8b5),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/163
+164,2026-11-05,topics-ledger-framework,Rule30LightCone: prove lower-triangular right-block independence and pivot sensitivity (R30-20261105-8db6a9),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/164
+165,2026-11-05,topics-ledger-framework,Rule30LightCone: prove multi-level rightmost leaf-block sensitivity and uniqueness (R30-20261105-f9214a),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/165
+166,2026-11-05,topics-ledger-framework,Rule30PeriodFourSkeleton: prove P <= 5 exclusion under Problem2 + C3 w0011 and w0111 left-column collapse (R30-20261105-c13fb2),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/166
+167,2026-11-05,topics-ledger-framework,Rule30P2Bridge: drop center-column hypothesis from five even-stride energy bridges (R30-20261105-d85aa5),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/167
+168,2026-11-05,topics-ledger-framework,Rule30Coupled: prove aperiodicity of driven neighbors and 2m >= 4 reduction under Problem2 + CQ01 (R30-20261105-5e2517),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/168
+169,2026-11-05,topics-ledger-framework,Rule30LeftAntiPeriod: prove stride-division period reduction and dyadic 2^a bridge to Problem1 (R30-20261105-1e47e8),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/169
+170,2026-11-05,topics-ledger-framework,"Rule30LightCone: prove arbitrary (k, m) block-grid ancestor leaf sensitivity and uniqueness (R30-20261105-9e138d)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/170
+171,2026-11-05,ghywel,"Rule30RightWall: the wall of a rain-tailed edge code. Two letters, three locks and a closed cloud (R30-20261105-c15ef5)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/171
+172,2026-11-05,topics-ledger-framework,Rule30Coupled: classify balanced 4-periodic columns and reduce Problem1 to 2m >= 6 (R30-20261105-8b4261),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/172
+173,2026-11-05,topics-ledger-framework,Rule30P2Bridge: prove dyadic 2^a progression bridges across all five energy forms (R30-20261105-a9c984),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/173
+174,2026-11-05,topics-ledger-framework,Rule30PeriodFourSkeleton: prove w0001 left-column return (-1..-6) and P <= 7 exclusion (R30-20261105-bd78e5),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/174
+175,2026-11-05,topics-ledger-framework,Rule30Problem3Bounds: prove complexity-to-aperiodicity hierarchy for arbitrary f : Nat -> Bool (R30-20261105-4b74be),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/175
+176,2026-11-05,topics-ledger-framework,Rule30LeftAntiPeriod: prove finite-horizon 2^(K+1) period divisibility and lower bounds (R30-20261105-10645b),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/176
+177,2026-11-05,topics-ledger-framework,Rule30Coupled: reduce Problem1 to 4k >= 8 under stride-2 HalfDensity + Problem2 + CQ w0011Col (R30-20261105-d75e27),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/177
+178,2026-11-05,topics-ledger-framework,Rule30RightWall: prove boundary bit-flip invariance and prefix injectivity iter_low_iff (R30-20261105-f1a386),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/178
+179,2026-11-05,topics-ledger-framework,Rule30PeriodFourSkeleton: prove w0001 columns -7..-9 collapse and inter-block derivative (R30-20261105-74fc52),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/179
+180,2026-11-05,topics-ledger-framework,Rule30Coupled: prove arbitrary-horizon 2^(K+1)*q and 8q >= 8 coupled reductions (R30-20261105-033af4),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/180
+181,2026-11-05,topics-ledger-framework,Rule30P2Bridge: prove finite-horizon 2^(K+1) period divisibility across all five energy forms (R30-20261105-f155cc),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/181
+182,2026-11-05,ghywel,"Rule30ErrorEdge: the error edge of two configurations never retreats, heals exactly at a black parent, and obeys six laws after a heal (R30-20261105-0c74ef)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/182
+183,2026-11-05,topics-ledger-framework,Rule30ErrorEdge: prove multi-tick trajectory laws after jumps of 2 through 7 (R30-20261105-7fe916),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/183
+184,2026-11-05,topics-ledger-framework,Rule30PeriodFourSkeleton: prove w0001 columns -10..-12 cancellations and no11 transfer (R30-20261105-4c5cb4),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/184
+185,2026-11-05,topics-ledger-framework,Rule30EtherThreeSkeleton: prove 001s columns -7..-8 stride-2 derivative and white wall (R30-20261105-c74573),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/185
+186,2026-11-05,topics-ledger-framework,Rule30PeriodFourSkeleton: prove w0001 columns -13..-14 and no11 detector (R30-20261105-ef2406),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/186
+187,2026-11-05,topics-ledger-framework,Rule30EtherThreeSkeleton: prove 001s column -9 and column -10 phase-2 XOR step (R30-20261105-b2dca8),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/187
+188,2026-11-05,topics-ledger-framework,Rule30LeftAntiPeriod: prove equivalence of (2M)-periodicity with stride-M HalfDensity and M-anti-periodicity (R30-20261105-d0a19b),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/188
+189,2026-11-05,topics-ledger-framework,Rule30Coupled: classify 4-anti-periodic columns into 2 necklaces and discharge period 8 (R30-20261106-0a13ed),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/189
+190,2026-11-06,topics-ledger-framework,Rule30DrivenLeft: prove all-column bijection and single-free-phase determination (R30-20261106-5b95a1),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/190
+191,2026-11-06,topics-ledger-framework,Rule30P2Bridge: prove M-anti-periodicity equivalence across all five energy forms (R30-20261106-1f5267),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/191
+192,2026-11-06,topics-ledger-framework,Rule30LeftAntiPeriod: prove stride-division anti-periodicity and dyadic tower (R30-20261106-db8dbc),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/192
+193,2026-11-06,topics-ledger-framework,Rule30RightWall: prove inward self-twin anti-periodicity and 2^d*P tower (R30-20261106-9760e1),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/193
+194,2026-11-06,topics-ledger-framework,Rule30LightCone: prove leftmost-leaf surjectivity and 2^b bijection (R30-20261106-719e59),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/194
+195,2026-11-06,topics-ledger-framework,Rule30Problem3Bounds: prove canonical-window bounds from anti-periodicity and Problem 1 (R30-20261106-8fafce),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/195
+196,2026-11-06,topics-ledger-framework,Rule30LeftCoincidence: prove L-step XOR law under periodic and anti-periodic children (R30-20261106-6f2266),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/196
+197,2026-11-06,topics-ledger-framework,Rule30ClosingLaw: prove order-zero non-closure and E+2^E+2 horizon jump (R30-20261106-8e3d0b),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/197
+198,2026-11-06,topics-ledger-framework,Rule30HealingBound: prove KFrom invariance and boundary-twin sharpness (R30-20261106-09b377),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/198
+199,2026-11-06,topics-ledger-framework,Rule30DividedDifference: prove seedDiffMode and Problem 1 iff characterization (R30-20261106-9400ce),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/199
+200,2026-11-06,topics-ledger-framework,Rule30ZeroBoundary: prove all-time top-bit shift and orbit injectivity (R30-20261106-a1b74d),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/200
+201,2026-11-06,topics-ledger-framework,Rule30CoupledGerms: prove twinPartner collapse and even-step edge divergence (R30-20261106-cee9e7),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/201
+202,2026-11-06,topics-ledger-framework,Rule30TraceEdge: prove left-cone shift-freedom and shift recovery (R30-20261106-480256),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/202
+203,2026-11-06,topics-ledger-framework,Rule30EpisodeBridge: prove episode dichotomy and EternalTail iff characterizations (R30-20261106-b78c39),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/203
+204,2026-11-06,Skyrmion-Labs,"Rule30TwoBlockCounts: add 2-block transition counts, three-column identities, and Problem 2 equivalences",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/204
+205,2026-11-06,topics-ledger-framework,Rule30SettledBarrierEffective: prove sub-linear transitions and col -1 forcing (R30-20261106-2b31c4),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/205
+206,2026-11-06,topics-ledger-framework,Rule30LeftReset: prove relative whiteCount bounds and D 1 / D 2 separation (R30-20261106-a3a8bd),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/206
+207,2026-11-06,ghywel,"Rule30FrontierChart: Q01 implies mortality, so Q01, mortality and a repeat budget at every length are one statement (R30-20261106-45f6e9)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/207
+208,2026-11-06,Troyusrex2,Preserve finite ancestry across controlled-response aliases,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/208
+209,2026-11-06,ghywel,"Rule30FirstChecks: an exact pair law for the first check past the free range, and two of every three such checks are balanced (R30-20261106-bdd993)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/209
+210,2026-11-07,metamatematico,"Rule30EtherThreeLeft: prove C3w iff its all-times form C3w0, for every word (R30-20261103-29bcb9)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/210
+211,2026-11-07,topics-ledger-framework,"Rule30TraceEdge: add inward left-space non-periodicity, white-gate transmission, and bounded-horizon {0, 1} divergence (R30-20261106-5c4a38)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/211
+212,2026-11-07,topics-ledger-framework,"Rule30TraceEdge, Rule30LeftAntiPeriod, Rule30Problem3Bounds: D 8..D 15 Gray-code oscillator laws, 5-to-14-column inward non-periodicity, and border protection (R30-20261107-03acbe, R30-20261107-883213, R30-20261107-1ddc41)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/212
+213,2026-11-07,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: D 16..D 31 cascade, EvWhite (D 28), 4-anti-periodicity of D 29/D 31, and 30-column inward non-periodicity (R30-20261107-f15c70)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/213
+214,2026-11-07,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: whiteCount through depth 33 and universal column flips for P in {1, 3, 4, 5, 8} (R30-20261107-5a9f3e)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/214
+215,2026-11-07,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: D 23 = !D 3 and 23-to-30-column inward non-periodicity for P in {9, 10, 17..20, 23, 24, 27, 28} (R30-20261107-c2959b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/215
+216,2026-11-07,topics-ledger-framework,Rule30TraceEdge: 20-to-28-column intermediate period exclusions and all-period 18-column inward non-periodicity (R30-20261107-8dc51a),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/216
+217,2026-11-07,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: D 31..D 34 multiplexer & block balance and all-period 27-column inward non-periodicity (R30-20261107-e083d1, R30-20261107-6663c6)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/217
+218,2026-11-07,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: 3-bit cascade through D 45, HalfDensity (D 34, D 45), and all-period 31-column inward non-periodicity (R30-20261107-254af0, R30-20261107-caf8ff, R30-20261107-feaab1, R30-20261107-33f9c4)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/218
+219,2026-11-07,Troyusrex2,Rule30ResponseWidth: exact minimum width and unconditional separation of singleton response classes,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/219
+220,2026-11-07,topics-ledger-framework,"Rule30LeftAntiPeriod: D 46..D 52 multiplexer cascade, 4-anti-periodicity of D 52, and HalfDensity on D 48, D 50, D 51, D 52 (R30-20261107-4808ae)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/220
+221,2026-11-07,topics-ledger-framework,Rule30TraceEdge: all-period 39-column inward non-periodicity and 40-to-42-column block exclusions through D 45 (R30-20261107-5ce62e),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/221
+222,2026-11-08,topics-ledger-framework,Rule30LeftAntiPeriod: 8-state closure criterion to D 399 and 4-bit period-16 bit-addition at D 400 (R30-20261108-0cdfed),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/222
+223,2026-11-08,topics-ledger-framework,Rule30TraceEdge: all-period 353-column and 384..392-column inward non-periodicity via 15-cell sliding window and covering triples (R30-20261108-9fc145),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/223
+224,2026-11-08,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: 16-state cascade past D 400 and all-period 384-column non-periodicity (R30-20261108-b1819c)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/224
+225,2026-11-08,ghywel,"Rule30LateTwins: from tick 46 on, every row beside the wall has a twin of the same width with the same image two ticks later (R30-20261108-0c4472)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/225
+226,2026-11-08,ghywel,"Rule30SeparatorQ01: the constant-tail separator is Q01 for free bits without two adjacent whites, and BWH is a death-time bound (R30-20261108-752db6)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/226
+227,2026-11-08,ghywel,Rule30SidewaysLocks: locks of period five and seven give CQ01 for every right half that enters them (R30-20261108-c1d531),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/227
+228,2026-11-08,ghywel,"Rule30PeriodThreeLanguage: the column-1 language beside a period-3 center, and left statements that still exclude period 3 (R30-20261108-261a30)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/228
+229,2026-11-08,topics-ledger-framework,"Rule30LeftAntiPeriod: prove 5th white diagonal D 53207, D 53208 period-16 preservation, and D 53209 black shield (R30-20261108-3dbd8a)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/229
+230,2026-11-08,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge, Rule30DrivenLeft: universal L-cycle oscillator laws and all-depth inward bounds (R30-20261108-4580fa)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/230
+231,2026-11-09,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30LightCone: L-to-2L product oscillator functor and radiation-decay asymmetry (R30-20261109-4a5680)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/231
+232,2026-11-09,calculuscalculus,Rule30MovingWaves: Minimum period 12 for exponential spatial language in the light-speed moving frame (R30-20261108-9933fc),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/232
+233,2026-11-09,AIOvernight,"Rule30CenterCylinders: cylinders of the white-center, black-right times",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/233
+234,2026-11-09,AIOvernight,Rule30BlackTimeGrowth: black center cells grow at least like log base 8/5,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/234
+235,2026-11-09,AIOvernight,Rule30ConeCube: the binary cube inside the single-seed cone,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/235
+236,2026-11-09,AIOvernight,Rule30SourceEnergy: Problem 2 from one source-energy estimate,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/236
+237,2026-11-09,AIOvernight,"Rule30BlackPhaseEscape: universal black-phase escape, and how it sits against CQ and Q01",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/237
+238,2026-11-09,AIOvernight,Rule30Equivalents.WordCertificates: no smaller observable certifies the word 1001,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/238
+239,2026-11-09,AIOvernight,Rule30PeriodTwoNoFloor: no uniform density floor for the left half,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/239
+240,2026-11-09,AIOvernight,Rule30PeriodTwoLadder: the Mean Ladder Law and Fibonacci counts for period 2,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/240
+241,2026-11-09,AIOvernight,"Rule30PeriodTwoMass: a sharp mass conjecture for period 2, checked to H = 90",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/241
+242,2026-11-09,AIOvernight,Rule30PeriodTwoWidth13: every right half forces the left trace into a nine-pair gap language,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/242
+243,2026-11-09,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: 7th white diagonal D 87866, period-32 doubling at D 87867, and black-shield inward non-periodicity (R30-20261109-a7e128)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/243
+244,2026-11-09,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: 5-bit period-32 oscillator osc5State and -- sub-branch 7th/8th white diagonals (R30-20261109-2184ee)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/244
+245,2026-11-09,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: ++ sub-branch 7th white diagonal D 229337 and positive-D 53208 period-32 doubling (R30-20261109-3e7d57)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/245
+246,2026-11-09,ghywel,"Rule30GateTrapWords: the gap words the gate trap forbids, and Q01GapWords (R30-20261109-897fd1)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/246
+247,2026-11-09,topics-ledger-framework,"Rule30LeftAntiPeriod, Rule30TraceEdge: left-diagonal retrodiction, -+ 7th white diagonal D 291256, and unconditional 4-way classification (R30-20261109-943f77)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/247
+248,2026-11-09,ghywel,"Rule30GateTrapLift: at eighteen columns the gate trap forbids 3535353, and Q01GapCore (R30-20261109-89b242)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/248
+249,2026-11-10,topics-ledger-framework,Rule30GateTrapWords: universal 5-layer trap coverage and Q01TwoWords equivalence (R30-20261110-037fe3),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/249
+250,2026-11-10,topics-ledger-framework,Rule30SpacingRenormalization: 12-column closed-form hierarchy and Theta renormalization bridge (R30-20261110-5795f4),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/250
+251,2026-11-10,dcondrey,Bound periodic agreement in the driven left half,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/251
+252,2026-11-10,dcondrey,Prove finite-window observable rigidity,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/252
+253,2026-11-10,dcondrey,Bound run-end source counts and recover finite observations,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/253
+254,2026-11-10,ghywel,Rule30FreeMiddle: late survival does not restrict additive ranks of the zero-boundary left half (R30-20261110-a6ada9),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/254
+255,2026-11-10,ghywel,"Rule30EtherThreeNotAbsorption: AbsorptionT t001 is false, after lhallee/rule30-open (R30-20261110-2eb8e7)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/255
+256,2026-11-10,ghywel,Rule30EtherCutEdge: the cut ether is off the single cell's edge cycle (R30-20261110-1f7087),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/256
+257,2026-11-10,topics-ledger-framework,"Rule30DrivenPrefix: 3-gap drought clock bounds, 8-step spacing, and Psi R renormalization (R30-20261110-901d7a)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/257
+258,2026-11-10,ghywel,Rule30RadiusTwoClock: a binary radius-two left-permutive rule with an exactly alternating column from a finite seed (R30-20261110-5f4dd3),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/258
+259,2026-11-10,topics-ledger-framework,"Rule30PeriodTwoLadder: 2-tick matrix commutation, Fibonacci Scoin bounds, and coin-ladder reduction (R30-20261110-2c22dc)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/259
+260,2026-11-10,ghywel,"Rule30PlantedSurvivor: rule 30's survival table with one row added, by a tree automorphism of the rows (R30-20261110-7a4a0d)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/260
+261,2026-11-10,topics-ledger-framework,Rule30ZeroBoundaryStripePrimitiveRoots: projective B_shiftIter and 3m NOR-wave resonance (R30-20261110-f49f6a),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/261
+262,2026-11-10,ghywel,Rule30FiveColumnBound: a sharp five-column black-count ceiling (R30-20261110-2a4eef),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/262
+263,2026-11-10,topics-ledger-framework,"Rule30PeriodTwoWidth13: sideways retrodiction, seed-weight pinning, and Q01GapWords split (R30-20261110-be85cf)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/263
+264,2026-11-10,ghywel,"Rule30FirstCheckDegree: the first check has degree n or n - 1, and its weight is n mod 2 (R30-20261110-80b1ea)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/264
+265,2026-11-10,topics-ledger-framework,Rule30RecordCharge: threshold boundary inversion and 1-Lipschitz bounds for Q and B (R30-20261110-f8556a),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/265
+266,2026-11-10,topics-ledger-framework,"Rule30PeriodTwoMass: S40 cycle trichotomy, F preimage runs, and all-length 2/3 mass bounds (R30-20261110-b569eb)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/266
+267,2026-11-10,ghywel,Rule30HybridWall: the immortal rows of the alternating 90/150 hybrid with a white wall (R30-20261110-41fdb3),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/267
+268,2026-11-10,topics-ledger-framework,Rule30BlackPhaseEscape: unconditional UBEAt 1 and UBEAt 2 ↔ Q01 (R30-20261110-bdaa65),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/268
+269,2026-11-10,ghywel,"Rule30ZeroWallDiagonals: zero-wall left diagonals, bounded lag and factor complexity of the free word (R30-20261110-144e6e)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/269
+270,2026-11-10,topics-ledger-framework,"Rule30SourceEnergy: trivial bound, source-energy vdC, and total-energy equivalence (R30-20261110-d209de)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/270
+271,2026-11-10,topics-ledger-framework,"Rule30ConeCube: injectivity of d, dyadic non-periodicity, and unique cube coordinates (R30-20261110-7ce9b9)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/271
+272,2026-11-10,ghywel,Rule30ConeTip: a second derivative of the zero-boundary column equal to t - 1 mod 2 on every row (R30-20261110-b07808),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/272
+273,2026-11-10,ghywel,Rule30WallDeadlines: the exact wall deadlines of rules 90 and 150 (R30-20261110-c20b0a),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/273
+274,2026-11-10,ghywel,"Rule30PeriodTwoOnset: the period-two column-1 words from two ticks on, for every history (R30-20261110-a81c69)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/274
+275,2026-11-10,ghywel,"Rule30RecognizableBarrier: no ranking through a recognizable statistic, and two rows that defeat every width-bounded rank (R30-20261110-d6f07f)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/275
+276,2026-11-10,topics-ledger-framework,Rule30CenterCylinders: white-white cylinder law and full white block decomposition (R30-20261110-2ad8f0),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/276
+277,2026-11-10,ghywel,Rule30TernaryWaves: free ternary codes of travelling waves at moving periods 12 and 15 (R30-20261110-61f679),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/277
+278,2026-11-10,ghywel,Rule30UnrestrictedClosing: unrestricted tail closing fails on the constrained class of the zero-boundary left half (R30-20261110-497a64),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/278
+279,2026-11-11,ghywel,Rule30LinearCharts: every linear chart of the constrained zero-boundary starts is the free-bit chart (R30-20261111-0121a4),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/279
+280,2026-11-11,topics-ledger-framework,Rule30UnrestrictedClosing: free-tail collision characterization and gate-spacing exclusion (R30-20261111-63a2fc),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/280
+281,2026-11-11,topics-ledger-framework,Rule30ConeTip: higher difference laws and prefix-preserving InX face escape (R30-20261111-09adcf),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/281
+282,2026-11-11,topics-ledger-framework,"Rule30FirstCheckDegree: other-phase degree, Walsh residue, and phase dichotomy (R30-20261111-674ebe)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/282
+283,2026-11-11,topics-ledger-framework,"Rule30EtherCutEdge: N-independent 9-bit evolution, period-32 cycle, and bit-12 pinning (R30-20261111-d8d92e)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/283
+284,2026-11-11,topics-ledger-framework,"Rule30RadiusTwoClock: odd-block symmetry, 4-column anti-sync, and cone bounds (R30-20261111-d0b127)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/284
+285,2026-11-11,topics-ledger-framework,"Rule30LinearCharts: inverse affinity, Lm fixed points, and id non-chart (R30-20261111-381a02)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/285
+286,2026-11-11,scottdhughes,All predecessors of aged finite Rule 30 rows are finite for one and two steps,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/286
+287,2026-11-11,topics-ledger-framework,Rule30EtherThreeNotAbsorption: modulo-15 clock law and eternal t001 avoidance (R30-20261111-74a3a6),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/287
+288,2026-11-11,topics-ledger-framework,Rule30PlantedSurvivor: Tn fixed points and survival table threshold laws (R30-20261111-644a9f),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/288
+289,2026-11-11,topics-ledger-framework,Rule30RecognizableBarrier: wall automaton barrier and sharp row coalescence (R30-20261111-afef48),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/289
+290,2026-11-11,topics-ledger-framework,Rule30FreeMiddle: boundary collapse and integer-bounded ranking barriers (R30-20261111-f641ef),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/290
+291,2026-11-11,topics-ledger-framework,Rule30TernaryWaves: multi-period return and block-shift equivariance (R30-20261111-522dd5),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/291
+292,2026-11-11,topics-ledger-framework,"Rule30AgeEightInverse, Rule30AgeTwentyFourInverse: 2-branch inverse, age-25/26 twins, and Theta edge (R30-20261111-f8023c)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/292
+293,2026-11-11,topics-ledger-framework,Rule30LateTwins: exact period-4 cycles C13/C20 and twin bit-1 flip (R30-20261111-d28688),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/293
+294,2026-11-11,topics-ledger-framework,"Rule30Problem3: causal-box autonomy, state injectivity, and round-trip bounds (R30-20261111-150836)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/294
+295,2026-11-11,topics-ledger-framework,Rule30LocalFactor: predecessor bijection and fixed-point necessity (R30-20261111-a0c3f4),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/295
+296,2026-11-11,topics-ledger-framework,Rule30DrivenLeftWindows: finite-horizon driver and depth-sharpened bounds (R30-20261111-2378f2),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/296
+297,2026-11-11,topics-ledger-framework,Rule30SourceObservables: shifted density bounds and interval recovery (R30-20261111-15cfcd),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/297
+298,2026-11-12,topics-ledger-framework,Rule30PeriodTwoOnset: space-time shift and arbitrary-column onset (R30-20261112-12dcc6),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/298
+299,2026-11-12,topics-ledger-framework,"Rule30AperiodicBand: right-shifted +J bands, T + P > N - c bounds, and Problem1 gluing (R30-20261112-286d9c)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/299
+300,2026-11-12,topics-ledger-framework,"Rule30ErrorEdge: edge uniqueness, wheel-0 immortality, and multi-tick jump laws (R30-20261112-bf2edf)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/300
+301,2026-11-12,topics-ledger-framework,"Rule30TwoBlockCounts: complement duality, shifted marginals, and Problem2 equivalence (R30-20261112-e26559)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/301
+302,2026-11-12,topics-ledger-framework,"Rule30MovingWaves: mod-12 return iff, block-shift equivariance, and Per 34k iff (R30-20261112-3aa660)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/302
+303,2026-11-12,topics-ledger-framework,"Rule30RootedFront: difference-operator algebra, front uniqueness, and cone bounds (R30-20261112-ba869b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/303
+304,2026-11-12,topics-ledger-framework,"Rule30MovingWall: intact half-planes, mismatch bands, and multi-period shifts (R30-20261112-08e81b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/304
+305,2026-11-12,topics-ledger-framework,Rule30FourLeftSides: canonical mod-16 phase uniqueness and fork-tree laws (R30-20261112-6f501a),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/305
+306,2026-11-12,topics-ledger-framework,Rule30UniversalLeftSide: canonical mod-16 phase uniqueness and fork disjointness (R30-20261112-ca6d07),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/306
+307,2026-11-12,topics-ledger-framework,Rule30EtherEdgeZero: B3 anchor trichotomy and uniform 28-alignment zone (R30-20261112-ca0178),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/307
+308,2026-11-12,topics-ledger-framework,"Rule30FourFronts: wheel-400 front, branch-sharp horizons, and OnStrip exclusion (R30-20261112-5809bd)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/308
+309,2026-11-12,topics-ledger-framework,Rule30TwoBlockCounts: main-diagonal D t t and spatial-contrast Problem2 iff (R30-20261112-8b6538),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/309
+310,2026-11-12,topics-ledger-framework,"Rule30FourFrontsBase: word16 algebra, F_white/black_simp, and 1 + 16j bound (R30-20261112-a1239b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/310
+311,2026-11-12,topics-ledger-framework,"Rule30SeedLeftSide: per-wheel F wdA0 front, 176968 bound, and 783 lock (R30-20261112-346be8)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/311
+312,2026-11-12,topics-ledger-framework,"Rule30EtherWallWitness: all-time left ether, light cone, and coupled period-4 (R30-20261112-4f960e)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/312
+313,2026-11-12,topics-ledger-framework,Rule30EtherEpisode: exact breakdown at Lw k and Lw/Rw shift laws (R30-20261112-faa565),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/313
+314,2026-11-12,topics-ledger-framework,"Rule30ZeroBoundaryPeriodLanes: QP divisibility, all-phase exclusion, and fidx/lev bijection (R30-20261112-571df5)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/314
+315,2026-11-12,topics-ledger-framework,"Rule30SidewaysLocks: family word laws, all-time trap, and period incompatibility (R30-20261112-d0ac23)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/315
+316,2026-11-12,topics-ledger-framework,"Rule30SpatialPeriodLifting, Rule30LocalConservation: 3-cycle, multi-period lift, and 0^m=1^m charge (R30-20261112-919dca)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/316
+317,2026-11-12,topics-ledger-framework,"Rule30ProductParity, Rule30BackwardTube: constant-ensemble annihilation, vacuum charge, and backward chains (R30-20261112-b07a87)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/317
+318,2026-11-12,topics-ledger-framework,"Rule30CommonGauge, Rule30DelayedDefectPeriods: wedge dichotomy, dyadic escape, and Theta non-finiteness (R30-20261112-20d647)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/318
+319,2026-11-12,topics-ledger-framework,"Rule30ArbitraryWhitePadding, Rule30WhitePaddingMixtures, Rule30FiniteStrips, Rule30ForbiddenSuffix: combined laws (R30-20261112-8cb8b7)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/319
+320,2026-11-12,topics-ledger-framework,"Rule30RestrictedBackwardTube, Rule30SixTail: restricted backward laws and P>=78 one-black exclusion (R30-20261112-97d82f)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/320
+321,2026-11-12,topics-ledger-framework,"Rule30WhitePaddingVacuumCriterion, Rule30WhitePadding, Rule30ZeroPredecessor: vacuum and padding laws (R30-20261112-773383)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/321
+322,2026-11-12,topics-ledger-framework,"Rule30SparsePreimage, Rule30WhitePulse, Rule30GateTrap: sparse iff, stripe symmetries, and trap spacing (R30-20261112-a255a6)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/322
+323,2026-11-12,topics-ledger-framework,"Rule30UniformWhitePadding, Rule30VacuumExample, Rule30EtherSingleCell, Rule30WhitePadding10101: combined laws (R30-20261112-fc823f)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/323
+324,2026-11-12,topics-ledger-framework,"Rule30WordRotation, Rule30SixTailSharpened, Rule30BackwardVacuum, Rule30SuffixFamilies: combined laws (R30-20261112-6984e8)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/324
+325,2026-11-12,topics-ledger-framework,"Rule30PeriodTwoSideways, Rule30FiniteConfigs, Rule30FiniteMaskedJen: all-col period 2 and masked Jen (R30-20261112-c97d56)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/325
+326,2026-11-12,topics-ledger-framework,"Rule30FiniteBlackRuns, Rule30FiniteBlackRunBlocks, Rule30FiniteDiagonals: combined laws (R30-20261112-cd05ee)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/326
+327,2026-11-12,topics-ledger-framework,"Rule30ClockBirthDemodulation, Rule30ZeroBoundaryStripeFrontLift: 2P return and LowEq laws (R30-20261112-53dd1a)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/327
+328,2026-11-12,topics-ledger-framework,"Rule30WhiteEnd, Rule30WhiteEndNine: all-column 1 0^q and q>=9 0^q 1 exclusions (R30-20261112-df8184)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/328
+329,2026-11-13,topics-ledger-framework,"Rule30FiniteWhiteRuns, Rule30WhitePad10111, Rule30ColumnSeparation: combined laws (R30-20261113-4707a9)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/329
+330,2026-11-13,topics-ledger-framework,"Rule30WhiteRunEight, Rule30TraceMerge, Rule30TraceAmbiguity, Rule30PackedReconstruction: combined laws (R30-20261113-fe269f)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/330
+331,2026-11-13,topics-ledger-framework,"Rule30SpacingGapCounterexample, Rule30ExactReturn, Rule30ControlledResponse, Rule30PeriodicProfileCounter: combined laws (R30-20261113-e00ea8)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/331
+332,2026-11-13,topics-ledger-framework,"Rule30FeedbackErasure, Rule30ClockMask, Rule30FiniteClockCertificate, Rule30FiniteClockSixteen: combined laws (R30-20261113-0e1be0)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/332
+333,2026-11-13,topics-ledger-framework,"Rule30CenterRuns, Rule30EtherThreeErosion, Rule30WhiteTailErosion: combined laws (R30-20261113-8ef4c4)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/333
+334,2026-11-13,topics-ledger-framework,"Rule30StripeMeeting, Rule30PaddedWords, Rule30ParametricStripCertificates: combined laws (R30-20261113-b7c453)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/334
+335,2026-11-13,topics-ledger-framework,"Rule30XorRigidity, Rule30FrozenRuler, Rule30EdgeStaircases, Rule30PrefixMerger: combined laws (R30-20261113-043ea0)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/335
+336,2026-11-13,topics-ledger-framework,"Rule30TerminalClock, Rule30White17Runs, Rule30GrammarRuns: combined laws (R30-20261113-7ac26c)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/336
+337,2026-11-13,topics-ledger-framework,"Rule30ResetFreeCore, Rule30ResetFreeRuns, Rule30ResetFreeBoundary, Rule30RankedWords, Rule30LongWhiteSupport: combined laws (R30-20261113-f17236)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/337
+338,2026-11-13,topics-ledger-framework,"Rule30ResetFreeThree, Rule30ResetMixtures, Rule30RunEnvelopes, Rule30FastImage: combined laws (R30-20261113-5a89e5)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/338
+339,2026-11-13,topics-ledger-framework,"Rule30ResetFreeStrip, Rule30PairedColumnRuns, Rule30Rule180LoneSeed: combined laws (R30-20261113-859ce4)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/339
+340,2026-11-13,topics-ledger-framework,"Rule30DifferenceOrder, Rule30RingOrbits, Rule30SeparatorBridge: combined laws (R30-20261113-364308)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/340
+341,2026-11-13,topics-ledger-framework,"Rule30TemporalProfiles, Rule30UniversalStart, Rule30GateClocks: combined laws (R30-20261113-01ff1f)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/341
+342,2026-11-13,topics-ledger-framework,"Rule30WedgeParity, Rule30TopCoefficient, Rule30GroupCocycle: combined laws (R30-20261113-c2d352)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/342
+343,2026-11-13,topics-ledger-framework,"Rule30FiveColumnBound, Rule30FrontierChart, Rule30WallDeadlines, Rule30ResponseAncestry, Rule30ResponseWidth, Rule30BlackTimeGrowth: combined laws (R30-20261113-fa33ec)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/343
+344,2026-11-13,topics-ledger-framework,"Rule30PeriodThreeLanguage, Rule30FirstChecks, Rule30SeparatorQ01, Rule30PeriodTwoNoFloor: combined laws (R30-20261113-abdbeb)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/344
+345,2026-11-13,topics-ledger-framework,"Rule30GateTrapLift, Rule30ZeroWallDiagonals, Rule30HybridWall: combined laws (R30-20261113-4a2d24)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/345
+346,2026-11-13,topics-ledger-framework,"Rule30Certificates/FiveTailTube, SixTailBackward, SixTailEndpoints, WhitePaddingFamilies: combined laws (R30-20261113-8ba302)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/346
+347,2026-11-13,topics-ledger-framework,"Rule30GateTrapLift: 3-word collapse, phase anchoring, 16-depth & depth-32 skeletons (R30-20261113-084253)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/347
+348,2026-11-14,topics-ledger-framework,"Rule30GateTrapLift: depth-32 weight floor, 11-branch depth-48 skeleton & closing equivalence (R30-20261114-fef41b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/348
+349,2026-11-14,topics-ledger-framework,"Rule30PeriodTwoWidth13: 24-bit GE2 seed hierarchy, mass-excess ladder & RD bridge (R30-20261114-1ced53)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/349
+350,2026-11-16,calculuscalculus,Rule30ZeroCoastBridge: Zero-coast mass divergence equivalence with Q01Gap (R30-20261115-fdf6a3),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/350
+351,2026-11-16,topics-ledger-framework,Rule30PeriodTwoWidth13: depths 4..9 retrodiction & GE2 shift-re-anchoring (R30-20261116-18db54),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/351
+352,2026-11-16,topics-ledger-framework,"Rule30ZeroCoastBridge: universal seed bijection, (6, 10) count law & bridge (R30-20261116-a6dc6a)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/352
+353,2026-11-17,topics-ledger-framework,"Rule30ZeroCoastBridge: odd-to-even extension, reset shift & GE2 embedding (R30-20261117-ed1335)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/353
+354,2026-11-17,topics-ledger-framework,"Rule30ZeroCoastBridge: Zc zero-density bounds, cutoff & exp growth (R30-20261117-ff63e4)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/354
+355,2026-11-17,topics-ledger-framework,"Rule30ZeroCoastBridge: Konig equivalences, ge2Seeds, wavefront & Void return map (R30-20261117-9aa39b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/355
+356,2026-11-18,topics-ledger-framework,Rule30ZeroCoastBridge: iterVoidMacro Zc increment & termination equivalence (R30-20261118-1b184c),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/356
+357,2026-11-18,ghywel,Rule30AgeEightyInverse: four inverse ticks at the fixed white wall from age 80 (R30-20261118-c8b41f),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/357
+358,2026-11-18,topics-ledger-framework,Rule30ZeroCoastBridge: first-active-bit rescue & ground-state macro closure (R30-20261118-c9c382),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/358
+359,2026-11-18,topics-ledger-framework,Rule30ZeroCoastBridge: trace-complement involution & seed-bit dependence (R30-20261118-19e8d0),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/359
+360,2026-11-18,Skyrmion-Labs,"Rule30TwoBlockCounts: add quadratic-variation conservation, 3-block left-shielding, and palindrome identities",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/360
+361,2026-11-18,topics-ledger-framework,Rule30ZeroCoastBridge: stepwise wtH increment & Void-schedule lower bounds (R30-20261118-acff16),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/361
+362,2026-11-19,Troyusrex2,Interchange the initial six- and ten-tick resets at finite width,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/362
+363,2026-11-19,topics-ledger-framework,Rule30ZeroCoastBridge: scanXor-adjacentXor inversion & weight schedules (R30-20261119-7acd62),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/363
+364,2026-11-19,Troyusrex2,Realize exactly prescribed finite ancestry for any finite wall record,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/364
+365,2026-11-19,topics-ledger-framework,Rule30ZeroCoastBridge: bitwise walk seed recovery & reset-swap bijection (R30-20261119-95d93e),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/365
+366,2026-11-19,ghywel,Rule30TemporalProfiles: pooled first white return for every positive clock (R30-20261119-5896c2),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/366
+367,2026-11-19,topics-ledger-framework,Rule30ZeroCoastBridge: trace-state injectivity & inward lowest-bit shift (R30-20261119-2de3a9),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/367
+368,2026-11-19,ghywel,Rule30EveryKInverse: inverse ticks for every k from reset capacity (R30-20261119-ccc65f),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/368
+369,2026-11-19,topics-ledger-framework,Rule30ZeroCoastBridge: top-bit conservation & white-past cutoff (R30-20261119-6a993d),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/369
+370,2026-11-20,topics-ledger-framework,Rule30ZeroCoastBridge: AllHistories uniqueness & survivingSeeds settled convergence (R30-20261120-5c1b7a),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/370
+371,2026-11-20,topics-ledger-framework,Rule30EveryKInverse: universal 16-phase K1 collapse & unconditional TargetAt (R30-20261120-2a993b),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/371
+372,2026-11-20,topics-ledger-framework,"Six-module extensions: inverse-cascade invariance, sharp wall bounds & Problem1 XOR mirror (R30-20261120-515c76)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/372
+373,2026-11-20,Troyusrex2,Rule30EdgeSourcePulse: isolated dyadic pulses from singleton edge sources,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/373
+374,2026-11-20,Troyusrex2,Rule30SourceArrivals: aperiodicity of nearby source contributions under white-gap hypotheses,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/374
+375,2026-11-20,ghywel,Rule30ResetCompactness: reset capacity from unbounded closed runs on recurrent strips (R30-20261120-eb2bcc),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/375
+376,2026-11-20,Troyusrex2,Constrain return times of 0101001 on an alternating center,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/376
+377,2026-11-20,ghywel,Rule30RelaxedWindows: LInfinity from the relaxed doubling lemma at first clock losses (R30-20261120-8dc0b3),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/377
+378,2026-11-21,Troyusrex2,Certify a sharp seven-cell edge mismatch for a singleton right-prefix family,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/378
+379,2026-11-21,Troyusrex2,Bound early repetitions beside the singleton center and in 3/5 gap orders,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/379
+381,2026-11-22,KatipKurtulus,Add Rule30RunTransitions: run transitions of the center column,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/381
+382,2026-11-22,Troyusrex2,Rule 30: half-age center ambiguity and a finite earlier-origin obstruction,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/382
+383,2026-11-22,Troyusrex2,Rule 30: 81 genuine left-edge cells guarantee six generations of finite ancestry,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/383
+384,2026-11-22,Troyusrex2,Bound finite one-in-five neighbor bursts beside an alternating Rule 30 center,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/384
+385,2026-11-22,ghywel,"Rule30TwoSidedInverse, Rule30EveryKLine: Hughes's inverse ages and every k on the whole line (R30-20261122-7c7bad)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/385
+387,2026-11-22,Troyusrex2,Force opposite past readings at two singleton ages under any proposed center period,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/387
+388,2026-11-22,Troyusrex2,Six black cells bound two-step ancestry and exclude successive spatial-period doublings,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/388
+389,2026-11-22,Troyusrex2,Halve the singleton masked-fork exponent under any proposed center period,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/389
+390,2026-11-22,dcondrey,Bound four-observation charges of eroding white gaps,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/390
+391,2026-11-22,ghywel,Rule30ZeroBoundaryDeathTimes: the death time at width 52 is exactly 96 (R30-20261023-8e6bd3),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/391
+392,2026-11-22,ghywel,"Rule30FiniteRoots: finite ancestors of finite rows, a unique root and age (R30-20261030-803bc4)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/392
+393,2026-11-22,ghywel,Rule30PulseRelay: sharp loss of seven at a white endpoint and finite-left period exclusions (R30-20261122-a963b5),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/393
+394,2026-11-22,ghywel,Rule30EtherFamilies: two prefix families locked into period 2 by the ether (R30-20261024-8d7751),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/394
+395,2026-11-22,ghywel,"Rule30ClockNearSquares: no near-squares beside a period-2 center, and the characteristic Sturmian words (R30-20261022-91b0b0, R30-20261023-0c4a33)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/395
+396,2026-11-22,ghywel,Rule30SettledRepeats: a length bound for a repeat's white run in a settled band (R30-20261022-1d5070),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/396
+397,2026-11-22,ghywel,"Rule30Rule210Clock: rule 210 beside the period-2 clock, one-sided false and two-sided true (R30-20261022-920c1b, R30-20261023-1bf4dc)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/397
+398,2026-11-22,ghywel,"Rule30RequiredGapFactor, Rule30ThreeGapCapture: sparse periodic columns require the gaps 12, 10, 9 (R30-20261122-f1c87a)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/398
+399,2026-11-22,KatipKurtulus,Add Rule30GapBarrier: ranking barrier B1 inside the 3/5 gap clock,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/399
+400,2026-11-22,KatipKurtulus,Add Rule30GateTrapLadder: the gate trap at every width and its reductions to CQ01Empty,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/400
+401,2026-11-22,KatipKurtulus,Add Rule30GateTrapLadderCore: the core mass form of the gate-trap ladder,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/401
+402,2026-11-23,ghywel,Classify black-cell and run-end counts at one site of Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/402
+403,2026-11-23,ghywel,"Rule30TrappedRuns: four closed runs of four in the trapped gate, sharp at ladder width 45",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/403
+404,2026-11-23,topics-ledger-framework,"Three-module extensions: DL cascade, local NFA barrier & off-diagonal source energy (R30-20261123-98c017)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/404
+405,2026-11-23,ghywel,Exclude the golden half-circle word at every phase beside a Rule 30 clock,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/405
+406,2026-11-23,ghywel,Rule30LockPrefixCertificates: a finite right-prefix criterion for the seven-phase lock,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/406
+407,2026-11-23,topics-ledger-framework,Rule30DoublingLanes: bit-sliced doubling checker & unconditional e ≤ 4 closure (R30-20261123-16f287),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/407
+408,2026-11-23,ghywel,"Rule30EtherThreeDeparture, Rule30EtherThreeNoFifteen, Rule30EtherThreeGate: exact departure from the period-3 ether, a trap closed to it, and the gate of 001",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/408
+409,2026-11-23,ghywel,Two sites determine the next pulse beside an alternating Rule 30 column,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/409
+410,2026-11-24,dusty-g,Arbitrarily large counterexamples to the sharp period-two mass conjectures,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/410
+411,2026-11-24,topics-ledger-framework,Rule30FirstLossBounds: sharp first-loss gap bounds and 0^9 / 1^8 run-capture thresholds (R30-20261124-8815ca),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/411
+412,2026-11-24,ghywel,Rule30GateObserver: one column shows when a right half has entered the gate trap,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/412
+413,2026-11-24,KatipKurtulus,Rule30IsolatedBlackQP: QP P excludes every period-P word without adja…,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/413
+414,2026-11-24,KatipKurtulus,Rule30LeftRichness: a periodic center leaves its left side poor,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/414
+415,2026-11-24,ghywel,"Rule30PeriodThreeEntry: at period 3 every finite right half enters the least gate trap, in linear time",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/415
+416,2026-11-24,KatipKurtulus,Rule30StripCertificateTableTwo: 324 more periodic words excluded by s…,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/416
+417,2026-11-24,dusty-g,Seven-white gaps in cyclic pulse trains of Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/417
+418,2026-11-24,ghywel,"Rule30AlternatingArrivals: if the center eventually alternates, Lowry's source net is aperiodic on each phase",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/418
+419,2026-11-24,Troyusrex2,"Marked gaps and white restarts, with an exact 19-tick singleton trace",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/419
+420,2026-11-24,Troyusrex2,Two-white pulse pairs give an all-period exclusion and a uniform left-mass bound,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/420
+421,2026-11-24,topics-ledger-framework,"Rule30EtherThreeGateLanguage: sharp gate avoidance thresholds, period classifications, and C3g001Sharp (R30-20261124-681a26)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/421
+422,2026-11-24,ghywel,"Rule30UniformEntry: every right half beside an alternating column enters one closed set by white sample 35, sharply",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/422
+423,2026-11-25,dusty-g,Horizontal word diversity and eventual periodicity in Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/423
+424,2026-11-25,ghywel,Rule30RotationBlocks: two blocks set in the order of an irrational rotation are not read beside an alternating column,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/424
+425,2026-11-25,ghywel,"Add Rule30EtherThreeSharpSlope: slope three is optimal for period-three trap entry, and an endless exceptional front",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/425
+426,2026-11-25,ghywel,"Add PairTraceEntropy and what a wall hears: topological entropy from adjacent-column words, below 1.232039 bits a tick",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/426
+427,2026-11-25,Troyusrex2,Recover the 001 free phase from five depth-12 observations,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/427
+428,2026-11-25,dusty-g,Disjoint pairs at one width in the Rule 30 singleton,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/428
+429,2026-11-25,dusty-g,Which Rule 30 strip histories extend to the east?,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/429
+430,2026-11-25,Troyusrex2,Bound the local information that locks the 001 gate forever,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/430
+431,2026-11-25,topics-ledger-framework,"Rule30LeftRichness: 21/2 six-cell strip certificate and 4n linear barriers for Rules 90, 150, 210 (R30-20261125-f6ca26)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/431
+432,2026-11-26,Troyusrex2,A five-reading population identity and a one-column test for period three,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/432
+433,2026-11-26,topics-ledger-framework,"Rule30PeriodTwoSideways: prove coupled integer operators, frontier asymmetry, and integer CQ01 equivalences (R30-20261126-c9cb6a)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/433
+434,2026-11-26,ghywel,Add Rule30TerminalHearing: a uniform wall bound sets the census pair density; one pair in seven suffices,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/434
+435,2026-11-26,ghywel,"Rule30TwoSidedInverse: age 24 is sharp on the line, so 8 and 24 are the least ages",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/435
+436,2026-11-26,ghywel,"Add Rule30DrivenLeftInverse: Hughes's inverse ticks beside every prescribed wall, from ages 8 and 24 (9 and 25 next to the wall), all sharp",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/436
+437,2026-11-26,KatipKurtulus,Add Rule30LongRunTails: long black runs followed by tails from one re…,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/437
+438,2026-11-26,Troyusrex2,Exclude 10101 six cells west of an eventual period-three center,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/438
+439,2026-11-26,ghywel,"Add Rule30RunTransitionWindows: Kurtuluş's run transitions in every column, with sharp two-run windows chosen at each white letter",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/439
+440,2026-11-26,Troyusrex2,Characterize eventual 011 by black-cell and run-end counts two sites west,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/440
+441,2026-11-26,ghywel,"Add Rule30NineTenthsRing: a bounded deficit at the corner (9/10, 2/5) fixes the whole left half to one 155-column film",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/441
+442,2026-11-26,ghywel,"Add RealDensityRegion: the joint limiting black and run-end frequencies at one site are exactly the closed pentagon, from any right half",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/442
+443,2026-11-26,topics-ledger-framework,"Rule30PeriodTwoSideways, Rule30GatePulseReturn: mod-4 CQ01 equivalences, mod-8 pulse valuation, and 1-bit trap forecast (R30-20261126-e8fd62)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/443
+444,2026-11-26,topics-ledger-framework,"Rule30SidewaysLocks: add width-19 period-2 lock2, permanent trap avoidance, and Q01Gap-to-CQ01 dichotomy bridge (R30-20261126-e00dea)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/444
+445,2026-11-26,topics-ledger-framework,"Rule30GateTrapLadder, Rule30GateTrapLadderCore, Rule30GapBarrier: all-width Barrier B1, bounded-seed equivalence, and CQ01 upgrade (R30-20261126-6e439f)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/445
+446,2026-11-26,ghywel,"Add Rule30RotationFreePhase: rotation-ordered blocks at every phase beside an alternating column, above denominator ratio six",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/446
+447,2026-11-26,ghywel,Add DrivenRightHalf: the fair law of a right half after a prescribed or fed-back boundary history,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/447
+448,2026-11-26,topics-ledger-framework,"Rule30WestSixReading, Rule30WestTripleWeight, Rule30PeriodThreeDepthTwelve: split 5-word exclusions, sliding population bounds, and depth-12 aperiodicity (R30-20261126-60fd54)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/448
+449,2026-11-26,ghywel,"Add Rule30DrivenLeftDepthTwo and Rule30DrivenParentBand: inverse ticks beside every wall, for every k",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/449
+450,2026-11-27,Troyusrex2,Count flanking run ends under both period-three clocks,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/450
+451,2026-11-27,JamesSlash,Prove that Rule 30 time differences have no elementary update rule,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/451
+452,2026-11-27,Troyusrex2,Characterize both period-three center tails by sampled white cells,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/452
+453,2026-11-27,topics-ledger-framework,"Rule30GateTrap, Rule30GateTrapWords, Rule30PeriodTwoOnset: 75-state observer DFA, 5-word completeness, and closed-system entropy bounds (R30-20261127-984f6d)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/453
+454,2026-11-27,onebluecloud,Characterize period-two lock entry for every finite right prefix,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/454
+455,2026-11-27,ghywel,Add Rule30SevenNineReset: a reset criterion for centre clocks with gaps of seven or at least nine,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/455
+456,2026-11-27,topics-ledger-framework,"Rule30LongRunTails, Rule30EasternRealizability, Rule30EtherThreeDeparture: 35-state minimal tail DFA, Lucas eastern realizability, and 13-state wake necklace (R30-20261127-6f6639)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/456
+457,2026-11-27,ghywel,Add Rule30SevenNineLanguage: no clean mixture of seven- and nine-white gaps is an eventual centre clock,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/457
+458,2026-11-27,ghywel,"Add Rule30FallResidues: two fall residues in every six columns of the single seed, at every modulus from three",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/458
+459,2026-11-27,topics-ledger-framework,"Rule30BlackPhaseEscape, Rule30IsolatedBlackQP, Rule30EtherThreeLeft: UBEAt 3 equivalence, ThetaP/Theta011 bijections, and prefix survival laws (R30-20261127-5d944b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/459
+460,2026-11-28,Troyusrex2,Add eastern eight-cell readouts and a six-sample obstruction to a 001 center tail,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/460
+461,2026-11-28,ghywel,Add Rule30ClockPhasePairs: an isolated black cell within seven wheels after every first clock loss,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/461
+462,2026-11-28,topics-ledger-framework,"Rule30DrivenLeftDepthTwo, Rule30DrivenParentBand, Rule30ThirdTick: sharp 3-tick cutoffs (31, 32), TargetAt 3 32, and CoversAt laws (R30-20261128-138390)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/462
+463,2026-11-28,ghywel,Add Rule30FallParities: falls on both parities in every 27 columns of the single seed,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/463
+464,2026-11-29,puentelabs,"Stronger singleton horizontal vocabulary: `w + ⌊6w/59⌋ + 1`, cofinal `117/100`, and fresh initial ages",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/464
+465,2026-11-29,puentelabs,Add Rule30CarrierAbsorption: exact OR-mask onset 200m+54 / 200k+54 for 0001-driven carriers,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/465
+466,2026-11-29,puentelabs,"Add Rule30EtherDefectTransport: first-difference transport on the 0001-driven ether, and a 7/32 approach limit",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/466
+467,2026-11-29,ghywel,Add Rule30WesternPeriodTwo: falling parities at named western sites under centre period two,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/467
+468,2026-11-29,ghywel,Add Rule30OuterCover: an explicit exponential cover for the outer cells of every late row beside a white wall,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/468
+469,2026-11-29,ghywel,"Add Rule30SevenSpacedSpike: one added cell beyond a seven-spaced cut, a sharp wall deadline and the optimal mass intercepts",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/469
+470,2026-11-29,ghywel,"Add Rule30TemporalPairs: five columns suffice for all four temporal pairs, and five is sharp under column aperiodicity",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/470
+471,2026-11-29,topics-ledger-framework,"Rule30FastImage, Rule30MixedGapClocks, Rule30SevenNineReset, Rule30SevenNineLanguage: exact fimage = image, sharp threshold 20, 88-state minimal DFA, Clean trace recurrence (R30-20261129-abc559)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/471
+472,2026-11-29,ghywel,"Add Rule30FallParityBands: two columns falling on both parities in every 27 columns of the single seed, and one in every 23",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/472
+473,2026-11-30,cappallo,"Add Rule30CheckerboardLock: unique pasts beside the checkerboard, and a lock at four cells per step",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/473
+474,2026-11-30,cappallo,"Add Rule30DiagonalWords: the flip law, the white triangle and six forbidden words on right diagonals",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/474
+475,2026-11-30,cappallo,"Add Rule30NineBlackWall and Rule30SparsePulseWall: two classes of columns without periods, reduced to the left half",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/475
+476,2026-11-30,onebluecloud,Read center run lengths and certify center factors from an eastern white interval,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/476
+477,2026-11-30,puentelabs,Add Rule30ZeroBoundaryWallCuts: exact white-wall cuts of the zero-boundary left half,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/477
+478,2026-11-30,topics-ledger-framework,"Rule30PeriodTwoExclusions: arbitrary-width lock elimination, local GE3 exclusions, and 2553 trap bridge (R30-20261130-7f0486)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/478
+479,2026-11-30,topics-ledger-framework,Rule30SidewaysColumns: bitwise sideways column recurrence and multi-lane DFA checker (R30-20261130-eb524c),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/479
+480,2026-11-30,maximusideal,Bound a Rule 30 center period by its number of white phases,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/480
+481,2026-11-30,ghywel,"Add Rule30FastBand: Q01 with sixteen inner suffixes at every seed width, and a paired two-stage cover",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/481
+482,2026-11-30,ghywel,"Add Rule30PhaseCensus: under one pair per seven, the centre has at least 2^(ck) temporal words of every length",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/482
+483,2026-11-30,ghywel,"Add Rule30CornerSpacing: bonds near the upper density corner are spaced by multiples of 31, and the deficit transports every western frequency",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/483
+484,2026-11-30,ghywel,"Add Rule30DirectColumn and Rule30SturmianGaps: rotation-ordered pulse codes excluded from a column itself, and temporal complexity above n + K in two run classes",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/484
+485,2026-12-01,cappallo,Rule30PaddedWords: lower white-padding bounds for the pure black tails 1^5 to 1^8,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/485
+486,2026-12-01,cappallo,"Add Rule30WhiteTenWall, Rule30WhiteEighteenWall and Rule30StripeWall: classes of columns without periods, reduced to the left half",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/486
+487,2026-12-01,topics-ledger-framework,"Add Rule30IntegerFormImage: 6-state minimal image DFA, quarter-band Garden-of-Eden, exact dyadic recurrence, and all-t (01)^(2t) stripe synchronization",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/487
+488,2026-12-01,cappallo,Add Rule30DiagonalRuns: where the clock bound is attained on the right diagonals,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/488
+489,2026-12-01,cappallo,"Add Rule30SevenBlackWall: the nine-black wall for black runs of at least 9, or of 7 before a single white cell",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/489
+490,2026-12-01,puentelabs,Add Rule30IterateConservation: integer local conservation for every positive Rule 30 iterate,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/490
+491,2026-12-01,puentelabs,"Add Rule30BlackRunsLe8 and Rule30StratifiedStripCertificates: black runs r ≥ 16 before short tails in every column, and sound stratified strip-certificate checkers",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/491
+492,2026-12-01,onebluecloud,Give a deadline for distinct factors at the center or its right neighbor,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/492
+493,2026-12-01,dcondrey,RowLanguages: every context-free family of Rule 30 singleton rows is finite,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/493
+494,2026-12-01,bair82,Prove period and conservation laws for odd right-edge orbits,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/494
+495,2026-12-01,bair82,Prove first free bit forgetting for the 011 inverse,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/495
+496,2026-12-01,topics-ledger-framework,"Add Rule30WallCutThresholds: single-column cut criterion, sharp gap thresholds, and impulse exclusions (R30-20261201-5d160c)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/496
+497,2026-12-01,topics-ledger-framework,"Add Rule30PrizeHierarchy: bitwise RAM encoding, discrepancy collapse, 2-automatic compiler, and Thue-Morse separation (R30-20261201-d2b3b0)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/497
+498,2026-12-01,topics-ledger-framework,"Rule30WallCutThresholds: prove 11-commutator, 5-state minimal image DFA, and quarter-speed soliton (R30-20261201-f1e18b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/498
+499,2026-12-01,topics-ledger-framework,"Rule30WallDeadlines: non-closing solitons, full affine deadlines, and quadratic Rule 210 deadline (R30-20261201-388642)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/499
+500,2026-12-01,topics-ledger-framework,"Rule30OddEdgePeriods: prove period-2/4 stripe rigidity, seed-free 3/5 bounds, and sub-affine g210 vanishing (R30-20261201-0f8d8a)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/500
+501,2026-12-01,maximusideal,Prove a logarithmic margin for singleton center white runs,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/501
+502,2026-12-01,maximusideal,Bound Rule 30 white windows with one marked black interruption,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/502
+503,2026-12-01,maximusideal,Restrict easternmost-input sensitivity to eight singleton date classes,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/503
+504,2026-12-01,maximusideal,Bound white windows using the actual left-boundary periods,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/504
+505,2026-12-01,puentelabs,Add Rule 30 inverse scans and periodic preimages,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/505
+506,2026-12-01,puentelabs,Add five-row rigidity under horizontal 010 avoidance,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/506
+507,2026-12-02,puentelabs,Add dyadic Rule 30 defect-parity formulas,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/507
+508,2026-12-02,puentelabs,Add the same-age dyadic Lucas carry for Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/508
+509,2026-12-02,puentelabs,Add sharp initial center-run witnesses and a period-eight Rule 30 boundary,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/509
+510,2026-12-02,puentelabs,Add the sharp three-fifths bulk density bound for Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/510
+511,2026-12-02,topics-ledger-framework,"Rule30FirstBitForgetting: complete 01^(P-1) classification, sharp thresholds, and prefix forgetting (R30-20261202-909055)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/511
+512,2026-12-02,bair82,Add Rule 30 sideways synchronization bounds,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/512
+513,2026-12-02,topics-ledger-framework,"Add Rule30SidewaysAttractors: 3^L contraction, vacuum isolation, period-2 erasure, and return laws (R30-20261202-212e64)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/513
+514,2026-12-02,topics-ledger-framework,"Add Rule30LinearComplexity: decision-tree query bounds, streaming locality, and closed G-collisions (R30-20261202-71730f)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/514
+515,2026-12-02,ghywel,"Add Rule30EasternRuns and Rule30BlackLaunch: two named rows from a distant eastern white run in every Rule 30 history, and the eastern criterion at any one site",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/515
+516,2026-12-02,bair82,Add quantitative Rule 30 density endpoint bounds,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/516
+517,2026-12-02,bair82,Add driven left-integer complexity reductions for Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/517
+518,2026-12-02,bair82,Add adaptive ancestry transfer for Rule 30 vacuum gaps,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/518
+519,2026-12-02,bair82,Separate Rule 30 single-row complexity from Rules 60 and 90,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/519
+520,2026-12-02,ghywel,"Add Rule30BlackPhasePeriods and Rule30EasternDeficits: a centre period bounded by its black phases, and eastern white runs falling short of it by a growing margin",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/520
+521,2026-12-02,topics-ledger-framework,"Add Rule30MultiStrainHealing: speed-2/9 crystal invasion, 9R-6 extinction, and multi-strain collapse (R30-20261202-907516)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/521
+522,2026-12-02,bair82,Bound spatial period gains across three Rule 30 inverse generations,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/522
+523,2026-12-02,bair82,Add the seven-cell masked channel and one-in-eight criterion,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/523
+524,2026-12-02,topics-ledger-framework,"Add Rule30AlgebraicDegree: exact degree 2n - 1, all-n 2n query bounds, and signed-Fourier evasiveness (R30-20261202-1f1003)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/524
+525,2026-12-02,topics-ledger-framework,"Add Rule30CheckerboardDynamics: sharp 3-step lock converse, right-edge velocity, and FinPert injectivity (R30-20261202-9d12d9)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/525
+526,2026-12-03,topics-ledger-framework,"Add Rule30TopologicalConjugacy: Cantor compactness, Hedlund shift rigidity, and KK automorphisms (R30-20261203-6ec89c)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/526
+527,2026-12-03,puentelabs,Add Rule30SignedClusterInverse: signed cluster-coefficient identity and two's-complement predecessor bijection,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/527
+528,2026-12-03,puentelabs,Add Rule30FourBondAperiodicity and Rule30NortheastDoubleWhite: four adjacent 11-bond aperiodicity and northeast 00-parity law,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/528
+529,2026-12-03,puentelabs,"Add Rule30CrystalReset, Rule30CrystalBridge, and Rule30MultiGapCrystalBridge: linear black-shield and reset-word exclusions",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/529
+530,2026-12-03,puentelabs,Add Rule30EffectiveCyclicStrips: quantitative left-edge barrier against doubly-periodic Rule 30 histories,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/530
+531,2026-12-03,krzysztofwos,"Update `Rule30PaddedWords`: bit-parallel parametric strip certificates, left-finite `W(17)` lift, and short-tail `r >= 17` exclusion",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/531
+532,2026-12-03,krzysztofwos,"Add `Rule30PeriodTwoQuintupleExclusions`: 13 local exclusions, 5 gate-trap bridges, 23-word `NoSeed` reduction, `MassCounterexamples` refutation, and periodic-gate sideways mass laws",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/532
+533,2026-12-03,krzysztofwos,"Add `Rule30HorizontalHearingSharpened`: 6- and 7-cell channel caps (`13/11`), `7/58` pair density, and positive entropy at every length",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/533
+534,2026-12-03,topics-ledger-framework,"Add Rule30TuringReductions: one-tape combinators, blackCount parity reductions, and dyadic shell bounds (R30-20261203-44e12d)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/534
+535,2026-12-03,cappallo,"Add Rule30SuperluminalWaves: waves faster than light are shift-register cycles, and the staircase",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/535
+536,2026-12-03,topics-ledger-framework,"Add Rule30EntropicBorders: lightcone preimage balance, firewall conservation, Problem 2 duality, and cyclic Garden of Eden (R30-20261203-a9d89e)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/536
+537,2026-12-03,bair82,Prove unbounded repetition deficits for driven Rule 30 left integers,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/537
+538,2026-12-03,bair82,Force preceding black visits before a wide Rule 30 black slab,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/538
+539,2026-12-03,bair82,Reduce Rule 30 black-slab histories to a finite spatial map,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/539
+540,2026-12-03,topics-ledger-framework,"Add Rule30CrossingSequences: Hennie cut-and-paste splicing, fooling-set bounds, and dyadic cut activity (R30-20261203-9875c8)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/540
+541,2026-12-03,topics-ledger-framework,"Add Rule30DirichletZeta: Möbius inversion, hyperbola Problem 2 law, dynamical zeta orbits, and 2-adic intStep periodicity (R30-20261203-e4e3e8)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/541
+542,2026-12-03,topics-ledger-framework,"Add Rule30DeBruijnFlow: order-k Kirchhoff balance, cut-set flows, remainder-free center run spectra, and 4-to-1 preimages (R30-20261203-56f3f2)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/542
+543,2026-12-03,puentelabs,Extend Rule30StratifiedStripCertificates with d-fold repetition and Rule30PaddedWords with four sharpened white-padded tails,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/543
+544,2026-12-04,puentelabs,"Add Rule30MahlerLucasEastAlgebra and Rule30QuadraticLeftPermutive: Mahler-Lucas right-diagonal algebra, vacuum-ether equivalence, and QLP classification",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/544
+545,2026-12-04,krzysztofwos,"Add Rule30MaximalDegreeDichotomy: top-monomial uniqueness, submaximal degree drop, and 16-rule ANF degree dichotomy",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/545
+546,2026-12-04,krzysztofwos,"Add Rule30PeriodTwoPreperiodicWalls: preperiodic sideways-wall mass laws ([3, 5], [5, 3], [3, 3, 5], [3, 5, 5], [2, 5])",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/546
+547,2026-12-04,krzysztofwos,Add Rule30PeriodTwoGE6: width-20 odd-step condensation and GE6Exact reductions,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/547
+548,2026-12-04,Troyusrex2,Complete period-four single-cell and white-prefix absorption for 0011 and 0111,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/548
+549,2026-12-04,Troyusrex2,Prove the alternating-boundary dichotomy for single-cell right halves,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/549
+550,2026-12-04,puentelabs,"Add Rule30ChiralVacuumDuality: chiral vacuum-operator duality, driven-west return barrier, and 1-step Mealy transducer",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/550
+551,2026-12-04,topics-ledger-framework,"Add Rule30BerlekampMassey: F_2 LFSR periodicity, Massey jump bound, Berlekamp-Massey minimality, and Problem 1 (R30-20261204-00b982)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/551
+552,2026-12-04,puentelabs,Add Rule30OneColumnCapacity: exact sharp capacity of the one-column eastern observation channel,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/552
+553,2026-12-04,puentelabs,Add Rule30TruncatedEtherFront: all-width truncated west-ether fronts and finite-lifetime exclusions,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/553
+554,2026-12-04,krzysztofwos,"Add Rule30PeriodTwoPure35Exclusions: pure-{3, 5} exclusions, periodic gate5 impossibility, gate-trap bridges, and 31-word NoSeed refinement",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/554
+555,2026-12-04,krzysztofwos,Extend Rule30DoublingLanes to e = 5 (L = 64): single-interval doubling capture for 0 <= e <= 5 and DL <-> DLFrom 6,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/555
+556,2026-12-04,krzysztofwos,"Add Rule30DrivenLeftDepthEight and Rule30DrivenLeftDepthTen: width-2/3 parent-band periodicity, all-age TargetAt laws, and sharp cutoffs through k = 10",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/556
+557,2026-12-04,krzysztofwos,"Add Rule30PeriodTwoGE6Exclusions: width 15-18 exclusions, 3 gate-trap bridges, and 30-word NoSeed refinement",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/557
+558,2026-12-04,topics-ledger-framework,"Add Rule30ChiralConeCircuits: chiral cone closing borders, 2^(t+1) eastern influence, and Boolean circuit bounds (R30-20261204-433248)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/558
+559,2026-12-04,topics-ledger-framework,"Add Rule30SpaceAndLoops: space-time window bounds, stationary dwell caps, and left-move necessity (R30-20261204-c23111)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/559
+560,2026-12-04,topics-ledger-framework,"Add Rule30WalshFourier: Walsh-Hadamard spectral borders, Parseval-Poincaré energy, and sharp 2^t nonlinearity (R30-20261204-3c2454)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/560
+561,2026-12-04,puentelabs,Add Rule30CABarriers: irreducible CA barriers for Q01 and linear F_2[x] Galois deadlines,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/561
+562,2026-12-04,topics-ledger-framework,"Add Rule30MorseHedlund: Morse-Hedlund subword complexity, right-special branching, and O(L) automatic bounds (R30-20261204-2e0397)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/562
+563,2026-12-04,bair82,Canonical cuts and orbit agreement for Rule 30 frozen boundaries,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/563
+564,2026-12-04,topics-ledger-framework,"Add Rule30TwoKernelCartier: Cobham 2-kernel equivalence, Cartier-Frobenius reciprocity, and odd-period automaticity (R30-20261204-4bf472)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/564
+565,2026-12-04,puentelabs,Add Rule30ShieldDiodeMixtures: sub-9 black-shield and col+1=1 white-diode infinite mixture grammars,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/565
+566,2026-12-04,topics-ledger-framework,"Add Rule30CurtisHedlundShift: Curtis-Hedlund-Lyndon bijection, Rule 86 duality, and shift velocity quantization (R30-20261204-c8b5bc)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/566
+567,2026-12-04,topics-ledger-framework,"Add Rule30MooreMyhillRings: Moore-Myhill pre-injectivity, closed-ring 4-state monodromy, and Wiener-Khinchin bounds (R30-20261204-fe1ac4)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/567
+568,2026-12-04,topics-ledger-framework,"Add Rule30ConeNoiseStability: hypercube Poincare inequality, noise stability, and eastern OR-collapse (R30-20261204-a50b83)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/568
+569,2026-12-04,topics-ledger-framework,"Add Rule30ReversalsAndMutations: tape-mutation bounds, reversal-space-time laws, and Bennett reversibility (R30-20261204-2fb2cf)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/569
+570,2026-12-04,topics-ledger-framework,"Add Rule30VirginBlankHorizons: virgin-blank horizons, quadratic reversal bounds, and sqrt(n) reversals (R30-20261204-a7d733)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/570
+571,2026-12-04,topics-ledger-framework,"Add Rule30ConeCertificates: diode subcubes, eastern-suffix certificates, and seed escape (R30-20261204-fccfb3)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/571
+572,2026-12-05,puentelabs,Add Rule30JointCapacity: second-moment (L^2) joint capacity bounds for Rule 30 eastern observations,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/572
+573,2026-12-05,puentelabs,Add Rule30WesternMoments: zero-wall western Lucas moments and island-parity laws,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/573
+574,2026-12-05,puentelabs,"Add Rule30LayeredStripExclusions: exclude 00111111, 000011111111 and 0^4 1^q (q >= 8) with layered strip certificates",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/574
+575,2026-12-05,topics-ledger-framework,"Add Rule30SubluminalBorders: sub-luminal worldline aperiodicity, masked east transfer, and velocity trichotomy (R30-20261205-010908)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/575
+576,2026-12-05,topics-ledger-framework,"Add Rule30StrobedBorders: m-step left-permutivity, strobed strip aperiodicity, and masked two-step channels (R30-20261205-194251)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/576
+577,2026-12-05,topics-ledger-framework,"Add Rule30MutationHorizons: blank penetration horizons, quadratic mutation bounds, and sqrt(n) mutations (R30-20261205-550c8b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/577
+578,2026-12-05,topics-ledger-framework,"Add Rule30DistinctionHorizons: chiral distinction horizons, periodic-medium transfer, and strained retrodiction (R30-20261205-83505b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/578
+579,2026-12-05,topics-ledger-framework,Rule30VirginBlankHorizons: unify run definitions over Rule30ReversalsAndMutations,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/579
+580,2026-12-05,topics-ledger-framework,"Add Rule30DirtyCellHorizons: distinct dirty-cell horizons, exponential workspace bounds, and log(n) dirty cells (R30-20261205-73f857)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/580
+581,2026-12-05,bair82,"Add Rule30CancellationRace: bounded-step cancellation race, Problem1 termination equivalence, and alternating inherited-gap formula",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/581
+582,2026-12-05,bair82,"Add Rule30CoincidentForks: coincident-fork earliest arrivals, all-width consecutive-white obstructions, and capture-gap parity classification",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/582
+583,2026-12-05,bair82,"Add Rule30VacuumGapPeriodLocks: uniform 20-cell moving-edge marker, vacuum-gap period locks, and linear-subsequence deficit",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/583
+584,2026-12-05,cappallo,Add Rule30ForcingSets: a few white cells force a long white stretch of the initial row,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/584
+585,2026-12-06,topics-ledger-framework,"Add Rule30NullStokesAndTwins: null-ray Stokes telescoping, antithetic western borders, and anti-center twin (R30-20261206-78a8e2)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/585
+586,2026-12-06,bair82,Add Rule30NineStepQuadruple: universal 9-step spatial-period quadrupling bound (exponent <= 2/9 < 1/4),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/586
+587,2026-12-06,topics-ledger-framework,"Add Rule30SpacetimeCirculation: 2D Gauss-Green shield divergence, ring seam cancellation, and block-wall correlations (R30-20261206-0b1bf0)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/587
+588,2026-12-06,cappallo,Add Rule30Centralizer: only shifts of its own iterates commute with Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/588
+589,2026-12-06,cappallo,Add Rule30LightSpeedEntropy: Rule 30 carries less than one bit per step at light speed,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/589
+590,2026-12-06,topics-ledger-framework,"Add Rule30ChiralMoveBounds: chiral move horizons, linear runtime bounds, and super-linear Problem 3 bounds (R30-20261206-23d75c)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/590
+591,2026-12-06,topics-ledger-framework,"Add Rule30SubluminalRealization: sub-luminal worldline realizability, antithetic involutions, and prefix tail-freedom (R30-20261206-c6013e)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/591
+592,2026-12-06,BigOtis,Transport the Rule 30 repetition deficit through variable-length tile codes,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/592
+593,2026-12-06,topics-ledger-framework,Add Rule30WhiteRunBlocks: white-run block certificates and bounded-span period exclusion (R30-20261206-4f55b0),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/593
+594,2026-12-06,dusty-g,Reusing one settled black diagonal to bound periodic template runs in Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/594
+595,2026-12-06,topics-ledger-framework,"Add Rule30Problem3Equivalences: exact move, dyadic, Cesaro, and write-span equivalences for Problem 3 (R30-20261206-8c0c5d)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/595
+596,2026-12-06,puentelabs,Add Rule30ConstantWallComplexity: unbounded additive factor excess next to an eventually constant wall,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/596
+597,2026-12-06,puentelabs,Add Rule30QuantitativeMaskedJen: doubling windows and logarithmic defect bounds with explicit lag scopes,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/597
+598,2026-12-06,puentelabs,Add Rule30RightEdgeDoublingParity: exact period-doubling parity criterion and third-doubling veto,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/598
+599,2026-12-06,topics-ledger-framework,"Add Rule30BorderCertificates: border-forcing certificates, two-black infinite shields, and black-run period transfer (R30-20261206-77c9bf)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/599
+600,2026-12-06,puentelabs,Add width-independent fastObserve and decoupled PairCover weighted-cover theorem to Rule30JointCapacity,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/600
+601,2026-12-06,ghywel,"Add Rule30DrivenWindow, Rule30DrivenLogWindow and Rule30HybridNinety: logarithmic period windows for any Rule 30 west, and every eastern column of the Rule 30/90 hybrid is aperiodic",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/601
+602,2026-12-07,macielamaral,"Add Rule30EtherLockTower and Rule30PureEtherEscape: all-depth period-2 sideways lock tower, 15-brick cutoff, and width-101 pure-ether exclusion",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/602
+603,2026-12-07,macielamaral,"Add Rule30TwoColumnEntropy, Rule30SevenCellHearing and Rule30HearingSixAndBarriers: 61/27 two-column growth bound, PairDensity 3 22, and universal B1 PairDensity no-go",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/603
+604,2026-12-07,macielamaral,"Add Rule30MarkedGapsBarriers, Rule30PeriodicRestartFamilies, Rule30DoublePulseReturns and Rule30GapAndEchoBridges: white-restart barriers, P <= 16 exclusion, 0^q 11 returns, and LateSurvival bridges",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/604
+605,2026-12-07,macielamaral,Add Rule30PeriodFourLockTower and Rule30PeriodFourSecondary: all-depth period-4 sideways lock tower and period-8 wall clock,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/605
+606,2026-12-07,macielamaral,"Add Period-3 width-35 plateau, B3 ranking barriers, single-depth collision families, joint (c_d, c_{d+1}) decoders, and bare-skeleton d <= 22 uniqueness",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/606
+607,2026-12-07,bair82,Add Rule30ZeroMaskVacuumAncestry: 36-row no-11 vacuum ancestry and uniform late 1 0^152 exclusion,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/607
+608,2026-12-07,topics-ledger-framework,Add Rule30LinearShieldMixtures: linear-gap heterogeneous shield mixtures and arbitrary-block period transfer (R30-20261207-a741f1),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/608
+609,2026-12-07,bair82,"Add Rule30PeriodThreeArithmeticH and Rule30PeriodThreeCoupledArithmetic: period-3 011 carry arithmetic, pulse-gap transducer, coupled cluster/weight-24 exclusions, and physical trap011 bridge",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/609
+610,2026-12-07,dusty-g,One two-site gap carries sixteen roots at the Rule 30 center,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/610
+611,2026-12-07,bair82,"Add Rule30CarryClustersAndDualTowerQ01: carry-cluster law, unified (9x^2-1) dual-tower death, mantissa trapping, and all-width dual-stripe Period-4 theorem",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/611
+612,2026-12-07,bair82,Add Rule30PeriodThreeCoupledEntry: coupled 011 trap entry at T + 461,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/612
+613,2026-12-07,topics-ledger-framework,"Add Rule30CrossingAndChiralEquivalences: crossing, chiral, mutation, and head-turn Problem 3 equivalences (R30-20261207-178ed3)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/613
+614,2026-12-07,cappallo,Add Rule30CoarseGraining: Rule 30 has no coarse-graining at any supercell size,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/614
+615,2026-12-07,BigOtis,Prove a zero-boundary west cut beside an 011 column,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/615
+616,2026-12-07,cappallo,Add Rule30Emulation: Rule 30 emulates the shift at supercell size 48 (a hypothesis of Hudcová and Mikolov fails),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/616
+617,2026-12-07,puentelabs,Add Rule30MahlerDegreeDynamics: Mahler degree laws and global tower-exponential doubling ceiling,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/617
+618,2026-12-07,cappallo,Add Rule30FiniteClockSixtyFour: finite clocks 32 and 64 at every width,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/618
+619,2026-12-07,puentelabs,Add Rule30StratifiedSemigroupLadders and Rule30LayeredSemigroupLadders engines,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/619
+620,2026-12-08,puentelabs,"Add Rule30QuadraticLeftAdditiveControls: comparative CA controls, Rule-60 Frobenius defect, and polarization algebra",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/620
+621,2026-12-08,topics-ledger-framework,"Add Rule30AntitheticGreenAndTauberian: additive Green, Tauberian moment, and dyadic-ray Problem 2 equivalences (R30-20261208-d68be4)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/621
+622,2026-12-08,cappallo,Add Rule30Evasiveness: the center cell is evasive for n <= 16,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/622
+623,2026-12-08,cappallo,Rule30FiniteClockCertificate: pools reduced by rotation of time (split from #618),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/623
+624,2026-12-08,cappallo,Add Rule30EvasivenessCertificate: subcube certificates and a bit-sliced evaluator (split from #622),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/624
+625,2026-12-08,topics-ledger-framework,Add Rule30LinearSpeedup: one-tape Hartmanis-Stearns speedup and unit-slope Problem 3 collapse (R30-20261208-727d74),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/625
+626,2026-12-08,ghywel,"Add Rule30FlipReachEntropy: the entropy of two adjacent Rule 30 columns on a fair row is at most L + 2 plus the mean westward reach of one flipped cell, with a strict gap and a first-arrival reverse bound",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/626
+627,2026-12-08,topics-ledger-framework,"Add Rule30DilationAndHigherMoments: moving dilations, all-degree moments, and spin-OR Problem 2 equivalences (R30-20261208-f08497)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/627
+628,2026-12-08,topics-ledger-framework,"Add Rule30DyadicFoolingAndUniformBounds: unconditional step, Myhill-Nerode state, and Hennie fooling bounds (R30-20261208-eb1931)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/628
+629,2026-12-09,puentelabs,docs: Link the superseding joint-capacity and masked-Jen submissions,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/629
+630,2026-12-09,topics-ledger-framework,"Add Rule30BondAndMaskAperiodicity: non-nested F2-mask Jen, chiral bond windows, and driven-strip sharpness (R30-20261209-7bbdeb)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/630
+631,2026-12-09,topics-ledger-framework,Add Rule30QuantitativeBondAndMaskDefects: finitary multi-window and doubling-defect bounds (R30-20261209-0c8973),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/631
+632,2026-12-09,BigOtis,Add state-separation bounds and diagonal carry compilation for Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/632
+633,2026-12-09,topics-ledger-framework,Add Rule30UniversalRadixAutomaticity: all-base short-division DFAO compilers and Problem 3 exclusions (R30-20261209-3a3dbe),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/633
+634,2026-12-10,puentelabs,Add Rule30LayeredStripCertificates: multi-width layered strip checker and its soundness,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/634
+635,2026-12-10,puentelabs,"Add Rule30MovingCapAlgebra: moving-cap factorization, bit-extension doubling parity, and wall-agnostic cancellation",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/635
+636,2026-12-10,puentelabs,Add Rule30OpenEastCapture: open eastern half-space capture and plateau-dichotomy certificate engines,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/636
+637,2026-12-10,puentelabs,"Add Rule30AutomatonGroupFractal: G_30 automaton group, branching subgroup, binomial portrait law, and two-thirds level cover",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/637
+638,2026-12-10,KatipKurtulus,Add Rule30VariableBands: cofinal coefficient 85/72 for the centered vocabulary,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/638
+639,2026-12-10,KatipKurtulus,Add Rule30DrivenSevenCell and Rule30BlackAbsorption,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/639
+640,2026-12-10,KatipKurtulus,Add Rule30TwoLayerParity: no two-layer relation at opposite parities,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/640
+641,2026-12-10,KatipKurtulus,Add Rule30LateForks: arbitrarily late forks with a shared centre future,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/641
+642,2026-12-10,KatipKurtulus,Add Rule30FreeCubeTriangle: triangle independence on free rows,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/642
+643,2026-12-10,KatipKurtulus,Rule30 transition vocabulary,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/643
+644,2026-12-10,cappallo,Add Rule30TwoColumnNotRegular: the language of two or more columns is not regular,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/644
+645,2026-12-11,A-lex-Ra,Count distinct factors from two-run markers in Rule 30 columns,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/645
+646,2026-12-11,cappallo,Add Rule30DiagramAutomaticity: the diagram is not automatic in bases that are not powers of two,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/646
+647,2026-12-11,cappallo,Add Rule30OverlappingFactors: exact local observations preserve spatial information rate,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/647
+648,2026-12-12,cappallo,Add Rule30LocalOperations — local operations at all sampling times and exact roots on parallel rows,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/648
+649,2026-12-12,cappallo,Add Rule30LiftedSaturation: the lifted seed abcd1e1 is not complete,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/649
+650,2026-12-12,jangsa,Add Rule30FivePairRelay and sharpen period bounds for sparse white phases,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/650
+651,2026-12-12,cappallo,Add Rule30LiftedShortSeeds: no short simple seed is complete,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/651
+652,2026-12-12,dusty-g,An aperiodic mirror comparison within four cells of the Rule 30 center,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/652
+653,2026-12-12,dusty-g,A power lower bound for black cells near the right edge of Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/653
+654,2026-12-13,BigOtis,"Add Rule 30 orbit comparisons, mirror obstructions and western split bounds",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/654
+655,2026-12-14,topics-ledger-framework,"Add Rule30AllScaleUniformAndLogBounds: all-scale uniform step, log2, and multi-cut crossing bounds (R30-20261214-d7f756)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/655
+656,2026-12-14,gmamaladze,Strengthen the masked repeat bound by lag,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/656
+657,2026-12-15,puentelabs,Add Rule30RepeatRecurrence: earlier-start repeat bounds and no standard episturmian tails,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/657
+658,2026-12-15,puentelabs,Add Rule30LagDiscrepancy: logarithmic eastern discrepancy growth under a center lag,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/658
+659,2026-12-15,puentelabs,Add Rule30ShortRunMixtures: all-phase periodic mixtures and width-6 pumped clocks for 0^q 10 1^b 011,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/659
+660,2026-12-15,puentelabs,"Add Rule30AutomatonGroupSubgroups: <a,c> branching and 1/3, 5/12, 1/2, 7/12 finite-level covers in G_30",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/660
+661,2026-12-15,puentelabs,Add Rule30ProductWidth: exact width growth of group product observables and no conserved finite-width sequence,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/661
+662,2026-12-15,cappallo,Locate a Rule 30 window from two settled diagonals and bound masked repeats at every lag,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/662
+663,2026-12-15,cappallo,Restrict equal-scale binary block emulations of Rule 30 to four candidate rules,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/663
+664,2026-12-15,cappallo,Add RowlandConjecture: Rowland's Conjecture 1 as a statement about the integer points of the right edge's odometer,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/664
+665,2026-12-15,puentelabs,Add Rule30PreimagePeriodExact: exact least period of a westward predecessor tail,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/665
+666,2026-12-15,KatipKurtulus,Add Rule30FewChanges: long periods with few color changes are excluded,no,https://github.com/WolframInstitute/Rule30PrizeKit/pull/666
+667,2026-12-15,KatipKurtulus,Add Rule30DrivenRightCode: driven outputs and the seed's right half,no,https://github.com/WolframInstitute/Rule30PrizeKit/pull/667
+668,2026-12-15,KatipKurtulus,Add Rule30SamePhaseFork: same-phase forks and Problem 1,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/668
+669,2026-12-15,KatipKurtulus,Add Rule30FirstWitnessDelay: first witness-free delay and Problem 1,no,https://github.com/WolframInstitute/Rule30PrizeKit/pull/669
+670,2026-12-15,KatipKurtulus,Add Rule30EdgeNoSpatialPeriod: no spatial period D >= 2 at the left edge,no,https://github.com/WolframInstitute/Rule30PrizeKit/pull/670
+671,2026-12-15,KatipKurtulus,"Add Rule30TwoColumnRepeats: linear repeat bounds for columns 0, -2, -3",no,https://github.com/WolframInstitute/Rule30PrizeKit/pull/671
+672,2026-12-15,KatipKurtulus,Add Rule30MergeIdentity: one-step and four-step prefix mergers,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/672
+673,2026-12-15,KatipKurtulus,Add Rule30EtherDefect448: constant defect of one ether block under 0001,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/673
+674,2026-12-15,KatipKurtulus,Add Rule30EtherBlockDefect: the defect of n prepended ether blocks,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/674
+675,2026-12-16,seabnb-fr,Add U1–U6 proofs of dyadic period records and a two-vector Hankel criterion for Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/675
+676,2026-12-16,seabnb-fr,Prove binomial reconstruction of the Rule 30 center and period transfer at diagonal records,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/676
+677,2026-12-16,seabnb-fr,Prove two-column and white-phase linear complexity bounds for Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/677
+678,2026-12-16,seabnb-fr,Prove two-sided diagonal period bounds and a comparison array for Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/678
+679,2026-12-16,seabnb-fr,Fold two-sided period corollaries into Rule30RecordTruncations,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/679
+680,2026-12-16,ghywel,"Add Rule30NegabinaryTripling: Rule 30 in base −2 is tripling corrected at isolated white cells, with 101 recurrence in every nine sites and an aperiodic 101 stream in every thirteen columns",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/680
+681,2026-12-16,seabnb-fr,Prove late pair-window nonautonomy on the Rule 30 singleton orbit,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/681
+682,2026-12-16,seabnb-fr,Formalize the graded right-edge lift and top-grade cancellation at the Rule 30 center,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/682
+683,2026-12-16,topics-ledger-framework,"Add Rule30SpacetimeColumnComplexity: eastward column/bond propagation, western reduction, and constant-time light-cone diagonals (R30-20261216-b19f7b)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/683
+684,2026-12-16,seabnb-fr,Bound right-ray Newton support and periods for right-bounded Rule 30 rows,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/684
+685,2026-12-16,seabnb-fr,Prove full observation rank for paired Rule 30 right diagonals at arbitrary even ages,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/685
+686,2026-12-16,seabnb-fr,Characterize the second possible eastern arrival at the Rule 30 center,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/686
+687,2026-12-16,seabnb-fr,Prove full rank from late half-period observations of Rule 30 right diagonals,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/687
+688,2026-12-16,seabnb-fr,Move both pair-window collision anchors strictly inside the Rule 30 cone,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/688
+689,2026-12-16,seabnb-fr,Rule 30 center tails cannot have finite Newton support modulo two coprime moduli,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/689
+690,2026-12-16,seabnb-fr,Determine exact Newton orders of nonlinear masks of Rule 30 right record diagonals,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/690
+691,2026-12-16,seabnb-fr,Give effective periods and onsets for Rule 30 left-record truncations,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/691
+692,2026-12-16,seabnb-fr,Prove pair-window collisions deep inside the Rule 30 cone,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/692
+693,2026-12-16,cappallo,Determine the least eventual period of every Rule 30 binomial truncation,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/693
+694,2026-12-16,cappallo,Classify all elementary factors of Rule 30 and their observation maps,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/694
+695,2026-12-16,cappallo,Give finite cycle count and phase criteria for Rowland's Conjecture 1,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/695
+696,2026-12-16,cappallo,Classify local updates of adjacent readings on each finite Rule 30 seed,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/696
+697,2026-12-16,cappallo,Bound shifted Rule 30 rows by mismatched period doublings and exclude four of eight ages,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/697
+698,2026-12-16,seabnb-fr,Show exponential branching in the 18-column Rule 30 gate-trap relaxation,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/698
+699,2026-12-16,seabnb-fr,Characterize GE2 returns by exact seed congruences,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/699
+700,2026-12-16,seabnb-fr,Transport the Rule 30 black-pair field under right-edge append,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/700
+701,2026-12-16,seabnb-fr,Bound adaptive bit queries for the Rule 30 sparse order test,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/701
+702,2026-12-16,cappallo,Bound black-tailed Rule 30 predecessors and separated rows in 32-age windows,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/702
+703,2026-12-16,jonathanmendoza-tx,feat: Rule30FreeRightWords: at most 14^⌈T/8⌉ centre words beside every fixed left half,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/703
+704,2026-12-16,seabnb-fr,Count black pairs along Rule 30 right-edge append chains,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/704
+705,2026-12-16,seabnb-fr,Use Rule 30 diagonal resets to shorten the truncation period test,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/705
+706,2026-12-16,seabnb-fr,Decimate the exact Rule 30 diagonal Newton support by phase,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/706
+707,2026-12-16,seabnb-fr,Formalize Söderman's first departure from the Rule 30 alternating third,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/707
+708,2026-12-16,seabnb-fr,Formalize Söderman's dyadic clock at a Rule 30 departure front,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/708
+709,2026-12-16,KatipKurtulus,Add Rule30MergerWidths: a one-step merger at every width,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/709
+710,2026-12-17,KatipKurtulus,Add Rule30RowRunParity: black cells of the next row and black runs,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/710
+711,2026-12-17,cappallo,Prove forced-white bounds for right-edge prefixes after contact,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/711
+712,2026-12-17,seabnb-fr,Add Rule30ExitPhase: the row on the refined white phase and a reduction of ExitBound,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/712
+713,2026-12-17,seabnb-fr,Link the exit target to Problem 1: problem1_iff_exitBoundCore,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/713
+714,2026-12-17,cappallo,Read Rule 30 spatial phases with an optimal number of binary observations,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/714
+715,2026-12-17,puentelabs,"Add Rule30InverseTreeSync: 3-state minimal inverse quotient, subadditivity, and all-k 19/7 synchronization rate",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/715
+716,2026-12-17,puentelabs,Add Rule30WildcardStripLadder: wildcard-NFA multi-width layered strip-ladder certificate engine,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/716
+717,2026-12-17,puentelabs,Add `Rule30EastChannelCapacity`: exact all-N far-east influence `(2N-1)2^-N` and SFT/Collatz–Wielandt capacity `<= 0.44552` bits/tick,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/717
+718,2026-12-17,ghywel,"Add Rule30SignedDamage: six 101 maps expose a changed cell, nine determine the row, and the sign of the base −2 difference",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/718
+719,2026-12-17,ghywel,Add Rule30WesternReferences: Lowry's marks for arbitrary western words in Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/719
+720,2026-12-17,cappallo,Add Rule30ClockEntry for last western errors and returns to a center period,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/720
+721,2026-12-17,cappallo,Sharp fibers of exact Rule 30 observations and strict bounds for binary and single-seed reports,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/721
+722,2026-12-17,cappallo,Classify elementary updates of Rule 30 pair readings on every sampling progression,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/722
+723,2026-12-18,cappallo,Prove a strict light-cone bound for prediction of Rule 30 pair readings,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/723
+724,2026-12-18,cappallo,A blank block and one other word generate every Rule 30 block at every width,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/724
+725,2026-12-18,seabnb-fr,"Add western budgets, the period-2 strip union, sparse escape and dyadic windows",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/725
+726,2026-12-18,cappallo,Exclude every finite prediction radius through seven lags for Rule 30 pair readings,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/726
+727,2026-12-18,seabnb-fr,Gap families,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/727
+728,2026-12-18,puentelabs,Add Rule30RayEntropyAndDryCollapse: three reset-free rows fix the tail; two white rays on left diagonals,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/728
+729,2026-12-18,cappallo,Bound Rule 30 prefix-period growth from a local pair predictor,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/729
+730,2026-12-18,puentelabs,Add Rule30NegabinarySignDomination: exact base -2 sign classification and eventual super-tripling,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/730
+731,2026-12-18,cappallo,Prove the k+2 length bound for lifted Rule 30 at every arity k ≥ 2,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/731
+732,2026-12-18,macielamaral,"Add Rule30PeriodThreeSuperfieldRG, Rule30PeriodThreeSilentDefectRG and Rule30SchwingerSourceRG: Schwinger-source boundary theory, westward precursor cascade, and all-depth superfield zero-split laws",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/732
+733,2026-12-18,macielamaral,"Add Rule30MultipulseDispersion, Rule30SecondReturnFamilies, Rule30DefectFieldTheory, Rule30MultiEpochDefects and Rule30KinkClusterScattering: multi-pulse return laws and r-kink cancellation propagator",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/733
+734,2026-12-18,macielamaral,Add Rule30AllWidthPureEther and Rule30RadiatingEtherEscape: eleven-cycle all-k radiating pure-ether brick erosion and tick-one backward-cone lift,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/734
+735,2026-12-18,cappallo,Prove lower bounds and an early deadline for forcing the Rule 30 seed cone,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/735
+736,2026-12-18,cappallo,Identify the Rule 30 center-to-tip word at every earlier age with one western preparation,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/736
+737,2026-12-18,dusty-g,Single-exponential bounds on Rule 30 periods from changes and black dates,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/737
+738,2026-12-18,dusty-g,The Rule 90 growth exponent at the moving right edge of Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/738
+739,2026-12-18,dusty-g,Linear factor growth for adjacent columns and mirror comparisons in Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/739
+740,2026-12-18,cappallo,Recover nine Rule 30 columns from four mirror comparisons up to three possible strips,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/740
+741,2026-12-18,cappallo,Counting finite Rule 30 root classes by the degree of a black-cell test,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/741
+742,2026-12-18,cappallo,Prove full parity rank and finite recovery of hidden right prefixes in Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/742
+743,2026-12-18,cappallo,Classify the finite-state 2-adic time shifts of Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/743
+744,2026-12-18,topics-ledger-framework,"Add Rule30SubluminalRayComplexity: affine-stride compilers, ray hardness implications, and machine bounds by slope (R30-20261218-6bec10)",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/744
+745,2026-12-19,jangsa,Count at least ⌊6n/5⌋ masked Rule 30 factors by start 2n at every length,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/745
+746,2026-12-19,jangsa,Bound the black-wall locking time for all k and prove the exact value H(7) = 62,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/746
+747,2026-12-19,jangsa,Prove a Rule 30 black-wall rate below 17/2 and H(14) = 121,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/747
+748,2026-12-19,cappallo,Two simultaneous mirror comparisons suffice in Rule 30 and one bit cannot suffice,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/748
+749,2026-12-19,puentelabs,"Add Rule30EdgeFlips, Rule30AntidiagonalGray and Rule30Popcount: left-edge Möbius derivative, right-tail flip relations with single-seed consequences, and antidiagonal Gray-code laws",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/749
+750,2026-12-19,puentelabs,"Add Rule30EastEdgeInfluence: exact east-edge influences at offsets three and four, with one table engine for every offset",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/750
+751,2026-12-19,puentelabs,Rule30PaddedWords: lower 14 padded-word thresholds with semigroup ladder certificates (six-cell core maximum 74 -> 22),yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/751
+752,2026-12-19,bair82,"Add Rule30WhiteCutValuation: 2-adic checkerboard valuations, eight-tick white-start latch, and Problem 1 criterion",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/752
+753,2026-12-19,bair82,Add Rule30DualSectionArithmetic and Rule30StaggeredCascade: section-scan contraction and right-edge conjugacy,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/753
+754,2026-12-19,bair82,Add Rule30East11Recurrence: general width-w masked-observer invariants and east-11 stride-4 example,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/754
+755,2026-12-19,puentelabs,Rule 30 signal transport on periodic backgrounds and affine factors on the full shift,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/755
+756,2026-12-19,bair82,Add Rule30TwoColumnRepair: min-plus compression for the two-column eastern repair relaxation,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/756
+757,2026-12-19,bair82,Add Rule30LockRotation: rotation invariance of Rule30Ether.Lock,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/757
+758,2026-12-19,bair82,Add Rule30VacuumHistoryImages: westward column-transfer images on Rule30Realization.evol,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/758
+759,2026-12-19,bair82,"Add Rule30CheckerboardNormalForm: checkerboard-extension fibers, padding conjugacy, and odd 2-adic decomposition",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/759
+760,2026-12-19,cappallo,Recover earlier Rule 30 center bits from the east on arithmetic progressions,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/760
+761,2026-12-19,cappallo,Reduce the Rule 30 period-four 0001 obstruction to Q01,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/761
+762,2026-12-19,cappallo,When can two snapshots of a disturbed 0001 background share a binary block code?,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/762
+763,2026-12-19,cappallo,Only power-of-two block widths can return on the 0001 background of Rule 30,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/763
+764,2026-12-19,ghywel,Add Rule30SparsePhase: sparse periods and the one phase where the west can change,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/764
+765,2026-12-19,ghywel,"Add Rule30DiagonalReversal: diagonal reversals, one-bit recovery and skippable readings",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/765
+766,2026-12-19,cappallo,Bound the frequency of losing both short Rule 30 resets by two sevenths,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/766
+767,2026-12-20,puentelabs,"Add Rule30NegabinaryCenterSplit: center-split tripling, mod 3/9/27 moments, 20/11 dominance, and 3-adic splicing",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/767
+768,2026-12-20,puentelabs,"Add Rule30ApexRankAndTransducer: anti-diagonal transducer, period-2 wall rank bound, and zero-diagonal solitons",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/768
+769,2026-12-20,puentelabs,"Add Rule30RowlandMahlerRigidity: Mahler degree recursion, Rowland equivalence, window barrier, and odd-power 2-adic orbit closure",yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/769
+770,2026-12-20,cappallo,Rowland equivalence via arbitrarily sparse all-ones residues,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/770
+771,2026-12-20,cappallo,Separate a quadratic grid of interior pair histories in the Rule 30 singleton,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/771
+772,2026-12-20,cappallo,Recover two hidden Rule 30 cells from six endpoint dates and prove sharpness,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/772
+773,2026-12-20,cappallo,Prove one missing diagonal reading can hide infinitely many initial Rule 30 differences,yes,https://github.com/WolframInstitute/Rule30PrizeKit/pull/773
