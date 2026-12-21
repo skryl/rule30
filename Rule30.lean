@@ -8757,3 +8757,7 @@ import Rule30.GridRevisitMajorityHigherShift
 import Rule30.GridRevisitMajorityHigherTripleGuard
 import Rule30.GridRevisitMajorityHigherTripleBoard
 import Rule30.GridRevisitMajorityHigherTripleRelay
+
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorStock
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOrbit
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorCross
