@@ -84,8 +84,29 @@ const reachProof=(file,name,line)=>[file,name,"24f74825c28456a75e617714f28babcf5
 
 const shieldProof=(file,name,line)=>[file,name,"685bb8956ba78ee1756975f9aff1da9dd8daecbe",line];
 
+const routeProof=(file,name,line)=>[file,name,"cbb3f712cdc35a12bc8ba308602e761733500d5f",line];
+
 export const currentProofs={
   complexity:[
+    ["One alarm for every NC¹ circuit",[
+      ["Watch the same 15 cells forever","Sites 0 through 14 show 010100011111001 at some tick if and only if the circuit returns true. The row uses only constants and input bits. Its two periodic backgrounds stay the same across circuits.",routeProof("BobbinLogicTailPrimeRotorAcceptance","Acceptance.circuit",70)],
+      ["When the true answer arrives","The first match comes exactly 48 ticks before the cutoff. The cutoff depends only on the length of the command list.",routeProof("BobbinLogicTailPrimeRotorAcceptance","Acceptance.first",51)],
+      ["Why the alarm stays silent on false","Up to the cutoff the pattern has yet to arrive. After that, the first of its 15 sites is permanently high. The pattern needs that site to be low.",routeProof("BobbinLogicTailPrimeRotorCap","Cap.never",91)],
+      ["How a checkerboard locks the first site","On rejection, the alternating background reaches site zero and holds that site high forever, whatever happens farther east.",routeProof("BobbinLogicTailPrimeRotorCap","Cap.frozen",83)],
+      ["The location of an input is independent of its value","A wire in the initial row names either a constant or a single unchanged input bit, including inside the part that stops a late report.",routeProof("BobbinLogicTailPrimeRotorAcceptance","Acceptance.projects",30)],
+      ["A second design reports both answers","The earlier design with blank backgrounds reports on both outcomes. The first match at sites −10,984 to −10,970 tells you when to read the answer at site −8,953.",routeProof("BobbinLogicTailPrimeRotorBarrington","Receiver.circuit",100)],
+    ]],
+    ["Paths, cycles and cancellations",[
+      ["Follow one outgoing edge per vertex","Every vertex may have zero or one successor. A single cell reports whether the target can be reached, even if a cycle or a missing edge traps the search.",routeProof("ComplexityRouteFunctional","Route.allPaths",107)],
+      ["Four calls per possible midpoint","Doubling the path limit multiplies the command count by 4N on a deterministic graph of N vertices. Each selected midpoint runs four shorter products.",routeProof("ComplexityRouteProduct","Route.cost",77)],
+      ["Which edge supplies a command?","Following a single address through the product identifies one constant or a specific transition bit without executing the path.",routeProof("ComplexityRouteAddress","Route.direct",84)],
+      ["A cycle can stay silent forever","Remove one fixed instruction from the deterministic program. The same 15-site alarm rings exactly when a path exists.",routeProof("ComplexityAlarmGraph","Route.reachable",43)],
+      ["Measure whether the path count is odd","Each edge goes between consecutive layers. A cell tests the low bit of the number of paths from the source to the target, even when paths merge and divide again.",routeProof("ComplexityParityWalk","Parity.physical",84)],
+      ["When two paths cancel","Two identical permutations cancel. Concatenation therefore adds bits modulo two, even if the register starts at a different label.",routeProof("ComplexityParityData","Parity.add",64)],
+      ["Six visits for the product of two bits","A sequence of six conditional operations multiplies bits. Summing over possible middle vertices makes a doubling cost 6N times as many commands.",routeProof("ComplexityParityWalk","Parity.cost",79)],
+      ["Read the path parity wiring by index","One command address suffices to identify the edge used, independent of the edge values.",routeProof("ComplexityParityAddress","Parity.direct",97)],
+      ["A stationary signal for an odd number of paths","With the same detector and backgrounds as the circuit alarm, an even path count stays silent for all time. One path rings and two paths do not.",routeProof("ComplexityAlarmGraph","Parity.rings",27)],
+    ]],
     ["Independent inputs after a count test",[
       ["Thirty states with separate input bits","Every starting site is fixed or an unchanged copy of one input bit. A single cell reports whether the program reached state zero. There is a cost in time.",shieldProof("ComplexityShieldScan","Isolated.thirty",43)],
       ["The clock cost grows exponentially","A ten-state scan with the same wiring guarantee uses 17,145 times (10 to the power s minus one) divided by nine clock periods before the last readout, for s vertex visits.",shieldProof("ComplexityShieldScan","Isolated.ten",39)],
@@ -269,6 +290,12 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["A Turing tape on the five-rule source",[
+      ["Choose a step limit before loading the tape","For any two-symbol Turing program and bound K, the same control words handle all finite initial tapes. At sweep 244n + 91, the third queue bit says whether the machine halted by step n, for n up to K.",routeProof("BobbinLogicReturnCyclerTwinHalt","Turing.halts",74)],
+      ["Preserve a halted state","After a missing transition, every later simulated step stays in the halted state. This lets later samples keep reporting the halt.",routeProof("BobbinLogicReturnCyclerTwinHalt","Turing.stuck",47)],
+      ["Test a proposed controller on finite cases","Four corner cases check two variable populations in a tape transfer. The resulting test lets us look for a fixed controller that repeats.",routeProof("BobbinLogicReturnCyclerTwinCheck","Twin.corners",42)],
+      ["The condition for removing the step limit","A family of control words passing the finite tests would give the source answer at all specified sweeps. Finding such a family remains open. Reading those sweeps would still require an observer.",routeProof("BobbinLogicReturnCyclerTwinCriterion","Turing.unbounded",86)],
+    ]],
     ["Five-rule queue · arithmetic with no copied operands",[
       ["Weighted sums as literal queue contents","The source queue can multiply each of two unary values by a chosen positive coefficient and store their sum as a new unary register. The schedule is finite.",reachProof("BobbinLogicReturnCyclerMergeWeights","Merge.binary",120)],
       ["The next decision can inspect the sum","The residue of an arithmetic result selects the next source bank. Transferring this repeated behavior to a physical Rule 30 program remains open.",reachProof("BobbinLogicReturnCyclerMergeRun","Merge.bank",100)],
@@ -663,6 +690,11 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Round a pulse count up to an even number",[
+      ["Choose whether to correct an odd count","The command can leave the count alone or add one if the value is odd. The quotient and low bit together encode the result.",routeProof("LampStopCarrier29RimAdjustRun","Adjust.represented",32)],
+      ["Install the command at a running counter","After 7,789 more rays the updated quotient controls a delay and the lower bit sets a short burst. The remaining data stays available.",routeProof("LampStopCarrier29RimAdjustBoard","Adjust.controlled",50)],
+      ["Sense the adjustment at a fixed site","For counts of the form 140h + b, a first marker carries b. An offset of twelve reports when the command corrected a one.",routeProof("LampStopCarrier29RimAdjustBoard","Adjust.stationary",93)],
+    ]],
     ["Two ways to use a computed count",[
       ["Read a weighted sum at one fixed site","A single initial bit per operand contributes its assigned weight when high. The first scheduled low at site −10,967 identifies the total.",shieldProof("BobbinLogicTailPrimeRotorWeighted","Receiver.first",77)],
       ["All sixteen two-bit tables in one region","At that same low, fixed sites within a 25-cell interval report every Boolean function of the two lowest bits of the sum.",shieldProof("BobbinLogicTailPrimeRotorWeighted","Receiver.read",88)],
@@ -1107,6 +1139,18 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Nine adjacent bits and a gate that reads them",[
+      ["Query any of 512 words","A block of nine data sites and 21 constants evolves every 128 ticks. Each initial word has a five-tick test on a moving ray that repeats every 4,096 ticks.",routeProof("GridRevisitMajorityTrailDenseNineOrbit","Nine.query",87)],
+      ["Read NOR from two original cells","Only the bits at −22 and −21 vary. At tick 128 site 105 copies the first. At tick 256 site 232 gives the NOR of both.",routeProof("GridRevisitMajorityTrailDenseReleaseOrbit","Release.raw_gates",61)],
+      ["Keep computing while the register returns","The answer starts the next machine at tick 613. Meanwhile the original nine-bit register keeps advancing and returning to its starting value.",routeProof("GridRevisitMajorityTrailDenseReleaseOrbit","Release.combined",71)],
+      ["Use NOR to start a sequence of NAND gates","The gate result flows to later NAND instructions on the original orbit. Each advances by 1,063 ticks.",routeProof("GridRevisitMajorityTrailDenseReleaseStream","Release.position",24)],
+      ["Supply a repeating list of operands","Eventually repeating operands allow common periodic backgrounds for all four input pairs.",routeProof("GridRevisitMajorityTrailDenseReleaseStream","Release.periodic",67)],
+    ]],
+    ["Two bits control a live counter",[
+      ["Choose from 20,736 joint instructions","Each of four pairs of bits specifies an increment, decrement or hold and independently chooses a new pair. Each valid step takes 61,308 ticks and preserves the continuation.",routeProof("BobbinRelayRailTwentyThreeParallelFieldPairHybridOp","Op.step",42)],
+      ["Read zero at a regular interval","At step j with nonnegative balance, the bit at site −41 − 26,418j and tick 77 + 61,308j tests for zero. Choosing the next operation from the count is a further goal.",routeProof("BobbinRelayRailTwentyThreeParallelFieldPairHybridOrbit","Hybrid.tick",91)],
+      ["Watch the first high while a balance changes sign","The first high in the sequence of selected readings identifies the pulse count even when the signed balance has crossed zero.",routeProof("BobbinRelayRailTwentyThreeParallelFieldPairHybridOrbit","Hybrid.first",84)],
+    ]],
     ["New input after a computed result",[
       ["A receiver that returns after each prefix","At very widely separated times a shared receiver gets the complement of the parity seen so far and restores its finite continuation. The spacing grows extremely quickly.",reachProof("GridRevisitMajorityTrailSparseAdapter","Sparse.recurring",78)],
       ["The next operation uses an earlier output","At each positive rank, a controlled change to a generated bit interchanges a later toggle and hold. This causal test is separate from the unedited program.",reachProof("TrackSpoolSpindlePortalCadenceSwitch","Scan.exchange",58)],
@@ -1277,6 +1321,11 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["A bank of binary digits from a count",[
+      ["Choose whether to count zeros or ones","The same data fields serve both counts. A selector decides which symbols contribute to the total.",routeProof("TrackSpoolSpindlePortalShadeBinaryCount","Field.input_eq",57)],
+      ["Read several ranks of the same count","Every completed group of 2 to the power k symbols contributes to the rank k bit. A second reading at a specified offset exposes the terminal signal.",routeProof("TrackSpoolSpindlePortalShadeBinaryCount","Field.actual",65)],
+      ["Test whether the incoming bit matters","For a causal test, flip one site carrying the incoming signal. The response depends on the rank distance and on the parity of the previous quotient.",routeProof("TrackSpoolSpindlePortalShadeBinaryCause","Binary.trigger",33)],
+    ]],
     ["Carry propagation through any finite number of digits",[
       ["Add two binary numbers with a carry","One finite Rule 30 row produces all the sum bits and a final carry. Read the digits at their designated times and sites. Spacing grows exponentially in this version.",shieldProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialRelaySum","RelayAdder.addition",61)],
       ["Read sum and carry on the same tick","Two cells separated by two sites show the digits. The carry feeds the next addition without an external write.",shieldProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialRelayBoard","RelayAdder.physical",59)],
