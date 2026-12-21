@@ -9312,3 +9312,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanAct
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanTransfer
 
 import Rule30.ComplexitySharedAddress
+
+import Rule30.ComplexitySharedGraph
