@@ -618,3 +618,59 @@ second AVX check searches directly for the literal fifteen-cell word.
 ~~~sh
 python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_receiver --continuous --value 13
 ~~~
+
+### A fixed marker for acceptance
+
+For a [positive-literal five-state program](../../general/complexity/POSITIVE.md),
+the new receiver accepts exactly when the word **010100011111001**
+appears at sites **0 through 14**, at any time. The program starts at
+label 2. Ending at any other label accepts. The formula compiler uses
+this polarity by reversing the target of its permutation program.
+Every site in the initial row is a constant or a positive copy of an
+input bit.
+
+[Amplifier.release](../../../Rule30/BobbinLogicTailPrimeAmplifier.lean)
+uses the tiles `004233`, followed by d repetitions of `33`, then
+`0000`. The resulting marker is always M0. The pulse gain is 15 + 5d
+for an accepting label, 15 + 6d for label 2. The
+[program](../../../Rule30/BobbinLogicTailPrimeRotorProgram.lean)
+chooses d = 5 and adds a short alignment field depending only on
+length. On blank exteriors, [the first report](../../../Rule30/BobbinLogicTailPrimeRotorBarrington.lean)
+then arrives 168 ticks later on rejection than on acceptance.
+
+To turn that gap into an all-time test, choose D 48 ticks after the
+early report. Replace only the initial sites west of −D. They cannot
+influence the observation window through D. On a late outcome the
+[two boundary bits](../../../Rule30/BobbinLogicTailPrimeRotorCapSignal.lean)
+needed to prepare this patch have the same twelve-tick sequence for
+every assignment. Rewinding a checkerboard against this sequence
+produces the patch using only D. By tick D the rejecting branch has
+a checkerboard up to and including site zero. Its high at zero
+[persists forever](../../../Rule30/BobbinLogicTailPrimeRotorCap.lean),
+regardless of everything farther east. The word starts with a low,
+so it can never appear on that branch.
+
+[Acceptance.circuit](../../../Rule30/BobbinLogicTailPrimeRotorAcceptance.lean)
+gives an explicit many-one reduction for layered Boolean circuits of
+logarithmic depth. If 2 to the power of the depth is at most nᶜ,
+then D ≤ 350,000 n²ᶜ. The west is a fixed checkerboard before −4D and
+the east is blank beyond 500,000 n²ᶜ. The assignment determines
+neither bound. A true circuit first rings at D − 48. A false circuit
+remains silent at all times. The finite circuit is supplied at launch.
+A universal interpreter would still need a way to reuse computation
+without an input-specific bound on the number of steps.
+
+For the single atom x, the [replay](bobbin_logic_return_tail_prime_alarm.py)
+uses the commands x, x, 0, x, x. The two assignments differ at just
+four sites, 41061, 50647, 69819 and 79405. A true input rings at
+tick 162190. A false input would ring at 162358 on a blank background.
+The patch takes effect at 162238 and suppresses that report. The
+regression test checks the first 4097 post-cutoff highs. The all-time
+conclusion comes from the proof.
+
+~~~sh
+make orbit_fast hidden_tile_pin
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_alarm x --high x
+python -m research.bobbin.logic_return.bobbin_logic_return_tail_prime_alarm x
+python -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_prime_alarm
+~~~
