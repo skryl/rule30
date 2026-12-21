@@ -110,6 +110,8 @@ const duetBridgeLaunch=(file,name,line)=>[file,name,"87209fa4ece374707433cd2bf64
 
 const operandsDecember=(file,name,line)=>[file,name,"a3096388ba324b79c4e74970eb06fb8f2af01a12",line];
 
+const receiverProgram=(file,name,line)=>[file,name,"4223aca117fa00588dd12d125f8ef1ac1b53ca4a",line];
+
 export const currentProofs={
   complexity:[
     ["Which fixed sensors can retain an unbounded count?",[
@@ -373,6 +375,17 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Use a tally to run later instructions",[
+      ["The low count bit reaches a second gate","A 559-ray plate releases a bit into an independent selector and target. A diagnostic flip changes the next result exactly when the selector is high, and always changes another result one tick later.",receiverProgram("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayReleaseOrbit","acts",80)],
+      ["The released bit continues through fresh receivers","The same two payloads arrive at every later station, with a displacement of 41 rays in 27 ticks per stage. This is repeated transmission.",receiverProgram("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayReleaseWaveOrbit","run",66)],
+      ["A destructive test for an unscaled count","All initial labels work. In 1,140 ticks a zero yields the true flag and zero pulses. Every positive count yields false and five pulses. The rest of the prepared tape is available.",receiverProgram("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCascadeTest","test",58)],
+      ["One computed flag enters arithmetic and another zero decision","A supplied block of signed operations accepts the previous control and produces the next normalized result. Its preparation depends on the elapsed time and repeated stages can be exponentially expensive.",receiverProgram("BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayCascadeAdvance","AtPoint.walk",68)],
+    ]],
+    ["An eight-state predicate starts a running parity and count",[
+      ["Each generated parity controls its own increment","The eight-state answer initializes the parity and count. Every following operand toggles the parity if high. The new parity determines whether to add one pulse.",receiverProgram("TrackSpoolSpindlePortalShadeLatchRotorFeedRun","actual",52)],
+      ["A periodic input keeps adding to the count","On a high tail each pair of instructions restores the control and the entire supply while adding one pulse. The count grows without further inputs.",receiverProgram("TrackSpoolSpindlePortalShadeLatchRotorFeedRun","alternating",71)],
+      ["Read the generated parity directly","At the count-dependent time the physical cell on a specified ray equals the current parity. The observation uses a schedule.",receiverProgram("TrackSpoolSpindlePortalShadeLatchRotorFeedRun","reading",82)],
+    ]],
     ["What can a generated register bit write next?",[
       ["Multiply two bits in three commands","At any positive level of the growing hierarchy there are opposite controller phases differing at one site. A data bit A and the controller c first give A XOR c. Three commands from launch the target holds (NOT Y) XOR (A AND c).",operandsDecember("BobbinLogicTailPrimeEpochCycleProduct","gate",68)],
       ["Consume the next carry after a full lap","At a suitable phase the register flips over a full cycle. The new bit is compared to another operand, and their equality toggles a target. The three starting cells can be chosen to deliver any operands.",operandsDecember("BobbinLogicTailPrimeEpochCycleTransfer","transfer",94)],
@@ -861,6 +874,20 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["From one ordinary cell to a new instruction",[
+      ["Read one bit with the entire eastern side unrestricted","After 102 ticks, 204 prepared cells to the west turn the input into the same 40-symbol signal for every possible eastern continuation. The value comes from one site on the transfer row.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeClean","singleCell",37)],
+      ["Start the next arithmetic operation","With 438 prepared cells the bit reaches the arithmetic flag in 279 ticks. The receiver exposes its chosen continuation on that same orbit.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeClean","flag",47)],
+      ["Read a cell at a later date","Agreement on a specified finite initial interval lets the same preparation receive the cell at a chosen later tick. This requires information about its history.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeDelay","bounded",61)],
+      ["Three ticks per OR or NOR","Each additional gate occupies six rays. The computed output enters the next one, even with an arbitrary continuation on the input side. The commands are supplied in advance.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeRapid","execute",69)],
+      ["A raw result selects a bank of instructions","After the last gate, the 438-ray receiver delivers the computed result into a bank. Its selected tally enters the next countdown.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeFast","bank",42)],
+      ["Write a chosen register level","The routed value becomes the top bit of a chosen register above a prescribed lower word. Every tuple then occurs exactly once per full cycle. This supplies one addressed write.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeAddressBoard","register",84)],
+    ]],
+    ["Test that an older decision caused the final alarm",[
+      ["One receiver for eight causal comparisons","The same 481-ray plate handles both input values and every combination of two diagnostic changes. It passes the resulting bit to a new flag and exposes the identical continuation.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeControl","transfer",92)],
+      ["Reverse a marker and restore the bit","The detector on the direct program fires on zero. Either separate intervention reverses the answer. Changing both sites restores it. The theorem covers every tick.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeIntervention","directAlarm",107)],
+      ["One pair of backgrounds for every program and delay","At most 34 extra instructions preserve both possible tallies and put the exteriors in common phases of periods two and 35. The alarm fires at the planned date exactly for a zero tally.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeAlign","uniform",122)],
+      ["Reuse the controller before a stationary finish","Choose any finite number of earlier visits. A sufficiently long delay gives all their moving input and output bits and an exact final alarm. The initial size and delay can grow with the requested number.",receiverProgram("LampStopCarrier29RimQuarterDuetBridgeTrain","train",101)],
+    ]],
     ["What stays live after the next counter starts?",[
       ["An older decision after arbitrarily many new ones","For every n the two inputs have already produced the same 14 + 52n later decisions before the older countdown distinguishes them. The older register is still present on the same orbit.",operandsDecember("LampStopCarrier29RimQuarterDuetBridgeOverlap","earlier",108)],
       ["Separate the two streams of decisions","In a diagnostic trial, changing the old marker leaves all subsequent decisions of the faster train unchanged. The old signal still affects a separate arithmetic operation.",operandsDecember("LampStopCarrier29RimQuarterDuetBridgeProtected","protectedTrain",31)],
@@ -1347,6 +1374,16 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Westbound registers on every seed with a westernmost one",[
+      ["An unbounded series of controlled writes","Each register flips after twice the preceding delay. At every pair of consecutive levels a four-state cycle uses the lower bit to control a write to the higher bit. All registers are on one ordinary orbit.",receiverProgram("ComplexityWest","levels",107)],
+      ["Prescribe a hold or flip at each selected level","For n consecutive levels choose a separate delay and a desired write or stored bit at each. Exactly one of the next 2ⁿ phases works after settling. Phase selection can cost exponential time.",receiverProgram("ComplexityWestProgram","program",122)],
+      ["A single change reaches a higher register","Compare a one-site edit at either of two possible dates. In any interval as long as the register separation, at least one trial changes a higher reading. The unedited orbit performs the writes.",receiverProgram("ComplexityWestEffect","responds",86)],
+      ["The same edit has arbitrarily late effects","For one of the two launch dates the change can still be detected at the higher register arbitrarily far in the future. This does not provide a fixed-site halt signal.",receiverProgram("ComplexityWestEffect","recurring",106)],
+    ]],
+    ["Give the oscillator receiver its own raw input cells",[
+      ["Install arbitrary chosen bits every fourth site","A triangular construction sets the designated sites to the requested values. Intermediate cells can combine earlier inputs.",receiverProgram("GridRevisitMajorityHigherShiftWordPins","Placed.load",103)],
+      ["Compare against the silent reference","The fixed detector fires exactly at the assigned date if any loaded site differs from its reference or the independent processor flag is high. Otherwise it stays silent for all time.",receiverProgram("GridRevisitMajorityHigherShiftWordLoad","Placed.read",47)],
+    ]],
     ["A delayed oscillator failure reaches a fixed detector",[
       ["Where the first failure happens","With a zero weighted count, a specially encoded word can delay the first failed transition by any number of zero symbols. Its first high is a physical memory cell. The new bit participates in two more updates.",operandsDecember("GridRevisitMajorityHigherShiftWordWeighted","real",76)],
       ["Check every tick at a stationary detector","The 193-site word appears at the appointed time exactly if a transition failed during the inspected part of the oscillator trajectory. The detector cannot fire before or after that time. The inspected interval is finite.",operandsDecember("GridRevisitMajorityHigherShiftWordWeighted","alarmAt",58)],
