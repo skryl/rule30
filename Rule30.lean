@@ -9299,3 +9299,5 @@ import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOdd
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOddWall
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOddChoice
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOddExterior
+
+import Rule30.ComplexitySharedSize

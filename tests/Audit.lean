@@ -159664,3 +159664,11 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Odd.exterior
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Odd.observe
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Shared.step
+#print axioms Rule30.Complexity.Uniform.Route.Shared.positive
+#print axioms Rule30.Complexity.Uniform.Route.Shared.ten
+#print axioms Rule30.Complexity.Uniform.Route.Shared.length
+#print axioms Rule30.Complexity.Uniform.Route.Shared.size
+#print axioms Rule30.Complexity.Uniform.Route.Shared.cost
+}
