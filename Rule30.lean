@@ -9301,3 +9301,5 @@ import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOddChoice
 import Rule30.TrackSpoolSpindlePortalShadeLatchRotorOddExterior
 
 import Rule30.ComplexitySharedSize
+
+import Rule30.ComplexitySharedIndex

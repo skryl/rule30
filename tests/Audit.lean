@@ -159672,3 +159672,9 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Shared.size
 #print axioms Rule30.Complexity.Uniform.Route.Shared.cost
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Shared.combine
+#print axioms Rule30.Complexity.Uniform.Route.Shared.blocks
+#print axioms Rule30.Complexity.Uniform.Route.Shared.short
+#print axioms Rule30.Complexity.Uniform.Route.Shared.lastZero
+}
