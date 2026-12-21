@@ -187,7 +187,12 @@ assignments in order 000 through 111 produce 10011001. This is
 equality of the last two inputs. Consequently even a projection
 allowing complements fails for this particular encoding.
 
-There are also three distinct mathematical limits.
+The following mathematical limits apply to different parts of the scan.
+
+* [Duration](WINDOW.md#linear-trigger-time-with-unrestricted-preparation)
+  forces 24n < 95d + 880 for every n-state trigger taking d ticks,
+  with arbitrary preparation. The proof compares incoming and outgoing
+  pulse trains on a single execution at count 2n − 1.
 
 * The [three-state trigger saturates](../../../Rule30/BobbinLogicTailPrimeWeightTrigger.lean).
   It reports zero correctly on **every** count but returns min(count,5).

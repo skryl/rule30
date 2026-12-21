@@ -8808,3 +8808,6 @@ import Rule30.GridRevisitMajoritySignedZeroControl
 
 import Rule30.BobbinLogicTailPrimeEpochCycleGate
 import Rule30.BobbinLogicTailPrimeEpochCycleWitness
+
+import Rule30.ComplexityWindowOverlap
+import Rule30.ComplexityWindowDuration

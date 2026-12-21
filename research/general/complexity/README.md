@@ -21,7 +21,9 @@ uses a physical pulse train to complement a stored bit. A separate
 [finite transmission bound](WINDOW.md) limits how long count-preserving
 zero tests can be prepared by returning the same Q clock. The
 [original whole-pulse layout](WINDOW.md#the-original-whole-pulse-layout)
-lasts for at most 94 vertex slots at every positive width.
+lasts for at most 94 vertex slots at every positive width. Even with
+unrestricted preparation a count-preserving [scan trigger](WINDOW.md#linear-trigger-time-with-unrestricted-preparation)
+requires linear time in the number of states.
 
 ## Problems and evidence
 

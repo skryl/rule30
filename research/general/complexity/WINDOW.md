@@ -146,3 +146,38 @@ this violates the strict age bound. No assumption on the cost of
 printing the board enters this result. A joint preparation which
 changes the sensor together with the next component has a different
 contract. Run `lake build Rule30.ComplexityWindowLayout`.
+
+## Linear trigger time with unrestricted preparation
+
+[The duration bound](../../../Rule30/ComplexityWindowDuration.lean)
+applies even when the initial packing may combine all inputs. A
+`Trigger n` of duration d satisfies
+
+    24n < 95d + 880.
+
+It needs linear time in the number of states. This is compatible with a
+polynomial-cost scan. The 94-slot bound above concerns a particular
+layout and is independent of this timing argument.
+
+Only three responses matter. Fix one stock, require the right count and
+zero flag at 0 and 1, and preserve the count at a larger input i. On
+this last run the input pulses last from tick 0 through 12i − 1 and the
+output pulses from d through d + 12i − 1. If their overlap has length
+at least 47w + 22, the same 22-trit window proof forces all w intermediate
+rays to have period dividing twelve during the incoming clock. To compare
+histories, take the same interval of ordinary ticks on both boundaries.
+The two inverse traces can have different phase offsets. Every rotation
+of Q passes the window check. Undoing the incoming pulses shows the
+original w bits were fixed under a full Q period. This contradicts the
+test at 0 and 1.
+
+In fact the [overlap theorem](../../../Rule30/ComplexityWindowOverlap.lean)
+works for different pulse counts on the two sides. An incoming i and
+outgoing j on any run with this same stock must satisfy
+
+    12i < d + 47w + 22    or    12j < 47w + 22.
+
+The run need not return the stock or expose any particular control bit.
+When j = i, the light cone gives 12i < 95d + 868. Apply this at
+i = 2n − 1 to get the bound for a trigger. Run
+`lake build Rule30.ComplexityWindowDuration`.
