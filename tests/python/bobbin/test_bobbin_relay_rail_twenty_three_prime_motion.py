@@ -44,6 +44,16 @@ class PrimeMotion(TestCase):
                 self.assertEqual(e.control, x if j >= 2 else 1-x)
 
     @skipUnless(motion.flag.EXE.is_file() and motion.flag.PRELOAD.is_file(),
+                "build orbit_fast and preload_fast for fixed-site reversal")
+    def test_reversal(self):
+        program = motion.flag.tally.compile_terms(())
+        for bit in ("0", "1"):
+            _, visits, edited = motion.replay(program, {}, bit, (), count=9, at=0)
+            for j in range(1, 9):
+                self.assertEqual(visits[j].balance+edited[j].balance, j)
+                self.assertNotEqual(visits[j].balance == 0, edited[j].balance == 0)
+
+    @skipUnless(motion.flag.EXE.is_file() and motion.flag.PRELOAD.is_file(),
                 "build orbit_fast and preload_fast for signed marker timing")
     def test_signed(self):
         program = motion.flag.tally.compile_terms(())

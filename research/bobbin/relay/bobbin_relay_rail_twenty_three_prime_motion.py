@@ -139,7 +139,10 @@ def observe(board, count, *, backend="auto", forced=None):
             b = 1-b
         if not trace(("load", j, c)).startswith(flag.trigger.REGISTER[b]):
             raise AssertionError(("load", j, c, b))
-        if forced is None and nonnegative and int(got["zero", j]) != int(c == 0):
+        # A diagnostic at the first gate also starts a fresh legal count
+        # trajectory at the next gate. Compare at identical nominal sites.
+        readable = forced is None or (forced[0] == 0 and j > 0)
+        if readable and nonnegative and int(got["zero", j]) != int(c == 0):
             raise AssertionError(("nominal zero", j, c))
         d = board.row[board.pin(j)]
         o = board.op(j)

@@ -8824,3 +8824,6 @@ import Rule30.BobbinLogicTailPrimeEpochCycleSelect
 import Rule30.BobbinLogicTailPrimeEpochTurn
 import Rule30.BobbinLogicTailPrimeEpochResume
 import Rule30.BobbinLogicTailPrimeEpochResumeGate
+
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayPin
+import Rule30.BobbinRelayRailTwentyThreeParallelFieldPrimeCarryRelayHold
