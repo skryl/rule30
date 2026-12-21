@@ -113,3 +113,12 @@ The [tests](../../../tests/python/general/test_complexity_switches.py)
 also reconstruct the Lean command table, check both settings on every
 entering label, enumerate enable assignments on small networks, and
 look up individual instructions for a 4,096-switch topology.
+
+In the stationary layout for the same two switches, the first match
+on input 11 was at tick 2,041,102. All three other inputs stayed
+quiet through the native cutoff of 2,041,150. The proof excludes a
+match at every tick on those inputs.
+
+With four switches and sixteen labels, the route 0 → 7 → 12 → 6 → 1
+needs two recursive doublings. The 950 commands gave a high on 1111
+and a low on 1101 at site −2,665,723 and tick 6,441,012 in AVX-512.
