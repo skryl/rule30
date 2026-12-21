@@ -82,8 +82,22 @@ const uniformProof=(file,name,line)=>[file,name,"b96c8f069d2e6f736f9fbfed00f9c76
 
 const reachProof=(file,name,line)=>[file,name,"24f74825c28456a75e617714f28babcf5020f6c3",line];
 
+const shieldProof=(file,name,line)=>[file,name,"685bb8956ba78ee1756975f9aff1da9dd8daecbe",line];
+
 export const currentProofs={
   complexity:[
+    ["Independent inputs after a count test",[
+      ["Thirty states with separate input bits","Every starting site is fixed or an unchanged copy of one input bit. A single cell reports whether the program reached state zero. There is a cost in time.",shieldProof("ComplexityShieldScan","Isolated.thirty",43)],
+      ["The clock cost grows exponentially","A ten-state scan with the same wiring guarantee uses 17,145 times (10 to the power s minus one) divided by nine clock periods before the last readout, for s vertex visits.",shieldProof("ComplexityShieldScan","Isolated.ten",39)],
+      ["Inspect any cell in the starting row","After working backwards across a sensor, the next arithmetic instruction still exposes only its own input. This remains true after trimming the row to the final light cone.",shieldProof("ComplexityShieldPorts","Isolated.unsigned",80)],
+      ["Why fourteen cells can restore a clock","A tile preserves the part of a clock that already matches and corrects at least one more symbol. Twelve tiles recover a whole period from any twelve symbols.",shieldProof("ComplexityShield","Shield.clock",78)],
+      ["Keep both count and control during the repair","Tiles add pulses that a fixed delay later consumes. The full count, control bit and remaining instructions are then available on the same run.",shieldProof("ComplexityShieldPlate","Shield.repair",61)],
+      ["Choose all spacer widths before knowing the inputs","Each spacer depends only on previous elapsed time and the time taken by the sensor. It works for every continuation.",shieldProof("ComplexityShieldFrame","Frame.install",68)],
+    ]],
+    ["A raw bit that depends jointly on arbitrarily many inputs",[
+      ["Full degree with linear physical cost","One cell at tick 1,992 + N and site −3 − N has a Boolean polynomial term involving all N + 1 inputs. Other terms can be present.",shieldProof("TrackSpoolSpindlePortalContactLineDegree","Line.degree",61)],
+      ["Why the selector matters","Changing the selector changes the answer exactly when all data bits are zero. This compares two runs of the same board.",shieldProof("TrackSpoolSpindlePortalContactLineDegree","Line.derivative",30)],
+    ]],
     ["Directed paths · how much time buys a larger graph?",[
       ["One edge or a constant at every input","Ask whether a path joins two vertices of a directed graph. The address calculation selects one edge bit or a constant. The graph is never consulted to choose the wires.",reachProof("ComplexityReachAddress","Reach.direct",73)],
       ["Why cycles do not need a longer run","Delete the segment between two visits to the same vertex. Repeating this leaves a simple path short enough to check with N steps for N vertices.",reachProof("ComplexityWalk","Reach.bounded",59)],
@@ -649,6 +663,12 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Two ways to use a computed count",[
+      ["Read a weighted sum at one fixed site","A single initial bit per operand contributes its assigned weight when high. The first scheduled low at site −10,967 identifies the total.",shieldProof("BobbinLogicTailPrimeRotorWeighted","Receiver.first",77)],
+      ["All sixteen two-bit tables in one region","At that same low, fixed sites within a 25-cell interval report every Boolean function of the two lowest bits of the sum.",shieldProof("BobbinLogicTailPrimeRotorWeighted","Receiver.read",88)],
+      ["Choose a new register from a computed test","A test for a positive count picks one of two programmed banks. The original delay is still visible on an earlier ray. The next stage takes the new value.",shieldProof("LampStopCarrier29RimReturnLoop","Return.retained",92)],
+      ["A generated bit controls the choice","Changing one cell after the computation starts changes which bank supplies the next value. This intervention tests the mechanism in a separate run.",shieldProof("LampStopCarrier29RimReturnEdit","Tap.selected",73)],
+    ]],
     ["One stationary detector for an unbounded count",[
       ["Find the first arrival without knowing the time","A 14-cell alignment word and two live cells distinguish the first arrival. Earlier ticks cannot produce that readout.",reachProof("LampStopCarrier29RimLook","Rim.noEarlier",95)],
       ["An idle board stays silent","When the launch input is off, the pattern never fires. The launch bit is supplied independently of the computed count.",reachProof("LampStopCarrier29RimLook","Rim.dormant",67)],
@@ -1257,6 +1277,11 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["Carry propagation through any finite number of digits",[
+      ["Add two binary numbers with a carry","One finite Rule 30 row produces all the sum bits and a final carry. Read the digits at their designated times and sites. Spacing grows exponentially in this version.",shieldProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialRelaySum","RelayAdder.addition",61)],
+      ["Read sum and carry on the same tick","Two cells separated by two sites show the digits. The carry feeds the next addition without an external write.",shieldProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialRelayBoard","RelayAdder.physical",59)],
+      ["Separate the input columns","Only the two input bits from a particular digit position influence its initial region. A cell in that region may depend on both bits.",shieldProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialRelayBoard","RelayAdder.localWiring",77)],
+    ]],
     ["A carry that drives a second addition",[
       ["Add four raw inputs with weights 1, 1, 1 and 2","The three answer bits are at rays 13 and 16 on one tick and ray 16 on the next. The result recurs every 3,072 ticks.",reachProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialAddOutput","Chain.total",74)],
       ["Use the first carry again","The low three inputs create a majority bit. This carry combines with the fourth input to form both the next sum and its carry.",reachProof("BobbinRelayRailTwentyThreeParallelFieldCrystalDialAddOutput","Chain.physical",64)],
