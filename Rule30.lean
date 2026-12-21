@@ -8785,3 +8785,9 @@ import Rule30.TrackSpoolSpindlePortalShadeLatchRotorAlarm
 
 import Rule30.GridRevisitMajoritySignedZeroDock
 import Rule30.GridRevisitMajorityHigherShiftSweep
+
+import Rule30.BobbinLogicTailPrimeEpochCycleBits
+import Rule30.BobbinLogicTailPrimeEpochCycleTrace
+import Rule30.BobbinLogicTailPrimeEpochCycle
+import Rule30.BobbinLogicTailPrimeEpochCycleRun
+import Rule30.BobbinLogicTailPrimeEpochCyclePatch
