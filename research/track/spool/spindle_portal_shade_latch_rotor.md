@@ -34,6 +34,18 @@ first register appears at tick `203 + 495m`, beginning at ray `281 + 713m`.
 | 0 | 3 | 1 | 2 | 4 |
 | 1 | 0 | 6 | 7 | 5 |
 
+A second [loader](spindle_portal_shade_latch_rotor_bits.py) takes three
+independent positive operands. Starting at ray 2, lay down
+`1zxzzxxyy1xx001000100` in increasing ray order. At tick 6 the frame
+at ray 14 has value `(x + 2y + 4z − 1) mod 8`. The outgoing trits
+are always `020122`. One fixed A command brings the value to
+`x + 2y + 4z` at tick 8, ray 17. The entire continuation is independent
+of the operands, including the three rays used to initialize A.
+
+```sh
+python -m research.track.spool.spindle_portal_shade_latch_rotor_bits 1 0 1 APQTR
+```
+
 Read nine consecutive rays in increasing order, with the first ray the low
 bit. The words for labels 0 through 7 are
 `93, 461, 115, 476, 95, 460, 113, 477`. These are actual cells of the
@@ -98,6 +110,7 @@ All modules use the prefix `Rule30.TrackSpoolSpindlePortalShadeLatchRotor`.
 | Module endings | What is checked |
 |---|---|
 | [Stock](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorStock.lean), [Orbit](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorOrbit.lean) | Finite input row, single-bit dependence and each nine-ray frame |
+| [Bits](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorBits.lean) | Positive loader, exact binary value and arbitrary table sequence |
 | [Cross](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorCross.lean), [Slots](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorSlots.lean) | Physical gate checks, equal sizes, all swaps and directed merges |
 | [Compile](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorCompile.lean), [Machine](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMachine.lean), [Change](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorChange.lean) | Every finite sequence of maps and the distinct one-cell trial |
 | [Gate](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorGate.lean), [Decision](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorDecision.lean), [Return](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorReturn.lean) | Every Boolean predicate, literal marker and next arithmetic operation |

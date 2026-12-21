@@ -144,6 +144,22 @@ membership in {A,C}, {D} and {B,C,D} respectively. On the weighted
 stream the last reading is the parity bit. The observations do not
 modify, enable or stop any operation.
 
+## Return to the eight-state processor
+
+A finite weighted field can end with a new eight-state program.
+If its last count and parity are `i,p`, the pair exit supplies the
+complement of `p`. PLUS adds a pulse on low, so the next register
+reads `min(i+p,3)` and a fixed flag. The complete nine-cell frame
+appears 770 ticks and 1,064 rays beyond the last weighted port.
+This is a destructive use of the count. The initial row for the
+return depends on the scheduled arrival time, the new flag and
+the program. It is independent of the earlier results and operands.
+
+For zero initial parity and count, the two input bits 00, 01, 10,
+11 give sums 0, 2, 3, 1 respectively. All four possibilities survive.
+Arbitrary eight-state maps can follow. The final predicate then
+controls every increment on the common phase-seven 713-ray stock.
+
 ## Replay
 
 ```sh
@@ -153,6 +169,7 @@ python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_binary 011010 --p
 python -m research.track.spool.spindle_portal_shade_latch_rotor_feed 110 1 APAA 0x10 010
 python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_weight 100110 --period 1
 python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_weight 010 --rotor 110 1 APAA 0x10
+python -m research.track.spool.spindle_portal_shade_latch_rotor_feed_return 01 0 35476102 0x10 --tables --first 110 0 APAA 0x10
 python -m unittest discover -s tests/python/bobbin -p 'test_bobbin_relay_rail_twin_quartet*.py'
 python -m unittest tests.python.track.test_track_spool_spindle_portal_shade_latch_rotor_feed
 ```
@@ -179,10 +196,16 @@ The quartet modules use the prefix `Rule30.BobbinRelayRailTwinQuartet`.
 | PinLowA–D, PinHighA–D, PinBackA–D, PinRun | Both physical actions on all markers, the common return and every command boundary |
 | PinChoice, PinWeight, PinWeighted, Sample | All 576 pairs, weighted updates, autonomous repetition and literal output cells |
 
+The Closure, ClosureForm and ClosureRun modules give finite
+weighted programs with an arbitrary terminal field.
+
 Under `Rule30.TrackSpoolSpindlePortalShadeLatchRotor`, the modules
 FeedSync, FeedBuffer, Feed, FeedProjection and FeedRun prove the
 synchronization bound, the count through that interval, the
 whole-row wiring and the execution of the later program.
+FeedOpen and FeedClose retain the exact input sites when appending
+an arbitrary next program. FeedReturn and FeedCycle prove the
+second eight-state execution, final predicate and repeated updates.
 
 The scripts are prescribed. The one-way stream and its unbounded
 count leave open how to select a new program from stored unbounded
