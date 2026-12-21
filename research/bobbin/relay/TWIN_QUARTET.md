@@ -160,6 +160,33 @@ For zero initial parity and count, the two input bits 00, 01, 10,
 Arbitrary eight-state maps can follow. The final predicate then
 controls every increment on the common phase-seven 713-ray stock.
 
+## Neutral synchronization and positive inputs throughout
+
+The [compact version](../../track/spool/spindle_portal_shade_latch_rotor_bits_cycle.py)
+starts on three independent positive inputs `x,y,z`. After the first
+eight-state program, let `v` be its predicate. The entrance converts
+`v` to A or C at zero count, at some time `t` and ray `n`. Both
+branches keep count zero through a synchronization interval.
+Consequently each branch can use the full range of the next register.
+
+The supply in this interval repeats the 60-ray swap. Looking back
+`i` ticks from the entrance discards only `15 + 4i` rays before
+one of three known periodic words remains. Each word advances to
+the next after discarding four rays in an inverse scan, regardless
+of the incoming carry. Cutting the supply after
+`B = 2 (floor(t / 30) + 2)` swaps thus gives a known history at the
+cut. Executing those swaps takes `45B` additional ticks and preserves
+the count and label on all four states. The next field can be
+prepared on the original row entirely independently of `x,y,z`.
+
+In particular, two positive inputs `a,b` after that interval supply
+the class `(v XOR a) + 2 (v XOR a XOR b)` to the second eight-state
+register. For each value of `v` all four classes occur. The low
+and high digits are the two successive prefix parities. The first
+three inputs occupy fixed sites, each further operand is copied to
+two other sites, and every remaining site is constant for a fixed
+program. The terminal flag is part of that fixed program.
+
 ## Replay
 
 ```sh
@@ -170,6 +197,7 @@ python -m research.track.spool.spindle_portal_shade_latch_rotor_feed 110 1 APAA 
 python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_weight 100110 --period 1
 python -m research.bobbin.relay.bobbin_relay_rail_twin_quartet_weight 010 --rotor 110 1 APAA 0x10
 python -m research.track.spool.spindle_portal_shade_latch_rotor_feed_return 01 0 35476102 0x10 --tables --first 110 0 APAA 0x10
+python -m research.track.spool.spindle_portal_shade_latch_rotor_bits_cycle 1 0 1 APQTR 0x10 01 0 QTA 0x42
 python -m unittest discover -s tests/python/bobbin -p 'test_bobbin_relay_rail_twin_quartet*.py'
 python -m unittest tests.python.track.test_track_spool_spindle_portal_shade_latch_rotor_feed
 ```
@@ -197,7 +225,8 @@ The quartet modules use the prefix `Rule30.BobbinRelayRailTwinQuartet`.
 | PinChoice, PinWeight, PinWeighted, Sample | All 576 pairs, weighted updates, autonomous repetition and literal output cells |
 
 The Closure, ClosureForm and ClosureRun modules give finite
-weighted programs with an arbitrary terminal field.
+weighted programs with an arbitrary terminal field. Neutral and
+NeutralRun prove the three-phase scan and the forward identity.
 
 Under `Rule30.TrackSpoolSpindlePortalShadeLatchRotor`, the modules
 FeedSync, FeedBuffer, Feed, FeedProjection and FeedRun prove the
@@ -206,6 +235,9 @@ whole-row wiring and the execution of the later program.
 FeedOpen and FeedClose retain the exact input sites when appending
 an arbitrary next program. FeedReturn and FeedCycle prove the
 second eight-state execution, final predicate and repeated updates.
+Neutral, BitsDrive, BitsField, BitsWiring and BitsCycle give the
+count-preserving handoff, full positive wiring and the same terminal
+guarantees for the compact version.
 
 The scripts are prescribed. The one-way stream and its unbounded
 count leave open how to select a new program from stored unbounded
