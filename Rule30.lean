@@ -9189,3 +9189,6 @@ import Rule30.GridRevisitMajorityHigherShiftStoreProfile
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeDouble
 
 import Rule30.ComplexityWestSeed
+
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorFeedReturn
+import Rule30.TrackSpoolSpindlePortalShadeLatchRotorFeedCycle
