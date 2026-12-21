@@ -9403,3 +9403,6 @@ import Rule30.BobbinLogicReturnCyclerTwinStreamPeriod
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanAfter
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanRestart
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanNegative
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeFanAnswer
