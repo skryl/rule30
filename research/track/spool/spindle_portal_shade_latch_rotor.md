@@ -76,6 +76,33 @@ The inverse preparation can involve the rest of the command sequence.
 These maps are a programmable finite register. They do not give
 space-unbounded computation.
 
+## A positive selector and a recurring controlled complement
+
+The four odd labels have a direct two-bit format,
+`460 + a + 16b`. A six-ray word 46 consumes four ticks and replaces
+`a` by `a XOR (NOT b)`. P sends `(a,b)` to `(b,NOT a)`.
+Both commands preserve the odd format.
+
+The [selector](spindle_portal_shade_latch_rotor_odd.py) takes two such
+bits and five positive copies of a third pin `c`. The whole patch has
+60 rays, with a blank eastern exterior and a western period of
+`1111111100010101` in increasing ray order. Only sites −2 and −6 and
+the five sites −12, −14, −16, −19, −23 vary. The 22-ray selector word
+is `0x31a0c4 + 0x112a c`. Fifteen ticks later the two bits are
+`X = a XOR c` and `Y = b XOR c`. The outgoing trace is identical
+for all eight cases, so any eight-state table program can follow.
+
+On the periodic continuation the generated value of Y controls every
+later update `X ← X XOR (NOT Y)`. At tick `15 + 4k`, sites
+`−9 − 2k` and `−13 − 2k` give the current X and Y. The initial
+western period has become a local repeating `0111` supply at the
+first visit. The feedback keeps two bits alive indefinitely and has
+no unbounded writable store.
+
+```sh
+python -m research.track.spool.spindle_portal_shade_latch_rotor_odd 0 1 1 8
+```
+
 ## From a table result to an action
 
 For mask `M`, the [decision adapter](spindle_portal_shade_latch_rotor_decision.py)
@@ -111,6 +138,7 @@ All modules use the prefix `Rule30.TrackSpoolSpindlePortalShadeLatchRotor`.
 |---|---|
 | [Stock](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorStock.lean), [Orbit](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorOrbit.lean) | Finite input row, single-bit dependence and each nine-ray frame |
 | [Bits](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorBits.lean) | Positive loader, exact binary value and arbitrary table sequence |
+| Odd, OddWall, OddChoice, OddExterior | Conditional complement, positive selector, exact 16-ray exterior and every later update |
 | [Cross](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorCross.lean), [Slots](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorSlots.lean) | Physical gate checks, equal sizes, all swaps and directed merges |
 | [Compile](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorCompile.lean), [Machine](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMachine.lean), [Change](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorChange.lean) | Every finite sequence of maps and the distinct one-cell trial |
 | [Gate](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorGate.lean), [Decision](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorDecision.lean), [Return](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorReturn.lean) | Every Boolean predicate, literal marker and next arithmetic operation |
