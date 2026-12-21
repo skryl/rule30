@@ -86,8 +86,29 @@ const shieldProof=(file,name,line)=>[file,name,"685bb8956ba78ee1756975f9aff1da9d
 
 const routeProof=(file,name,line)=>[file,name,"cbb3f712cdc35a12bc8ba308602e761733500d5f",line];
 
+const laneProof=(file,name,line)=>[file,name,"4a661e2aee111f7148ac294b9806a058d67f0a34",line];
+
 export const currentProofs={
   complexity:[
+    ["Reachability with arbitrary branching",[
+      ["One pass over shared path tests","The same initial wiring works for every graph of a given size with fixed endpoints. The center bit tells whether any directed path exists. The choice of masks is nonuniform and the runtime is quasipolynomial.",laneProof("ComplexityMixCollect","Collect.physical",72)],
+      ["A fixed alarm even when many paths merge","Watch 010100011111001 at sites 0 through 14. On a reachable graph this word appears 48 ticks before the cutoff. Otherwise it never appears. The row contains only constants and copies of edge bits.",laneProof("ComplexityMixAlarm","Collect.occurrence",59)],
+      ["Why a single bit of path parity can miss a path","Pairs cancel. To keep some evidence of a path, send different subsets of the incoming signals to separate lanes. A mask gives odd parity for at least half of any list of nonzero vectors.",laneProof("ComplexityMixSelect","Mix.half",57)],
+      ["Keep a witness alive through the next layer","With b masks the fraction of missed vectors is at most one divided by 2 to the power b. The masks apply to every destination.",laneProof("ComplexityMixLayer","Mix.protect",71)],
+      ["Bound the losses through every layer","One sequence of masks protects at least half the graphs for a whole path of H layers when the number of lanes b satisfies 2 to the power b ≥ 2H.",laneProof("ComplexityMixTrial","Mix.survives",55)],
+      ["Prepare the same tests for every graph","For N vertices and fixed endpoints, N² + 1 trials suffice to detect all reachable inputs. A lit output always certifies a path, regardless of the masks.",laneProof("ComplexityMixCover","Mix.cover",98)],
+      ["Turn a lane into a path program","The low bit of a path count gives the same answer as applying the masked matrix one layer at a time.",laneProof("ComplexityMixProduct","Mix.paths",99)],
+      ["Keep the first success in a five-state register","A lane test acts once. Three fixed instructions then send the register to label 3 if this test or an earlier one succeeded. Every remaining test preserves the success.",laneProof("ComplexityMixMerge","Collect.step",35)],
+      ["Account for every tick of the one-pass readout","All lane tests have the same size. Each runs once and uses three additional merge fields. A last output instruction maps success to a high cell.",laneProof("ComplexityMixMerge","Collect.cost",104)],
+    ]],
+    ["Stationary alarms for larger programs",[
+      ["Accept any subset of five states","Any pair of five-state tables may be selected by each instruction. The same local alarm detects whether the final label belongs to the programmed set, even when instructions merge states.",laneProof("ComplexityJoinAlarm","Receiver.recognize",72)],
+      ["Check the linear size of a mixed script","The cutoff tick and the eastern endpoint are both bounded by a linear function of the number of table instructions. The west has an alternating background.",laneProof("ComplexityJoinAlarm","Receiver.linear",81)],
+      ["Compare a weighted sum of formulas","Each true formula contributes its chosen nonnegative weight. The same stationary word appears exactly when the sum reaches the chosen threshold.",laneProof("BobbinRelayRailTwentyThreeParallelFieldPrimeTallyCapWord","Quota.alarm",56)],
+      ["Reject a low score for all time","If the score is below the threshold, no tick has the full 15-site word. The clock construction blocks late arrivals.",laneProof("BobbinRelayRailTwentyThreeParallelFieldPrimeTallyCapWord","Quota.silent",52)],
+      ["Use raw input bits for a threshold of formulas","The initial cell at any location is fixed or equal to one input bit. The guard that prevents late alarms also satisfies this condition.",laneProof("BobbinRelayRailTwentyThreeParallelFieldPrimeTallyCapLayout","Quota.projection",70)],
+      ["How much space does the weighted test need?","The cost grows linearly with the sum of the unary weights and the sizes of the expanded formula programs. Logarithmic formula depth and polynomial total weight give polynomial cost.",laneProof("BobbinRelayRailTwentyThreeParallelFieldPrimeTallyCapLayout","Quota.budget",96)],
+    ]],
     ["One alarm for every NC¹ circuit",[
       ["Watch the same 15 cells forever","Sites 0 through 14 show 010100011111001 at some tick if and only if the circuit returns true. The row uses only constants and input bits. Its two periodic backgrounds stay the same across circuits.",routeProof("BobbinLogicTailPrimeRotorAcceptance","Acceptance.circuit",70)],
       ["When the true answer arrives","The first match comes exactly 48 ticks before the cutoff. The cutoff depends only on the length of the command list.",routeProof("BobbinLogicTailPrimeRotorAcceptance","Acceptance.first",51)],
@@ -290,6 +311,10 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Checking recurring source controls",[
+      ["A necessary prefix for writing to the right","In the selected rightward memory test, a pair of controls must share an initial string of zeros followed by 2323434 after normalization. The rest of both words still has to work.",laneProof("BobbinLogicReturnCyclerTwinRoot","Front.drift",94)],
+      ["Test the two tails beyond the shared prefix","For a rightward writer the proposed controller must satisfy further equations on both tails. These constrain a search for a cycle without assuming a cycle exists.",laneProof("BobbinLogicReturnCyclerTwinWriter","Front.writer",31)],
+    ]],
     ["A Turing tape on the five-rule source",[
       ["Choose a step limit before loading the tape","For any two-symbol Turing program and bound K, the same control words handle all finite initial tapes. At sweep 244n + 91, the third queue bit says whether the machine halted by step n, for n up to K.",routeProof("BobbinLogicReturnCyclerTwinHalt","Turing.halts",74)],
       ["Preserve a halted state","After a missing transition, every later simulated step stays in the halted state. This lets later samples keep reporting the halt.",routeProof("BobbinLogicReturnCyclerTwinHalt","Turing.stuck",47)],
@@ -690,6 +715,12 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["A second operation on an unbounded count",[
+      ["Send the rounded count to another divider","The first operation rounds a count up to even and encodes half of that value as a delay. A second operation reacts to the next digit without an external observation.",laneProof("LampStopCarrier29RimQuarterBoard","Quarter.attached",60)],
+      ["Retain both a digit and a delay","For the incoming quotient q and a chosen phase d, twice the new lag plus the outgoing bit is q + d. Every increase of two in q adds 116 ticks.",laneProof("LampStopCarrier29RimQuarterRun","Quarter.sum",65)],
+      ["A higher digit can steer the next assignment","A threshold on the original count chooses between two new inputs. The earlier ports still contain the two arithmetic outputs.",laneProof("LampStopCarrier29RimQuarterBank","Threshold.preserve",34)],
+      ["Which cell chooses the next count?","In a separate intervention experiment, changing one generated bit reverses the assigned tally. This checks the causal role of that bit.",laneProof("LampStopCarrier29RimQuarterEdit","Tap.intervene",146)],
+    ]],
     ["Round a pulse count up to an even number",[
       ["Choose whether to correct an odd count","The command can leave the count alone or add one if the value is odd. The quotient and low bit together encode the result.",routeProof("LampStopCarrier29RimAdjustRun","Adjust.represented",32)],
       ["Install the command at a running counter","After 7,789 more rays the updated quotient controls a delay and the lower bit sets a short burst. The remaining data stays available.",routeProof("LampStopCarrier29RimAdjustBoard","Adjust.controlled",50)],
@@ -1139,6 +1170,12 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A count can choose the next carry",[
+      ["Run a finite list of three-way decisions","Each step counts fresh data and the previous carry. It distinguishes zero, one and at least two, then applies any Boolean function of those three cases. One raw cell reports the final carry.",laneProof("TrackSpoolSpindlePortalShadeJunctionPadList","Pad.answer",107)],
+      ["Keep each new operand independent","A fresh input occupies its own field of 713 sites. Changing that bit changes its record without changing the choices in other records.",laneProof("TrackSpoolSpindlePortalShadeJunctionPadOrbit","Pad.record",48)],
+      ["Read the intermediate decisions on the same run","The three-way classification, the chosen predicate and the next carry appear at their specified locations on the finite row. Preparing later inputs still costs exponentially more as the list grows.",laneProof("TrackSpoolSpindlePortalShadeJunctionPadOrbit","Pad.showStep",76)],
+      ["Start a new count from the selected bit","The predicate can combine with a fresh operand and launch the next arithmetic block. Only the chosen bit of information passes to that count.",laneProof("TrackSpoolSpindlePortalShadeJunctionRestore","Junction.count",57)],
+    ]],
     ["Nine adjacent bits and a gate that reads them",[
       ["Query any of 512 words","A block of nine data sites and 21 constants evolves every 128 ticks. Each initial word has a five-tick test on a moving ray that repeats every 4,096 ticks.",routeProof("GridRevisitMajorityTrailDenseNineOrbit","Nine.query",87)],
       ["Read NOR from two original cells","Only the bits at −22 and −21 vary. At tick 128 site 105 copies the first. At tick 256 site 232 gives the NOR of both.",routeProof("GridRevisitMajorityTrailDenseReleaseOrbit","Release.raw_gates",61)],
@@ -1321,6 +1358,11 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["Use the low digits of a live count",[
+      ["A full adder from a count and a marker","A weighted sum on a finite row supplies two low bits and a marker bit. The full adder exposes their sum and carry as physical cells.",laneProof("GridRevisitMajorityHigherOrbit","Board.add",29)],
+      ["Increment three bits and read both carries","The three low bits of a count plus a marker appear alongside two intermediate carries. The read times are relative to the incoming count.",laneProof("GridRevisitMajorityHigherOrbit","Board.increment",54)],
+      ["A higher digit gates a physical update","For a count divisible by 2 to the power k, its next digit can affect a write together with an incoming marker and a stored bit. This works at arbitrary rank k under the divisibility condition.",laneProof("GridRevisitMajorityHigherWrite","Lever.operate",100)],
+    ]],
     ["A bank of binary digits from a count",[
       ["Choose whether to count zeros or ones","The same data fields serve both counts. A selector decides which symbols contribute to the total.",routeProof("TrackSpoolSpindlePortalShadeBinaryCount","Field.input_eq",57)],
       ["Read several ranks of the same count","Every completed group of 2 to the power k symbols contributes to the rank k bit. A second reading at a specified offset exposes the terminal signal.",routeProof("TrackSpoolSpindlePortalShadeBinaryCount","Field.actual",65)],
