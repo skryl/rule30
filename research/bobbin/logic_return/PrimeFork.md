@@ -111,9 +111,10 @@ holds with $D=f(A,C)$. The
 [protected-address theorem](../../../Rule30/BobbinLogicTailPrimeEpochForkAddress.lean)
 identifies this result at $J_1$ itself.
 
-The selector is supplied once. A single installed orbit has a
-fixed subsequent address hierarchy. A program that writes a new
-choice autonomously on demand remains open, as does universality.
+The selector in this layout is supplied once. A [finite instruction
+stream](PrimeScript.md) can change the selector and issue new gates
+before returning to this hierarchy. A program generating its own
+next instructions indefinitely remains open, as does universality.
 
 ## Replays and regeneration
 

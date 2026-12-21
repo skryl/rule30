@@ -810,3 +810,9 @@ A formula bit selects protected addresses 121 and 1706 or 115 and
 gate of the formula value and an independent operand at the selected
 second digit. Either choice retains unboundedly many protected
 digits. A separate 78-cell patch implements a literal multiplexer.
+
+[Arbitrary finite instruction lists](PrimeScript.md) now change the
+selector. Each 168-tick packet updates the live selector, issues
+a binary gate at the chosen address, and uses the resulting digit
+to control a neighbor. The selector feeds the next packet. The
+permanent hierarchy resumes after the final packet.
