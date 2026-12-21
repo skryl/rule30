@@ -160929,3 +160929,31 @@ audit_batch {
 #print axioms Rule30.Complexity.Gap.Odd.periodic
 #print axioms Rule30.Complexity.Gap.Odd.eventual
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.grows
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.lead
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.pairOfPilot
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.firstPair
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.command
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.fired
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.responds
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.returnPath
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.blockSize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.leading
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.lineAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.ruleAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.executes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.releases
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.same
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.enabled
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.disabled
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.tableAt
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.stepFront
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.consumed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.exchanged
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.direct
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.shift
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.sweepFive
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.digitOne
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.digitTwo
+}

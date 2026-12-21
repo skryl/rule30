@@ -9560,3 +9560,8 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteBranch
 
 import Rule30.ComplexityGapOdd
 import Rule30.ComplexityGapRepeat
+
+import Rule30.BobbinLogicReturnCyclerTwinPulseRoute
+import Rule30.BobbinLogicReturnCyclerTwinPulseBody
+import Rule30.BobbinLogicReturnCyclerTwinPulseGate
+import Rule30.BobbinLogicReturnCyclerTwinPulseTransfer
