@@ -160150,3 +160150,9 @@ audit_batch {
 #print axioms Rule30.Complexity.Uniform.Route.Permute.size
 #print axioms Rule30.Complexity.Uniform.Route.Permute.ticks
 }
+audit_batch {
+#print axioms Rule30.Complexity.Uniform.Route.Permute.short
+#print axioms Rule30.Complexity.Uniform.Route.Permute.indexed
+#print axioms Rule30.Complexity.Uniform.Route.Permute.select
+#print axioms Rule30.Complexity.Uniform.Route.Permute.both
+}
