@@ -9557,3 +9557,6 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteMarker
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteSkip
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteDiagnostic
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteBranch
+
+import Rule30.ComplexityGapOdd
+import Rule30.ComplexityGapRepeat

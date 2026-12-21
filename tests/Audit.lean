@@ -160918,3 +160918,14 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Table.timing
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Table.branch
 }
+audit_batch {
+#print axioms Rule30.Complexity.Gap.Odd.back
+#print axioms Rule30.Complexity.Gap.Odd.influence
+#print axioms Rule30.Complexity.Gap.Odd.forced
+#print axioms Rule30.Complexity.Gap.Odd.determined
+#print axioms Rule30.Complexity.Gap.Odd.reconstruct
+#print axioms Rule30.Complexity.Gap.Odd.key_eq
+#print axioms Rule30.Complexity.Gap.Odd.west
+#print axioms Rule30.Complexity.Gap.Odd.periodic
+#print axioms Rule30.Complexity.Gap.Odd.eventual
+}
