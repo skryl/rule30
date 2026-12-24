@@ -70,8 +70,10 @@ checkout. Work in this order.
    same width have equal old targets and opposite new bits at a
    common delay after their respective alerts. A [five-cell search](../../bobbin/relay/TWIN_GATED_PARITY_SWEEP.md)
    now finds the least set digit after a payment without knowing
-   the count or address. Zero still needs a width reference. Use
-   that write to start a new operation on the updated count.
+   the count or address. [Two local probes](../../bobbin/relay/TWIN_GATED_PARITY_SWEEP_MARK.md)
+   can now test the updated count for zero or equality. A physical
+   marker sets the width. The probes communicate only by meeting.
+   Use this test inside the dynamics to start the next operation.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
@@ -162,7 +164,8 @@ with 13 receivers. The proof index now has 2,275 distinct links.
 The 60 additions cover results through `4a73b919c`. Independent
 forward evolution checked 3,788 receiver updates. Chromium passed
 at six screen widths. The rebuilt ZIP ran with and without
-WebAssembly and made no network requests.
+WebAssembly and made no network requests. The deployed index,
+lab code, styles and ZIP matched the build at `4401b9647`.
 
 The [conditional memory lab](https://rule30.computer/#proof?lab=bank),
 the proof index with 37 more verified results and the
