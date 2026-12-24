@@ -167944,3 +167944,57 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Phase.Arc.series
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Phase.Arc.alternating
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Switch.Triple.given
+#print axioms Rule30.WriteChain.Switch.Triple.ports
+#print axioms Rule30.WriteChain.Switch.Triple.single
+#print axioms Rule30.WriteChain.Switch.Triple.actual
+#print axioms Rule30.WriteChain.Switch.Triple.pins
+#print axioms Rule30.WriteChain.Switch.Triple.east
+#print axioms Rule30.WriteChain.Switch.Triple.trueCases
+#print axioms Rule30.WriteChain.Switch.Triple.sight
+#print axioms Rule30.WriteChain.Switch.Triple.seen
+#print axioms Rule30.WriteChain.Switch.Triple.remote
+#print axioms Rule30.WriteChain.Switch.Triple.cycle
+#print axioms Rule30.WriteChain.Switch.Triple.Contact.every
+#print axioms Rule30.WriteChain.Switch.Triple.contacts
+#print axioms Rule30.WriteChain.Switch.Triple.range
+#print axioms Rule30.WriteChain.Switch.Triple.mismatches
+#print axioms Rule30.WriteChain.Switch.Triple.firstBreak
+#print axioms Rule30.WriteChain.Switch.Triple.decode
+#print axioms Rule30.WriteChain.Switch.Triple.all
+#print axioms Rule30.WriteChain.Switch.Triple.Contact.write
+#print axioms Rule30.WriteChain.Switch.Triple.both
+#print axioms Rule30.WriteChain.Switch.Triple.truth
+#print axioms Rule30.WriteChain.Switch.Triple.outputs
+#print axioms Rule30.WriteChain.Switch.Triple.equality
+#print axioms Rule30.WriteChain.Switch.Triple.short
+#print axioms Rule30.WriteChain.Switch.Triple.message
+#print axioms Rule30.WriteChain.Switch.Triple.assembled
+#print axioms Rule30.WriteChain.Switch.Triple.delivered
+#print axioms Rule30.WriteChain.Switch.Triple.direct
+#print axioms Rule30.WriteChain.Switch.Triple.transfer
+#print axioms Rule30.WriteChain.Switch.Triple.marked
+#print axioms Rule30.WriteChain.Switch.Triple.live
+#print axioms Rule30.WriteChain.Switch.Triple.first
+#print axioms Rule30.WriteChain.Switch.Triple.full
+#print axioms Rule30.WriteChain.Switch.Triple.free
+#print axioms Rule30.WriteChain.Switch.Triple.phases
+#print axioms Rule30.WriteChain.Switch.Triple.possible
+#print axioms Rule30.WriteChain.Switch.Triple.choices
+#print axioms Rule30.WriteChain.Switch.Triple.distinct
+#print axioms Rule30.WriteChain.Switch.Triple.shifted
+#print axioms Rule30.WriteChain.Switch.Triple.aligned
+#print axioms Rule30.WriteChain.Switch.Triple.respond
+#print axioms Rule30.WriteChain.Switch.Triple.split
+#print axioms Rule30.WriteChain.Switch.Triple.identify
+#print axioms Rule30.WriteChain.Switch.Triple.modes
+#print axioms Rule30.WriteChain.Switch.Triple.commands
+#print axioms Rule30.WriteChain.Switch.Triple.acts
+#print axioms Rule30.WriteChain.Switch.Triple.old
+#print axioms Rule30.WriteChain.Switch.Triple.restored
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Switch.Triple.recurrent
+#print axioms Rule30.WriteChain.Switch.Triple.programs
+}

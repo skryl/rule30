@@ -134,6 +134,10 @@ answer can be distinguished at any higher rank from one settled
 period of target changes at any phase. A split at equal old
 targets affects the next operation. Test whether this can start
 a new count while retaining the earlier answer.
+[Three physical ORs](../../coupler/stripe_switch/TRIPLE.md)
+choose one of four commands on a common target and pass its answer
+to a second memory. Both old target values occur each cycle.
+The selected command is still fixed across cycles.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
