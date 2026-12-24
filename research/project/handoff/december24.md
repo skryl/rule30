@@ -65,8 +65,11 @@ survive that update and jointly control one subsequent write on a
 shared recurring schedule. Swapping the two remote counts leaves
 the entire western preparation unchanged, but it still needs their
 minimum. Try an arrival whose date can vary without preparing a new
-receiver. Prove that promotions can continue without limit, preserving
-the rest of the record.
+receiver. An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
+now links consecutive triples on a single orbit. Each link compares
+two stretches of that orbit, with a potentially different shift per
+link. Prove that operations and logical data can be selected together
+on a common schedule across independent initial states.
 
 The [ten-cell controllers](../../coupler/stripe_quartet/README.md)
 execute all four unary instructions at every generated clock rank.
@@ -200,6 +203,7 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankTrioOrbit
 lake build Rule30.CouplerStripeQuartetResult
 lake build Rule30.CouplerStripeBankLinkCascade Rule30.CouplerStripeBankLinkExample
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeDialSignalCorrect
