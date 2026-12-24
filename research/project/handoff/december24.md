@@ -66,6 +66,14 @@ records and all generated addresses at every later boundary.
 Having them visible on the row leaves the problem of selecting
 a past result and using it again.
 
+The [six-tick receiver](../../coupler/stripe_select/REARM.md)
+now regenerates its initial operand pair forever after a compact
+finite program. One mode alternates the selected operand. In the
+other a fixed 21-cell word on the west-moving observation line
+occurs exactly for high results. The loop still starts each
+cycle with P = 1 and Q = 0. Replace one of these constants with
+a new logical operand that preserves information from the past.
+
 The [word register](../../coupler/stripe_bank/README.md)
 takes two independent remote packets on zeros. The first high on
 one ray announces a comparison. On the next tick the whole word

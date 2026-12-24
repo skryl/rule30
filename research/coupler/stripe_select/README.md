@@ -32,6 +32,11 @@ makes that decision control a subsequent write after two constant
 commands. Such returns can be repeated and mixed with ordinary
 writes.
 
+[A six-tick receiver](REARM.md) can follow a compact finite
+program and keep operating indefinitely. Each cycle regenerates
+the same initial operands. In hold mode a local word reports a
+high final result exactly.
+
 ## A single transfer
 
 Use R(t,j) for physical site j+t at tick t. At the start of one
