@@ -163296,3 +163296,63 @@ audit_batch {
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ripple.agrees
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ripple.fixed
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.normalAt
+#print axioms Rule30.WriteChain.Strip.Head.tail
+#print axioms Rule30.WriteChain.Strip.Head.count
+#print axioms Rule30.WriteChain.Strip.Head.hit
+#print axioms Rule30.WriteChain.Strip.Head.Hit.before
+#print axioms Rule30.WriteChain.Strip.Head.Hit.begin
+#print axioms Rule30.WriteChain.Strip.Head.held
+#print axioms Rule30.WriteChain.Strip.Head.high
+#print axioms Rule30.WriteChain.Strip.Head.read
+#print axioms Rule30.WriteChain.Strip.Head.stay
+#print axioms Rule30.WriteChain.Strip.Head.turn
+#print axioms Rule30.WriteChain.Strip.Head.follow
+#print axioms Rule30.WriteChain.Strip.Head.clear
+#print axioms Rule30.WriteChain.Strip.Head.first
+#print axioms Rule30.WriteChain.Strip.Head.duration
+#print axioms Rule30.WriteChain.Strip.Head.dropPad
+#print axioms Rule30.WriteChain.Strip.Head.physical
+#print axioms Rule30.WriteChain.Strip.Head.returned
+#print axioms Rule30.WriteChain.Strip.Head.size
+#print axioms Rule30.WriteChain.Strip.Head.recognized
+#print axioms Rule30.WriteChain.Strip.Head.reversePrefix
+#print axioms Rule30.WriteChain.Strip.Head.recovered
+#print axioms Rule30.WriteChain.Strip.Head.distinct
+#print axioms Rule30.WriteChain.Strip.Head.format
+#print axioms Rule30.WriteChain.Strip.Head.packed
+#print axioms Rule30.WriteChain.Strip.Head.restored
+#print axioms Rule30.WriteChain.Strip.Head.lossless
+#print axioms Rule30.WriteChain.Strip.Head.delimiter
+#print axioms Rule30.WriteChain.Strip.Head.eight
+#print axioms Rule30.WriteChain.Strip.Head.offset
+#print axioms Rule30.WriteChain.Strip.Head.bit_drop
+#print axioms Rule30.WriteChain.Strip.Head.cone
+#print axioms Rule30.WriteChain.Strip.Head.shifted
+#print axioms Rule30.WriteChain.Strip.Head.width
+#print axioms Rule30.WriteChain.Strip.Head.remote
+#print axioms Rule30.WriteChain.Strip.Head.back
+#print axioms Rule30.WriteChain.Strip.Head.delimited
+#print axioms Rule30.WriteChain.Strip.Head.bounds
+#print axioms Rule30.WriteChain.Strip.Head.strict
+#print axioms Rule30.WriteChain.Strip.Head.ledger
+#print axioms Rule30.WriteChain.Strip.Head.step
+#print axioms Rule30.WriteChain.Strip.Head.run
+#print axioms Rule30.WriteChain.Strip.Head.atSite
+#print axioms Rule30.WriteChain.Strip.Head.afterFirst
+#print axioms Rule30.WriteChain.Strip.Head.afterClock
+#print axioms Rule30.WriteChain.Strip.Head.complete
+#print axioms Rule30.WriteChain.Strip.Head.counter_format
+#print axioms Rule30.WriteChain.Strip.Head.test
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.decrease
+#print axioms Rule30.WriteChain.Strip.Head.installed
+#print axioms Rule30.WriteChain.Strip.Head.growing
+#print axioms Rule30.WriteChain.Strip.Head.recurring
+#print axioms Rule30.WriteChain.Strip.Head.outcomes
+#print axioms Rule30.WriteChain.Strip.Head.handoff
+#print axioms Rule30.WriteChain.Strip.Head.independent
+#print axioms Rule30.WriteChain.Strip.Head.forever
+}
