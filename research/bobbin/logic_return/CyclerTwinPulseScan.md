@@ -41,8 +41,9 @@ mode equality also determines the number of completed periods.
 These are theorems about the five-rule **source**. The scanner uses
 an exponentially expanding initial encoding as the number of counts
 increases. It consumes a finite supply of tests. Growth alone gives
-no way to resume the scan using newly computed data. Realizing the
-source indefinitely in Rule 30 would be a separate obligation.
+no way to resume the scan using newly computed data. A [different encoding](CyclerTwinPulseReload.md) makes the new count
+choose the next load. Realizing the source indefinitely in Rule 30
+would be a separate obligation.
 
 ~~~sh
 lake build Rule30.BobbinLogicReturnCyclerTwinPulseMemory

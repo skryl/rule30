@@ -9579,3 +9579,6 @@ import Rule30.ComplexityGapBlank
 import Rule30.BobbinLogicReturnCyclerTwinPulseScan
 import Rule30.BobbinLogicReturnCyclerTwinPulseRepeat
 import Rule30.BobbinLogicReturnCyclerTwinPulseMemory
+
+import Rule30.BobbinLogicReturnCyclerTwinPulseReload
+import Rule30.BobbinLogicReturnCyclerTwinPulseRelay
