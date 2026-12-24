@@ -167,7 +167,11 @@ now chooses the address on every visit. Opposite results give
 opposite destinations indefinitely and a known phase recovers
 the bit even while it changes. The clock still alternates hold
 and complement. Use the value at the chosen address to decide
-which pulse is sent next.
+which pulse is sent next. [The combined row](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMerge.md)
+now permits the remote command to modify a separately computed
+NOR. The conjunction of both gate results at tick 2,544 survives
+controller recovery and determines every later address from the
+second visit onward. There is still only one persistent choice bit.
 A different
 [17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
 already routes R, rewrites an independent S and feeds three results
