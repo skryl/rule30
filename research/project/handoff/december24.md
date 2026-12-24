@@ -206,6 +206,11 @@ changes which operation runs next.
    site per visit. Only one path still changes course, at its first
    low. The other follows a straight progression after reading the
    window. Each sufficiently large rival has a valid command too.
+   A [one-hot instruction](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_TRIGGER.md)
+   replaces the three fields with a raw high for exactly one route.
+   The clock turn and joint return still need external observers.
+   Test whether an actual boundary can carry the selected signal
+   and release the next pulse.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
