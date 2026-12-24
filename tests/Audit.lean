@@ -164512,3 +164512,42 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.alternating
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.bounded
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Halo.Rim.future
+#print axioms Rule30.WriteChain.Halo.Rim.shifted
+#print axioms Rule30.WriteChain.Halo.Start.apart
+#print axioms Rule30.WriteChain.Halo.Start.record
+#print axioms Rule30.WriteChain.Halo.Start.deep
+#print axioms Rule30.WriteChain.Halo.Near.after
+#print axioms Rule30.WriteChain.Halo.Mark.first
+#print axioms Rule30.WriteChain.Halo.Mark.span
+#print axioms Rule30.WriteChain.Halo.Span.unique
+#print axioms Rule30.WriteChain.Halo.markOfPair
+#print axioms Rule30.WriteChain.Halo.Start.approx
+#print axioms Rule30.WriteChain.Halo.Mark.relay
+#print axioms Rule30.WriteChain.Halo.Mark.feedback
+#print axioms Rule30.WriteChain.Halo.Start.recurs
+#print axioms Rule30.WriteChain.Halo.Start.again
+#print axioms Rule30.WriteChain.Halo.size
+#print axioms Rule30.WriteChain.Halo.near
+#print axioms Rule30.WriteChain.Halo.start
+#print axioms Rule30.WriteChain.Halo.pins
+#print axioms Rule30.WriteChain.Halo.independent
+#print axioms Rule30.WriteChain.Halo.kept
+#print axioms Rule30.WriteChain.Halo.readings
+#print axioms Rule30.WriteChain.Halo.seen.found
+#print axioms Rule30.WriteChain.Halo.atCount
+#print axioms Rule30.WriteChain.Halo.written
+#print axioms Rule30.WriteChain.Halo.Mark.selector
+#print axioms Rule30.WriteChain.Halo.double
+#print axioms Rule30.WriteChain.Halo.twice
+#print axioms Rule30.WriteChain.Halo.boundary
+#print axioms Rule30.WriteChain.Halo.tailBit
+#print axioms Rule30.WriteChain.Halo.tails
+#print axioms Rule30.WriteChain.Halo.sameEast
+#print axioms Rule30.WriteChain.Halo.split
+#print axioms Rule30.WriteChain.Halo.unscheduled
+#print axioms Rule30.WriteChain.Halo.toggle
+#print axioms Rule30.WriteChain.Halo.contrast
+#print axioms Rule30.WriteChain.Halo.ongoing
+}

@@ -10267,3 +10267,16 @@ import Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareTimerOrbit
 import Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareTimerGate
 import Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareTimerMemory
 import Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareTimerReuse
+
+import Rule30.CouplerStripeHaloFrame
+import Rule30.CouplerStripeHaloGrowth
+import Rule30.CouplerStripeHaloMarks
+import Rule30.CouplerStripeHaloFeedback
+import Rule30.CouplerStripeHaloReturn
+import Rule30.CouplerStripeHaloLoad
+import Rule30.CouplerStripeHaloPins
+import Rule30.CouplerStripeHaloMemory
+import Rule30.CouplerStripeHaloWrite
+import Rule30.CouplerStripeHaloLanes
+import Rule30.CouplerStripeHaloSplit
+import Rule30.CouplerStripeHaloResult

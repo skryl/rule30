@@ -64,6 +64,7 @@ python3 -m research.catalog --find COUPLER
 | [A finite input identifier travels with the queue release](stamp/README.md) | [coupler_stamp.py](stamp/coupler_stamp.py) | [1 of 6](../../Rule30/CouplerStampRead.lean "Rule30.CouplerStampRead") |
 | [A single generated bit at the next relay station](station/README.md) | [coupler_station.py](station/coupler_station.py) | [1 of 6](../../Rule30/CouplerStationReturn.lean "Rule30.CouplerStationReturn") |
 | [A sharp inverse bound from an alternating background](stripe/README.md) | [coupler_stripe.py](stripe/coupler_stripe.py) | [1 of 5](../../Rule30/CouplerStripeGate.lean "Rule30.CouplerStripeGate") |
+| [A stored OR changes an unbounded physical spacing](stripe_halo/README.md) | [coupler_stripe_halo.py](stripe_halo/coupler_stripe_halo.py) | [1 of 12](../../Rule30/CouplerStripeHaloLoad.lean "Rule30.CouplerStripeHaloLoad") |
 | [A clock boundary falls behind a queue moving one site per tick](stripe_speed/README.md) | — | [1 of 9](../../Rule30/CouplerStripeVisits.lean "Rule30.CouplerStripeVisits") |
 | [A generated command returns through the active half of the tape](study_return/README.md) | [coupler_return.py](study_return/coupler_return.py) | [1 of 6](../../Rule30/DoubleRelayBobbinTrack.lean "Rule30.DoubleRelayBobbinTrack") |
 | [Repeated westbound signals from an eight-rule data bit](surge/README.md) | [coupler_surge.py](surge/coupler_surge.py) | [1 of 9](../../Rule30/CopperGuardKnock.lean "Rule30.CopperGuardKnock") |
