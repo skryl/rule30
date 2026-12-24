@@ -255,6 +255,13 @@ checkout. Work in this order.
    The analogous example at 65,536 cells is numerical. Seek
    rigorous unbounded influence, then independent control of a
    later operation while preserving access to the remaining word.
+   [Ten selectable commands](../../bobbin/relay/TWIN_GATED_WEST_EIGHT_COMMAND.md)
+   can precede the free feedback. They use an independently
+   prepared western patch on the same period-65 background.
+   Command polarity changes the output contact alone. The
+   entire instruction history of a known length stays recoverable
+   from the growing eastern word, along with every launch bit.
+   Make the stored history available to a later physical gate.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
    are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
