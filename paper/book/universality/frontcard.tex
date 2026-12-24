@@ -1,0 +1,40 @@
+\study{frontcard}{THE OBSERVATION MODEL}{Read an instruction in 54 pairs}
+Use the \readat{gatecontact}{two-cell collision} for every bit, including the very first instruction. In this version no command has to be supplied when the observer starts. The western program is the same for all inputs to a fixed 719-label interpreter. It repeats every 126,576,176,688 cells.
+
+\sectiontitle{First a flag, then a number}
+Keep going while both cells are high. At the first split, \code{01} ends the run. A \code{10} starts an instruction. Read 53 more pairs at fixed spacing. At these contacts \code{01} means one and \code{10} means zero. Both orders use the same physical test.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \xx/\hi/\lo in {0/1/1,15/1/1,33/1/0,51/1/0,66/1/0,81/0/1,96/1/0,123/1/0}{
+\foreach \yy/\bit in {0/\lo,9/\hi}{
+\ifnum\bit=1\relax\def\col{teal}\def\txt{white}\else\def\col{paper}\def\txt{ink}\fi
+\filldraw[draw=teal,fill=\col] (\xx,\yy) rectangle +(12,8);
+\node[font=\sffamily\bfseries,text=\txt] at (\xx+6,\yy+4) {\bit};}}
+\node at (115.5,8) {$\cdots$};
+\foreach \xx/\name in {13.5/Seek,39/Live,57/0,72/0,87/1,102/0,129/0}{\node[font=\small\sffamily,text=navy] at (\xx,-4) {\name};}
+\end{tikzpicture}
+\end{center}
+\captext{Schematic samples in time order, eastern bit above western bit. The four low bits shown are those of the second instruction in the first example below.}
+
+\sectiontitle{Why the next bit matters}
+Consider a program that tries to decrement $X$ twice, halting on either zero exit. If both attempts succeed it increments $Y$ forever. Start with both counters positive. All inputs share the same first instruction. On the second visit the fourth data bit distinguishes the outcomes.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+Initial $X$ & Second number & Low bits first & Outcome\\
+\midrule
+1 & 207,420,690 & \code{0010} & Halts\\
+At least 2 & 67,491,390 & \code{0011} & Continues forever\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A frame spends exactly the extra front pulses it generates. Advancing to the next frame therefore leaves the surplus at zero and exposes another bit. This is why the remaining 53 pairs all split.
+
+\aside{The proof covers arbitrary programs with this observer. Independent cell evolution tested small banks. The full interpreter paths were tested separately with synthetic readings.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFlashWord.lean}{Bits}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFlashReader.lean}{Reader}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFlashFixed.lean}{Interpreter}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFlashExampleStop.lean}{Example}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_FLASH.md}{Replay}}

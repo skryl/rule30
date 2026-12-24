@@ -1436,7 +1436,7 @@ async function run() {
       "circuits?demo=storage&mode=bank&word=10&flip=1&t=32",
       "circuits?demo=storage&mode=seven&word=01&t=6720",
       "circuits?demo=storage&mode=signed&word=-3&t=1152",
-      "circuits?demo=storage&mode=actions&t=271666","simulator?t=316","simulator?op=B&t=3","simulator?computer=trits","simulator?computer=bobbin","simulator?computer=eight","simulator?computer=eight&run=latch","simulator?computer=universal","proof?lab=logic","proof?lab=alarm","proof?lab=strike","circuits?demo=nand&t=8","circuits?demo=copies&t=215",
+      "circuits?demo=storage&mode=actions&t=271666","simulator?t=316","simulator?op=B&t=3","simulator?computer=trits","simulator?computer=bobbin","simulator?computer=eight","simulator?computer=eight&run=latch","simulator?computer=universal","proof?lab=logic","proof?lab=alarm","proof?lab=strike","proof?lab=bank","circuits?demo=nand&t=8","circuits?demo=copies&t=215",
       "circuits?n=4&flip=3&t=230&strip=1","circuits?demo=loop&flip=1&t=10",
       "circuits?demo=moving&rounds=256&edit=Z255&t=1024","circuits?demo=moving&mode=program&code=00101101&t=8",
       "circuits?demo=packets&machine=trit&state=2&ops="+Array(12).fill("swap12").join(",")+"&t=2592",
@@ -1464,8 +1464,13 @@ async function run() {
       await page.setViewportSize({width,height:820});
       for(const hash of routes) {
         await page.goto(base+"#"+hash);
-        await page.waitForFunction(slug=>document.querySelector("nav [aria-current]").hash==="#"+slug,hash.split("?")[0]);
-        if(hash.includes("demo=growth")||hash.includes("demo=storage")||hash.includes("demo=weighted")||hash.includes("demo=clocks")||hash.includes("demo=programs"))await time(new URLSearchParams(hash.split("?")[1]).get("t"));
+        // A resize can suspend animation frames before we reach the paint check.
+        await page.waitForFunction(slug=>document.querySelector("nav [aria-current]")?.hash==="#"+slug,
+          hash.split("?")[0],{polling:50});
+        if(hash.includes("demo=growth")||hash.includes("demo=storage")||hash.includes("demo=weighted")||hash.includes("demo=clocks")||hash.includes("demo=programs")){
+          const target=new URLSearchParams(hash.split("?")[1]).get("t");
+          await page.waitForFunction(t=>document.querySelector("#tick")?.textContent===t,target,{polling:50});
+        }
         await page.evaluate(()=>document.fonts.ready);
         // A viewport resize can stall the headless compositor. Force a paint
         // if it goes idle, then require both frames before measuring overflow.

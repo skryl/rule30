@@ -182,9 +182,9 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Locate the next instruction on the row",
-    summary:"Three cell readings and one external meeting per arithmetic step now suffice to follow a fixed universal interpreter. Its alarm is exact under that reading procedure. The moving probes still store information in their separation and steer the search.",
+    summary:"A single high cell identifies the entire next instruction at each genuine visit. A high at the meeting itself means stop. Two external probes still select the visits, and the clock path alone encounters false alarms.",
     needs:[
-      ["Replace the meeting", "Make a Rule 30 signal locate the next instruction. One isolated starting command already appears on six fixed tracks."],
+      ["Replace the meeting", "Carry the selected instruction to a physical encounter with the return signal. Both paths are currently followed by an observer."],
       ["Preserve the registers", "Prove that the same signal returns on every step with both counters and the program intact. The current invariant uses a translated view selected by the probes."],
       ["Identify a halt directly", "Emit a distinctive pattern exactly on reaching a missing instruction. Exclude imitations at other positions, during startup and between commands."],
     ],
@@ -264,7 +264,7 @@ export const approaches=[
   {
     id:"words", name:"Growing word machines", short:"Growing words",
     gap:"Keep a program through each rewrite",
-    summary:"A controller chooses one of seven updates to a growing word. Its last write can decide whether the next update grows, holds or shrinks the word. Another layout feeds one comparison into the next write and preserves the rest of a finite program.",
+    summary:"A stored bit can choose whether a distant copy survives. A separate layout compares two counts, passes the result through a finite program and loads a growing register. Each rewrite restores the unread part of the program.",
     needs:[
       ["Encode programs and data", "Map a known universal machine into the available updates. Show how to read, change and revisit independently chosen operands."],
       ["Reuse a command", "Recover the next instruction from the changed data. Preserve the remaining operands as the program runs beyond the initial list of commands."],
@@ -311,7 +311,7 @@ export const approaches=[
   {
     id:"memory", name:"Recurrent memory and control", short:"Recurrent memory",
     gap:"Choose and reuse any record",
-    summary:"One moving reader recovers every initial bit in a single pass. The first three bits of the same array run 128 reversible gates in a fixed order. A separate loop rewrites and rereads a stored bit. The challenge is to control a growing store with the results of earlier writes.",
+    summary:"A fixed row generates ever more registers. A one-tick update at each rank can depend on every lower bit. Different inputs repeatedly select different memory operations at common addresses, but the clock still determines the order of gates.",
     needs:[
       ["Choose an address", "Use a computed result to reach an earlier record or allocate a new one as storage grows."],
       ["Preserve the other records", "Change the addressed value and recover it after the next operation. Keep every other record accessible."],

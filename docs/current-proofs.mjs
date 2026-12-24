@@ -128,6 +128,8 @@ const returnProof=(file,name,line)=>[file,name,"11003652a23e40e08b91ea83c9c10c07
 
 const arrayProof=(file,name,line)=>[file,name,"c2bd1fc6d1fe653486888762a4650ca94e7d1cd4",line];
 
+const bankProof=(file,name,line)=>[file,name,"71ce436d93dfe60937b42d447bc9bf87b7913585",line];
+
 export const currentProofs={
   complexity:[
     ["Which moving zero columns can admit variable commands?",[
@@ -996,6 +998,20 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Read the command where two paths meet",[
+      ["One raw high chooses a complete route","Each current instruction, including stop, has a unique slot. At a genuine visit exactly one slot is high. The slots can be read at one site or in a fixed window on the launch row.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortTriggerFixed","Trigger.sole",57)],
+      ["Follow a two-counter program one pulse at a time","A fixed periodic instruction bank works for every encoded program and input. Reading the selected path and the clock path until they meet gives an exact halt test with external probes.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortTriggerFixed","Trigger.detector",53)],
+      ["Why one clock path gives false answers","Every sufficiently large alternative argument has its own intact instruction on the clock return. The second path determines which of those candidates is genuine.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortTriggerMeeting","Trigger.alternate",53)],
+      ["The whole command at a single site","One stationary window yields the instruction fields and the immediate stop bit. The same samples appear in a bounded interval on the row where the two probes meet.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortLaunchSnapshot","Launch.available",54)],
+      ["Recover the three instruction fields","Pulse counts over the fixed window give the multiplier, residue and payment. Only the clock probe needs to turn in flight.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortLaunchFields","Launch.decoded",39)],
+      ["A direct stop bit at the meeting","The first raw bit where the probes meet reports whether the simulated computation stops. A low at the meeting launches the next step from that cell.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortCatchFinish","Catch.detector",50)],
+      ["Why following only the first probe fails","Each odd candidate along this return would also report a high. Without the data path these include false alarms.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortCatchFinish","Catch.alternative",57)],
+    ]],
+    ["What the external timing contributes",[
+      ["Recover an argument from two stationary traces","Given two successive clock turns, an external calculation recovers the next argument using two fixed sites. The amount of history required can grow.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeFixed","Wake.fixed",34)],
+      ["An exact report at the admitted visits","The padded interpreter reports a stop bit on one moving line at the selected visits. The same line works on every input.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeDialSignalCorrect","Signal.correct",56)],
+      ["The unguarded stop trace is periodic","Without the visit test the trace simply repeats 10010110. The timing of the observation carries information.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeDialSignalCorrect","Signal.periodicOnly",62)],
+    ]],
     ["One meeting per step of a universal interpreter",[
       ["Three physical reads and one external meeting","For the fixed 719-label interpreter a branch reads the command, an adjustment and a payment. Its meeting with a reference sets up the next step. An external reader finds a stop exactly on halting runs.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJunctionFixed","Junction.correct",46)],
       ["Keep one periodic program for every visit","Starting directly on periodic stock also gives the exact external alarm for arbitrary input. The reader still tests a first low, steers and compares moving positions.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJunctionFixed","Junction.periodic",52)],
@@ -1566,6 +1582,32 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["The same growing bank for every word",[
+      ["Repeated decisions at a common address","Each pair of distinct input words repeatedly selects opposite types of memory operation at every higher controller. All inputs use the same addresses. A pair can split at different ticks within each window.",bankProof("CouplerStripeBankClockSignal","ClockLoad.programs",43)],
+      ["A shared gate at every rank","For each rank one phase works for every width and every word. As the run continues, every complete block visits each combination of current bits exactly once.",bankProof("CouplerStripeBankClockGate","ClockLoad.commonCycle",45)],
+      ["Place independent bits at literal sites","Take a finite slice of the moving reference orbit. Every prescribed bit appears on its own physical tap at tick zero. The rest of the patch can depend on the whole word.",bankProof("CouplerStripeBankClockLoad","ClockLoad.assigned",34)],
+      ["Keep the addresses when changing the input","The exterior is fixed and the clock generates the same addresses beyond the last input bit. These encodings are time shifts of one run.",bankProof("CouplerStripeBankClockLoad","ClockLoad.position",54)],
+    ]],
+    ["How many bits can control a single write?",[
+      ["One fixed row reaches every register width","The boundary between the 28-cell periodic background and zeros generates arbitrarily many ranks. Once settled, all ranks perform full-degree four-tick updates together.",bankProof("CouplerStripeBankDegreeTower","Degree.fixed",40)],
+      ["Every lower bit matters to a one-tick decision","For each chosen control the same run repeatedly exhibits equal old targets and different new answers while the remaining lower bits agree.",bankProof("CouplerStripeBankDegreePair","Cycle.sensitive",33)],
+      ["A common phase for arbitrarily high gates","At least one phase out of four works at an unbounded set of ranks. Once any two of these ranks have settled their one-tick operations occur together.",bankProof("CouplerStripeBankDegreeCommon","Degree.shared",59)],
+      ["Odd and even numbers of instructions","Over 4k ticks the change at rank n depends only on the n current lower bits. Its truth table has an odd number of ones exactly when k is odd.",bankProof("CouplerStripeBankDegreeNet","Degree.coefficient",62)],
+      ["Compare the same tick on different rows","A finite encoding can keep the old target and every other lower bit fixed while one selected bit reverses the write. Several cells in the initial preparation may differ.",bankProof("CouplerStripeBankDegreeResult","Degree.compareAt",52)],
+    ]],
+    ["Routes between actual moving cells",[
+      ["One literal input reaches every higher register","Two rows differ only at site 30. The same increasing schedule copies that bit at every rank. Each finite prefix of this schedule recurs.",bankProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankPhaseTower","Phase.every",42)],
+      ["Trace a change back to its single input","Each differing output has a path of differing physical predecessors. Every edge is sensitive to that predecessor in at least one of the two local states.",bankProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankPhaseTrail","Phase.trace",54)],
+      ["A flight at the speed of light","For each even destination the transmitted bit travels east at one physical cell per tick with a shared XOR mask.",bankProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankPhaseTower","Phase.direct",58)],
+      ["Four input cases share one long route","For arbitrarily distant taps, both sender values and both old target values can share the same launch and reception dates. This picks one link.",bankProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankCrossPhysical","Cross.arbitrary",54)],
+      ["Nonlinear writes on consecutive triples","On one run the two lower members of each triple can jointly control a recurring update of the third. Different links may use different time shifts.",bankProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankTrioStrike","Trio.unbounded",48)],
+    ]],
+    ["The register eight cells farther east",[
+      ["Four recurring operations in ten cells","Each higher tap drives a controller that can hold, invert, set and clear. It reads the last result on the next tick. The order comes from the clock.",bankProof("CouplerStripeQuartetResult","Quartet.laterRanks",51)],
+      ["A single changed cell affects every controller","One input site can change the choice between erasing and retaining memory at every generated rank. These two runs can have different tap addresses.",bankProof("CouplerStripeQuartetSignalResult","Signal.onePin",41)],
+      ["What one target trace reveals","A complete period of the target, or its successive changes, identifies the loaded word and the address at known rank and relative time. This reconstruction is external.",bankProof("CouplerStripeQuartetSignalResult","Signal.recover",23)],
+      ["An actual comparison changes later memory actions","Reversing the two counts changes a physical comparison, then repeatedly selects different operations at all higher ranks.",bankProof("CouplerStripeQuartetSignalResult","Signal.decisions",53)],
+    ]],
     ["An array with recurring gates",[
       ["Every triangular three-bit gate in one tick","All 128 ways to flip X, conditionally flip Y using X and conditionally flip Z using X and Y occur by tick 7,992. Each acts on the current bits.",arrayProof("BobbinRelayRailTwentyThreeStrikeInstruction","Three.complete",15)],
       ["The same 128 gates return forever","Each operation recurs with one schedule for all initial arrays. A way to choose the order from computed data is still missing.",arrayProof("BobbinRelayRailTwentyThreeStrikeInstruction","Three.recurrent",36)],
@@ -1880,6 +1922,19 @@ export const currentProofs={
     ]]
   ],
   words:[
+    ["What one input can do to another",[
+      ["A choice between keeping and losing a bit","Only the two input sites vary. A low at 30 erases the western copy of the bit at 118 from tick 45 onward. A high keeps the two answers distinct forever.",bankProof("CouplerStripeBankWindowErase","Window.precise",56)],
+      ["The two physical copies disagree about erasure","The copy moving east keeps the original bit with alternating polarity. Only the copy moving west loses the distinction.",bankProof("CouplerStripeBankWindowKeep","Window.twoDirections",42)],
+      ["One write 88 cells from its control","At tick 45 the actual cell at site 73 contains Q AND NOT R. The two inputs started at 30 and 118.",bankProof("CouplerStripeBankWindowErase","Window.at45",27)],
+      ["The cost of changing an arrival date","For this linked construction, two preparations agree on the western half exactly when the two pairs of counts have the same minimum.",bankProof("CouplerStripeBankWindowCost","Window.iffMin",15)],
+      ["Compare two counts and retain the word","Two distant packets control one XOR update on an arbitrary-width binary register. All other bits are restored at that instant.",bankProof("CouplerStripeBankResult","Bank.result",30)],
+    ]],
+    ["From a finite program to growing storage",[
+      ["Two control cells return to zero","A finite list supplies two-tick instructions. Each leaves its answer for the next operation, then a data bit selects a countdown input.",bankProof("CouplerStripeWeftResult","Weft.result",61)],
+      ["One literal operand pair per operation","A comparison starts the run. Each successive target becomes the new control. The unread suffix is restored as each instruction executes.",bankProof("CouplerStripeBankPinLaunch","Pin.stream",47)],
+      ["Wire a completed program to a growing register","On the same orbit the final bit reaches a selected rank, where its value is read over and over. The preparation still uses the expected arrival time.",bankProof("CouplerStripeBankLinkClock","Link.recovered",20)],
+      ["Two loaded values affect the next write","Both registers remain live after the first update. The control of a later write can distinguish both of them on one common schedule.",bankProof("CouplerStripeBankLinkCascade","Link.allPairs",39)],
+    ]],
     ["Carry a comparison into the next write",[
       ["Two independent comparisons control one write","Four counts and a target enter as separate data. Comparing A with B sets the first bit. The next stage flips the target exactly when A ≤ B and D &lt; C.",arrayProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderWrite","Order.transmit",23)],
       ["Keep the rest of the program unchanged","Swapping two unequal counts changes the first result at the same time, with the same neighbor and the entire remaining command region identical.",arrayProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderWrite","Order.swapped",43)],

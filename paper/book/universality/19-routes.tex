@@ -12,12 +12,18 @@
 \liststudy{counterclock}{One clock divides every input}
 \liststudy{return-route}{Can a program reuse a record?}
 \liststudy{arraygates}{Three moving bits run 128 gates}
+\liststudy{priorityrace}{Four senders share one station}
+\liststudy{twoaddresses}{Where does an erased bit go?}
+\liststudy{twodecisions}{Two decisions feed one common gate}
 \liststudy{growing-route}{Let a growing word choose the next step}
 \liststudy{striphead}{Seven ways for a head to return}
 \liststudy{comparewrite}{An answer controls the next write}
 \liststudy{startword}{Two cells switch on a growing word}
 \liststudy{highgate}{A comparison reaches a third digit}
 \liststudy{twochannels}{Pass a write to the next station}
+\liststudy{clockword}{Load a word into a growing clock}
+\liststudy{longflight}{A product travels for 43,731 ticks}
+\liststudy{growingarray}{One command reaches every rank}
 \liststudy{search-route}{Search for a solution to an equation}
 \liststudy{wordtriples}{Every word, followed by any two others}
 \finishlist
@@ -271,6 +277,12 @@ The addressable lookup gives a single read. The repeating device restores a limi
 \evidence{\notes{QUAD_FETCH}{Addressed lookup}\quad\source{Quad/GliderFetchOrbit}{Readout}\quad\notes{QUAD_SHUTTLE}{Repeated transfers}\quad\href{\site\#proof?route=memory}{Recurrent memory experiments}}
 \input{universality/array-gates.tex}
 
+\input{universality/priorityrace.tex}
+
+\input{universality/twoaddresses.tex}
+
+\input{universality/twodecisions.tex}
+
 \study{growing-route}{ROUTE E \quad / \quad GROWING WORDS}{Let a growing word choose the next step}
 A row can encode an integer in the finite string of cells just beyond a moving head. The head rewrites that string, advances one place and tests again. A decision to turn back sends a physical message toward a fixed site.
 
@@ -340,6 +352,12 @@ One family first counts down to zero. On this same orbit, the two-step handoff r
 \input{universality/growing-control.tex}
 
 \input{universality/physical-writes.tex}
+
+\input{universality/clockword.tex}
+
+\input{universality/longflight.tex}
+
+\input{universality/growingarray.tex}
 
 \study{search-route}{ROUTE F \quad / \quad ARITHMETIC SEARCH}{Search for a solution to an equation}
 A program can also be represented by an equation. The Davis--Putnam--Robinson--Matiyasevich theorem gives a fixed integer polynomial $P$ for a universal machine $U$ such that
