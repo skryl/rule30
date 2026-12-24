@@ -203,6 +203,12 @@ generated depths or it visits an initial segment and one extra
 depth outside the list. At each visited depth the comparisons
 are constant or alternate. With two inputs at depths eight and
 nine, their XOR determines whether the maximum depth is nine.
+[One active scan](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerial.md)
+now suffices for a different exact alarm. A clock, one moving
+pair and a point at the largest read depth recognize precisely
+when the set of addresses is bounded. A single changed input
+can produce an arbitrarily late first alarm. No reduction from a
+universal program to this boundedness property is known.
 
 Start with these integrated targets.
 
