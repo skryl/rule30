@@ -164728,3 +164728,47 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Charged.Dual.Collision.floor
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Charged.Dual.Collision.noFixed
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Duplex.pins
+#print axioms Rule30.WriteChain.Duplex.fixes
+#print axioms Rule30.WriteChain.Duplex.planted
+#print axioms Rule30.WriteChain.Duplex.First.ahead
+#print axioms Rule30.WriteChain.Duplex.started
+#print axioms Rule30.WriteChain.Duplex.activeForever
+#print axioms Rule30.WriteChain.Duplex.advance
+#print axioms Rule30.WriteChain.Duplex.cleared
+#print axioms Rule30.WriteChain.Duplex.shifted
+#print axioms Rule30.WriteChain.Duplex.First.zone
+#print axioms Rule30.WriteChain.Duplex.First.window
+#print axioms Rule30.WriteChain.Duplex.point.bounds
+#print axioms Rule30.WriteChain.Duplex.First.loaded
+#print axioms Rule30.WriteChain.Duplex.Fuel.zero
+#print axioms Rule30.WriteChain.Duplex.Fuel.wait
+#print axioms Rule30.WriteChain.Duplex.Fuel.next
+#print axioms Rule30.WriteChain.Duplex.Fuel.received
+#print axioms Rule30.WriteChain.Duplex.Fuel.later
+#print axioms Rule30.WriteChain.Duplex.Fuel.silent
+#print axioms Rule30.WriteChain.Duplex.Fuel.done
+#print axioms Rule30.WriteChain.Duplex.Report.unique
+#print axioms Rule30.WriteChain.Duplex.contact
+#print axioms Rule30.WriteChain.Duplex.Fuel.last
+#print axioms Rule30.WriteChain.Duplex.decode
+#print axioms Rule30.WriteChain.Duplex.pulse
+#print axioms Rule30.WriteChain.Duplex.long
+#print axioms Rule30.WriteChain.Duplex.baseWait
+#print axioms Rule30.WriteChain.Duplex.four
+#print axioms Rule30.WriteChain.Duplex.six
+#print axioms Rule30.WriteChain.Duplex.Ready.release
+#print axioms Rule30.WriteChain.Duplex.Ready.arm
+#print axioms Rule30.WriteChain.Duplex.Ready.transfer
+#print axioms Rule30.WriteChain.Duplex.Ready.spacing
+#print axioms Rule30.WriteChain.Duplex.First.action
+#print axioms Rule30.WriteChain.Duplex.First.finite
+#print axioms Rule30.WriteChain.Duplex.First.open
+#print axioms Rule30.WriteChain.Duplex.First.widths
+#print axioms Rule30.WriteChain.Duplex.silent
+#print axioms Rule30.WriteChain.Duplex.exact
+#print axioms Rule30.WriteChain.Duplex.inputs
+#print axioms Rule30.WriteChain.Duplex.earliest
+#print axioms Rule30.WriteChain.Duplex.comparison
+}
