@@ -227,7 +227,7 @@ module.exports=async function checkComputers(page,base){
   await page.waitForSelector(".proof-route");
   assert.equal(await page.locator(".lab-top,.lab-nav").count(),0);
   assert.deepEqual(await page.locator("[data-lab]").evaluateAll(items=>items.map(d=>[d.closest(".proof-route").dataset.route,d.dataset.lab])),
-    [["tags","alarm"],["tags","five"],["counters","timing"],["words","strip"],["memory","storage"],["memory","return"],["simulation","logic"]]);
+    [["tags","alarm"],["tags","five"],["counters","timing"],["words","strip"],["memory","strike"],["memory","storage"],["memory","return"],["simulation","logic"]]);
   await page.click('[data-lab="alarm"]');
   // The details element renders its trials on the asynchronous toggle event.
   await page.waitForSelector('.lab-grid [data-trial-id]');
@@ -244,6 +244,23 @@ module.exports=async function checkComputers(page,base){
     const readout=await page.textContent(stripPanel+" .lab-metrics");
     assert.ok(readout.includes("Tick "+tick)&&readout.includes(change),readout);
   }
+  await page.goto(base+"#proof?lab=strike");
+  const gateCard='[data-lab="strike"] + .lab-content';
+  await page.waitForSelector(gateCard+' .strike-summary');
+  assert.equal(await page.textContent(gateCard+' .strike-tick'),"Tick 1,579");
+  const values=()=>page.locator(gateCard+' .strike-summary b').allTextContents();
+  assert.deepEqual(await values(),["Toffoli","110","111"]);
+  assert.equal(await page.locator(gateCard+' .strike-cell.changed').count(),1);
+  await page.click('[data-strike-input="111"]');
+  assert.deepEqual(await values(),["Toffoli","111","110"]);
+  await page.click('[data-strike-switch="6"]');
+  assert.equal(await page.textContent(gateCard+' .strike-tick'),"Tick 3");
+  assert.equal((await values())[0],"Hold");
+  await page.click('[data-strike-step="1"]');
+  assert.equal(await page.textContent(gateCard+' .strike-tick'),"Tick 4");
+  await page.click('[data-strike-gate="96"]');
+  assert.equal((await values())[0],"CNOT");
+  assert.equal(await page.locator(gateCard+' [data-strike-switch][aria-pressed="true"]').count(),2);
   await page.click('[data-lab="logic"]');
   await page.waitForSelector("[data-function]");
   assert.equal(await page.locator("[data-function]").count(),16);
