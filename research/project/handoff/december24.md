@@ -373,6 +373,15 @@ including 172 skips for optional replays. Subsequent groups have
 separate regression and axiom checks. The complete Lean build
 is still in progress.
 
+The [joined paths lab](https://rule30.computer/#proof?lab=join)
+shows four and eight different launches reaching a shared
+handoff. A separate backward light cone checked the displayed
+cells. The index has 2,332 proof links with 57 additions through
+`2be01510b`. All 280 memory circuits passed replay on 4,668 rows.
+Chromium passed the 64 gate cases and six viewport widths. The
+new offline ZIP worked with and without WebAssembly and made no
+network requests.
+
 The [simultaneous copies lab](https://rule30.computer/#proof?lab=fanout)
 compares a single input with 44 receivers and a two-input gate
 with 13 receivers. The proof index now has 2,275 distinct links.
