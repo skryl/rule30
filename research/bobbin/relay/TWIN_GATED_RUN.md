@@ -75,3 +75,7 @@ from the zero test back to an arbitrary next command preserving the
 whole count. No claim is made about subsequent instructions after the
 first low. The detector uses a moving schedule. An independent second
 unbounded store and a general halt mechanism remain open.
+
+A [two-ended input](TWIN_GATED_REAR.md) can supply the marker from
+a second count’s zero status once. The front result survives. The next
+step is to keep the rear count available as well.

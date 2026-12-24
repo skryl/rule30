@@ -41,10 +41,15 @@ With a shared periodic background, two adjacent cells distinguish
 growth forever from an arbitrarily late first underflow. The underflow
 test samples a moving cell on a fixed schedule.
 
-**Next test.** Retain the magnitude through a branch on zero and use
-the result to change the next command. The current marker controls
-arithmetic but the next command is preinstalled. A two-counter
-simulation would also need an independent second store.
+The [two-ended train](../../bobbin/relay/TWIN_GATED_REAR.md) now passes
+a rear zero predicate into the front marker. One command subtracts
+from the front exactly when the rear is nonzero. The modified front
+can be read forever. The initial encoding already exposes the predicate
+at site 377. The rear magnitude has no proved representation after this test.
+
+**Next test.** Restore both counts and repeat the branch on evolving
+data. In particular, let a subtraction change whether a subsequent
+zero test succeeds. The command positions are still preinstalled.
 
 ## 3. Reuse a routed instruction after the alarm
 
