@@ -168703,3 +168703,66 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Dwell.Fence.exampleRun
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Dwell.Fence.initialLimit
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.newAddress
+#print axioms Rule30.WriteChain.Select.width
+#print axioms Rule30.WriteChain.Select.layout
+#print axioms Rule30.WriteChain.Select.result
+#print axioms Rule30.WriteChain.Select.large
+#print axioms Rule30.WriteChain.Select.Loaded.literal
+#print axioms Rule30.WriteChain.Select.add
+#print axioms Rule30.WriteChain.Select.sound
+#print axioms Rule30.WriteChain.Select.cycle
+#print axioms Rule30.WriteChain.Select.periodic
+#print axioms Rule30.WriteChain.Select.bound
+#print axioms Rule30.WriteChain.Select.Loaded.idle
+#print axioms Rule30.WriteChain.Select.Loaded.approach
+#print axioms Rule30.WriteChain.Select.Loaded.blank
+#print axioms Rule30.WriteChain.Select.enter
+#print axioms Rule30.WriteChain.Select.next
+#print axioms Rule30.WriteChain.Select.settled
+#print axioms Rule30.WriteChain.Select.check
+#print axioms Rule30.WriteChain.Select.verified
+#print axioms Rule30.WriteChain.Select.packedAt
+#print axioms Rule30.WriteChain.Select.front
+#print axioms Rule30.WriteChain.Select.Loaded.transport
+#print axioms Rule30.WriteChain.Select.Ready.phase
+#print axioms Rule30.WriteChain.Select.Loaded.join
+#print axioms Rule30.WriteChain.Select.Ready.write
+#print axioms Rule30.WriteChain.Select.Ready.first
+#print axioms Rule30.WriteChain.Select.Ready.contact
+#print axioms Rule30.WriteChain.Select.fixed
+#print axioms Rule30.WriteChain.Select.extendBlank
+#print axioms Rule30.WriteChain.Select.off
+#print axioms Rule30.WriteChain.Select.Loaded.before
+#print axioms Rule30.WriteChain.Select.Loaded.protect
+#print axioms Rule30.WriteChain.Select.date
+#print axioms Rule30.WriteChain.Select.Loaded.restore
+#print axioms Rule30.WriteChain.Select.start
+#print axioms Rule30.WriteChain.Select.finite
+#print axioms Rule30.WriteChain.Select.grow
+#print axioms Rule30.WriteChain.Select.Chain.ready
+#print axioms Rule30.WriteChain.Select.Chain.remaining
+#print axioms Rule30.WriteChain.Select.Chain.step
+#print axioms Rule30.WriteChain.Select.longer
+#print axioms Rule30.WriteChain.Select.total
+#print axioms Rule30.WriteChain.Select.route
+#print axioms Rule30.WriteChain.Select.pass
+#print axioms Rule30.WriteChain.Select.point
+#print axioms Rule30.WriteChain.Select.Ready.act
+#print axioms Rule30.WriteChain.Select.Action.changes
+#print axioms Rule30.WriteChain.Select.Action.reuse
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.atStage
+#print axioms Rule30.WriteChain.Select.Ready.feed
+#print axioms Rule30.WriteChain.Select.handoff
+#print axioms Rule30.WriteChain.Select.rewrite
+#print axioms Rule30.WriteChain.Select.one
+#print axioms Rule30.WriteChain.Select.modeSize
+#print axioms Rule30.WriteChain.Select.bit
+#print axioms Rule30.WriteChain.Select.single
+#print axioms Rule30.WriteChain.Select.timing
+#print axioms Rule30.WriteChain.Select.nextAction
+#print axioms Rule30.WriteChain.Select.exchange
+}

@@ -1,0 +1,135 @@
+# A changed record chooses the next write
+
+One Rule 30 row can run **any finite chain** of this operation.
+
+1. The incoming address b selects P when high and Q when low.
+2. Toggle the selected bit. Keep the other bit.
+3. Send the value just written as the address for the next pair.
+
+Both records have two literal copies. The write changes both
+copies of the selected record. An optional mode bit sends the
+old selected value instead. Changing just one cell in the initial
+row can exchange the next two destinations after an arbitrarily
+long common prefix.
+
+The literal layout restores the **entire unread suffix** at
+each handoff. This includes all future operands, control bits,
+spacings and an arbitrary extra word. Earlier pairs are consumed.
+There is one incoming address bit and a finite supply of fresh
+pairs. Reusing a changed pair on a later visit and generating
+further pairs during execution remain open.
+
+## A single transfer
+
+Use R(t,j) for physical site j+t at tick t. At the start of one
+transfer take local coordinates with the receiving block at
+j = 0. For any positive multiple D of 64, place these cells in
+increasing order. The two sides beyond them may be arbitrary.
+
+| Positions | Initial values |
+|---|---|
+| 0, 1 | Q XOR F, 1 |
+| 2, 3 | P, P |
+| 4 | 0 |
+| 5, 6 | Q, Q |
+| 7 through 10 | 0, 1, 1, 1 |
+| 11 through 2D−1 | all zero |
+| 2D, 2D+1 | b, 1 |
+
+P and Q are independent. With F = 1 the next address is the
+selected new value. With F = 0 the next address is the selected
+old value. The cell at 0 is one copy of Q or its complement,
+written without knowing b.
+
+The **first high at R(t,11)** occurs exactly five ticks before
+the result. At that tick R(t,10) reads NOT b. The receiving
+block can use this local marker without a counter. At D the
+raw sites 0 through 6 in the moving frame are
+
+```text
+address   1   P′   P′   0   Q′   Q′
+```
+
+| b | P′ | Q′ | Address when F = 1 | Address when F = 0 |
+|---:|---|---|---|---|
+| 0 | P | NOT Q | Q′ | Q |
+| 1 | NOT P | Q | P′ | P |
+
+The two outgoing sites have exactly the required incoming
+format. The next transfer uses that same cell as its physical
+control. The circuit needs no readout or intervention to run.
+
+## A chain with literal future data
+
+Start on blanks. Place an arbitrary spare word at the west.
+Working backwards through the desired pairs, if the tape so far
+has length w, append the eleven-cell block and enough zeros
+to make this addition exactly 2D cells long. Use D = 2^(w+11).
+Finally append the starting address and a 1. No address trace
+is evaluated during this preparation.
+
+At every boundary the entire region strictly west of the block
+just processed has its original contents. Thus even the next
+receiver with an unrelated choice of P, Q and F is ready to
+accept the actual result. The next address travels to this new
+block one ordinary site west per tick between outputs. Spacings
+become extremely large. A small number of stages already puts
+literal replay beyond practical reach.
+
+For example, changing F in any block changes only its cell 0
+in the initial row. The next block still has identical raw data
+and the same arrival time. In one run its P copies change. In
+the other its Q copies change. The [comparison proof](../../../Rule30/CouplerStripeSelectExchange.lean)
+uses the two unmodified initial rows throughout.
+
+## Why the operation works
+
+The receiver on a blank eastern side has period dividing 64.
+During the last six ticks the two incoming possibilities have
+reached one of four short patterns. This follows after only five
+steps of free propagation through blanks, independently of the
+eastern continuation. Lean checks the resulting 19-cell
+calculation directly for all inputs. No cell strictly west of
+the receiver can yet have seen the incoming address. Extending
+a periodic eastern region an additional w sites to the west costs
+at most a factor of 2^w in its period, which gives the literal
+suffix bound.
+
+The proof endpoints in `Rule30.WriteChain.Select` are
+[Ready.contact and Ready.first](../../../Rule30/CouplerStripeSelectMeet.lean),
+[pass](../../../Rule30/CouplerStripeSelectPath.lean),
+[handoff and rewrite](../../../Rule30/CouplerStripeSelectHandoff.lean),
+[single](../../../Rule30/CouplerStripeSelectMode.lean)
+and [exchange](../../../Rule30/CouplerStripeSelectExchange.lean).
+The rewrite theorem equates the two changes of the next block
+directly to the selected, newly written cell and its complement.
+
+## Short replay
+
+```sh
+make orbit_fast
+python3 -m research.coupler.stripe_select.coupler_stripe_select
+python3 -m unittest tests.python.coupler.test_coupler_stripe_select
+lake build Rule30.CouplerStripeSelectExchange
+```
+
+The [replay](coupler_stripe_select.py) uses a denser variant.
+It solves the passive tape backwards before choosing the first
+address. Each upcoming block is loaded literally at its own
+launch, while more distant blocks are still encoded. It checks
+ordinary forward evolution on an unedited row. These short
+runs do not use the large literal spacing bound.
+
+| Output tick | Address | Old P Q | New P Q | Next address |
+|---:|---:|---|---|---:|
+| 64 | 1 | 10 | 00 | 0 |
+| 128 | 0 | 00 | 01 | 1 |
+| 192 | 1 | 11 | 01 | 0 |
+| 256 | 0 | 01 | 00 | 0 |
+| 320 | 0 | 10 | 11 | 1 |
+
+The [tests](../../../tests/python/coupler/test_coupler_stripe_select.py)
+also check literal restoration with three spare bits and a
+nonzero eastern continuation, all sixteen single-block cases,
+and all ordered pairs of the four data combinations for both
+starting addresses and both common modes.

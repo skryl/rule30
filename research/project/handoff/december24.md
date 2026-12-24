@@ -50,7 +50,19 @@ Chromium at six widths, offline ZIP with both engines and book checks
 passed. The public lab, index, ZIP, PDF and source archive matched
 the local build.
 
-**First priority.** The [word register](../../coupler/stripe_bank/README.md)
+**First priority.** A [chain of addressed writes](../../coupler/stripe_select/README.md)
+now chooses P or Q, toggles both copies of the selected bit and
+sends its new value as the next address. The operation chains for
+any finite list on one ordinary Rule 30 orbit, with the entire
+unread suffix restored in the literal encoding. This still consumes
+a pair per step. Preserve access to one of the changed pairs through
+a later choice, or generate a new pair without using an initially
+reserved block. Test the trailing bits behind the first address
+signal as a possible second read. The finite replay with transfers
+every 64 ticks uses a different initialization from the long-gap
+literal encoding.
+
+The [word register](../../coupler/stripe_bank/README.md)
 takes two independent remote packets on zeros. The first high on
 one ray announces a comparison. On the next tick the whole word
 returns except for one controlled XOR target. The following gate
