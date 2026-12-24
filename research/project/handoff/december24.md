@@ -385,7 +385,10 @@ unread suffix. All four outputs feed both the next position and
 the next sweep. [An alternating XOR](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSpanSweep.md)
 now selects the inlet to that sweep and the address on each
 visit. The entire packet stream has an exact inverse between
-visits. Results cannot yet return to earlier addresses.
+visits. [A distant selected XOR](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSeek.md)
+now starts a complete packet stream with no correction to its
+initial data. The spacing grows exponentially with stream length.
+Results cannot yet return to earlier addresses.
 Two consecutive single-cell advances are excluded by the column
 identity. Seek a way past gaps without losing the next command.
 
