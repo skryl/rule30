@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [14:12 UTC draft](https://github.com/skryl/rule30/commit/ab0eedf4a757bd8744ebb6d04ff02c2089d28ea8)
+Use `main` for integrated results. The [14:42 UTC draft](https://github.com/skryl/rule30/commit/8c1d158af5c67e57f7fb4412b895401e02bbcc3b)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 40 changed files against `9860700ec`. Compare each draft
+preserves 50 changed files against `3be0c075a`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,18 +28,20 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. The `CounterBranchRelay` draft has a verified finite
-calculation for three pins selecting two successive clock addresses.
-The second address returns Q when S is low and R when S is high.
-The connection to infinite physical rows was still in progress.
-The `CouplerStripeBankGate` draft adds a third pin to the long
-two-address computation. Run the checkpoint modules before trying
-to use those results. Both drafts passed eight native replays.
+checkout. The two-decision receiver, the third pin in the long
+memory circuit, the four-way arrival station and the transmission
+from ray 87,867 to all later ranks are now on main.
 
-Other work in progress includes the `ForkTripleFan` orbit check,
-`StripeSwitchArrival` and the conditional memory simulator on
-the proof page. Read the latest results on main before reviving
-any draft.
+* `EscortDwell` tests whether five directions and one physical pulse
+  can replace the decoded 53-bit instruction. The external return
+  line remains a separate problem.
+* `CouplerStripeSwitchRegister` combines the four-way race with
+  independent data, aiming at two consecutive controlled writes.
+* `ForkTripleFanChain` tries to connect successive nonlinear writes
+  with independent higher bits on one finite initialization.
+* The conditional memory simulator and ten book studies are included
+  in the draft. Test both before publishing. The draft book omits
+  regenerated binaries until the full build is verified.
 
 The [three-bit lab](https://rule30.computer/#proof?lab=strike),
 proof index and [290-page book](https://rule30.computer/rule30-computer.pdf)
