@@ -22,9 +22,12 @@ U natural(const char *s) {
 template<class V>
 __attribute__((always_inline)) inline void advance(U *x, U words, U width, U ticks) {
     constexpr U lanes = sizeof(V) / sizeof(U);
+    // Width zero denotes the infinite blank suffix. No information enters
+    // from the left in this frame, and the eastern zeros stay zero forever.
+    const bool fixed = width == 0;
     for (U t = 0; t < ticks; ++t) {
-        width -= 2;
-        U end = std::min(words, (width+63)/64);
+        if (!fixed) width -= 2;
+        U end = fixed ? words : std::min(words, (width+63)/64);
         for (U i = 0; i < end; i += lanes) {
             V now, right;
             std::memcpy(&now, x+i, sizeof(V));
@@ -180,11 +183,12 @@ int main(int argc, char **argv) try {
     const bool temporal = argc >= 4 && std::string(argv[2]) == "--column";
     const bool rays = argc >= 4 && std::string(argv[2]) == "--rays";
     const bool scan = temporal || rays || (argc >= 4 && std::string(argv[2]) == "--first");
+    const bool suffix = argc == 3 && std::string(argv[2]) == "--suffix";
     const bool wires = argc == 3 && std::string(argv[2]) == "--wires";
     const bool ports = argc >= 3 && std::string(argv[2]) == "--ports";
-    int pos_arg = ports ? 5 : (wires ? 3 : (scan ? 4 : 2));
+    int pos_arg = ports ? 5 : (wires || suffix ? 3 : (scan ? 4 : 2));
     if (argc < pos_arg || (argc-pos_arg)%3 != 0)
-        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word | --rays word | --ports count word] [--flip tick ray]... or backend (--west|--west-driven|--west-moving) width or backend --wires");
+        throw std::invalid_argument("usage: orbit_fast backend [--first word | --column word | --rays word | --ports count word] [--flip tick ray]... or backend (--west|--west-driven|--west-moving) width or backend (--wires|--suffix)");
     struct Edit { U tick, ray; };
     std::vector<Edit> changes;
     for (int i = pos_arg; i < argc; i += 3) {
@@ -292,8 +296,11 @@ int main(int argc, char **argv) try {
     std::vector<U> wire{0, 1};
     U t, pos, len;
     while (std::cin >> std::ws && !std::cin.eof()) {
-        if (!(std::cin >> t >> pos >> len) || t < time || t > width/2 ||
-            pos > width-2*t || len > width-2*t-pos)
+        if (!(std::cin >> t >> pos >> len) || t < time || t > U(-1)/2 ||
+            (!suffix && t > width/2))
+            throw std::invalid_argument("invalid sample tick");
+        U available = suffix ? width : width-2*t;
+        if (pos > available || len > available-pos || (suffix && !len))
             throw std::invalid_argument("invalid sample or insufficient cone");
         // All samples at the chosen tick precede the intervention. A flip
         // can activate a new word far beyond the old nonzero suffix.
@@ -303,7 +310,7 @@ int main(int argc, char **argv) try {
             time = tick;
             edit();
         }
-        update(row.data(), last, width-2*time, t-time);
+        update(row.data(), last, suffix ? 0 : width-2*time, t-time);
         time = t;
         if (wires && !len) {
             U source;

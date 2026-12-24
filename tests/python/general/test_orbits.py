@@ -3,11 +3,36 @@ import subprocess
 import unittest
 
 from research.general.channel.channel import observe
-from research.general.orbits.orbits import cone, first, ports, sample, EXE
+from research.general.orbits.orbits import cone, first, ports, sample, suffix, EXE
 from research.general.rule30.rule30 import Row
 
 
 class Orbits(unittest.TestCase):
+    def test_suffix(self):
+        rng = random.Random(131072)
+        for n in (1, 2, 63, 64, 65, 129, 256, 512, 513, 907):
+            for bits in ("0"*n, "".join(rng.choices("01", k=n-1))+"1"):
+                row = Row(bits, -17, "10110", "00")
+                for left in (-17, -72, 5, n+100):
+                    windows = [(t, t+left, w) for t in (0, 1, 5, 66, 301)
+                               for w in (1, 8, 31)]
+                    expected = sample(row, windows, "python")[1]
+                    for backend in ("python", "scalar", "auto"):
+                        self.assertEqual(suffix(row, windows, backend)[1], expected)
+
+    def test_suffix_invalid(self):
+        for windows in ([], [(-1, 0, 1)], [(3, 3, 0)], [(2**63, 0, 1)],
+                        [(2, 0, 1), (1, 1, 1)]):
+            with self.assertRaises(ValueError):
+                suffix(Row("1"), windows)
+        with self.assertRaises(ValueError):
+            suffix(Row("1", 0, "0", "001"), [(1, 0, 1)])
+        if EXE.is_file():
+            for payload in ("10 2 1", "10 0 3", "-1 0 1", "0 0 0"):
+                result = subprocess.run([EXE, "auto", "--suffix"], input="11\n"+payload+"\n",
+                                        text=True, capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+
     def test_tails(self):
         x = Row("1101", -3, "01101", "1100")
         for a in range(-16, 11):

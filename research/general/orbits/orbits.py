@@ -62,6 +62,41 @@ def sample(row, windows, backend="auto", *, flip=None, flips=()):
     return name, samples
 
 
+def suffix(row, windows, backend="auto"):
+    """Exact physical samples with an all-zero eastern tail and no interventions.
+
+    In the frame moving east at unit speed the update at i uses only
+    i, i+1, i+2. Consequently no initial site west of the leftmost
+    requested ray can matter, and no new bit appears east of the last high.
+    """
+    windows = list(windows)
+    if "1" in row.right:
+        raise ValueError("suffix sampling requires an all-zero eastern tail")
+    if not windows or any(t < 0 or t >= 2**63 or w < 1 for t, _, w in windows):
+        raise ValueError("expected nonnegative ticks below 2**63 and positive widths")
+    if any(a[0] > b[0] for a, b in zip(windows, windows[1:])):
+        raise ValueError("times must be nondecreasing")
+    left = min(j-t for t, j, _ in windows)
+    right = max(row.start+len(row.data), max(j-t+w for t, j, w in windows))
+    initial = cone(row, left, right)
+    if backend == "python" or (backend == "auto" and not EXE.is_file()):
+        x, prev = int(initial[::-1], 2), 0
+        samples = []
+        for t, j, w in windows:
+            for _ in range(t-prev):
+                x ^= (x >> 1) | (x >> 2)
+            prev = t
+            bits = (x >> (j-t-left)) & ((1 << w)-1)
+            samples.append(format(bits, f"0{w}b")[::-1])
+        return "python", samples
+    text = initial+"\n"+"".join(f"{t} {j-t-left} {w}\n" for t, j, w in windows)
+    out = run([EXE, backend, "--suffix"], input=text, capture_output=True, text=True, check=True)
+    name, *samples = out.stdout.splitlines()
+    if [len(s) for s in samples] != [w for _, _, w in windows]:
+        raise RuntimeError("incomplete suffix output from orbit_fast")
+    return name, samples
+
+
 def rewind(commands, terminal, width, backend="auto", *, drive_east=False):
     """Bit-parallel temporal columns, from site zero to the west.
 
