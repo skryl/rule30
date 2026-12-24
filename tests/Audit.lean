@@ -167013,3 +167013,45 @@ audit_batch {
 #print axioms Rule30.WriteChain.Bank.Window.twoDirections
 #print axioms Rule30.WriteChain.Bank.Window.unlimited
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Quartet.check0
+#print axioms Rule30.WriteChain.Quartet.check1
+#print axioms Rule30.WriteChain.Quartet.check2
+#print axioms Rule30.WriteChain.Quartet.check3
+#print axioms Rule30.WriteChain.Quartet.bounded
+#print axioms Rule30.WriteChain.Quartet.Playing.limit
+#print axioms Rule30.WriteChain.Quartet.Playing.switch
+#print axioms Rule30.WriteChain.Quartet.emits
+#print axioms Rule30.WriteChain.Quartet.produced
+#print axioms Rule30.WriteChain.Quartet.Source.switches
+#print axioms Rule30.WriteChain.Quartet.Source.targetPeriod
+#print axioms Rule30.WriteChain.Quartet.Source.full
+#print axioms Rule30.WriteChain.Quartet.Source.loop
+#print axioms Rule30.WriteChain.Quartet.Varies.hit
+#print axioms Rule30.WriteChain.Quartet.crosses
+#print axioms Rule30.WriteChain.Quartet.Varies.responds
+#print axioms Rule30.WriteChain.Quartet.Source.mixed
+#print axioms Rule30.WriteChain.Quartet.Responds.reverse
+#print axioms Rule30.WriteChain.Quartet.Responds.writes
+#print axioms Rule30.WriteChain.Quartet.shifted
+#print axioms Rule30.WriteChain.Quartet.ahead
+#print axioms Rule30.WriteChain.Quartet.separateInputs
+#print axioms Rule30.WriteChain.Quartet.identify
+#print axioms Rule30.WriteChain.Quartet.identifyDelta
+#print axioms Rule30.WriteChain.Quartet.oppositeTarget
+#print axioms Rule30.WriteChain.Quartet.uses
+#print axioms Rule30.WriteChain.Quartet.retains
+#print axioms Rule30.WriteChain.Quartet.Split.choose
+#print axioms Rule30.WriteChain.Quartet.short
+#print axioms Rule30.WriteChain.Quartet.immediate
+#print axioms Rule30.WriteChain.Quartet.mismatch
+#print axioms Rule30.WriteChain.Quartet.afterLoad
+#print axioms Rule30.WriteChain.Quartet.recurrent
+#print axioms Rule30.WriteChain.Quartet.fromPin
+#print axioms Rule30.WriteChain.Quartet.Engine.offset
+#print axioms Rule30.WriteChain.Quartet.Engine.distinguishes
+#print axioms Rule30.WriteChain.Quartet.across
+#print axioms Rule30.WriteChain.Quartet.handoff
+#print axioms Rule30.WriteChain.Quartet.eachRank
+#print axioms Rule30.WriteChain.Quartet.arbitrarilyFar
+}

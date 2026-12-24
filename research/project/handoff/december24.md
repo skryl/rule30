@@ -80,8 +80,10 @@ The [ten-cell controllers](../../coupler/stripe_quartet/README.md)
 execute all four unary instructions at every generated clock rank.
 Each instruction acts on the previous result, and their periods grow
 without bound across ranks. Each fixed rank is ultimately periodic.
-Work out whether an update at one rank can select subsequent
-operations across an unbounded succession of controllers.
+[One unguarded target](../../coupler/stripe_quartet/CARRY.md) now
+distinguishes any two loaded words through their changes over one
+period at a known relative start. Prove a common transfer schedule
+through unbounded ranks on two different physical inputs.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -208,6 +210,7 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.CouplerStripeQuartetCarryResult
 lake build Rule30.CouplerStripeBankWindowSharp Rule30.CouplerStripeBankWindowKeep Rule30.CouplerStripeBankWindowPhase
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankTrioOrbit
 lake build Rule30.CouplerStripeQuartetResult
