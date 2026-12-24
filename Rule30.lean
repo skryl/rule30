@@ -9594,3 +9594,5 @@ import Rule30.LampStopCarrier29RailLockRigid
 import Rule30.LampStopCarrier29RailLockOpen
 import Rule30.LampStopCarrier29RailLockWave
 import Rule30.LampStopCarrier29RailLockWitness
+
+import Rule30.BobbinRelayRailTwinStageTurnGated

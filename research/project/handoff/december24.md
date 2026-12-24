@@ -20,8 +20,11 @@ final result in a protected digit. The gate consuming the independent data
 bit does not yet feed the selector.
 
 The [counter replays](../../bobbin/logic_return/PrimeSwitchReplay.md)
-show a generated zero test changing a work bit. A separate dyadic
-register lemma describes how two writes can become the next inputs.
+show a generated zero test changing a work bit. A [second replay](../../bobbin/logic_return/PrimeSwitchChain.md)
+changes a single initial cell. The value generated at index 9 by
+command 30 agrees with the later value at index 13 by command 62 in
+both cases. A separate dyadic register lemma describes how two writes
+can become the next inputs.
 
 **Next test.** Vary one data bit while holding the control cells fixed.
 Prove that the computed value changes the next protected write and that
@@ -56,9 +59,12 @@ preserve a common 35-ray representation of two live bits.
 
 A [returning NAND replay](../../track/spool/spindle_portal_shade_latch_rotor_nand.md)
 makes one result select a counter load. This branch discards the
-old magnitude.
+old magnitude. In a separate 15-tick representation, a
+[marker NAND](../../bobbin/relay/TWIN_GATED.md) preserves an arbitrary
+incoming pulse count. Two such gates with speed changes give a signed
+counter in finite replays.
 
-**Next test.** Retain the magnitude through a conditional operation
+**Next test.** Make a zero test control a preserving branch
 and derive the next command from the evolving data. To close the gap, each rewritten word must
 supply the next strip and alarm input on the original Rule 30 orbit.
 Prove silence between valid reports as well as correctness on a rewrite.

@@ -161125,3 +161125,7 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.RailLock.Wave.odd
 #print axioms Rule30.LampStop.Carrier29.RailLock.Wave.changed
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.transport
+#print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.steadyBits
+}
