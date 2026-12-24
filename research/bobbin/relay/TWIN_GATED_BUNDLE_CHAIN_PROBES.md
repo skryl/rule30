@@ -6,8 +6,9 @@ same moving path to its first low. Read one cell 780 ticks later and 340
 sites to the west. This bit is high exactly when the instruction pointer
 has left the program. Nothing is written to the automaton.
 
-**The program table and the scheduling probes are external.** The two
-probes can separate without bound. Their meeting chooses the point from
+**The program table and the scheduling probes are external.** The [fixed interpreter](#one-table-and-period-for-all-programs)
+now places the varying source program in the input. Even with this change
+the two probes can separate without bound. Their meeting chooses the point from
 which a new count is read. This proves an equivalence for that observation
 procedure. It leaves autonomous Rule 30 universality open.
 
@@ -128,10 +129,30 @@ has period (21796+1687d)(d+1), the same for all programs of a given
 length. The east is blank. Programs of different sizes can require
 different periods. The table is consulted by the observer at every step.
 
+## One table and period for all programs
+
+[Relay.Fixed.correct](../../../Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowFixed.lean)
+uses the existing [719-label interpreter](../../../Rule30/DoubleRelayBobbinUniversal.lean).
+A single integer x carries the program, both initial counters and
+the initial instruction pointer. [Reserve](../../../Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowReserve.lean)
+redirects every terminal label to one extra label. This yields a
+constant d = 4320. The western period has 31,584,937,156 cells. The
+east is blank. Only the finite data vary.
+
+There is now a single observation predicate on rows for every CM2
+instance. Its finite table never changes. If two encoded rows are
+identical, the two source runs have the same halting behavior. The
+counterexample above still applies to the direct compiler.
+
+This fixed version is a symbolic result. Its encoding is enormous.
+The probe contacts still choose the next interpretation of the row.
+A local autonomous controller would have to implement their effect
+or avoid them entirely.
+
 ## Independent checks
 
 ```sh
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowSeparation
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowFixed
 make orbit_fast
 python3 -m unittest -v tests.python.bobbin.test_bobbin_relay_rail_twin_gated_bundle_chain_probes
 python3 -m research.bobbin.relay.bobbin_relay_rail_twin_gated_bundle_chain_probes 2 2
