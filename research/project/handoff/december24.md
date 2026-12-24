@@ -37,16 +37,18 @@ lack imports, fail a check, or have a stronger replacement on main.
    without a tap table. [One scheduled positive cell](../../queue_dial/pin/TONE.md)
    suffices with a tap table. Make the gate physical and account
    for its timing resources.
-4. Recheck `RotorMemoryNandAlarm`, `RouteVectorPatch` and
-   `RouteTreeAnswer` against their complete dependencies. Check
-   the simulator proof links, browser tests and offline archive before
-   publishing the pending site changes.
+4. Recheck `RouteVectorPatch` and `RouteTreeAnswer` against
+   the full LampStop dependencies. The NAND alarm has passed.
+   Keep the moving bus and addressed tree in the drafts until
+   their builds and audits finish.
 
 Build individual modules with the version in `lean-toolchain` and
-audit all public results. The full root build, Python discovery and
-browser tests were still running at the first checkpoint. The book
-and its PDF checks passed earlier in the session. Repeat the full
-checks after integrating new work.
+audit all public results. The full root build and Python discovery
+remain in progress. The simulator replay checked all 280 readback
+circuits on 4,668 rows. Chromium passed the interactive tests at six
+viewport widths. The offline archive passed with and without WebAssembly.
+The book and PDF checks passed earlier. Repeat the full checks after
+integrating new work.
 
 ## 1. Make a stored result control a later write
 
