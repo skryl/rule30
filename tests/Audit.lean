@@ -165031,3 +165031,43 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Balanced.panelShape
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Balanced.selectedCorrect
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.after
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.stored
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.leftRecord
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.rightRecord
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.earliestLeft
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.earliestRight
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.tails
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.armedBase
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.enabled
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.waiting
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.readBase
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.neighbours
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.openField
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.terminalField
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.step
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.approach
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.landed
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.delivered
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.contact
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.restore
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.reuse
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.physical
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.elapsed
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.selected
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.lower
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.odd
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.event
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.select
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.sameCell
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.pins
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.leftData
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.rightData
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.addressLeft
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.addressRight
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.retained
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.readsLeft
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.readsRight
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.twoReads
+}
