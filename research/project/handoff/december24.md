@@ -294,6 +294,11 @@ as the operation. Make a later packet act on the changed word.
    A [one-hot instruction](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_TRIGGER.md)
    replaces the three fields with a raw high for exactly one route.
    The clock turn and joint return still need external observers.
+   A [moving pair](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE_LAG.md)
+   now gives the next register from equal strips that both finish
+   before the following visit. Their length can be picked using only
+   the previous quotient. The two start signals and the unbounded
+   inverse of the strips still belong to the observer.
    Test whether an actual boundary can carry the selected signal
    and release the next pulse.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)

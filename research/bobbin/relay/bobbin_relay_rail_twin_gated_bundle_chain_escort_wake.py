@@ -54,15 +54,15 @@ def values(g, d, rows):
     ]
 
 
-def native(decoder, a, b, backend="auto"):
-    result = run([decoder, backend], input=f"{a}\n{b}\n", text=True, capture_output=True, check=True)
+def native(decoder, a, b, backend="auto", *flags):
+    result = run([decoder, backend, *flags], input=f"{a}\n{b}\n", text=True, capture_output=True, check=True)
     engine, west = result.stdout.splitlines()
     if len(west) != len(a):
         raise RuntimeError("incomplete inverse result")
     return engine, west
 
 
-def collect(row, starts, depth, checks, backend="auto"):
+def collect(row, starts, depth, checks, backend="auto", *, site=None):
     """Stream the ordinary light cone through orbit_fast without millions of Python tuples."""
     end = max(starts) + depth
     if not EXE.is_file():
@@ -71,15 +71,17 @@ def collect(row, starts, depth, checks, backend="auto"):
     for window in sorted(checks):
         by_tick.setdefault(window[0], []).append(window)
     spatial, bits = {}, {}
-    west = 408-end
+    # A stationary or westbound path. Its eastern site lies at site(t)+1.
+    west = (408 if site is None else site(end))-end
     with TemporaryFile("w+t") as queries, TemporaryFile("w+b") as answers:
         queries.write(cone(row, west, 410+end)+"\n")
         for t in range(end+1):
             for _, j, n in by_tick.get(t, ()):
                 queries.write(f"{t} {j-west-t} {n}\n")
+            offset = (408 if site is None else site(t))-west-t
             if t in starts:
-                queries.write(f"{t} {end-t-depth} {depth+1}\n")
-            queries.write(f"{t} {end-t} 2\n")
+                queries.write(f"{t} {offset-depth} {depth+1}\n")
+            queries.write(f"{t} {offset} 2\n")
         queries.seek(0)
         run([EXE, backend], stdin=queries, stdout=answers, check=True)
         answers.seek(0)
