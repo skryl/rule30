@@ -165,8 +165,11 @@ now controls which record the next launch sees. At depth seven
 it selects depth eight carrying the previous answer, or skips to
 depth ten or farther. Both paths recur on the same row. Their
 alternation is fixed. At any rank, one literal payload can change
-the next address after a rank-dependent delay. Try to recognize
-that return without an external schedule.
+the next address after a rank-dependent delay. [Every intervening
+launch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWait.md)
+reads a shallower address. For any fixed waiting threshold the
+launches that reach it are absent or form one periodic class.
+Try to detect the first deeper read from the moving cells.
 
 Start with these integrated targets.
 
