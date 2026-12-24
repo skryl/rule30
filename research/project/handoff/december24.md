@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [12:50 UTC draft](https://github.com/skryl/rule30/commit/f6ca3604ed85c24dd0954f2b0b2a6bb14749d932)
+Use `main` for integrated results. The [13:18 UTC draft](https://github.com/skryl/rule30/commit/cf67b447c5f931f4811acfdaf5a0dbdfae8ce5ca)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 45 changed files against `56d1e76cb`. Compare each draft
+preserves 42 changed files against `9b225ab33`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,11 +28,12 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. Look for `EscortCatch` (a rendezvous on the actual output
-bit), `EscortLaunch` (the next instruction at that rendezvous),
-`StripeQuartetSignal` (cross-rank comparisons) and `OrderBridgeBankProjection`
-(the lower-word phase change). Read the latest results on main before
-reviving any draft.
+checkout. Look for `OrderBridgeBankPhase` (copying one literal
+input to all later ranks), `EscortTrigger` (a separate raw pin
+for each command) and `StripeSwitch` (data determining the location
+of the next controller). The first two have native replays. The
+third was still in development at this checkpoint. Read the latest
+results on main before reviving any draft.
 
 The [three-bit lab](https://rule30.computer/#proof?lab=strike),
 proof index and [290-page book](https://rule30.computer/rule30-computer.pdf)
