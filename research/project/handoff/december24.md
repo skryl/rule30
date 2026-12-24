@@ -113,9 +113,12 @@ result for another address decision on the same run.
 now select three physical register addresses in one layout.
 A NOR at tick 3 selects a short path or lets an AND at tick 8
 select between the longer paths. Those two raw results control
-repeated operations at the registers. Both gates compute
-independently. Make the first answer modify the second gate's
-own operands, then recover a common continuation.
+repeated operations at the registers. The gates initially compute
+independently. A [later collision](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalCollision.md)
+now reaches the second outlet at tick 60,488. The first packet
+can replace or restore the AND result and use it again one tick
+later. Find a repeatable way to load such a packet and recover
+the continuation.
 A different
 [17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
 already routes R, rewrites an independent S and feeds three results
