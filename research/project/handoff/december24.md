@@ -13,15 +13,15 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [20:06 UTC draft](https://github.com/skryl/rule30/commit/e0059aed269d4f9aabbc767fe52cdd3defd3efd8)
+Use `main` for integrated results. The [20:31 UTC draft](https://github.com/skryl/rule30/commit/3fe3a0ac5f7947bc856c071d39f4419f610f6853)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 25 changed files against `f5fe941a0`. Compare each draft
+preserves 55 changed files against `7002f17c9`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements. This snapshot
-includes the first `VoteBounce`, `WakeWireBus` and `SendSwing`
-modules, a new example of joining gate chains and 57 more
-entries in the proof index.
+includes the eastern-input reader, evolving register selectors,
+register loading, the join simulator, and the first comparison
+between visits on the same edited row.
 
 ```sh
 git fetch origin main wip/dec24-research
@@ -101,8 +101,13 @@ checkout. Work in this order.
    clock matches, two inputs keeping unbounded reads have the same
    finite space-time patterns. A distinguishing alarm absent on an
    unbounded input must reach at least as far in the moving frame
-   as every marker on the firing input. Explore eastern inputs, a
-   path tied to initialization or a different controller.
+   as every marker on the firing input. [Any finite eastern word](../../coupler/stripe_select/BANK_VOTE_EAST.md)
+   now survives every selected launch on an advancing trajectory.
+   Its first clock period can depend on the input. On `00` and `01`
+   the first replies agree, the next outputs differ, and the next
+   addresses are 17 and 19 in raw replay. Seek a uniform decoder
+   and repeated dependence on these inputs. The present clock
+   compares the full input and the observer keeps the record depth.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
@@ -314,6 +319,11 @@ python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade
   tests.python.coupler.test_coupler_stripe_select_filter \
   tests.python.coupler.test_coupler_stripe_select_mailbox_send
 ```
+
+The full baseline Python discovery finished with 14,333 tests,
+including 172 skips for optional replays. Subsequent groups have
+separate regression and axiom checks. The complete Lean build
+is still in progress.
 
 The [simultaneous copies lab](https://rule30.computer/#proof?lab=fanout)
 compares a single input with 44 receivers and a two-input gate

@@ -111,7 +111,10 @@ on the allowed edits. Its heads can separate without bound.
 [An exact limit](BANK_VOTE_OFFSET.md) now shows that every added
 western high eventually fixes the address on the doubling schedule.
 Even using all far clocks, two inputs with unbounded reads have
-the same finite space-time patterns.
+the same finite space-time patterns. [Every finite eastern input](BANK_VOTE_EAST.md)
+retains an advancing trajectory. The input returns intact at
+each selected launch, and one changed cell can alter the next
+address in physical replay.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
