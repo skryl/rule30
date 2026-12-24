@@ -172,6 +172,14 @@ now permits the remote command to modify a separately computed
 NOR. The conjunction of both gate results at tick 2,544 survives
 controller recovery and determines every later address from the
 second visit onward. There is still only one persistent choice bit.
+[The very same orbit](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTower.md)
+has a strictly increasing sequence of active register positions,
+starting with the computed bit. For every finite length there are
+arbitrarily late chains of consecutive updates. Each receiver
+serves as the next sender. These compare phases of one orbit and
+intermediate cells may already differ. Find a common launch for
+all lengths, then select an operation with stored data and use
+its result again.
 A different
 [17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
 already routes R, rewrites an independent S and feeds three results
