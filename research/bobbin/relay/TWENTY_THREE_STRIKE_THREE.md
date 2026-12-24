@@ -77,3 +77,6 @@ python3 -m research.bobbin.relay.bobbin_relay_rail_twenty_three_strike_three
 python3 -m unittest tests.python.bobbin.test_bobbin_relay_rail_twenty_three_strike_three
 lake build Rule30.BobbinRelayRailTwentyThreeStrikeInstruction
 ```
+
+At the same time, [distant pins can show any three consecutive words](TWENTY_THREE_STRIKE_SPARSE.md)
+of arbitrary finite width.

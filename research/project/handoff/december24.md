@@ -28,12 +28,9 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. This checkpoint contains three drafts in the
-`BobbinRelayRailTwentyThreeStrike` family. `Phase` selects three
-successive samples at either parity. `Sparse` and `Window` aim to
-preserve an instruction while choosing any finite word on distant
-sites for three consecutive ticks. Verify the build and audit before
-use. The addresses grow as a tower of powers of two.
+checkout. The three modules in this checkpoint have since been
+superseded by the audited [three-word theorem](../../bobbin/relay/TWENTY_THREE_STRIKE_SPARSE.md).
+Use the version on main, including its wider address spacing.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -68,8 +65,11 @@ use. The addresses grow as a tower of powers of two.
    one-tick operations on the current first three bits and recur.
    Gate order is fixed and information flows west in the moving
    frame. Seek a way to pass one decision into later growing
-   storage. For enumeration, test whether Rule 30 itself verifies a
-   property of the candidate words and emits an exact signal.
+   storage. At the same time as any given gate, the
+   [distant register](../../bobbin/relay/TWENTY_THREE_STRIKE_SPARSE.md)
+   displays any three prescribed words on consecutive ticks.
+   Test whether Rule 30 itself verifies a property of these words
+   and emits an exact signal.
 4. A [moving boundary](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_EDGE.md)
    replaces every sample used by the two-probe interpreter. Look past
    the initial low on the divider, where the boundary model has no
@@ -91,6 +91,7 @@ lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareDualPairRetain
 lake build Rule30.CouplerStripeBridgeResult
 lake build Rule30.CouplerStripeForgeResult
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainDispatchBoard
+lake build Rule30.BobbinRelayRailTwentyThreeStrikeRestore
 lake build Rule30.BobbinRelayRailTwentyThreeStrikeInstruction
 lake build Rule30.BobbinRelayRailTwentyThreeStrikeRepeat
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareTimerMemory
