@@ -86,3 +86,6 @@ python3 -m research.bobbin.relay.bobbin_relay_rail_twenty_three_strike_sparse --
 python3 -m unittest tests.python.bobbin.test_bobbin_relay_rail_twenty_three_strike_sparse
 lake build Rule30.BobbinRelayRailTwentyThreeStrikeRestore
 ```
+
+A [periodic moving scan](TWENTY_THREE_STRIKE_SERIAL.md) sees the same
+three words in order on the same orbit.
