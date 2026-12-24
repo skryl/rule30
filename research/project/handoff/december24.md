@@ -179,9 +179,15 @@ sequence of increments or holds. After k returns the fresh register
 has (11+z)k pulses. Lean proves the forward dates. The finite replay
 uses inverse diagnostics and a separate contact intervention.
 
+[Both pulse trains](../../bobbin/relay/TWIN_GATED_BUNDLE_RECOVER.md)
+can be regenerated from this reset. At ordinary tick 9 on the same
+row their counts at selector k are 76k−w and (11+z)k+w whenever
+76k ≥ w, with w = 57+12m. The new pair preserves the zero bit z and
+the unused periodic selector. It loses the original magnitudes.
+
 **Next test.** Preserve access to the residual count after the test.
-The present reset consumes it. Restore a common controller on both
-outcomes and prove the changed state meets its entry conditions.
+Restore the Turn markers on both outcomes with a hold command and
+prove the changed operands meet the entry conditions.
 
 ## 3. Reuse a routed instruction after the alarm
 
