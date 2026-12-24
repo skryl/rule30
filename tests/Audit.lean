@@ -170848,3 +170848,67 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.series
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.inputs
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Latch.vote
+#print axioms Rule30.WriteChain.Select.Bank.Latch.tick
+#print axioms Rule30.WriteChain.Select.Bank.Latch.even
+#print axioms Rule30.WriteChain.Select.Bank.Latch.sense
+#print axioms Rule30.WriteChain.Select.Bank.Latch.old
+#print axioms Rule30.WriteChain.Select.Bank.Latch.control
+#print axioms Rule30.WriteChain.Select.Bank.Latch.signal
+#print axioms Rule30.WriteChain.Select.Bank.Latch.clock
+#print axioms Rule30.WriteChain.Select.Bank.Latch.update
+#print axioms Rule30.WriteChain.Select.Bank.Latch.quiet
+#print axioms Rule30.WriteChain.Select.Bank.Latch.present
+#print axioms Rule30.WriteChain.Select.Bank.Latch.issued
+#print axioms Rule30.WriteChain.Select.Bank.Latch.flips
+#print axioms Rule30.WriteChain.Select.Bank.Latch.repeats
+#print axioms Rule30.WriteChain.Select.Bank.Latch.again
+#print axioms Rule30.WriteChain.Select.Bank.Latch.values
+#print axioms Rule30.WriteChain.Select.Bank.Latch.decode
+#print axioms Rule30.WriteChain.Select.Bank.Latch.extend
+#print axioms Rule30.WriteChain.Select.Bank.Latch.line
+#print axioms Rule30.WriteChain.Select.Bank.Latch.identify
+#print axioms Rule30.WriteChain.Select.Bank.Latch.separates
+#print axioms Rule30.WriteChain.Select.Bank.Latch.requires
+#print axioms Rule30.WriteChain.Select.Bank.Latch.silent
+#print axioms Rule30.WriteChain.Select.Bank.Latch.changes
+#print axioms Rule30.WriteChain.Select.Bank.Latch.pause
+#print axioms Rule30.WriteChain.Select.Bank.Latch.earliest
+#print axioms Rule30.WriteChain.Select.Bank.Latch.fresh
+#print axioms Rule30.WriteChain.Select.Bank.Latch.live
+#print axioms Rule30.WriteChain.Select.Bank.Latch.enough
+#print axioms Rule30.WriteChain.Select.Bank.Latch.complement
+#print axioms Rule30.WriteChain.Select.Bank.Latch.lower
+#print axioms Rule30.WriteChain.Select.Bank.Latch.bound
+#print axioms Rule30.WriteChain.Select.Bank.Latch.chosen
+#print axioms Rule30.WriteChain.Select.Bank.Latch.periods
+#print axioms Rule30.WriteChain.Select.Bank.Latch.count
+#print axioms Rule30.WriteChain.Select.Bank.Latch.invariant
+#print axioms Rule30.WriteChain.Select.Bank.Latch.dependsOn
+#print axioms Rule30.WriteChain.Select.Bank.Latch.slotTime
+#print axioms Rule30.WriteChain.Select.Bank.Latch.enumeration
+#print axioms Rule30.WriteChain.Select.Bank.Latch.sum
+#print axioms Rule30.WriteChain.Select.Bank.Latch.odd
+#print axioms Rule30.WriteChain.Select.Bank.Latch.below
+#print axioms Rule30.WriteChain.Select.Bank.Latch.full
+#print axioms Rule30.WriteChain.Select.Bank.Latch.active
+#print axioms Rule30.WriteChain.Select.Bank.Latch.applyAt
+#print axioms Rule30.WriteChain.Select.Bank.Latch.updateAll
+#print axioms Rule30.WriteChain.Select.Bank.Latch.frame
+#print axioms Rule30.WriteChain.Select.Bank.Latch.independent
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Latch.latest
+#print axioms Rule30.WriteChain.Select.Bank.Latch.previous
+#print axioms Rule30.WriteChain.Select.Bank.Latch.past
+#print axioms Rule30.WriteChain.Select.Bank.Latch.storedBefore
+#print axioms Rule30.WriteChain.Select.Bank.Latch.machine
+#print axioms Rule30.WriteChain.Select.Bank.Latch.execute
+#print axioms Rule30.WriteChain.Select.Bank.Latch.every
+#print axioms Rule30.WriteChain.Select.Bank.Latch.sensitive
+#print axioms Rule30.WriteChain.Select.Bank.Latch.input
+#print axioms Rule30.WriteChain.Select.Bank.Latch.varied
+#print axioms Rule30.WriteChain.Select.Bank.Latch.register
+#print axioms Rule30.WriteChain.Select.Bank.Latch.growing
+}

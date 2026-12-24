@@ -73,6 +73,13 @@ inputs give opposite first-emission updates. The chosen update
 acts on its own result again when the lower field returns. Finding
 that return currently requires comparing the full lower field.
 
+[Four cells](BANK_LATCH.md) describe a different sequence of
+operations at each settled rank. They identify every idle, hold or
+toggle and encode the previous emitted value. The next operation
+uses that value, even after an arbitrary idle interval. Every lower
+value can affect a higher toggle. The schedule of operations still
+comes from the register dynamics.
+
 ## A single transfer
 
 Use R(t,j) for physical site j+t at tick t. At the start of one

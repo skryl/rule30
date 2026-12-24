@@ -41,7 +41,13 @@ checkout. Work in this order.
    program result. A [recurring hold or toggle](../../coupler/stripe_select/BANK_RESPONSE.md)
    now reacts at every unprepared higher rank. Each operation acts
    again on its own answer. The observer still selects the start
-   time and compares a growing lower field to find the return. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
+   time and compares a growing lower field to find that return.
+   In a [second reading of the same orbit](../../coupler/stripe_select/BANK_LATCH.md)
+   every enabled write reuses its predecessor's value. Four nearby
+   cells give the old bit and the operation at any settled rank,
+   using a one-bit phase. Every lower bit can change a higher toggle.
+   Find a way to use the value computed at the higher rank in the
+   next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
    a later command can use the stored answer without precomputing
    a new installation for it.
