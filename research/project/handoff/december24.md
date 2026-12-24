@@ -13,13 +13,13 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [17:36 UTC draft](https://github.com/skryl/rule30/commit/f606f207758d43a06bad8f7774363814e250f9ce)
+Use `main` for integrated results. The [18:04 UTC draft](https://github.com/skryl/rule30/commit/1cbb8f7be13af4d217dbc076408e7fc207175891)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 41 changed files against `03f12d5b1`. Compare each draft
+preserves 56 changed files against `7fff9091d`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements. This snapshot
-includes `GatedParityHead`, `SelectBankResponse`, `PinFlowPriority`
+includes `GatedParityBank`, `PriorityLinkReturn`, `SelectMailbox`
 and the two examples in `fanout-lab.mjs`.
 
 ```sh
@@ -56,8 +56,10 @@ checkout. Work in this order.
    remain recoverable from a growing word after a debit, a second
    read and a parity test. A [cursor reading fourteen sites](../../bobbin/relay/TWIN_GATED_PARITY_HEAD.md)
    finds the first result without a clock and predicts the next switch
-   from that result alone. Seek a second count digit at the following
-   switch. The cursor follows the edge passively.
+   from that result alone. A [second physical test](../../bobbin/relay/TWIN_GATED_PARITY_BANK.md)
+   now uses two low digits of the changed count to choose a hold or
+   flip after repair. Both signals use the same count. Get the first
+   switch to control the second directly. The cursor is passive.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
    are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
@@ -97,7 +99,7 @@ Start with these integrated targets.
 lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.CouplerStripeSelectBankCascadeResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
-  Rule30.BobbinRelayRailTwinStageTurnGatedParityHeadOutput \
+  Rule30.BobbinRelayRailTwinStageTurnGatedParityBankMachine \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse
 make orbit_fast
 python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade \
