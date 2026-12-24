@@ -94,7 +94,15 @@ checkout. Work in this order.
    needs one flag on the original row and at most two across all
    allowed edits. Both bounds are sharp. Its moving heads can be
    arbitrarily far apart and the shuttle travels two sites per tick
-   outside Rule 30. Seek a program that survives these steps.
+   outside Rule 30. [Western program edits](../../coupler/stripe_select/BANK_VOTE_OFFSET.md)
+   now have a proved limit. Any added high fixes the address at
+   all sufficiently late doublings. Changing the offset gives only
+   the corresponding phase of the original seed. Across **all** far
+   clock matches, two inputs keeping unbounded reads have the same
+   finite space-time patterns. A distinguishing alarm absent on an
+   unbounded input must reach at least as far in the moving frame
+   as every marker on the firing input. Explore eastern inputs, a
+   path tied to initialization or a different controller.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that

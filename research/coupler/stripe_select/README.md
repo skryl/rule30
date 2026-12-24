@@ -108,6 +108,10 @@ The selected addresses never retreat and have no upper bound.
 a list of dates. A [passive shuttle](BANK_VOTE_BOUNCE.md)
 now needs only one active flag on the original seed and at most two
 on the allowed edits. Its heads can separate without bound.
+[An exact limit](BANK_VOTE_OFFSET.md) now shows that every added
+western high eventually fixes the address on the doubling schedule.
+Even using all far clocks, two inputs with unbounded reads have
+the same finite space-time patterns.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
