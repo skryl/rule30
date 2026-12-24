@@ -420,7 +420,11 @@ that changed target together with the result of a second XOR.
 can send that decision into an arbitrary finite stream of
 independent writes. A literal X must be high and Y must agree
 with a comparison bit. The preparation still spaces the marker
-exponentially far away. Results cannot yet return to earlier addresses.
+exponentially far away. [Two independent operands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineDual.md)
+now generate the depth-six XOR at a common packet inlet.
+When the first operand is high, the read goes to depth seven.
+The remote comparison uses the low branch of that operand.
+Results cannot yet return to earlier addresses.
 Two consecutive single-cell advances are excluded by the column
 identity. Seek a way past gaps without losing the next command.
 
