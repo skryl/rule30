@@ -119,6 +119,10 @@ The [payload invariant](../../../Rule30/Period20MemoryPayload.lean)
 also gives the exact update of any finite number of adjacent western
 bits at every return. It makes no assumption that those bits are reset.
 
+[The western bank](PERIOD20_BANK.md) couples this counter to an
+unbounded register on one orbit. The two count bits also select a
+travelling pulse that interacts with every register digit.
+
 ## Independent replay
 
 ~~~sh

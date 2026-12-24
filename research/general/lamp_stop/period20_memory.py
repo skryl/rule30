@@ -49,6 +49,31 @@ def counter(value, target=0, *, enabled=True, control=1):
     return Row(f"{int(target)}{value // 2}"+base.data, 16, "01", base.right)
 
 
+# Preceding cells −119 through 16, least significant bit first.
+# One constant for each high bit. Neither constant uses the low bit.
+PREFIX = (0x65ed15869adf98cea77c710fc710fc710, 0x65ed5dbf022a29a30cb7910fc710fc710)
+PAD = f"{0xfc710:020b}"[::-1]
+
+
+def bank(value):
+    """A live counter and the western input to the unbounded register."""
+    x = counter(value)
+    return Row(f"{PREFIX[value // 2]:0136b}"[::-1]+x.data[1:], -119, PAD[::-1], x.right)
+
+
+def trip(value, tiles, backend="auto"):
+    """Sample the full trit, then its physical write, on each tile of the first trip."""
+    if tiles < 1:
+        raise ValueError("need a positive number of tiles")
+    windows = []
+    for r in range(tiles):
+        t = 24+12*r
+        edge = t-19-20*r
+        windows.extend(((t, edge, 16), (t+1, edge+11, 1)))
+    engine, words = sample(bank(value), windows, backend)
+    return engine, list(zip(words[::2], words[1::2], strict=True))
+
+
 def reply(row, until, backend="auto"):
     """First of four replies in a bounded replay. The proof covers all ticks."""
     if until < 0:
@@ -79,7 +104,15 @@ def main():
     parser.add_argument("--disabled", action="store_true")
     parser.add_argument("--visits", type=int, default=0)
     parser.add_argument("--backend", default="auto")
+    parser.add_argument("--tiles", type=int, default=0,
+                        help="replay a counter bank with initial value k from 0 to 3")
     args = parser.parse_args()
+    if args.tiles:
+        if args.disabled or args.bit or args.target or args.visits:
+            parser.error("use only k, --tiles and --backend for the bank")
+        engine, writes = trip(args.k, args.tiles, args.backend)
+        print(engine, len(writes), "tiles, distinct pulse/write pairs", sorted(set(writes)))
+        return
     x = board(args.k, args.bit, not args.disabled, args.target)
     ticks = 15*args.k+5
     engine, first = reply(x, ticks, args.backend)

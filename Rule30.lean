@@ -9699,3 +9699,9 @@ import Rule30.BobbinLogicTailPrimeEpochSwitchMarkerRead
 import Rule30.BobbinLogicTailPrimeEpochSwitchMarkerTape
 
 import Rule30.BobbinLogicTailPrimeEpochSwitchMarkerInterference
+
+import Rule30.Period20MemoryBank
+import Rule30.Period20MemoryBankLaunch
+import Rule30.Period20MemoryBankCycle
+import Rule30.Period20MemoryBankField
+import Rule30.Period20MemoryBankDrive

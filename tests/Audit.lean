@@ -161715,3 +161715,42 @@ audit_batch {
 #print axioms Rule30.WriteChain.Marker.leading
 #print axioms Rule30.WriteChain.Marker.lowerBound
 }
+audit_batch {
+#print axioms Rule30.Period20.Memory.Bank.begins
+#print axioms Rule30.Period20.Memory.Bank.pins
+#print axioms Rule30.Period20.Memory.Bank.lone
+#print axioms Rule30.Period20.Memory.Bank.target
+#print axioms Rule30.Period20.Memory.Bank.tails
+#print axioms Rule30.Period20.Memory.Bank.fill
+#print axioms Rule30.Period20.Memory.Bank.installed
+#print axioms Rule30.Period20.Memory.Bank.table
+#print axioms Rule30.Period20.Memory.Bank.padTable
+#print axioms Rule30.Period20.Memory.Bank.prefixTable
+#print axioms Rule30.Period20.Memory.Bank.shiftFrame
+#print axioms Rule30.Period20.Memory.Bank.aligned
+#print axioms Rule30.Period20.Memory.Bank.window
+#print axioms Rule30.Period20.Memory.Bank.far
+#print axioms Rule30.Period20.Memory.Bank.clean
+#print axioms Rule30.Period20.Memory.Bank.tape
+#print axioms Rule30.Period20.Memory.Bank.ready
+#print axioms Rule30.Period20.Memory.Bank.Fixed.multiple
+#print axioms Rule30.Period20.Memory.Bank.Fixed.pull
+#print axioms Rule30.Period20.Memory.Bank.Fixed.tower
+#print axioms Rule30.Period20.Memory.Bank.whole
+#print axioms Rule30.Period20.Memory.Bank.periodic
+#print axioms Rule30.Period20.Memory.Bank.region
+#print axioms Rule30.Period20.Memory.Bank.reset
+#print axioms Rule30.Period20.Memory.Bank.farther
+#print axioms Rule30.Period20.Memory.Bank.memory
+#print axioms Rule30.Period20.Memory.Bank.read
+#print axioms Rule30.Period20.Memory.Bank.within
+#print axioms Rule30.Period20.Memory.Bank.localFlag
+#print axioms Rule30.Period20.Memory.Bank.combined
+#print axioms Rule30.Period20.Memory.Bank.separates
+#print axioms Rule30.Period20.Memory.Bank.wires
+#print axioms Rule30.Period20.Memory.Bank.deliver
+#print axioms Rule30.Period20.Memory.Bank.write
+#print axioms Rule30.Period20.Memory.Bank.current
+#print axioms Rule30.Period20.Memory.Bank.onePin
+#print axioms Rule30.Period20.Memory.Bank.controlled
+}

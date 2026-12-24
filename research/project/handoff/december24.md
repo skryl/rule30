@@ -45,11 +45,17 @@ a single bit of control and a finite list of destinations.
 at multiples of four changes a later operand early for a specific
 first packet.
 
-**Next test.** Vary one data bit while holding the control cells fixed.
-Prove that the computed value changes the next protected write and that
-the remaining higher digits still decode correctly. Seek a return to the
-same input format so a single controller can do this repeatedly without
-a new packet for every step.
+[The counter and register](../../general/lamp_stop/PERIOD20_BANK.md)
+now run together. A pulse selected by the two count bits reaches every
+memory depth. The register has infinitely many changing digits, and
+a physical XOR combines the selected value with each digit. On a
+common schedule a single pin changes a write at any chosen tile depth.
+The local NAND and the pulse are parallel computations. Every such
+synchronized launch still selects the same pulse.
+
+**Next test.** Use a changing digit to select a later instruction
+without losing access to the remaining digits. Seek a controller
+that returns with a different pulse as the stored data changes.
 
 ## 2. Make the signed counter branch on its own count
 

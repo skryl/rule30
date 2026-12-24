@@ -97,6 +97,50 @@ class Period20Memory(TestCase):
                     tests.append(t)
             self.assertEqual(tests, [step*i+20 for i in (value, value+4)])
 
+    def test_literal_bank(self):
+        for z in (0, 1):
+            a, b = (mem.bank(2*z+y) for y in (0, 1))
+            self.assertEqual(a.left, b.left)
+            self.assertEqual(a.right, b.right)
+            self.assertEqual([i+a.start for i, (r, s) in
+                              enumerate(zip(a.data, b.data)) if r != s], [18])
+        for v in range(4):
+            x = mem.bank(v)
+            self.assertEqual((x[16], x[17], x[18], x[19]), (0, v // 2, v % 2, 1))
+            _, (marker, result, launch) = sample(
+                x, [(20, 36, 16), (21, 37, 1), (24, 5-400, 416)], "python")
+            self.assertEqual(int(marker[1:3], 2), v)
+            self.assertTrue(marker.startswith(mem.MARKS[1], 5))
+            self.assertEqual(int(result), v != 3)
+            self.assertEqual(launch[:-16], mem.PAD*20)
+            self.assertEqual(launch[-16:], "0110110010111001" if v == 3 else "0000100011100001")
+
+    def check_bank_trip(self, tiles, backend):
+        for v in range(4):
+            engine, reports = mem.trip(v, tiles, backend)
+            if backend == "auto":
+                self.assertNotEqual(engine, "python")
+            expected = ("0110110010111001", "0") if v == 3 else ("0000100011100001", "1")
+            self.assertEqual(reports, [expected]*tiles)
+
+    def test_bank_trip(self):
+        self.check_bank_trip(12, "python")
+
+    @skipUnless(EXE.is_file(), "build orbit_fast for extended bank runs")
+    def test_native_bank(self):
+        tiles = 8192 if environ.get("RULE30_PERIOD20_WIDE") else 128
+        self.check_bank_trip(tiles, "auto")
+        for v in range(4):
+            windows = [(n*2560+dt, n*2560+dt+16, 16) for n in range(8)
+                       for dt in (0, 20, 21)]
+            _, rows = sample(mem.bank(v), windows)
+            for n in range(8):
+                start, mark, later = rows[3*n:3*n+3]
+                current = (v-n) % 4
+                self.assertEqual(int(start[1:3], 2), current)
+                self.assertEqual(mark[1:3], start[1:3])
+                self.assertEqual(int(later[0]), int(start[0]) ^ (current != 3))
+
     def test_short_cycle(self):
         self.check_visits("python", 0, 2)
 
