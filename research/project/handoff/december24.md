@@ -174,8 +174,12 @@ through unbounded ranks on two different physical inputs.
    interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE_DIAL_SIGNAL.md)
    shows a halt bit on the same ray for every input at each genuine
    turn. Its unguarded sequence is always 10010110 repeated. The
-   external encounter times still provide the information. Target a
-   rendezvous at the actual decision site and then a physical trigger.
+   external encounter times still provide the information. The new
+   [joint landing](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_CATCH.md)
+   puts the raw bit at the exact place and time where the returning
+   probes meet. A low starts the next trip there and a high stops it.
+   The clock probe alone encounters false highs. Look for an
+   intrinsic marker of the meeting that excludes those rivals.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
