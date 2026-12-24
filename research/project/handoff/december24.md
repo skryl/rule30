@@ -370,7 +370,10 @@ returns as the command, but repeats the same initial choice.
 selects a later read and enables a controlled equality gate on
 the same visit. All sixteen inputs are independently available
 on any chosen visit. Try to feed the new target back into future
-selection.
+selection. [Two ticks per packet](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortPipe.md)
+now suffice to consume four encoded bits and preserve the entire
+unread suffix. All four outputs feed both the next position and
+the next sweep. Results cannot yet return to earlier addresses.
 Two consecutive single-cell advances are excluded by the column
 identity. Seek a way past gaps without losing the next command.
 
