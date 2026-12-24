@@ -104,7 +104,10 @@ checkout. Work in this order.
    as every marker on the firing input. A [record tie](../../coupler/stripe_select/BANK_VOTE_STOP.md)
    now reports bounded depth exactly on every allowed western edit.
    It uses the external record token, orientation, flags and a pair
-   of raw cells. Unbounded runs stay silent. Try to make bounded
+   of raw cells. Unbounded runs stay silent. [One extra high](../../coupler/stripe_select/BANK_VOTE_LIMIT.md)
+   can choose an arbitrarily late first alarm. On every bounded
+   input the successive reports form a single arithmetic progression.
+   Try to make bounded
    access coincide with a real termination condition. [Any finite eastern word](../../coupler/stripe_select/BANK_VOTE_EAST.md)
    now survives every selected launch on an advancing trajectory.
    Its first clock period can depend on the input. On `00` and `01`

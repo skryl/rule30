@@ -173302,3 +173302,38 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Bit.everyRecord
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Bit.unbounded
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.twice
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.update
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.odd
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.even
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.third
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.opposite
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.gap
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.nearby
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Hole.separates
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Hole.missing
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Hole.bound
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.threshold
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Hole.stride
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.divides
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.schedule
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.interval
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.time
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.equal
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.minimal
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.sitting
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.reading
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.short
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.train
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Train.first
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.timing
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Hole.input
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.initialAt
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Hole.exact
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Hole.locks
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Hole.begins
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Hole.alarm
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.later
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.arbitrarilyLate
+}

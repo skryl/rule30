@@ -12388,3 +12388,11 @@ import Rule30.CouplerStripeSelectBankVoteEastBitRound
 import Rule30.CouplerStripeSelectBankVoteEastBitFeedback
 import Rule30.CouplerStripeSelectBankVoteEastBitTruth
 import Rule30.CouplerStripeSelectBankVoteEastBitResult
+
+import Rule30.CouplerStripeRiseLimitMask
+import Rule30.CouplerStripeRiseLimitSpacing
+import Rule30.CouplerStripeRiseLimitPeriod
+import Rule30.CouplerStripeRiseLimitFirst
+import Rule30.CouplerStripeRiseLimitTrain
+import Rule30.CouplerStripeRiseLimitSwitch
+import Rule30.CouplerStripeRiseLimitResult
