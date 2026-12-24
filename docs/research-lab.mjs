@@ -1,3 +1,4 @@
+import {joinExample,attachJoin} from "./join-lab.mjs";
 import {fanoutExample,attachFanout} from "./fanout-lab.mjs";
 import {bankExample,bankLast} from "./bank-lab.mjs";
 import {strikeExample,strikeTick,strikeStep} from "./strike-lab.mjs";
@@ -182,6 +183,7 @@ function stripExample(operand="001"){
 const examples=[
   ["tags","alarm","Can one signal certify a halt?",alarm],
   ["tags","five","How five rules branch on a computed bit",five],
+  ["words","join","Bring eight gate chains onto one path",joinExample],
   ["words","fanout","Send one result to 44 receivers at once",fanoutExample],
   ["words","bank","Keep or erase a bit 88 cells away",bankExample],
   ["words","strip","Watch a new bit steer the next write",stripExample],
@@ -261,6 +263,7 @@ export function attachExamples(root){
       }else return;
       panel.querySelector(selected+'[aria-pressed="true"]')?.focus({preventScroll:true});
     };
+    if(id==="join")attachJoin(panel);
     if(id==="fanout")attachFanout(panel);
     open.set(id,()=>{
       load();

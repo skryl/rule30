@@ -132,6 +132,8 @@ const bankProof=(file,name,line)=>[file,name,"71ce436d93dfe60937b42d447bc9bf87b7
 
 const fanProof=(file,name,line)=>[file,name,"4a73b919c53d42d067f7ec02fbf180ac530393a8",line];
 
+const joinProof=(file,name,line)=>[file,name,"2be01510ba961b8ff1a78e51aa3f0a240343bc7d",line];
+
 export const currentProofs={
   complexity:[
     ["Which moving zero columns can admit variable commands?",[
@@ -1000,6 +1002,16 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Physical tests after changing a count",[
+      ["Any digit can choose a write","After a conditional debit, any selected digit of the remaining count can enable a local hold or toggle.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWriteAny","Contrast.any",15)],
+      ["Unequal answers separate at a common delay","At a digit where the results differ, the old targets agree and the new targets differ at the same delay from the respective alerts.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWritePhysical","Contrast.distinguish",33)],
+      ["Find the first set digit without an address","A moving five-cell test follows the physical arithmetic signal to the least significant set bit of a positive result.",joinProof("BobbinRelayRailTwinStageTurnGatedParitySweepMachine","Sweep.machine",23)],
+      ["Mark the width on the row","A moving marker records the width. Two probes can use local observations to test the changed count.",joinProof("BobbinRelayRailTwinStageTurnGatedParitySweepMarkMachine","Mark.machine",39)],
+      ["Compare two debited results","Two counts can be tested for equality after the subtraction using their own observation paths.",joinProof("BobbinRelayRailTwinStageTurnGatedParitySweepMarkEqual","Mark.equal",25)],
+      ["Recognize zero by a reunion","With an additional digit, independently moving probes can recognize zero by meeting. Neither changes its motion on contact.",joinProof("BobbinRelayRailTwinStageTurnGatedParitySweepJoinMachine","Join.zero",20)],
+      ["An equality test with independent paths","The meeting criterion also compares two changed values. No exchange of stored messages between the paths is required.",joinProof("BobbinRelayRailTwinStageTurnGatedParitySweepJoinMachine","Join.equal",32)],
+      ["A zero result selects a list of gates","At zero the observation path reaches one of two finite OR or NOR instruction lists. The individual gates have separate operands.",joinProof("BobbinRelayRailTwinStageTurnGatedParitySweepGateMachine","Gate.machine",16)],
+    ]],
     ["How the reading head finds a genuine instruction",[
       ["A pulse chooses one of five directions","The lane of a high pulse selects a direction. Its delay supplies the offset. The reader recognizes termination for any encoded two-counter program.",fanProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortDwellFixed","Dwell.detector",48)],
       ["Two sensors under a shared finite control","Each step consults one sensor, reading a single bit or two adjacent guard cells. The controller moves both sensors. It never compares their positions.",fanProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortPrismFixed","Prism.detector",60)],
@@ -1607,6 +1619,41 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Computed choices reach deeper records",[
+      ["Reuse both the operand and the enable","Three moving cells run a conditional write every 2,048 ticks. Two newly computed bits return directly as inputs to the next round.",joinProof("CouplerStripeSelectBankVoteResult","Vote.forever",46)],
+      ["Recognize each round on all eight inputs","A 38-cell spatial test identifies the start of every round without an external tick count.",joinProof("CouplerStripeSelectBankVoteClockResult","Clock.every",63)],
+      ["A write comes back at unbounded depths","The same high seed repeatedly toggles the contents of arbitrarily deep slots. A fixed change of polarity can occur between visits.",joinProof("CouplerStripeSelectBankVoteDepthResult","Depth.toggles",39)],
+      ["One bit selects the near or far read","A literal input can select depth nine or allow writes at unbounded depths. A second input changes a far reply without affecting the near one.",joinProof("CouplerStripeSelectBankVoteForkResult","Fork.twoRows",49)],
+      ["A single orbit alternates address classes","A written value chooses between depth 15 and deeper reads with no fixed ceiling. The same bit returns directly at the next update.",joinProof("CouplerStripeSelectBankVotePivotResult","Pivot.single",59)],
+      ["Controlled addition on three literal bits","Over 17 ticks one bit controls the increment of a two-bit integer modulo four. The long return has its own separate update.",joinProof("CouplerStripeSelectBankVotePivotGate","Pivot.gate",51)],
+      ["A path that never retreats","At the selected launches the depth can repeat once. Every two transitions go strictly deeper on the original seed.",joinProof("CouplerStripeSelectBankVoteRisePath","Rise.path",27)],
+      ["Two replies jointly address the next write","At advancing ranks an OR of two outputs, up to polarity, selects the next slot or sends the read farther west.",joinProof("CouplerStripeSelectBankVoteRiseResult","Rise.unbounded",29)],
+      ["Eight literal tests of a deeper write","Three initial cells suffice for all combinations of the two earlier outputs and the next old target at a chosen advancing rank.",joinProof("CouplerStripeSelectBankVoteRiseTruth","Rise.truth",44)],
+      ["Contacts distinguish the linked visits","A moving record and flags from a fixed clock test isolate the selected launches. The observer receives no depths, signs or dates.",joinProof("CouplerStripeSelectBankVoteTrackResult","Track.path",40)],
+      ["Repeat, advance one slot or skip","The relative timing of a contact and a failed pair test identifies the kind of access.",joinProof("CouplerStripeSelectBankVoteTrackDecision","Track.classifies",35)],
+      ["The number of active flags grows","Local communication can still require unbounded observer state. On one fixed orbit arbitrarily many flags are simultaneously in flight.",joinProof("CouplerStripeSelectBankVoteTrackSpace","Track.unbounded",71)],
+    ]],
+    ["Using one record to write another",[
+      ["An answer returns to its own circuit","After a computed record returns, the same gate uses it again to control a second write.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnReuse","Return.closed",58)],
+      ["A 39-cell controller reaches every scale","A fixed launch generates reads of unbounded depth. No further input is supplied to the row.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthOrbit","Depth.unbounded",44)],
+      ["Two consecutive writes at the same depth","At any generated rank, nearby physical cells implement a conditional update and a second write one tick later.",joinProof("BobbinLogicDepthCarryResult","Carry.unbounded",39)],
+      ["A nonlinear gate at every higher register","Literal inputs support a recurring conditional toggle with independent data at every generated level.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthUseRangeLive","Range.allGates",47)],
+      ["Neighboring receivers spell every finite decision word","A single orbit contains every finite word of decisions at two adjacent receivers. The location depends on the word.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceWords","Trace.every",35)],
+      ["Scans can overlap without a fixed limit","A 13-cell test starts each scan. One fixed row has times when arbitrarily many of these scans are still active.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchConcurrent","Launch.simultaneous",64)],
+      ["One comparison chooses the following address","A changed physical comparison can send the next read to a neighboring record or across a much larger gap.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputBranch","Input.chooses",47)],
+      ["Locate the first deeper read by a crossing","The encounter between an incoming pair and a moving point identifies the first later read of a deeper record.",joinProof("BobbinLogicDepthCarryMarker","Carry.alarm",52)],
+      ["Predict a write from four nearby cells","Two ticks before the crossing a four-cell window predicts whether a new adjacent record will return zero.",joinProof("BobbinLogicDepthCarryTell","Carry.tell",29)],
+      ["All sixteen inputs at a selected visit","Four initial cells supply every combination to the crossing gate. The selected combination returns on the same row.",joinProof("BobbinLogicDepthCarryLocal","Carry.table",42)],
+      ["A common far destination on either branch","A comparison chooses between a near and a farther read while sending a write to one fixed remote site. Later literal operands survive.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendProgram","Send.common",44)],
+    ]],
+    ["Limits on recognizing a halt from memory reads",[
+      ["Every finite launch witness recurs","For the 39-cell controller, any finite event seen from a launch on one input with unbounded reads recurs on every other such input.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitOrbitEvent","Orbit.language",39)],
+      ["A ceiling makes the observed sequence periodic","With a fixed bound on read depths, the comparison and address stream and any fixed number of neighboring cells repeat periodically.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitOrbitBound","Orbit.periodic",61)],
+      ["Test whether the addresses have a maximum","An absent depth can prevent all deeper reads. The criterion identifies a greatest reachable depth when it exists.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotCap","Slot.criterion",72)],
+      ["An exact alarm with one active scan","A clock, one scanning pair and a moving record point suffice to detect a finite upper bound on all read addresses.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialComplete","Serial.complete",44)],
+      ["One input can delay the first alarm","Changing one initial bit can push the first genuine alarm beyond any prescribed time.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialLate","Serial.delay",49)],
+      ["The comparison ray carries the alarm","At accepted contacts, retaining the old bit signals a repeated maximum. A flip announces a new record.",joinProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortRoute","Port.ceiling",52)],
+    ]],
     ["What happens while an input is in flight?",[
       ["Wait for the first three-bit record","A four-cell test every eight ticks detects the first occupied slot exactly. Empty slots cause no report. The detection makes no changes to the row.",fanProof("CouplerStripeSelectMailboxAlarm","Mailbox.iffFirst",39)],
       ["The incoming bit updates a computed answer","A seven-cell gate computes Q. The incoming C becomes C XOR Q, which affects another write and is then XORed into D. The whole local sequence repeats.",fanProof("CouplerStripeSelectMailboxResult","Mailbox.actions",29)],
@@ -1976,6 +2023,30 @@ export const currentProofs={
     ]]
   ],
   words:[
+    ["One path for many returning computations",[
+      ["Transfer on a low neighbor","A low guard replaces the next source with the XOR of the original operands, however many ticks they have waited.",joinProof("CouplerStripeSelectBankVoteFlowChain","Flow.cnot",52)],
+      ["A chain with no final gate","Every depth write on the fixed seed starts an infinite sequence of transfers. Each source helps set the delay of the next one.",joinProof("CouplerStripeSelectBankVoteFlowLive","Flow.free",42)],
+      ["The one-cell direction test","Read the bit immediately east of the source. High means follow it east. Low means read the result at the same site.",joinProof("CouplerStripeSelectBankVoteFlowPath","Flow.localStep",22)],
+      ["One input cell per timing choice","At any sufficiently deep recurring slot, a finite patch sets an arbitrary finite word of immediate and delayed transfers.",joinProof("CouplerStripeSelectBankVoteFlowResult","Flow.words",57)],
+      ["Two transfers give a Toffoli target","The second target equals its old bit XOR the AND of two controls at the first open tick. Waiting inversions cancel.",joinProof("CouplerStripeSelectBankVoteTriplePair","Triple.every",33)],
+      ["The controls come back","On recurring short launches, the two controls return unchanged when the target is ready.",joinProof("CouplerStripeSelectBankVoteTripleResult","Triple.recurring",17)],
+      ["A direct read of the new target","With both controls high, the next depth launch retrieves the computed target and toggles it back.",joinProof("CouplerStripeSelectBankVoteTripleResult","Triple.unmasked",36)],
+      ["A timing gap can always shrink","At a common address with a high beacon farther east, a suitable initial extension brings any pair of distinct arrival dates closer.",joinProof("CouplerStripeFlowMergeShorten","Merge.shorten",26)],
+      ["One finite block joins an interval","Align the first and last starts at a later gate. The order of arrivals forces every intermediate start to meet them there.",joinProof("CouplerStripeFlowMergeFinite","Merge.finite",46)],
+      ["A common future at every tick","Once the paths agree at a gate, their physical positions agree forever. The observer follows one neighbor throughout.",joinProof("CouplerStripeFlowMergePath","Together.physical",26)],
+      ["Programs on both sides of a meeting","Prescribe a finite word of timing choices before the paths meet and another finite word on their shared continuation.",joinProof("CouplerStripeFlowMergeProgram","Merge.combine",36)],
+      ["Returning writes can meet again","At arbitrarily deep slots a single initial block repeats an entire merger of any chosen finite number of visits.",joinProof("CouplerStripeFlowMergeSeries","Merge.recurring",45)],
+    ]],
+    ["A count feeds a register with no fixed width",[
+      ["The nonzero bit enters a gate chain","After a debit, physical OR and NOR operations can pass their results directly to the next gate, one tick apart.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWaveMachine","Wave.machine",28)],
+      ["A four-tick return preserves the answer","The finite gate program ends on a periodic background. Different answers remain different at every subsequent tick.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWaveResult","Wave.changed",30)],
+      ["A difference reaches every distance","A change to the final bit must affect one of two neighboring lanes at any requested distance within a bounded interval.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWaveReach","Wave.distributed",42)],
+      ["Register cycles at every width","A computed answer differing from the periodic background generates physical bits with successive periods 8, 16, 32 and beyond.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWaveWakeRegister","Wake.register",28)],
+      ["One word of each kind per cycle","At every finite width, once the selected bits settle, observations four ticks apart visit every word exactly once per cycle.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWaveWakeRegister","Wake.allWidths",39)],
+      ["Every lower bit matters to a write","Each lower bit has a pair of visits where changing it changes the control and the result. The other lower bits and old target agree.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWaveWakeWriteResult","Write.recurring",38)],
+      ["A copy alongside the changing target","Each settled register bit produces a complemented copy one site east while the target update travels one site west.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWaveWakeWriteFaceCopy","Face.copied",32)],
+      ["Toffoli tables inside the growing register","For any two lower bits, eight visits give all controlled AND toggles with fixed polarities. Other intervening cells can vary.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWaveWakeWriteFaceToffoli","Face.oneOrbit",41)],
+    ]],
     ["Follow one changed record into the next decision",[
       ["An answer chooses which copy to change","The incoming address selects one of two records. Both copies of the selected bit flip and its new value selects the next destination.",fanProof("CouplerStripeSelectHandoff","Select.rewrite",41)],
       ["Keep every unread block intact","Cut any finite program after a completed operation. The unused records and arbitrary tail match their initial contents and the next address is ready.",fanProof("CouplerStripeSelectPath","Select.route",35)],
