@@ -161253,3 +161253,26 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.RailLock.Window.interior
 #print axioms Rule30.LampStop.Carrier29.RailLock.uniqueWest
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.masks
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.ballot
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.opens
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.emits
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.selected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.choose
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.advance
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.execute
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.fixed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.initial
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.run
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.empties
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.sendLink
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.carried
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.periodic
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.width
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.size
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.resume
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.drain
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Fork.cascade
+}

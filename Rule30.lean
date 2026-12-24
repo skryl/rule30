@@ -9619,3 +9619,6 @@ import Rule30.LampStopCarrier29RailLockCheck7
 import Rule30.LampStopCarrier29RailLockCheck8
 import Rule30.LampStopCarrier29RailLockWindow
 import Rule30.LampStopCarrier29RailLockTheorem
+
+import Rule30.BobbinLogicReturnCyclerTwinPulseFork
+import Rule30.BobbinLogicReturnCyclerTwinPulseForkTrain

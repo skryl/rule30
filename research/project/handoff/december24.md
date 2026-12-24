@@ -93,6 +93,9 @@ lets the last result select the next count. It consumes a prepared
 pair of operands per instruction. A [fixed 210-bit word](../../bobbin/logic_return/CyclerTwinPulseAlarm.md)
 in the source head stream now characterizes exhaustion for the
 specified terminal programs. Its proof covers every starting time.
+A [two-bit branch](../../bobbin/logic_return/CyclerTwinPulseFork.md)
+now restores either program with the same independent count after
+eight sweeps. At sweep thirteen that count can select the next field.
 
 **Next test.** Regenerate the operands as well as the controller.
 Distinguish an autonomous sequence of unbounded duration from arbitrarily
