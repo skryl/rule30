@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [11:24 UTC draft](https://github.com/skryl/rule30/commit/205fc3bf950d7869ecb97df9e3ab5c2b1498d20c)
+Use `main` for integrated results. The [11:52 UTC draft](https://github.com/skryl/rule30/commit/27314e5ddcd740c567aafc04d270adb59695e2af)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 63 changed files against `9cfbe3251`. Compare each draft
+preserves 61 changed files against `ab9a27517`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,11 +28,16 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. This checkpoint includes the three-bit lab, its proof index
-and eleven new book pages under test. The PDF and source archive in
-the draft are from an earlier build. Regenerate them from the book
-sources. Rebuild the offline ZIP from the site sources and check the
-site replay and Chromium before publication.
+checkout. The three research drafts are `StripeWeft` (the value just
+written becomes the next instruction's operand), `EscortWakeEast`
+(identifying the age of a clock turn) and `OrderBridgeBank` (a clock
+from a single discrepancy). Start at the corresponding imports and
+read the latest results on main before reviving any draft.
+
+This checkpoint also contains the three-bit lab, proof index and
+eleven new studies in the book. The 290-page PDF and source archive
+passed `make book-check`. The lab passed native comparisons and the
+offline ZIP test. Check the full Chromium run before publishing.
 
 **First priority.** The [word register](../../coupler/stripe_bank/README.md)
 takes two independent remote packets on zeros. The first high on
