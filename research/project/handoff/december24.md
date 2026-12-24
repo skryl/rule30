@@ -100,6 +100,10 @@ execution, or preserve a second unread record for a later visit.
 already make four successive writes at one moving cell. The gap
 before a later record chooses NOR, AND or a direct transfer. Try
 to replace the prepared spacing by an earlier computed choice.
+The [42-cell version](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturn.md)
+returns every 4,096 ticks. Its C and D outputs control F on the
+following pass. Extend this dependence beyond its four recurring
+data cells. The western extension can be arbitrary.
 Start with these integrated targets.
 
 ```sh
