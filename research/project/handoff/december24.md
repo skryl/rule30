@@ -15,8 +15,11 @@ is a research target.
 
 Use `main` for integrated results. The [research drafts](https://github.com/skryl/rule30/tree/wip/dec24-research)
 are separate. The [first checkpoint](https://github.com/skryl/rule30/commit/27b8fa13ab56030a33eff680c23f09db8ddda32a)
-records 111 changed files against `8db595c8a`. To inspect a later
-checkpoint, compare its first parent with its tree. Use the current
+records 111 changed files against `8db595c8a`. The
+[06:00 checkpoint](https://github.com/skryl/rule30/commit/c66809310efa8d7dfa9f030a70706d20dd4b3c2b)
+adds the two-cell queue reader, a draft test of a changed rear count,
+and the latest switch proofs. Its 116 changed files are relative to
+`e318981c9`. Compare each checkpoint to its first parent. Use the current
 main branch for files that have since been integrated. A draft may
 lack imports, fail a check, or have a stronger replacement on main.
 
@@ -161,9 +164,15 @@ direct, and inverse scans recover the rear and flag. This is
 finite evidence of repeated selection by the **original** test.
 After a change to the count, the old flag can be wrong.
 
-**Next test.** Prove the common return for every admissible pair.
-Use a changed value to select the next write, including a change
-from positive to zero, and restore both counts again.
+A [new replay](../../bobbin/relay/bobbin_relay_rail_twin_gated_bundle_retest.py)
+distinguishes rear counts 1 and 2 after both took the positive branch
+and paid one unit. A fresh test of the remaining 0 or 1 selects a new
+sequence of increments or holds. This is finite evidence. The rear
+readings use inverse diagnostics. The forced contact test is separate.
+
+**Next test.** Prove the fresh test for every admissible pair. Preserve
+access to the residual count while using it to select the next write.
+Restore a common controller so the operation can be repeated.
 
 ## 3. Reuse a routed instruction after the alarm
 
