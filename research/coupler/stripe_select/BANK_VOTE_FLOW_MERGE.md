@@ -75,6 +75,27 @@ and keep only the finitely many initial cells through the last
 guard used. The untouched initial cells farther west are available
 for a common continuation.
 
+## Try the small examples
+
+In the [path simulator](https://rule30.computer/#proof?lab=join)
+choose four or eight launches and switch the western patch on and
+off. Each path starts at site t − 7 on its launch tick t. A high
+guard moves the cursor right. A low guard completes a transfer in
+place. Once two paths meet they read the same cells at every
+subsequent tick.
+
+| Launch ticks | Patch from site −8 westward | First meeting of all paths | First shared transfer completed |
+| --- | --- | --- | --- |
+| 12–15 | `11001111` | tick 26 | tick 27 at site 10 |
+| 20–27 | `11101110011111010110110000` | tick 60 | tick 61 at site 26 |
+
+Both rows start with the low bit of `0xde2d3d3b` at site 0
+and its remaining bits to the east. All unlisted sites start
+low. [Independent tests](../../../tests/site/test_join_lab.mjs)
+recompute the backward light cones for each displayed step.
+The small examples illustrate path merging. The full-depth
+experiments below start with actual replies from the register.
+
 ## Independent replay
 
 The two examples start with `0xde2d3d3b` at sites 0 to 31, low

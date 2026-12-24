@@ -264,7 +264,7 @@ export const approaches=[
   {
     id:"words", name:"Growing word machines", short:"Growing words",
     gap:"Keep a program through each rewrite",
-    summary:"One write can choose the next destination through any finite list of records. In a growing register, four cells suffice to recognize a hold or toggle at any settled rank. Each operation uses the previous output. The register still fixes the instruction order.",
+    summary:"A computed bit can start a register that visits every word of each finite width. On another layout, any chosen finite group of returning writes can join a common sequence of gates forever. We still need instructions that operate on the growing data.",
     needs:[
       ["Encode programs and data", "Map a known universal machine into the available updates. Show how to read, change and revisit independently chosen operands."],
       ["Reuse a command", "Use a result to select the next operation locally. Preserve the other operands and continue beyond the list of prepared commands."],
@@ -311,9 +311,9 @@ export const approaches=[
   {
     id:"memory", name:"Recurrent memory and control", short:"Recurrent memory",
     gap:"Choose and reuse any record",
-    summary:"One moving cell announces the first occupied record. A second layout copies a computed answer to thirteen receivers on the tick a new record changes that answer. A later operation still needs access to an independently chosen record.",
+    summary:"Two results of a physical read can decide whether the next write goes to a nearby record or farther away. On one fixed seed these addresses grow without bound. The observer tracking those visits uses an unbounded number of flags.",
     needs:[
-      ["Choose an address", "Use a computed result to revisit a record or generate a new one. The priority reader currently searches slots prepared before the run."],
+      ["Choose an address", "Let an encoded instruction choose which stored record to revisit. The current selector follows an advancing sequence of addresses."],
       ["Preserve the other records", "Change the addressed value and recover it after the next operation. Keep every other record accessible."],
       ["Run a universal machine", "Compile its instructions into the same loop. Show that each instruction finishes and that a fixed signal identifies exactly the halting runs."],
     ],
