@@ -88,9 +88,16 @@ dates determined by the lower data. Reversing the program result
 reverses every write on these dates. Set, clear and hold recur
 at every higher rank on the same orbit. The timed writes at any
 one rank suffice for an external observer to recover the input
-word. The next test is whether one such operation selects and
-drives another at a higher rank, preserving the unconsumed data.
-The register recurrence still sets the instruction order.
+word. [Two transfers](../../coupler/stripe_select/BANK_RELAY.md)
+now follow one another with live old operands. A pulse on ray 28
+launches a,b,c on rays 30, 118 and 214124. The middle pair sends
+NOT (a XOR b) on its first return. The upper pair emits
+c XOR (a OR b) on its own first return. Both response times are
+data-dependent. Every eight successive launches cover all eight
+triples. Two launches can merge at the final receiver. Find a
+way to continue through unboundedly many ranks and preserve
+distinct instructions. The register recurrence still sets the
+instruction order.
 
 The [six-tick receiver](../../coupler/stripe_select/REARM.md)
 now regenerates its initial operand pair forever after a compact

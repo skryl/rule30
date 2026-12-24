@@ -51,6 +51,11 @@ write, then set, clear or preserve a third cell. This occurs at
 every higher rank. The timed choices at one rank identify the
 entire input word. The later instruction order remains constrained.
 
+[Two transfers with live operands](BANK_RELAY.md) now follow
+one another on the same growing register. The middle pair's
+first return triggers the second operation. The first result
+also affects how long the next operation takes.
+
 ## A single transfer
 
 Use R(t,j) for physical site j+t at tick t. At the start of one
