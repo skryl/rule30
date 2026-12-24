@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [15:12 UTC draft](https://github.com/skryl/rule30/commit/12e9e12914dc7b2aa89a0a498efe12270b0ddc96)
+Use `main` for integrated results. The [15:41 UTC draft](https://github.com/skryl/rule30/commit/2a83320fd8aa82d4d765205fb58aa9efeac3424f)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 59 changed files against `530db564b`. Compare each draft
+preserves 66 changed files against `b09b9400d`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -31,8 +31,12 @@ Check the histories before bringing individual files into a clean
 checkout. The chain of addressed writes, the five-direction reader
 and its finite-state return obstruction are on main.
 
-* The delayed write behind two constant commands is now integrated.
-  Use the new program theorem on main in place of the early drafts.
+* `EscortPrism` replaces the external window with a second sensor.
+  Check its finite control and termination theorem. The physical
+  sensor separation can grow without bound. Distinguish this
+  readout from a local halting proof.
+* `ForkTerminalTwin` now has a verified version on main. Use its
+  local address decision as the starting point for reloading.
 * The conditional memory lab, revised proof page and 300-page
   book are in the draft. The PDF passed the full archive and link
   checks. Finish Chromium verification and remap the guide's page
@@ -131,7 +135,10 @@ independently. A [later collision](../../bobbin/logic_return/PrimeSwitchStripCom
 now reaches the second outlet at tick 60,488. The first packet
 can replace or restore the AND result and use it again one tick
 later. Find a repeatable way to load such a packet and recover
-the continuation.
+the continuation. A [second layout](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwin.md)
+overwrites an independently computed NOR and restores every lower
+ray by tick 7,056. The surviving bit selects permanent register
+87,867 or 229,338. Repeat the loading step without a fresh prefix.
 A different
 [17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
 already routes R, rewrites an independent S and feeds three results
