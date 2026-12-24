@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [08:28 UTC draft](https://github.com/skryl/rule30/commit/33c4c1acf77a21b5cdb69a5838a8bd6423a84b75)
+Use `main` for integrated results. The [08:57 UTC draft](https://github.com/skryl/rule30/commit/3b689ac58b973d0934051a465598c1b64f2b54e1)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 39 changed files against `e6c82a991`. Compare each draft
+preserves 30 changed files against `dd4ce36d2`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,11 +28,14 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. The draft is a snapshot of several concurrent lines of work.
+checkout. This checkpoint includes the `StripCompareLaunch` approach,
+`ChargedDualCollision` gate, `CouplerStripeDuplex` delay, and simulator
+changes including the strip lab.
 
 1. The [two-count comparison](../../bobbin/logic_return/PrimeSwitchStripCompare.md)
-   routes a separate data bit at a fixed site. Use it to change the
-   next countdown or to reload one operand. The [finite return](../../bobbin/logic_return/PrimeSwitchStripCompareLoop.md)
+   routes a separate data bit at a fixed site. The [short timer](../../bobbin/logic_return/PrimeSwitchStripCompareTimer.md)
+   already reloads itself indefinitely. Extend that to unbounded
+   operands. The [finite return](../../bobbin/logic_return/PrimeSwitchStripCompareLoop.md)
    now lasts until both timers expire. Test a return of the
    [recurring write](../../bobbin/logic_return/PrimeSwitchStripRearm.md)
    that depends on the growing payload.
@@ -42,8 +45,9 @@ checkout. The draft is a snapshot of several concurrent lines of work.
    [charged table](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED.md)
    puts both coefficients in the physical stock. [Four meetings](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_ROUTE.md)
    now repeat that return. The [boundary comparison](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_WALL.md)
-   succeeds for every fitting table. Seek a physical transfer using
-   more than pulse timing.
+   succeeds for every fitting table. Even the [signed version](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SILHOUETTE.md)
+   admits a periodically moving shape. Seek a physical transfer to the
+   next operation beyond the sampled region.
 3. A [moving boundary](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_EDGE.md)
    replaces every sample used by the two-probe interpreter. Look past
    the initial low on the divider, where the boundary model has no
@@ -61,6 +65,9 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareTimerMemory
+lake build Rule30.CouplerStripeHaloResult
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowSilhouetteSequence
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareSubtract
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripTrainRearmCycle
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainChargedFixed
@@ -182,6 +189,17 @@ both results. The storage continues to grow through this comparison.
 now use the residual timer. One computed test selects another test or
 an independent data bit and affects the next test on eastward visits.
 The representation survives until the larger count runs out.
+
+A [self-reloading comparison](../../bobbin/logic_return/PrimeSwitchStripCompareTimer.md)
+now computes the next program bit and timer every 256 ticks. This
+works indefinitely with just two timer values. The control has period
+dividing four. It outruns all feedback from the growing payload.
+
+On [one alternating background](../../coupler/stripe_halo/README.md)
+an OR of two independently writable cells changes a physical spacing
+after an arbitrarily long delay. The same result reaches the next
+instruction and changes the spacing again. Seek a return path from the
+changing interval to a later operand.
 
 **Next test.** Recover two freshly computed bits as independent
 operands after the return. Preserve the rest of the word at a cut
@@ -315,6 +333,15 @@ cells. The probe spacings remain unbounded. A [solid half-line](../../bobbin/rel
 with periodic motion can give all the same responses, even after
 arbitrarily many returns. One fixed such motion suffices for the
 719-label interpreter.
+
+The [extra sign bit](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_DUAL.md)
+distinguishes payments with identical pulse lengths. Its sequence on
+one growing installation is [provably nonperiodic](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_DUAL_GROWTH.md)
+in visit order. A [periodically moving shape](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SILHOUETTE.md)
+reproduces the full signed interface, including that sequence. It is
+a half-line with a single extra high seven sites beyond its endpoint.
+The proof covers the sign and both pulse trains through their first low.
+It says nothing about a later collision or feedback within Rule 30.
 
 [The periodic divider](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_FLOW.md)
 restores the unused suffix. A first low followed by a bounded phase
