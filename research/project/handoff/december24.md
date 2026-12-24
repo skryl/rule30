@@ -96,6 +96,9 @@ specified terminal programs. Its proof covers every starting time.
 A [two-bit branch](../../bobbin/logic_return/CyclerTwinPulseFork.md)
 now restores either program with the same independent count after
 eight sweeps. At sweep thirteen that count can select the next field.
+The [capacity bound](../../bobbin/logic_return/CyclerTwinPulseCapacity.md)
+excludes a nonempty cycle of these particular reload programs even
+if the spellings need only agree after four sweeps.
 
 **Next test.** Regenerate the operands as well as the controller.
 Distinguish an autonomous sequence of unbounded duration from arbitrarily
