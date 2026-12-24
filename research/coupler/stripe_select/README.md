@@ -45,6 +45,12 @@ program and keep operating indefinitely. Each cycle regenerates
 the same initial operands. In hold mode a local word reports a
 high final result exactly.
 
+[A growing register](BANK.md) supplies changing operands after
+the program finishes. The same two cells repeatedly choose a
+write, then set, clear or preserve a third cell. This occurs at
+every higher rank. The timed choices at one rank identify the
+entire input word. The later instruction order remains constrained.
+
 ## A single transfer
 
 Use R(t,j) for physical site j+t at tick t. At the start of one

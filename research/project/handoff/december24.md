@@ -80,6 +80,18 @@ records and all generated addresses at every later boundary.
 Having them visible on the row leaves the problem of selecting
 a past result and using it again.
 
+[A growing register](../../coupler/stripe_select/BANK.md) now
+feeds changing operands to a reusable pair after a gate program.
+The first destination depends on the computed result and on a
+pulse sensitive to every lower input bit. The pair rearms on
+dates determined by the lower data. Reversing the program result
+reverses every write on these dates. Set, clear and hold recur
+at every higher rank on the same orbit. The timed writes at any
+one rank suffice for an external observer to recover the input
+word. The next test is whether one such operation selects and
+drives another at a higher rank, preserving the unconsumed data.
+The register recurrence still sets the instruction order.
+
 The [six-tick receiver](../../coupler/stripe_select/REARM.md)
 now regenerates its initial operand pair forever after a compact
 finite program. One mode alternates the selected operand. In the
