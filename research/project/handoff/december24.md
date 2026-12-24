@@ -34,11 +34,16 @@ the draft are from an earlier build. Regenerate them from the book
 sources. Rebuild the offline ZIP from the site sources and check the
 site replay and Chromium before publication.
 
-Look for newer versions of `EscortWake` (samples around a turn),
-`StripeDock` (a stationary interface) and `OrderBridgeDeep` (longer
-transfers) before using these drafts. The delayed gate is now on main.
-Its next test is to hold and recover a whole word through the delay
-with no external resetting.
+**First priority.** The [word register](../../coupler/stripe_bank/README.md)
+takes two independent remote packets on zeros. The first high on
+one ray announces a comparison. On the next tick the whole word
+returns except for one controlled XOR target. The following gate
+uses that result. A later recurrence restores the original word and
+does the same computation again. Keep the changed word across a
+second decision, ideally one whose outcome or operation depends on
+the first. Every fixed eastern suffix has a finite period here.
+A computation with growing memory needs to keep reaching farther
+west in this frame or leave this family of rows.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -67,7 +72,9 @@ with no external resetting.
    counts with the first two and can receive a bit from two positions
    farther east. A [one-bit transfer](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridge.md)
    delivers an answer through arbitrary distances to a new
-   comparison station. Every station uses fresh prepared space.
+   comparison station. A [first local marker](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeDeep.md)
+   identifies the computed bit in flight, 17 ticks before a new
+   controller uses it. Every station uses fresh prepared space.
    Send the high digit into a reusable receiver or make a distant
    write return to the low pair.
    The [two-lane relay](../../coupler/stripe_relay/README.md) sends both
@@ -76,8 +83,10 @@ with no external resetting.
    the fastest path onward. With [different western preparation](../../coupler/stripe_splice/README.md)
    the loaded slot now sends a computed bit into a second countdown.
    Only one remote cell has to change to choose either exit.
-   The encoder still needs the date of the first contact. Remove that
-   requirement and let a later write start another countdown.
+   A [waiting receiver](../../coupler/stripe_dock/README.md) now
+   removes the need to know the contact date. A six-cell window
+   distinguishes the exits and stays silent forever with no message.
+   Let a later write start another countdown without another loader.
 2. The [second cyclic tag write](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
    [reopens the same program](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN_PORT.md).
    Recover a new length shift for arbitrary later appends. The
@@ -112,7 +121,11 @@ with no external resetting.
    next instruction. These signals are external. Check whether cells
    can carry a physical mark beyond the first low, or select the
    same encounters by a different mechanism. The independent pair
-   is the strongest result here for local communication.
+   is the strongest result here for local communication. [Two fixed
+   sites](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE.md)
+   suffice to reconstruct the entire register at known clock turns.
+   They also decode spurious candidates, and reconstruction takes
+   growing work. Find a way to select the genuine turns.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
@@ -149,6 +162,10 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.CouplerStripeBankReuse
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeFixed
+lake build Rule30.CouplerStripeDockResult
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeDeepTag
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFixed
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeUse
 lake build Rule30.CouplerStripeSpliceObserve

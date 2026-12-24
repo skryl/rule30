@@ -166346,3 +166346,56 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Wake.fixed
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Wake.widthFixed
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Bank.free
+#print axioms Rule30.WriteChain.Bank.east
+#print axioms Rule30.WriteChain.Bank.rails
+#print axioms Rule30.WriteChain.Bank.steady
+#print axioms Rule30.WriteChain.Bank.quiet
+#print axioms Rule30.WriteChain.Bank.support
+#print axioms Rule30.WriteChain.Bank.still
+#print axioms Rule30.WriteChain.Bank.restore
+#print axioms Rule30.WriteChain.Bank.held
+#print axioms Rule30.WriteChain.Bank.pulse
+#print axioms Rule30.WriteChain.Bank.Pulse.unique
+#print axioms Rule30.WriteChain.Bank.positive
+#print axioms Rule30.WriteChain.Bank.stamp
+#print axioms Rule30.WriteChain.Bank.index
+#print axioms Rule30.WriteChain.Bank.compare
+#print axioms Rule30.WriteChain.Bank.fire
+#print axioms Rule30.WriteChain.Bank.ends
+#print axioms Rule30.WriteChain.Bank.Pulse.others
+#print axioms Rule30.WriteChain.Bank.Pulse.target
+#print axioms Rule30.WriteChain.Bank.Pulse.write
+#print axioms Rule30.WriteChain.Bank.returnCell
+#print axioms Rule30.WriteChain.Bank.silent
+#print axioms Rule30.WriteChain.Bank.earlier
+#print axioms Rule30.WriteChain.Bank.later
+#print axioms Rule30.WriteChain.Bank.payload
+#print axioms Rule30.WriteChain.Bank.long
+#print axioms Rule30.WriteChain.Bank.again
+#print axioms Rule30.WriteChain.Bank.restart
+#print axioms Rule30.WriteChain.Bank.unbounded
+#print axioms Rule30.WriteChain.Bank.aligned
+#print axioms Rule30.WriteChain.Bank.gap
+#print axioms Rule30.WriteChain.Bank.separate
+#print axioms Rule30.WriteChain.Bank.far
+#print axioms Rule30.WriteChain.Bank.marks
+#print axioms Rule30.WriteChain.Bank.template
+#print axioms Rule30.WriteChain.Bank.source
+#print axioms Rule30.WriteChain.Bank.guard
+#print axioms Rule30.WriteChain.Bank.outside
+#print axioms Rule30.WriteChain.Bank.layout
+#print axioms Rule30.WriteChain.Bank.silentCell
+#print axioms Rule30.WriteChain.Bank.absent
+#print axioms Rule30.WriteChain.Bank.order
+#print axioms Rule30.WriteChain.Bank.result
+#print axioms Rule30.WriteChain.Bank.actual
+#print axioms Rule30.WriteChain.Bank.finite
+#print axioms Rule30.WriteChain.Bank.reuse
+#print axioms Rule30.WriteChain.Bank.restored
+#print axioms Rule30.WriteChain.Bank.next
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Bank.arbitrarilyLate
+}
