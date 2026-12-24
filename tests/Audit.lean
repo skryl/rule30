@@ -163404,3 +163404,39 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Flow.quotient
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Flow.division
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.bounds
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.slot
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.offset
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.pair
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.phase
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.room
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.active
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.before
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.old
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.detectable
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.stored
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.aligned
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.ahead
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.shifted
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.inward
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.down
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.returned
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.turns
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.timed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.after
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.found
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.reach
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.entry
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.popped
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.acquired
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.pushed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.written
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.step
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.route
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.equivalent
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.exact
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.unique
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.agrees
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Ridge.fixed
+}

@@ -66,6 +66,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [One reference pair for a range of generated taps](range/README.md) | [queue_dial_range.py](range/queue_dial_range.py) | [1 of 6](../../Rule30/QueueDialShift.lean "Rule30.QueueDialShift") |
 | [How far west must a moving mask reach?](reach/README.md) | [queue_dial_reach.py](reach/queue_dial_reach.py) | [1 of 4](../../Rule30/QueueDialReach.lean "Rule30.QueueDialReach") |
 | [A generated head that sends a relay packet](relay/README.md) | [queue_dial_relay.py](relay/queue_dial_relay.py) | [1 of 3](../../Rule30/QueueDialRelay.lean "Rule30.QueueDialRelay") |
+| [Local timing for both queue operations](ridge/README.md) | [queue_dial_ridge.py](ridge/queue_dial_ridge.py) | [1 of 6](../../Rule30/QueueDialRidgeResult.lean "Rule30.QueueDialRidgeResult") |
 | [Pop timing from a local filter on the comparison stream](ripple/README.md) | [queue_dial_ripple.py](ripple/queue_dial_ripple.py) | [1 of 8](../../Rule30/QueueDialRippleResult.lean "Rule30.QueueDialRippleResult") |
 | [A delayed western field with a literal moving queue](seal/README.md) | — | [1 of 5](../../Rule30/QueueDialSealBoard.lean "Rule30.QueueDialSealBoard") |
 | [A recurring AND pulse and XOR update in a five-block loop](seesaw/README.md) | [queue_dial_seesaw.py](seesaw/queue_dial_seesaw.py) | [1 of 6](../../Rule30/QueueDialSeesawResult.lean "Rule30.QueueDialSeesawResult") |
