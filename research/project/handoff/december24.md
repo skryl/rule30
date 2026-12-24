@@ -255,10 +255,16 @@ Its full ungated stream is identical on equal-length inputs to the
 same table. Two such inputs have opposite halting behavior. This
 rules out every detector using only that stream on raw table inputs.
 
-**Next test.** Generate the waiting intervals and the endpoint test
-on the Rule 30 row. A region of growing size can supply two of the waits.
-Truncating that particular region to any fixed width permits arbitrarily
-many premature matches.
+[Prism](../../queue_dial/prism/README.md) times both front and rear
+operations by external moving signals and a finite table. It avoids
+numeric width registers. The separations between signals still
+provide unbounded memory. The initial input is supplied to the
+scheduler in one pass.
+
+**Next test.** Make the observed row carry a difference between equal-length
+inputs before scheduling, and generate the waiting intervals on the
+Rule 30 row. Truncating the old front comparison to any fixed width
+permits arbitrarily many premature matches.
 
 ## What counts as a proof?
 

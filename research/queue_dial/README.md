@@ -53,6 +53,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [A generated parity decision with a stationary receiver](parity/README.md) | [queue_dial_parity.py](parity/queue_dial_parity.py) | [1 of 11](../../Rule30/QueueDialParityVote.lean "Rule30.QueueDialParityVote") |
 | [A generated branch before an arbitrary compiled continuation](portal/README.md) | [queue_dial_portal.py](portal/queue_dial_portal.py) | [1 of 12](../../Rule30/QueueDialPortalResult.lean "Rule30.QueueDialPortalResult") |
 | [An unscheduled return after every queue opening](portico/README.md) | [queue_dial_portico.py](portico/queue_dial_portico.py) | [1 of 6](../../Rule30/QueueDialPorticoResult.lean "Rule30.QueueDialPorticoResult") |
+| [Timing queue commands with travelling markers](prism/README.md) | [queue_dial_prism.py](prism/queue_dial_prism.py) | [1 of 10](../../Rule30/QueueDialPrismResult.lean "Rule30.QueueDialPrismResult") |
 | [Synchronized retries during each live queue command](quadrant/README.md) | [queue_dial_quadrant.py](quadrant/queue_dial_quadrant.py) | [1 of 8](../../Rule30/QueueDialQuadrantResult.lean "Rule30.QueueDialQuadrantResult") |
 | [Two independent bits on the three-child schedule](quint/README.md) | [queue_dial_quint.py](quint/queue_dial_quint.py) | [1 of 5](../../Rule30/QueueDialQuintResult.lean "Rule30.QueueDialQuintResult") |
 | [A fixed receiver for bounded eight-rule warnings](quota/README.md) | [queue_dial_quota.py](quota/queue_dial_quota.py) | [1 of 7](../../Rule30/QueueDialQuotaResult.lean "Rule30.QueueDialQuotaResult") |
