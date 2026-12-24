@@ -23,11 +23,10 @@ and the latest switch proofs. Its 116 changed files are relative to
 main branch for files that have since been integrated. A draft may
 lack imports, fail a check, or have a stronger replacement on main.
 
-1. Prioritize the **two-counter stream**. A fresh rear zero test
-   works after a conditional debit. It resets the register. Keep the
-   residual count, or use the other count to rebuild it, then restore
-   the same command interface on both branches. Start with
-   [the retest proof](../../bobbin/relay/TWIN_GATED_BUNDLE_RETEST.md).
+1. Prioritize the **two-counter stream**. The [finite chain](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN.md)
+   retains both counts across a second debit. Formalize the
+   hold and return, check the remaining pulse references and
+   find a way to keep the command source going on a fixed patch.
 2. In `BobbinLogicTailPrimeEpochSwitchScan*`, find a moving control
    boundary that accepts feedback from the growing end. The fixed
    prefix only sends information outward. The [flight proof](../../bobbin/logic_return/PrimeSwitchFlight.md)
@@ -187,9 +186,19 @@ row their counts at selector k are 76k−w and (11+z)k+w whenever
 76k ≥ w, with w = 57+12m. The new pair preserves the zero bit z and
 the unused periodic selector. It loses the original magnitudes.
 
-**Next test.** Preserve access to the residual count after the test.
-Restore the Turn markers on both outcomes with a hold command and
-prove the changed operands meet the entry conditions.
+A [finite chain replay](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN.md)
+uses a hold command to restore the two original operand formats.
+The two loads (1,1) and (1,2) first become (0,0) and (0,1).
+The second debit is allowed on the former and reports overdraw
+on the latter at tick 30,178, site 29,466. The tests cover up to
+three stages. Every reported bit is sampled in forward time. The
+encoder uses a fixed inverse calculation to add 21,796 cells per
+extra stage.
+
+**Next test.** Prove the shared return for arbitrary finite depth,
+then account for the reverse order of the early contacts. An
+unbounded continuation needs a new source of commands after the
+finite patch ends.
 
 ## 3. Reuse a routed instruction after the alarm
 
