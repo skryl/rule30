@@ -119,6 +119,10 @@ checkout. Work in this order.
    preserving all earlier commands. Without it the probes continue
    forever at unbounded depths. The schedule still depends on
    external comparisons. Both order and cutoff are preloaded.
+   [Two independent literal inputs](../../coupler/stripe_select/BANK_VOTE_RELAY.md)
+   now control alternating NAND and OR writes at arbitrary depth.
+   They select a marker by XOR. The target and both inputs return
+   every four pulses. The record report requires a known location.
    Try to make bounded access coincide with a real termination condition. [Any finite eastern word](../../coupler/stripe_select/BANK_VOTE_EAST.md)
    now survives every selected launch on an advancing trajectory.
    Its first clock period can depend on the input. On `00` and `01`

@@ -124,6 +124,9 @@ the record alarm. Its value still encodes one initial bit.
 [A finite command list](BANK_VOTE_SCRIPT.md) can choose the order
 of two physical writes per instruction. A single edit ends the
 list with a tie. The order and ending are programmed in advance.
+[Two neighboring pins](BANK_VOTE_RELAY.md) control recurring NAND
+and OR writes at arbitrary depth. A specified marker reports
+exactly when the inputs differ.
 [Every finite eastern input](BANK_VOTE_EAST.md)
 retains an advancing trajectory. The input returns intact at
 each selected launch. On [one input](BANK_VOTE_EAST_BIT.md) the
