@@ -6,6 +6,9 @@ any positive integer. The front receives the quotient, added to an
 independent accumulator. The rear retains the complemented remainder.
 Each possible remainder has a dedicated direct cell sample.
 
+The [periodic divider](TWIN_GATED_BUNDLE_CHAIN_FLOW.md) removes the
+input bound for a timed quotient and a direct divisibility bit.
+
 ## Operation
 
 Write the divisor as d+1. At each stage the two registers change as
