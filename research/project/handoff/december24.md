@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [12:20 UTC draft](https://github.com/skryl/rule30/commit/5362bcd2ff8ee05e28a892f7ee6f730c3d0a63d1)
+Use `main` for integrated results. The [12:50 UTC draft](https://github.com/skryl/rule30/commit/f6ca3604ed85c24dd0954f2b0b2a6bb14749d932)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 37 changed files against `eb5dc2df9`. Compare each draft
+preserves 45 changed files against `56d1e76cb`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,11 +28,10 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. Look for `StripeBankLink` (literal instructions feed the
-growing clock), `StripeQuartet` (a four-cell controller), `EscortCatch`
-(a rendezvous on the actual output bit), `EscortWakeDialSignal`
-and `OrderBridgeBankTrio` (the next clock rank). Start at the
-corresponding imports and read the latest results on main before
+checkout. Look for `EscortCatch` (a rendezvous on the actual output
+bit), `EscortLaunch` (the next instruction at that rendezvous),
+`StripeQuartetSignal` (cross-rank comparisons) and `OrderBridgeBankProjection`
+(the lower-word phase change). Read the latest results on main before
 reviving any draft.
 
 The [three-bit lab](https://rule30.computer/#proof?lab=strike),
@@ -74,7 +73,10 @@ can decide another such operation. An [unbounded sequence of nonlinear writes](.
 now links consecutive triples on a single orbit. Each link compares
 two stretches of that orbit, with a potentially different shift per
 link. Prove that operations and logical data can be selected together
-on a common schedule across independent initial states.
+on a common schedule across independent initial states. [Transfers](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankRail.md)
+between same-parity rays now carry a written bit eastward at maximum
+speed. For each flight the mask comes entirely from the eastern side
+of its departure point.
 
 The [ten-cell controllers](../../coupler/stripe_quartet/README.md)
 execute all four unary instructions at every generated clock rank.
@@ -210,6 +212,8 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankProjection
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankRailFirst
 lake build Rule30.CouplerStripeQuartetCarryResult
 lake build Rule30.CouplerStripeBankWindowSharp Rule30.CouplerStripeBankWindowKeep Rule30.CouplerStripeBankWindowPhase
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankTrioOrbit
