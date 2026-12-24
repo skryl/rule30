@@ -50,8 +50,9 @@ The prefix of the module names below is
 | `ChoiceChainShared` | `shared` proves common exterior and coordinates. `less` compares all inputs in a square on a shared schedule. `two` instantiates the compact replay. |
 
 Depth K adds 21,796K cells to the finite patch and supplies K+1
-tests. This is a family of finite circuits. It does not supply
-unbounded reuse from a fixed patch. A backward-ordered contact cannot
+tests. The [aligned construction](TWIN_GATED_BUNDLE_CHAIN_ORBIT.md)
+removes this depth limit for the comparison. The unary rear input
+already encodes the sequence of signs. A backward-ordered contact cannot
 serve as a signal caused by a later debit. The remaining need is an
-autonomous return that turns a newly computed result into the next
-test without advance allocation of stages.
+autonomous return that uses a newly computed result to choose the next
+operation on the rear.
