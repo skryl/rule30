@@ -122,6 +122,8 @@ const liveRoute=(file,name,line)=>[file,name,"ece06c1d55ea5c253013367470effdb0ac
 
 const pulseRoute=(file,name,line)=>[file,name,"e16829077ad5d440f44da4bf6af9b9160be15529",line];
 
+const countTransfer=(file,name,line)=>[file,name,"e9c46393a0f3327abc2fcfb8f92289ea46ca5cf3",line];
+
 export const currentProofs={
   complexity:[
     ["Which moving zero columns can admit variable commands?",[
@@ -418,6 +420,12 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["A loaded count chooses the next operand in the five-rule source",[
+      ["Select a fresh count every five sweeps","A count congruent to 0 or 3 modulo five selects one of two new counts. The same source then acts on the selected value. Each instruction consumes a pair supplied in the input.",countTransfer("BobbinLogicReturnCyclerTwinPulseReload","Reload.reload",130)],
+      ["Let a bit choose the program and a count choose the operand","At sweep eight the selected program keeps the independent count. Five sweeps later that count has selected an operand from the chosen pair.",countTransfer("BobbinLogicReturnCyclerTwinPulseForkTrain","Fork.cascade",78)],
+      ["Hear the queue empty in the sequence of bits it consumes","For two specific endings, a 210-bit word occurs exactly when this source eventually empties. No timer is needed. Getting that signal from a Rule 30 row remains open.",countTransfer("BobbinLogicReturnCyclerTwinPulseAlarm","Reload.halts",213)],
+      ["Why this encoding spends its instructions","Every cycle that restores the pending program at the specified fourth sweep has an empty program and zero operands. A reusable version would need a different way to represent the continuation.",countTransfer("BobbinLogicReturnCyclerTwinPulseCapacity","Chain.cycle",227)],
+    ]],
     ["A second count becomes active in the five-rule source",[
       ["Detect a change without a schedule","An autonomous source test responds for positive counts not divisible by 15,625. At zero the protected commands stay unchanged. Full nonzero detection is open.",pulseRoute("BobbinLogicReturnCyclerTwinPulseTable","six",55)],
       ["Enable a five-way choice on a second operand","At one response phase, the other count selects the following command modulo five. The other response phases suppress this dependence.",pulseRoute("BobbinLogicReturnCyclerTwinPulseGate","enabled",52)],
@@ -966,6 +974,15 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["One count controls subtraction from another",[
+      ["Keep a conditional subtraction readable indefinitely","A nonzero rear count subtracts one from the front count. Zero leaves it unchanged. Rule 30 keeps presenting the result every 1,365 ticks. The rear magnitude has no such guarantee.",countTransfer("BobbinRelayRailTwinStageTurnGatedRearGrid","Grid.keep",76)],
+      ["Count down from the changed value","With a different repeating tail, one cell sampled along a moving line reports the first failed debit. Spending a unit in the first command brings that report forward by one command.",countTransfer("BobbinRelayRailTwinStageTurnGatedRearGrid","Grid.spend",85)],
+      ["Locate the branch bit at launch","Site 377 already says whether the rear count is nonzero. At tick one, sites 376 and 377 carry complementary answers. We still need to compute this bit again after a write.",countTransfer("BobbinRelayRailTwinStageTurnGatedRearGrid","Grid.contact",62)],
+      ["Pass the amount through a NAND gate","A 266-cell block replaces the marker by the NAND of the marker and its operand. The pulse count survives with a known timing offset for every input size.",countTransfer("BobbinRelayRailTwinStageTurnGated","Gated.transport",117)],
+      ["Recognize the first failed subtraction","At each command the same moving sample reports whether the subtraction is legal. The first low sample identifies the first failure for any legal prefix.",countTransfer("BobbinRelayRailTwinStageTurnGatedStream","Placed.firstLow",105)],
+      ["Choose a late failure","For any k the first low occurs at command 2k + 1, counting from zero. The command stream uses a periodic tail.",countTransfer("BobbinRelayRailTwinStageTurnGatedFamily","Family.countdown",74)],
+      ["Choose unbounded growth","With the other setting, command j sees count j and every debit succeeds forever. The same observation schedule works for both settings.",countTransfer("BobbinRelayRailTwinStageTurnGatedFamily","Family.growing",79)],
+    ]],
     ["A live branch selects a fresh pair of operands",[
       ["Combine a count and a computed flag","The pair at twice the number of ones plus the flag supplies the first stationary answer. The flag is (NOT a) AND b and the table does not depend on the flag.",pulseRoute("LampStopCarrier29RimQuarterDuetBridgeRouteTable","answerAt",86)],
       ["Run a new test on the selected pair","With selected pair p and q, the first answer is p. Site −606 gives NOT p after 445 more ticks. Site −1,571 gives (NOT p) AND q after another 2,194 ticks.",pulseRoute("LampStopCarrier29RimQuarterDuetBridgeRouteTable","command",95)],
@@ -1499,6 +1516,11 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Can a 58-tick carrier return to the faster clock?",[
+      ["A reset test becomes decisive at 884 rays","For the standard divider output, a different 293-bit prefix can pass 883 returning rays. With 884 rays, every bit of the prefix is forced.",countTransfer("LampStopCarrier29RailLockTheorem","RailLock.threshold",30)],
+      ["Two equal halves cannot return","With this input and every intervening ray reset after 58 ticks, no exit pair repeats its first 29 ticks in the second half.",countTransfer("LampStopCarrier29RailLockTheorem","Window.noHalf",13)],
+      ["Only one permanent continuation survives","For the permanent divider input, requiring the entire western strip to return after 58 ticks fixes every site at every time. A different feedback path must relax one of these conditions.",countTransfer("LampStopCarrier29RailLockTheorem","RailLock.uniqueWest",47)],
+    ]],
     ["Three independent inputs drive all 256 gates at once",[
       ["Supply the three bits at distinct cells","In a 122-site patch, moving addresses 65, 72 and 73 initially hold the three unnegated inputs. Both exterior patterns stay fixed across all eight choices.",pulseRoute("BobbinLogicTailPrimeEpochForkCube","pins",34)],
       ["Read every three-input Boolean function","Each function has its own moving address. All 256 results are present together at tick 10,752 and every 24 ticks thereafter. These are timed observations.",pulseRoute("BobbinLogicTailPrimeEpochForkCube","physical",66)],

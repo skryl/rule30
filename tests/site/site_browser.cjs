@@ -1240,10 +1240,10 @@ async function run() {
     await at('nav a[href="#proof"]',"Universality");
     await click('nav a[href="#proof"]');
     await page.waitForSelector(".proof-route");
-    const routesInOrder=["tags","simulation","counters","memory","words","arithmetic","misc"];
+    const routesInOrder=["tags","complexity","simulation","counters","memory","words","arithmetic","misc"];
     const routesShown=()=>page.locator(".proof-route:visible").evaluateAll(nodes=>nodes.map(el=>el.dataset.route));
     assert.deepEqual(await routesShown(),routesInOrder);
-    assert.deepEqual(await page.locator(".proof-route").evaluateAll(cards=>cards.map(card=>card.querySelectorAll(".proof-gaps li").length)),[4,3,3,3,3,3,0]);
+    assert.deepEqual(await page.locator(".proof-route").evaluateAll(cards=>cards.map(card=>card.querySelectorAll(".proof-gaps li").length)),[4,3,3,3,3,3,3,0]);
     const total=await page.locator(".done").count();
     await at("#proof-matches",total+" results across all groups");
     assert.match(await page.textContent(".progress"),/4 × 123⁸⁷/);
@@ -1285,8 +1285,8 @@ async function run() {
     await page.waitForFunction(()=>location.hash==="#proof"&&window.scrollY===0);
     await click('a[data-jump="simulation"]');
     await page.waitForSelector("#title-simulation:focus");
-    assert.match(await page.textContent('[data-route="simulation"]'),/Rule 110 is universal/);
-    assert.equal(await page.locator('[data-route="simulation"] .proof-item').count(),28);
+    assert.match(await page.textContent('[data-route="simulation"]'),/External theorem · Rule 110 universality/);
+    assert.equal(await page.locator('[data-route="simulation"] .proof-item').count(),60);
     await page.fill("#find-results","Carousel.diagnostic");
     await at("#proof-matches","1 of "+total+" results");
     assert.deepEqual(await routesShown(),["simulation"]);
