@@ -80,7 +80,10 @@ speed. For each flight the mask comes entirely from the eastern side
 of its departure point. A [shared route](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankCross.md)
 now works on the same dates with the same mask for both sender
 values and both old target values, with the other operands held
-fixed. This still picks a single link. At each initialized rank a
+fixed. This still picks a single link. A [single literal](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankPhase.md)
+at site 30 now gets copied to every higher rank of the same run.
+Each finite prefix of the schedule repeats. The two rows are four
+ticks apart in moving coordinates. At each initialized rank a
 [one-tick control](../../coupler/stripe_bank/DEGREE.md) has full
 Boolean degree in the current lower bits. This now holds at every
 generated rank of one fixed orbit. All settled ranks perform
