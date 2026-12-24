@@ -161708,3 +161708,10 @@ audit_batch {
 #print axioms Rule30.WriteChain.Marker.execution
 #print axioms Rule30.WriteChain.Marker.write
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Marker.overlap
+#print axioms Rule30.WriteChain.Marker.simultaneous
+#print axioms Rule30.WriteChain.Marker.equalSpacingFails
+#print axioms Rule30.WriteChain.Marker.leading
+#print axioms Rule30.WriteChain.Marker.lowerBound
+}

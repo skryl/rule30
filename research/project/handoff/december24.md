@@ -41,6 +41,9 @@ A [five-cell version](../../bobbin/logic_return/PrimeSwitchMarkerTape.md)
 performs any finite sequence while preserving the entire unread
 suffix. The delays grow as a tower of powers of two. It still has
 a single bit of control and a finite list of destinations.
+[Uniform spacing](../../bobbin/logic_return/PrimeSwitchMarkerInterference.md)
+at multiples of four changes a later operand early for a specific
+first packet.
 
 **Next test.** Vary one data bit while holding the control cells fixed.
 Prove that the computed value changes the next protected write and that
