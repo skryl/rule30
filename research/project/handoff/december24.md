@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [08:57 UTC draft](https://github.com/skryl/rule30/commit/3b689ac58b973d0934051a465598c1b64f2b54e1)
+Use `main` for integrated results. The [09:27 UTC draft](https://github.com/skryl/rule30/commit/20025b06d4ab3769062954dd05e67a4089c97f6f)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 30 changed files against `dd4ce36d2`. Compare each draft
+preserves 22 changed files against `75e3adfc0`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,14 +28,20 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. This checkpoint includes the `StripCompareLaunch` approach,
-`ChargedDualCollision` gate, `CouplerStripeDuplex` delay, and simulator
-changes including the strip lab.
+checkout. This checkpoint includes `StripCompareRace` for comparing
+two ages, `BalancedWire` for direct physical selection, and the
+`BobbinRelayRailTwentyThreeStrike` modules. The latter use a single
+moving reader and local commands to access an entire array in order.
+Check `StrikeRead` and the associated replay before integration.
 
-1. The [two-count comparison](../../bobbin/logic_return/PrimeSwitchStripCompare.md)
+1. The [physical adder](../../coupler/stripe_abacus/README.md)
+   uses two digits of a sum for successive repairs, preserving the
+   high digits. Test a second addition without reloading the row.
+   The [two-count comparison](../../bobbin/logic_return/PrimeSwitchStripCompare.md)
    routes a separate data bit at a fixed site. The [short timer](../../bobbin/logic_return/PrimeSwitchStripCompareTimer.md)
-   already reloads itself indefinitely. Extend that to unbounded
-   operands. The [finite return](../../bobbin/logic_return/PrimeSwitchStripCompareLoop.md)
+   already reloads itself indefinitely. The [comparison gate](../../bobbin/logic_return/PrimeSwitchStripCompareRace.md)
+   preserves two unbounded operands by inversion and uses their order
+   for the next write. Recover the operands locally. The [finite return](../../bobbin/logic_return/PrimeSwitchStripCompareLoop.md)
    now lasts until both timers expire. Test a return of the
    [recurring write](../../bobbin/logic_return/PrimeSwitchStripRearm.md)
    that depends on the growing payload.
@@ -46,8 +52,10 @@ changes including the strip lab.
    puts both coefficients in the physical stock. [Four meetings](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_ROUTE.md)
    now repeat that return. The [boundary comparison](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_WALL.md)
    succeeds for every fitting table. Even the [signed version](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SILHOUETTE.md)
-   admits a periodically moving shape. Seek a physical transfer to the
-   next operation beyond the sampled region.
+   admits a periodically moving shape. The [guard collision](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_DUAL_COLLISION.md)
+   excludes a rigid profile with constant tails. The [balanced return](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_BALANCED_ROUTE.md)
+   removes the residue counter. Seek a physical replacement for the
+   external marker carrying distance between contacts.
 3. A [moving boundary](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_EDGE.md)
    replaces every sample used by the two-probe interpreter. Look past
    the initial low on the divider, where the boundary model has no
@@ -66,6 +74,10 @@ These targets are all on main.
 ```sh
 cat lean-toolchain
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareTimerMemory
+lake build Rule30.CouplerStripeAbacusResult
+lake build Rule30.CouplerStripeDuplexResult
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareRaceRetain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainBalancedFixed
 lake build Rule30.CouplerStripeHaloResult
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowSilhouetteSequence
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareSubtract
@@ -195,11 +207,28 @@ now computes the next program bit and timer every 256 ticks. This
 works indefinitely with just two timer values. The control has period
 dividing four. It outruns all feedback from the growing payload.
 
+The [timer's first result](../../bobbin/logic_return/PrimeSwitchStripCompareLaunch.md)
+now travels west to a remote nonlinear gate while the timer keeps
+running east. The [age test](../../bobbin/logic_return/PrimeSwitchStripCompareAge.md)
+acts on every positive age of a growing register with no common
+deadline. A zero age stays silent indefinitely.
+[Two independent counts](../../bobbin/logic_return/PrimeSwitchStripCompareRace.md)
+now choose between writing a payload twice and writing a generated
+bit followed by its complement. This takes exponential preparation.
+The inverse recovers both counts and the payload at any fixed tick.
+
 On [one alternating background](../../coupler/stripe_halo/README.md)
 an OR of two independently writable cells changes a physical spacing
 after an arbitrarily long delay. The same result reaches the next
 instruction and changes the spacing again. Seek a return path from the
 changing interval to a later operand.
+
+The [two sparse lanes](../../coupler/stripe_duplex/README.md) turn
+an unbounded address comparison into a 4-, 6- or 8-tick delay. The
+[adding layout](../../coupler/stripe_abacus/README.md) independently
+loads a phase and a distance. Two low bits of their sum control
+consecutive repairs. Three bits at a repair and retained higher
+taps give the entire sum at the chosen precision.
 
 **Next test.** Recover two freshly computed bits as independent
 operands after the return. Preserve the rest of the word at a cut
@@ -342,6 +371,19 @@ reproduces the full signed interface, including that sequence. It is
 a half-line with a single extra high seven sites beyond its endpoint.
 The proof covers the sign and both pulse trains through their first low.
 It says nothing about a later collision or feedback within Rule 30.
+
+The [new collision](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_DUAL_COLLISION.md)
+combines two active rails on a 195-ray guard. The observed pairs
+`10`, `01` and `11` distinguish a pulse, a zero and a positive
+payment. Repeated `10` rules out the single rigid shape with constant
+tails. It leaves other substitutes open.
+
+[Balanced slots](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_BALANCED.md)
+charge the correction for the residue in Rule 30 itself. The program
+takes the same unscaled input patch for every table. The [four meetings](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_BALANCED_ROUTE.md)
+return the unscaled successor and the same program indefinitely,
+including on the fixed interpreter. There is no external residue
+counter. The meetings still use unbounded spacings.
 
 [The periodic divider](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_FLOW.md)
 restores the unused suffix. A first low followed by a bounded phase

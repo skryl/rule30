@@ -164960,3 +164960,46 @@ audit_batch {
 #print axioms Rule30.WriteChain.Abacus.closed
 #print axioms Rule30.WriteChain.Abacus.contrast
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.exactIndex
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.advances
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.span
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.earlier
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.later
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.phaseA
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.phaseB
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.unbounded
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.initialized
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.reduced
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.preparedFirst
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.finite
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.unchanged
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.atSource
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.beaconRay
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.dataRay
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.untouched
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.reaches
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.controls
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.ahead
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.behind
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.ready
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.gateLaw
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.earlierWrite
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.invert
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.retain
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.independent
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.toggle
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.deliver
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.tails
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.starts
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.unlimited
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.encounter
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.decision
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.selection
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.comparisonWrite
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.payloadRay
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.subsequent
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.separated
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.recover
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.retained
+}
