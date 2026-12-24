@@ -205,6 +205,10 @@ The selected command is still fixed across cycles.
    continue. Off the path those pairs have no such meaning. For
    a live result, find a physical way to end the return and launch
    the next trip without the straight-line reference.
+   [Every instruction can now be read at impact](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_FLASH.md).
+   The first pair carries the decision. The next 53 pairs provide
+   the complete instruction. This also works for the initial visit.
+   The reader still uses the reference line to start the next trip.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
