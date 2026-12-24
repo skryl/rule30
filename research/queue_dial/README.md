@@ -15,6 +15,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | --- | --- | --- |
 | [Opposite pulse trains at the same clock phase](aftertone/README.md) | [queue_dial_aftertone.py](aftertone/queue_dial_aftertone.py) | [1 of 3](../../Rule30/QueueDialAftertoneResult.lean "Rule30.QueueDialAftertoneResult") |
 | [A queue input with two locally visible ends](anchor/README.md) | [queue_dial_anchor.py](anchor/queue_dial_anchor.py) | [Open](../../Rule30/QueueDialAnchorResult.lean "Rule30.QueueDialAnchorResult") |
+| [Queue timing with three marked depths and one walking marker](arc/README.md) | [queue_dial_arc.py](arc/queue_dial_arc.py) | [1 of 7](../../Rule30/QueueDialArcResult.lean "Rule30.QueueDialArcResult") |
 | [An eight-rule head and its western copy can each block a report](aria/README.md) | [queue_dial_aria.py](aria/queue_dial_aria.py) | [1 of 7](../../Rule30/QueueDialAriaResult.lean "Rule30.QueueDialAriaResult") |
 | [Generated data reaches two exact register inputs](baton/README.md) | [queue_dial_baton.py](baton/queue_dial_baton.py) | [1 of 9](../../Rule30/QueueDialBatonResult.lean "Rule30.QueueDialBatonResult") |
 | [Starting the queue reader with one ordinary Rule 30 cell](beacon/README.md) | [queue_dial_beacon.py](beacon/queue_dial_beacon.py) | [1 of 6](../../Rule30/QueueDialBeaconResult.lean "Rule30.QueueDialBeaconResult") |
