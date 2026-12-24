@@ -23,10 +23,11 @@ and the latest switch proofs. Its 116 changed files are relative to
 main branch for files that have since been integrated. A draft may
 lack imports, fail a check, or have a stronger replacement on main.
 
-1. Prioritize the **two-counter stream**. Try to refresh the zero bit
-   after the branch and restore the same marker on both outcomes.
-   Use `BobbinRelayRailTwinStageTurnGatedBundleStream*` and the
-   [reference replay](../../bobbin/relay/TWIN_GATED_BUNDLE_STREAM.md).
+1. Prioritize the **two-counter stream**. A fresh rear zero test
+   works after a conditional debit. It resets the register. Keep the
+   residual count, or use the other count to rebuild it, then restore
+   the same command interface on both branches. Start with
+   [the retest proof](../../bobbin/relay/TWIN_GATED_BUNDLE_RETEST.md).
 2. In `BobbinLogicTailPrimeEpochSwitchScan*`, find a moving control
    boundary that accepts feedback from the growing end. The fixed
    prefix only sends information outward. For the independent
@@ -164,15 +165,17 @@ With a different common reference the same orbit reads (i−b,j−mb)
 until underflow. These formulas cover arbitrary counts. The input
 encodes the **original** test. After a change it can be stale.
 
-A [new replay](../../bobbin/relay/bobbin_relay_rail_twin_gated_bundle_retest.py)
-distinguishes rear counts 1 and 2 after both took the positive branch
-and paid one unit. A fresh test of the remaining 0 or 1 selects a new
-sequence of increments or holds. This is finite evidence. The rear
-readings use inverse diagnostics. The forced contact test is separate.
+The [fresh rear test](../../bobbin/relay/TWIN_GATED_BUNDLE_RETEST.md)
+distinguishes counts 1 and 2 after both take the positive branch and
+pay one unit. For all admissible inputs and a prescribed return m,
+the changed count j−mb supplies a fresh zero bit z. It selects a new
+sequence of increments or holds. After k returns the fresh register
+has (11+z)k pulses. Lean proves the forward dates. The finite replay
+uses inverse diagnostics and a separate contact intervention.
 
-**Next test.** Prove the fresh test for every admissible pair. Preserve
-access to the residual count while using it to select the next write.
-Restore a common controller so the operation can be repeated.
+**Next test.** Preserve access to the residual count after the test.
+The present reset consumes it. Restore a common controller on both
+outcomes and prove the changed state meets its entry conditions.
 
 ## 3. Reuse a routed instruction after the alarm
 
