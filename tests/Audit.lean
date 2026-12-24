@@ -161065,3 +161065,63 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Switch.Chain.decisions
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Switch.Chain.live
 }
+audit_batch {
+#print axioms Rule30.LampStop.Carrier29.RailLock.shiftXor
+#print axioms Rule30.LampStop.Carrier29.RailLock.combine
+#print axioms Rule30.LampStop.Carrier29.RailLock.prefixLaw
+#print axioms Rule30.LampStop.Carrier29.RailLock.base
+#print axioms Rule30.LampStop.Carrier29.RailLock.tick
+#print axioms Rule30.LampStop.Carrier29.RailLock.forward
+#print axioms Rule30.LampStop.Carrier29.RailLock.close
+#print axioms Rule30.LampStop.Carrier29.RailLock.doubleOf
+#print axioms Rule30.LampStop.Carrier29.RailLock.update
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.predicts
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.closed
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.output
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.long
+#print axioms Rule30.LampStop.Carrier29.RailLock.Strip.first
+#print axioms Rule30.LampStop.Carrier29.RailLock.Strip.tail
+#print axioms Rule30.LampStop.Carrier29.RailLock.Strip.suffix
+#print axioms Rule30.LampStop.Carrier29.RailLock.fork
+#print axioms Rule30.LampStop.Carrier29.RailLock.subtree
+#print axioms Rule30.LampStop.Carrier29.RailLock.branch
+#print axioms Rule30.LampStop.Carrier29.RailLock.splice
+#print axioms Rule30.LampStop.Carrier29.RailLock.blocked
+#print axioms Rule30.LampStop.Carrier29.RailLock.Word.cons
+#print axioms Rule30.LampStop.Carrier29.RailLock.follow
+#print axioms Rule30.LampStop.Carrier29.RailLock.align
+#print axioms Rule30.LampStop.Carrier29.RailLock.Strip.after
+#print axioms Rule30.LampStop.Carrier29.RailLock.Short.after
+#print axioms Rule30.LampStop.Carrier29.RailLock.noReturn
+#print axioms Rule30.LampStop.Carrier29.RailLock.forced
+#print axioms Rule30.LampStop.Carrier29.RailLock.Strip.atRay
+#print axioms Rule30.LampStop.Carrier29.RailLock.joint
+#print axioms Rule30.LampStop.Carrier29.RailLock.agree
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.opening
+#print axioms Rule30.LampStop.Carrier29.RailLock.Word.drop
+#print axioms Rule30.LampStop.Carrier29.RailLock.install
+#print axioms Rule30.LampStop.Carrier29.RailLock.westWord
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.west
+#print axioms Rule30.LampStop.Carrier29.RailLock.enough
+#print axioms Rule30.LampStop.Carrier29.RailLock.sharp
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.turns
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.allClosed
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.advance
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.across
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.gate
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.evolves
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.correct
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.realized
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.spatial
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.temporal
+}
+audit_batch {
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.exterior
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.gateInput
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.loaded
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.returned
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.different
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.endSeen
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.odd
+#print axioms Rule30.LampStop.Carrier29.RailLock.Wave.changed
+}

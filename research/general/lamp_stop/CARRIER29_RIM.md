@@ -12,6 +12,10 @@ fires. The computed count decides the first arrival's date, position and
 payload. A payload of zero still arrives. These results do not give an
 unbounded machine that decides for itself whether to halt.
 
+The [58-tick carrier search](CARRIER29_RAIL_LOCK.md) tests how much
+freedom is left in the repeating western stock and gives a finite
+patch that first fails at ray 884.
+
 ## From a number to a wave
 
 For an input of length `N` and weight `k`, the encoder adds five constant zero

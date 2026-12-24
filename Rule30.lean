@@ -9584,3 +9584,13 @@ import Rule30.BobbinLogicReturnCyclerTwinPulseReload
 import Rule30.BobbinLogicReturnCyclerTwinPulseRelay
 
 import Rule30.BobbinLogicTailPrimeEpochSwitchChain
+
+import Rule30.LampStopCarrier29RailLockCode
+import Rule30.LampStopCarrier29RailLockBits
+import Rule30.LampStopCarrier29RailLockFrame
+import Rule30.LampStopCarrier29RailLockCuts
+import Rule30.LampStopCarrier29RailLockChain
+import Rule30.LampStopCarrier29RailLockRigid
+import Rule30.LampStopCarrier29RailLockOpen
+import Rule30.LampStopCarrier29RailLockWave
+import Rule30.LampStopCarrier29RailLockWitness
