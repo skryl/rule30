@@ -54,7 +54,10 @@ entire input word. The later instruction order remains constrained.
 [Two transfers with live operands](BANK_RELAY.md) now follow
 one another on the same growing register. The middle pair's
 first return triggers the second operation. The first result
-also affects how long the next operation takes.
+also affects how long the next operation takes. [The same rule](BANK_CASCADE.md)
+for taking first returns now applies at every rank. The later
+transfers can invert a signal in flight. Several launches can also
+share an emission, so the resulting stream needs further analysis.
 
 ## A single transfer
 
