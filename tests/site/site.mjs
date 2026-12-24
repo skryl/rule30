@@ -2,6 +2,7 @@
 import "./site_snapshot.mjs";
 import "./test_five_feedback.mjs";
 import "./test_bank_lab.mjs";
+import "./test_fanout_lab.mjs";
 import "./test_counter_feedback.mjs";
 import "./site_bobbin.mjs";
 import "./site_reader.mjs";
