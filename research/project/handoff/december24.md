@@ -79,8 +79,11 @@ the stored decision can select the next write. A different
 already routes R, rewrites an independent S and feeds three results
 to the same latch. All eight clear/invert programs occur, with the
 initial latch determined by the program. The 16-tick return repeats
-the same three instructions. Seek a way to extend the instruction
-stream by using the new result.
+the same three instructions. A [two-input extension](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTripleFan.md)
+now physically transmits nonlinear gate results to every higher
+rank on four fixed rows. The rows are time shifts of one seed.
+Loading a third independent bit still requires choosing a rank.
+Seek a way to extend the instruction stream by using the new result.
 An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
 now links consecutive triples on a single orbit. Each link compares
 two stretches of that orbit, with a potentially different shift per
