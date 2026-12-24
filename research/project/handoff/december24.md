@@ -118,7 +118,11 @@ if the spellings need only agree after four sweeps.
 
 The [multiply-add script](../../bobbin/logic_return/CyclerTwinProduct.md)
 passes the complete value of `(k+1)y+z` to the next instruction.
-Each instruction still requires two delay fields encoding its multiplier.
+An [affine table](../../bobbin/logic_return/CyclerTwinProductDigit.md)
+can select the multiplier and offset from the current low digit.
+For a live count `5x+r` with `r` in `{1,3,4}`, the new count
+`a[r]x+z[r]` can change the next choice on this same queue.
+Each call still consumes another installed table.
 
 **Next test.** Regenerate the operands as well as the controller.
 Distinguish an autonomous sequence of unbounded duration from arbitrarily
