@@ -56,3 +56,6 @@ All 3,401 snapshots agreed with AVX-512. The
 [tests](../../../tests/python/bobbin/test_bobbin_relay_rail_twenty_three_strike_pins.py)
 also check every four-bit input and every prefix at three choices
 of time and converter offset.
+
+The first three operands execute [all 128 triangular gates](TWENTY_THREE_STRIKE_THREE.md)
+at recurring ticks, with the same schedule for every input.
