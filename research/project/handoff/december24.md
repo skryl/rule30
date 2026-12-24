@@ -33,9 +33,10 @@ lack imports, fail a check, or have a stronger replacement on main.
    prefix only sends information outward. The [flight proof](../../bobbin/logic_return/PrimeSwitchFlight.md)
    now builds against the full `CascadeBoard` dependencies. It proves
    a remote choice with a finite preloaded strip.
-3. [The one-cell alarm](../../queue_dial/pin/TONE.md) gives exact
-   stopping at scheduled visits. Make the gate physical. Check
-   the seed obstruction before testing ungated patterns.
+3. [A moving pair](../../queue_dial/pin/ROVE.md) finds its contacts
+   without a tap table. [One scheduled positive cell](../../queue_dial/pin/TONE.md)
+   suffices with a tap table. Make the gate physical and account
+   for its timing resources.
 4. Recheck `RotorMemoryNandAlarm`, `RouteVectorPatch` and
    `RouteTreeAnswer` against their complete dependencies. Check
    the simulator proof links, browser tests and offline archive before
@@ -327,6 +328,13 @@ input. The first high at site zero opens the exact Pin row and sets
 the scale of an external rear reflector. Its absolute position is
 part of the initial encoding. Timing and access to the moving lines
 remain external.
+
+[A continuous pair](../../queue_dial/pin/ROVE.md) combines the
+startup signal with scans of raw cells. It needs no input copy,
+reference orbit or tap table. The pair moves west to the first
+one, follows that side east and samples for exhaustion eight front
+laps after launch. If live it obtains the head after twelve laps.
+The delay between launches still uses two external scales.
 
 **Next test.** Generate the waiting intervals on the Rule 30 row.
 An unbounded scheduler can make a simple periodic stream appear

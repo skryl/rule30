@@ -9913,3 +9913,10 @@ import Rule30.QueueDialBeaconWall
 import Rule30.QueueDialBeaconRear
 import Rule30.QueueDialBeaconPath
 import Rule30.QueueDialBeaconResult
+
+import Rule30.QueueDialPinRoveEcho
+import Rule30.QueueDialPinRoveScan
+import Rule30.QueueDialPinRoveRead
+import Rule30.QueueDialPinRovePath
+import Rule30.QueueDialPinRoveTravel
+import Rule30.QueueDialPinRoveResult

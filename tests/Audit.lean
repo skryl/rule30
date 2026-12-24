@@ -162782,3 +162782,38 @@ audit_batch {
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Beacon.exactAlarm
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Beacon.fixed
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.bracket
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.factor
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.found
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.waits
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.stopped
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.data
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.world
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.dark
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.reaches
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.only
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.limit
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.increasing
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.search
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.readout
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.sensed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.real
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.begins
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.selected
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.delay
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.route
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.speed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.connects
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.opening
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.scanned
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.sampled
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.two
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.segment
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.transition
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.scale
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.received
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.once
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.alarm
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Rove.compiled
+}

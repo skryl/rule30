@@ -15,6 +15,8 @@ not establish Rule 30 universality.
 
 The [one-cell variant](TONE.md) needs just one positive raw bit for
 the alarm. On continuation it reads data later along the same line.
+A [moving pair](ROVE.md) can also find its own contacts by scanning
+for a raw one. Its stop test uses a low on the selected side.
 
 ## What runs on the row
 
