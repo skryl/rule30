@@ -109,7 +109,12 @@ checkout. Work in this order.
    now feeds the actual nonzero bit into any finite list of OR or
    NOR gates. Each result supplies the next input one tick later.
    The final answer repeats every four ticks. The input bound and
-   gate count are fixed at launch. Seek a return to fresh data.
+   gate count are fixed at launch. If the answer differs from
+   the periodic background, [one launch](../../bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE.md)
+   produces registers of every width. Once the selected lanes
+   settle, sampling every fourth tick visits all n-bit states
+   exactly once per cycle. The order need not be ordinary binary
+   order. Seek an instruction that depends on the resulting word.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
