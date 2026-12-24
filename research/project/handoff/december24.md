@@ -83,6 +83,14 @@ gives a recurring NAND when the first input is low. The second
 input determines whether the third survives at 214,124, even as
 the western prefix through 118 forgets the second. Different gate
 answers select different operations at every higher rank.
+A [two-stage relay](../../general/counter_branch/RELAY.md)
+now proves two successive address decisions. The first two pins
+form AND and a later stored third pin chooses a second address on
+the high branch. A common receiver reads the selected answer,
+performs a NOR write and recovers within 168 ticks under any
+eastern continuation after the last candidate address. Every higher
+rank retains evidence of the spacing. Seek a way to reuse the NOR
+result for another address decision on the same run.
 A different
 [17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
 already routes R, rewrites an independent S and feeds three results

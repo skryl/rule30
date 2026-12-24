@@ -4,6 +4,8 @@ Put the two input bits at sites 62 and 63. On the second tick
 the cell at physical site 62 holds their AND. This result selects
 where Rule 30 creates two further binary digits. Each of the four
 initial rows continues to generate higher digits indefinitely.
+[A second construction](RELAY.md) adds another address decision
+and feeds a common multiplexer answer to a NOR gate.
 
 | Input | Generated bit | First digit | Next digit | Following digit |
 | --- | ---: | ---: | ---: | ---: |

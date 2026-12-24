@@ -168262,3 +168262,59 @@ audit_batch {
 #print axioms Rule30.WriteChain.Switch.Arrival.selectedBit
 #print axioms Rule30.WriteChain.Switch.Arrival.selectedCommand
 }
+audit_batch {
+#print axioms Rule30.CounterBranch.Relay.join
+#print axioms Rule30.CounterBranch.Relay.finish
+#print axioms Rule30.CounterBranch.Relay.turnBit
+#print axioms Rule30.CounterBranch.Relay.advanceBand
+#print axioms Rule30.CounterBranch.Relay.physicalBand
+#print axioms Rule30.CounterBranch.Relay.cycle
+#print axioms Rule30.CounterBranch.Relay.phase
+#print axioms Rule30.CounterBranch.Relay.edge
+#print axioms Rule30.CounterBranch.Relay.pins
+#print axioms Rule30.CounterBranch.Relay.fixed
+#print axioms Rule30.CounterBranch.Relay.first
+#print axioms Rule30.CounterBranch.Relay.initial
+#print axioms Rule30.CounterBranch.Relay.neighbor
+#print axioms Rule30.CounterBranch.Relay.step
+#print axioms Rule30.CounterBranch.Relay.chop
+#print axioms Rule30.CounterBranch.Relay.several
+#print axioms Rule30.CounterBranch.Relay.full
+#print axioms Rule30.CounterBranch.Relay.play
+#print axioms Rule30.CounterBranch.Relay.read
+#print axioms Rule30.CounterBranch.Relay.same
+#print axioms Rule30.CounterBranch.Relay.rail
+#print axioms Rule30.CounterBranch.Relay.signal
+#print axioms Rule30.CounterBranch.Relay.forced
+#print axioms Rule30.CounterBranch.Relay.verified
+#print axioms Rule30.CounterBranch.Relay.outcome
+#print axioms Rule30.CounterBranch.Relay.result
+#print axioms Rule30.CounterBranch.Relay.prior
+#print axioms Rule30.CounterBranch.Relay.slotBefore
+#print axioms Rule30.CounterBranch.Relay.chooseFirst
+#print axioms Rule30.CounterBranch.Relay.chooseSecond
+#print axioms Rule30.CounterBranch.Relay.laterRead
+#print axioms Rule30.CounterBranch.Relay.lowerRead
+#print axioms Rule30.CounterBranch.Relay.truth
+#print axioms Rule30.CounterBranch.Relay.highFixed
+#print axioms Rule30.CounterBranch.Relay.geometry
+#print axioms Rule30.CounterBranch.Relay.Pair.different
+#print axioms Rule30.CounterBranch.Relay.Pair.after
+#print axioms Rule30.CounterBranch.Relay.Pair.distinct
+#print axioms Rule30.CounterBranch.Relay.branches
+#print axioms Rule30.CounterBranch.Relay.receiver
+#print axioms Rule30.CounterBranch.Relay.Contact.action
+#print axioms Rule30.CounterBranch.Relay.coverage
+#print axioms Rule30.CounterBranch.Relay.Contact.repair
+#print axioms Rule30.CounterBranch.Relay.Contact.recover
+#print axioms Rule30.CounterBranch.Relay.reusable
+#print axioms Rule30.CounterBranch.Relay.persist
+#print axioms Rule30.CounterBranch.Relay.direct
+#print axioms Rule30.CounterBranch.Relay.data
+}
+audit_batch {
+#print axioms Rule30.CounterBranch.Relay.clearData
+#print axioms Rule30.CounterBranch.Relay.Response.sameSite
+#print axioms Rule30.CounterBranch.Relay.Response.station
+#print axioms Rule30.CounterBranch.Relay.stationary
+}

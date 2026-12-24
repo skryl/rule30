@@ -46,7 +46,7 @@ python3 -m research.catalog --find RULE30
 | [What if the moving detector remembers its readings?](cook_monitor/README.md) | [cook_monitor.py](cook_monitor/cook_monitor.py) | [1 of 3](../../Rule30/CookMonitor.lean "Rule30.CookMonitor") |
 | [Two countdowns, one three-state program](counted/README.md) | [counted.py](counted/counted.py) · [wire.py](counted/wire.py) | [1 of 9](../../Rule30/CountedCells.lean "Rule30.CountedCells") |
 | [Two copies from a finite Rule 30 seed](counter/README.md) | [fanout.py](counter/fanout.py) | [1 of 5](../../Rule30/Fanout.lean "Rule30.Fanout") |
-| [A generated AND chooses two storage addresses](counter_branch/README.md) | [counter_branch.py](counter_branch/counter_branch.py) | [1 of 7](../../Rule30/CounterBranchSelect.lean "Rule30.CounterBranchSelect") |
+| [A generated AND chooses two storage addresses](counter_branch/README.md) | [counter_branch.py](counter_branch/counter_branch.py) · [counter_branch_relay.py](counter_branch/counter_branch_relay.py) | [1 of 7](../../Rule30/CounterBranchSelect.lean "Rule30.CounterBranchSelect") |
 | [Different inputs change every higher counter digit](counter_spread/README.md) | [counter_spread.py](counter_spread/counter_spread.py) | [1 of 11](../../Rule30/CounterSpreadWord.lean "Rule30.CounterSpreadWord") |
 | [Two coupled writable registers in 42 cells](coupled/README.md) | [coupled.py](coupled/coupled.py) | [1 of 2](../../Rule30/CoupledCPU.lean "Rule30.CoupledCPU") |
 | [A growing array of two-input gates](coupled_read/README.md) | [recurrent_couple.py](coupled_read/recurrent_couple.py) | [1 of 7](../../Rule30/RecurrentCoupleDense.lean "Rule30.RecurrentCoupleDense") |
