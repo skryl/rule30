@@ -163754,3 +163754,40 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Flow.Relay.periodicInput
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Flow.Relay.trace
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.atField
+#print axioms Rule30.WriteChain.Strip.Head.Train.onePass
+#print axioms Rule30.WriteChain.Strip.Head.Train.streaming
+#print axioms Rule30.WriteChain.Strip.Head.Train.emits
+#print axioms Rule30.WriteChain.Strip.Head.Train.puts
+#print axioms Rule30.WriteChain.Strip.Head.Train.room
+#print axioms Rule30.WriteChain.Strip.Head.Train.preserved
+#print axioms Rule30.WriteChain.Strip.Head.Train.runningStore
+#print axioms Rule30.WriteChain.Strip.Head.Train.space
+#print axioms Rule30.WriteChain.Strip.Head.Train.retains
+#print axioms Rule30.WriteChain.Strip.Head.Train.state
+#print axioms Rule30.WriteChain.Strip.Head.Train.feed
+#print axioms Rule30.WriteChain.Strip.Head.Train.readback
+#print axioms Rule30.WriteChain.Strip.Head.Train.physicalStore
+#print axioms Rule30.WriteChain.Strip.Head.Train.distinctStore
+#print axioms Rule30.WriteChain.Strip.Head.Train.base
+#print axioms Rule30.WriteChain.Strip.Head.Train.receive
+#print axioms Rule30.WriteChain.Strip.Head.Train.clear
+#print axioms Rule30.WriteChain.Strip.Head.Train.travel
+#print axioms Rule30.WriteChain.Strip.Head.Train.overwrite
+#print axioms Rule30.WriteChain.Strip.Head.Train.contactStore
+#print axioms Rule30.WriteChain.Strip.Head.Train.payload
+#print axioms Rule30.WriteChain.Strip.Head.Train.progress
+#print axioms Rule30.WriteChain.Strip.Head.Train.ready
+#print axioms Rule30.WriteChain.Strip.Head.Train.transit
+#print axioms Rule30.WriteChain.Strip.Head.Train.arrivalWire
+#print axioms Rule30.WriteChain.Strip.Head.Train.receiver
+#print axioms Rule30.WriteChain.Strip.Head.Train.relay
+#print axioms Rule30.WriteChain.Strip.Head.Train.arrive
+#print axioms Rule30.WriteChain.Strip.Head.Train.cross
+#print axioms Rule30.WriteChain.Strip.Head.Train.exchange
+#print axioms Rule30.WriteChain.Strip.Head.Train.prepared
+#print axioms Rule30.WriteChain.Strip.Head.Train.fired
+#print axioms Rule30.WriteChain.Strip.Head.Train.three
+#print axioms Rule30.WriteChain.Strip.Head.Train.nonlinear
+}
