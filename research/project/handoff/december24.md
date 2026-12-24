@@ -31,8 +31,6 @@ Check the histories before bringing individual files into a clean
 checkout. The chain of addressed writes, the five-direction reader
 and its finite-state return obstruction are on main.
 
-* `CouplerStripeSelectCode` is the short 64-tick encoding. Keep the
-  future-data decoder separate from the literal suffix theorem.
 * `CouplerStripeSelectTrailGate` is the end of a proposed second
   read. Numerically the next transfer returns b AND NOT P, NOT P,
   b on rays 7, 8, 9, where P is the first record after the
@@ -60,9 +58,12 @@ unread suffix restored in the literal encoding. This still consumes
 a pair per step. Preserve access to one of the changed pairs through
 a later choice, or generate a new pair without using an initially
 reserved block. Test the trailing bits behind the first address
-signal as a possible second read. The finite replay with transfers
-every 64 ticks uses a different initialization from the long-gap
-literal encoding.
+signal as a possible second read. [Two further schedules](../../coupler/stripe_select/CODE.md)
+use a passive inverse on future tape. One gives one operation per
+64 ticks. A longer schedule restores all previously changed
+records and all generated addresses at every later boundary.
+Having them visible on the row leaves the problem of selecting
+a past result and using it again.
 
 The [word register](../../coupler/stripe_bank/README.md)
 takes two independent remote packets on zeros. The first high on

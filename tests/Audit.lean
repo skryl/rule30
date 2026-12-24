@@ -168831,3 +168831,42 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Beacon.anySchedule
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Beacon.detector
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Code.adjacent
+#print axioms Rule30.WriteChain.Select.Code.backBlank
+#print axioms Rule30.WriteChain.Select.Code.undo
+#print axioms Rule30.WriteChain.Select.Code.still
+#print axioms Rule30.WriteChain.Select.Code.restore
+#print axioms Rule30.WriteChain.Select.Code.recover
+#print axioms Rule30.WriteChain.Select.Code.row
+#print axioms Rule30.WriteChain.Select.Code.padBlank
+#print axioms Rule30.WriteChain.Select.Code.cycle
+#print axioms Rule30.WriteChain.Select.Code.produced
+#print axioms Rule30.WriteChain.Select.Code.prepared
+#print axioms Rule30.WriteChain.Select.Code.cells
+#print axioms Rule30.WriteChain.Select.Code.bound
+#print axioms Rule30.WriteChain.Select.Code.grow
+#print axioms Rule30.WriteChain.Select.Code.start
+#print axioms Rule30.WriteChain.Select.Code.finite
+#print axioms Rule30.WriteChain.Select.Code.Has.ready
+#print axioms Rule30.WriteChain.Select.Code.cone
+#print axioms Rule30.WriteChain.Select.Code.Has.step
+#print axioms Rule30.WriteChain.Select.Code.append
+#print axioms Rule30.WriteChain.Select.Code.run
+#print axioms Rule30.WriteChain.Select.Code.contact
+#print axioms Rule30.WriteChain.Select.Code.handoff
+#print axioms Rule30.WriteChain.Select.Code.length
+#print axioms Rule30.WriteChain.Select.Code.compact
+#print axioms Rule30.WriteChain.Select.Code.count
+#print axioms Rule30.WriteChain.Select.Code.concat
+#print axioms Rule30.WriteChain.Select.Code.divides
+#print axioms Rule30.WriteChain.Select.Code.suffix
+#print axioms Rule30.WriteChain.Select.Code.keep
+#print axioms Rule30.WriteChain.Select.Code.split
+#print axioms Rule30.WriteChain.Select.Code.plus
+#print axioms Rule30.WriteChain.Select.Code.instant
+#print axioms Rule30.WriteChain.Select.Code.preserve
+#print axioms Rule30.WriteChain.Select.Code.values
+#print axioms Rule30.WriteChain.Select.Code.active
+#print axioms Rule30.WriteChain.Select.Code.saved
+}

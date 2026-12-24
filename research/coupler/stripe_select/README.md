@@ -14,10 +14,15 @@ long common prefix.
 
 The literal layout restores the **entire unread suffix** at
 each handoff. This includes all future operands, control bits,
-spacings and an arbitrary extra word. Earlier pairs are consumed.
+spacings and an arbitrary extra word. Each block is used once.
 There is one incoming address bit and a finite supply of fresh
 pairs. Reusing a changed pair on a later visit and generating
 further pairs during execution remain open.
+
+[Two additional schedules](CODE.md) give a compact layout with
+one write every 64 ticks or a longer layout that restores all
+previous results simultaneously at every handoff. Both use a
+precomputed encoding of future blocks.
 
 ## A single transfer
 
