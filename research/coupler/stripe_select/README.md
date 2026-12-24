@@ -39,6 +39,10 @@ The answer chooses which of the next two operands to change.
 [A stored bit](LATCH.md) now survives any finite number of
 address changes and repeated reads. The same value can steer
 another write. Each operation uses one prepared receiver.
+[A two-bit program](FILTER.md) can now pass both live results
+to a comparison with a growing register. One command uses every
+lower bit and both program inputs. When a changed input survives
+the comparison it can drive arbitrarily many simultaneous writes.
 
 [A six-tick receiver](REARM.md) can follow a compact finite
 program and keep operating indefinitely. Each cycle regenerates

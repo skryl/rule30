@@ -99,7 +99,7 @@ signals and an unbounded decoding procedure.
 
 | Result | What still needs to happen |
 | --- | --- |
-| [A live comparison](../research/coupler/stripe_bank/QUERY.md) keeps or clears a stored bit. All lower registers return on the same cycle. A retained bit changes later writes in every five-ray band. | Get the next request from one of those later writes. |
+| [A finite program](../research/coupler/stripe_select/FILTER.md) sends both outputs to a [live comparison](../research/coupler/stripe_bank/QUERY.md). Every lower bit can matter and the entire lower word returns. A surviving one-bit change forces arbitrarily many simultaneous writes. | Get the next request from one of those later writes. |
 | [Two live transfers](../research/coupler/stripe_select/BANK_RELAY.md) repeatedly compute c XOR (a OR b). Each later transfer starts at a physical event whose timing depends on the data. | Use the answer as a choice of operation while retaining the other data through the next round. |
 | [One fixed orbit](../research/coupler/stripe_bank/DEGREE.md) generates registers of every width. [A recurring selector](../research/bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWords.md) occupies the lowest register on a second orbit with this property. | Move beyond different phases of the same clock and let the current result choose the next instruction. |
 | [Two counts](../research/bobbin/relay/TWIN_GATED_PARITY_RETURN.md) survive a debit, a second read and a conditional change at the checkerboard boundary. The growing word determines both inputs at every tick. | Get the next operation to read a count directly. Reconstruction currently uses an external decoder. |

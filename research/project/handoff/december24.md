@@ -56,20 +56,25 @@ The [three-pin query](../../coupler/stripe_bank/QUERY.md) now compares
 a request with a physical signal, keeps or clears the stored bit and
 restores every lower tap. On a match, one pin changes later writes in
 [every five-ray band](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlow.md).
-Next supply the request and stored bit directly from an earlier program.
+A [program now supplies both bits](../../coupler/stripe_select/FILTER.md).
+For any positive width one instruction gives a result sensitive to
+every lower bit and both program inputs. An input that survives the
+comparison forces arbitrarily many simultaneous periodic writes.
+Try to turn one of those writes into a fresh request.
 A [nine-cell patch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowFanout.md)
 now supplies arbitrarily many simultaneous periodic copies of one
 input. Try using the copies to drive separate memory operations.
 Start with these integrated targets.
 
 ```sh
-lake build Rule30.CouplerStripeBankQueryWrites \
+lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.CouplerStripeSelectBankCascadeResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinEcho \
   Rule30.BobbinRelayRailTwinStageTurnGatedParityReturnPhysical \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse
 make orbit_fast
-python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade
+python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade \
+  tests.python.coupler.test_coupler_stripe_select_filter
 ```
 
 The [conditional memory lab](https://rule30.computer/#proof?lab=bank),
