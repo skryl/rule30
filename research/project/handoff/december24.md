@@ -280,8 +280,12 @@ checkout. Work in this order.
    independent of its input. The entire eastern word gains nine
    bits each turn, retaining the input and every instruction.
    The period can depend on the cycle. The order of operations
-   is preset. Have the same controller recover another pair and
-   repeat, or use a computed bit to choose between operations.
+   is preset. [A half adder across a blank gap](../../bobbin/relay/TWIN_GATED_WEST_EIGHT_ENTRY.md)
+   admits any operand distance of the form 16n. At tick 8n the
+   same row can select sum or carry, or start an arbitrary finite
+   program. The western initial patch encodes n. A moving pair
+   of cells marks first contact. Find a common receiver and make
+   the first result choose how to process the next operand.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
    are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
