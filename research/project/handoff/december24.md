@@ -31,8 +31,9 @@ Check the histories before bringing individual files into a clean
 checkout. The chain of addressed writes, the five-direction reader
 and its finite-state return obstruction are on main.
 
-* `EscortMate` explores independent sensors that interact only
-  when co-located. Check their meeting and restart conditions.
+* `EscortMate` is on main. Two independent sensors interact only
+  when co-located. Check which aspects of the Rule 30 field their
+  observations require.
 * `TwoProbeWall` is complete on main. It is a control experiment
   for shared readers. Check the actual observations of the
   independent reader separately.
@@ -359,6 +360,16 @@ as the operation. Make a later packet act on the changed word.
    CM2 termination under the same normalized slope and reflection
    laws. This comparison uses a different table. The position of
    each arm relative to the marker stores an unbounded number.
+   [An independent pair](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
+   now dispenses with remote control altogether. Each probe has
+   sixteen modes, leaves from the same pin, reads the guard and
+   receives a direction and delay locally. Their return pulses
+   meet exactly once. Only at that common site and date do they
+   use a high bit to stop or a low bit to start the next visit.
+   The two external paths still locate every visit. Test whether
+   the observed bits require more than a rigidly shifting pattern
+   and a moving boundary. Seek a raw Rule 30 signature certifying
+   a meeting without the two probes.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
