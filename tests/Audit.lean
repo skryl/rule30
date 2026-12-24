@@ -162038,3 +162038,13 @@ audit_batch {
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Wake.Bobbin.stops
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Wake.Bobbin.runs
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.exterior
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.pin
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.programFromSeed
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.sameSeed
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.returns
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.endless
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.sensitive
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.chain
+}

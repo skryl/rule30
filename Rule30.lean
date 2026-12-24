@@ -9761,3 +9761,6 @@ import Rule30.QueueDialWakePath
 import Rule30.QueueDialWakeTravel
 import Rule30.QueueDialWakeProbe
 import Rule30.QueueDialWakeResult
+
+import Rule30.BobbinLogicTailPrimeEpochSwitchScanSeven
+import Rule30.BobbinLogicTailPrimeEpochSwitchScanEndless
