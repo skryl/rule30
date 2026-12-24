@@ -183,7 +183,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | [Recognizing packet boundaries and checking signal range](copper_guard/README.md) | 52 | 37 |
 | [Stationary clocks triggered by moving commands](flare/README.md) | 26 | 25 |
 | [How a mark stops a local oscillator](quick_stop/README.md) | 40 | 38 |
-| [Reading generated queue heads at a fixed site](queue_dial/README.md) | 74 | 73 |
+| [Reading generated queue heads at a fixed site](queue_dial/README.md) | 75 | 74 |
 | [Rejecting false alarms at queue deletions](queue_veto/README.md) | 54 | 46 |
 | [Start markers and bounded-speed observers](track_flag/README.md) | 9 | 12 |
 | [Stationary receivers and one-register readers](track_lyric/README.md) | 15 | 17 |
