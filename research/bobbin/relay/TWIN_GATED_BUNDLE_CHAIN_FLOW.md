@@ -13,8 +13,8 @@ at most `d` samples after the trigger.
 The quotient is a count of elapsed clock periods. A reader reporting it
 numerically needs an unbounded counter. A reader deciding divisibility
 only tracks the fixed cadence and the delayed bit. Both are passive.
-The construction has no known feedback path from the answer into a new
-dividend.
+[Repeated division](TWIN_GATED_BUNDLE_CHAIN_DIGITS.md) uses the report
+to locate the next dividend on the same orbit.
 
 ## One clock tick
 
@@ -81,8 +81,8 @@ proves existence and uniqueness of the report, including
 This gives a different output interface from the
 [finite divider](TWIN_GATED_BUNDLE_CHAIN_DIVIDE.md). That divider
 retains two values in physical registers at a prescribed depth.
-Here the quotient is in the timing of the event. Feeding a later
-operation directly from it is still open.
+Here the quotient is in the timing of the event. At a later port
+it can be read directly as a unary register and divided again.
 
 ## Checks
 
