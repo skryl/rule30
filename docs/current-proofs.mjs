@@ -130,6 +130,8 @@ const arrayProof=(file,name,line)=>[file,name,"c2bd1fc6d1fe653486888762a4650ca94
 
 const bankProof=(file,name,line)=>[file,name,"71ce436d93dfe60937b42d447bc9bf87b7913585",line];
 
+const fanProof=(file,name,line)=>[file,name,"4a73b919c53d42d067f7ec02fbf180ac530393a8",line];
+
 export const currentProofs={
   complexity:[
     ["Which moving zero columns can admit variable commands?",[
@@ -998,6 +1000,29 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["How the reading head finds a genuine instruction",[
+      ["A pulse chooses one of five directions","The lane of a high pulse selects a direction. Its delay supplies the offset. The reader recognizes termination for any encoded two-counter program.",fanProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortDwellFixed","Dwell.detector",48)],
+      ["Two sensors under a shared finite control","Each step consults one sensor, reading a single bit or two adjacent guard cells. The controller moves both sensors. It never compares their positions.",fanProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortPrismFixed","Prism.detector",60)],
+      ["A unique meeting between commands","After a live visit both probes release pulses. Exactly one pair coincides, identifying the next instruction without a clock supplied from outside.",fanProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateMeeting","Mate.unique",51)],
+      ["Two independent probes test one halt bit","The probes start at site −45,002 and communicate only when they meet. A high there, at startup or on a return, occurs exactly for terminating programs.",fanProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFixed","Mate.detector",57)],
+    ]],
+    ["What the two probes contribute",[
+      ["Replace the observed cells by two rigid motions","A periodic stripe sliding east and a boundary moving west reproduce the observations of both probes. The same controller still recognizes two-counter termination.",fanProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldExact","Field.termination",41)],
+      ["A nonhalting copy of the final meeting","Choose the radius, any periodic sampling grid and a time lower bound. A nonhalting run reproduces a halting run’s final neighborhood at a later eligible point.",fanProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse","Field.copyAtHalt",32)],
+      ["Why a window at the final pin fails","No test of that bounded window and the grid phase can recognize exactly the final visit everywhere. A signal emitted somewhere else remains possible.",fanProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse","Field.noLocal",48)],
+    ]],
+    ["What survives a physical switch",[
+      ["Add two computed bits at the boundary","A 51-cell receiver combines the parity of the generated count with a second program bit. It gives the sum and carry of their complements.",fanProof("BobbinRelayRailTwinStageTurnGatedParityAdder","Parity.gates",80)],
+      ["A gate chooses whether the boundary repairs itself","The signal at a checkerboard defect determines whether a missing high reappears two ticks later.",fanProof("BobbinRelayRailTwinStageTurnGatedParityRepair","Parity.repair",59)],
+      ["A growing word revisits the switch","After a debit and second read the same orbit runs the boundary operation arbitrarily late. The initial counts have no fixed bound.",fanProof("BobbinRelayRailTwinStageTurnGatedParityReturnMemory","Recovery.forever",47)],
+      ["Recover both counts without a clock","The growing word alone determines both initial counts, the guard bit and the tick. Using this information in a later physical instruction is still open.",fanProof("BobbinRelayRailTwinStageTurnGatedParityReturnPhysical","Recovery.physical",50)],
+      ["Follow the edge with five adjacent bits","A passive cursor stays put or moves east by two or four cells per tick. The first five cells suffice to keep it at the first broken checkerboard pair.",fanProof("BobbinRelayRailTwinStageTurnGatedParityHeadTrack","Head.tracks",92)],
+      ["Read the first answer without a timer","From site −951 the same 14-cell test recognizes the first output for every pair of input counts. It reports the low bit of a generated count and the marker.",fanProof("BobbinRelayRailTwinStageTurnGatedParityHeadOutput","Head.unbounded",53)],
+      ["The answer sets the next delay","The detected word forces the first switch at that pair now, three ticks later or five ticks later. The switch and repair occur without the cursor.",fanProof("BobbinRelayRailTwinStageTurnGatedParityHeadFire","Head.firing",49)],
+      ["Read every digit of the updated count","For any chosen width, a calibrated set of cells reads all the digits on each of 34 consecutive rows starting at the local alert. Calibrating a digit can be expensive.",fanProof("BobbinRelayRailTwinStageTurnGatedParityBankRead","Bank.single",41)],
+      ["Decide a later write from two low digits","Eighteen ticks after the first alert, a cell holds exactly when the changed count has remainder one modulo four. On the other three residues it flips.",fanProof("BobbinRelayRailTwinStageTurnGatedParityBankOutput","Bank.physical",52)],
+      ["A second decision after physical repair","One finite receiver supports both tests on the same run. The two decisions share the computed count. A direct signal between them remains open.",fanProof("BobbinRelayRailTwinStageTurnGatedParityBankMachine","Bank.machine",14)],
+    ]],
     ["Read the command where two paths meet",[
       ["One raw high chooses a complete route","Each current instruction, including stop, has a unique slot. At a genuine visit exactly one slot is high. The slots can be read at one site or in a fixed window on the launch row.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortTriggerFixed","Trigger.sole",57)],
       ["Follow a two-counter program one pulse at a time","A fixed periodic instruction bank works for every encoded program and input. Reading the selected path and the clock path until they meet gives an exact halt test with external probes.",bankProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortTriggerFixed","Trigger.detector",53)],
@@ -1582,6 +1607,35 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["What happens while an input is in flight?",[
+      ["Wait for the first three-bit record","A four-cell test every eight ticks detects the first occupied slot exactly. Empty slots cause no report. The detection makes no changes to the row.",fanProof("CouplerStripeSelectMailboxAlarm","Mailbox.iffFirst",39)],
+      ["The incoming bit updates a computed answer","A seven-cell gate computes Q. The incoming C becomes C XOR Q, which affects another write and is then XORed into D. The whole local sequence repeats.",fanProof("CouplerStripeSelectMailboxResult","Mailbox.actions",29)],
+      ["Copy the old answer during a write","With at least 416 empty slots before arrival, thirteen distant receivers write Q on the same tick the main cell writes C XOR Q.",fanProof("CouplerStripeSelectMailboxCopies","Mailbox.joint",32)],
+      ["Choose the record after fixing the copy schedule","Any finite number of receivers can copy Q in repeated rounds before the first record reaches the gate. Later slots cannot affect this transaction.",fanProof("CouplerStripeSelectMailboxSpread","Mailbox.spread",12)],
+    ]],
+    ["Read the first occupied record",[
+      ["One moving cell announces the first record","A ten-cell receiver reads an arbitrary line of eight-cell records. Ray 9 goes low at some time exactly when at least one prepared record is occupied.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityAlarm","Priority.any",47)],
+      ["A local write without a deadline","For a first occupied slot numbered k from zero the first low is exactly at tick 4k + 5. Its neighbors carry the new data and the complement of the old bit.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityAlarm","Priority.first",15)],
+      ["Compare the new and old values","Two ticks after the write, adjacent cells display NOR, XOR and the old bit. The unused eastern suffix may be arbitrary.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLogic","Priority.result",73)],
+      ["Erase dependence on the previous value","Compare runs differing only in the old bit. From the first write on, every cell up to and including the moving memory site agrees.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityMemory","Priority.erased",24)],
+      ["Every occupancy flag can affect memory","With zero payloads, after n slots have had time to arrive the moving register depends on every flag and the old bit at every later tick.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityDegree","Priority.usesAll",123)],
+      ["Four writes at one moving receiver","The gap before a later record selects how two previous bits combine. The new input is XORed with their NOR, their AND or one of the bits.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkSeries","Link.series",30)],
+    ]],
+    ["How far can one result travel?",[
+      ["A single changed input forces new writes","For a complemented periodic source, a single changed pin forces a recurring response in every band of five rays. At a response the old bit agrees and the new bit differs.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowRoute","Flow.guaranteed",53)],
+      ["A nine-cell seed drives any number of copies","Choose any distance and number of receivers. The same initial layout produces simultaneous periodic writes of the input up to a common inversion.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowFanoutSmall","Fanout.unlimited",58)],
+      ["Forty-four outputs on a single tick","Starting at tick 2,706 the same triple appears at 44 receivers every 16 ticks. Each writes the complement of the input one tick later.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowFanoutWires","Fanout.witness",44)],
+      ["Why three input cases look alike","On the seven-cell gate the three inputs giving zero leave an identical interior. The differences stay near the advancing front.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicSeed","Logic.interior",73)],
+      ["Distribute a two-input answer","Seven cells compute (NOT A) AND B. Any number of disjoint receivers periodically write that result or its common inverse, on the same schedule for all four inputs.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicGate","Logic.broadcast",18)],
+      ["Thirteen receivers tolerate a free suffix","Keep the starting cells through ray 29 and vary everything to the east. All thirteen receivers still write the gate answer on tick 3,385 and its complement four ticks later.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead","Logic.unrestricted",43)],
+    ]],
+    ["Which bits choose the destination?",[
+      ["A computed NOR decides every visit","Two literal inputs generate a bit that repeatedly changes polarity. Opposite answers select opposite addresses at every later visit.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveResult","Live.separates",60)],
+      ["A distant rewrite changes the selection","Four literal bits first determine two gates. A remote rewrite combines their results and decides which of two addresses the selector visits later.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeDrive","Merge.address",42)],
+      ["The same selector has no last register","The orbit that runs the selector also contains a strictly increasing sequence of active registers. Their periods grow with the rank.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerSource","Tower.infinite",38)],
+      ["Two command bits choose any unary update","At first contact a distant prepared register can keep, clear, set or invert its bit. The two command bits can be set without knowing the old bit.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinWrite","Pin.arbitrary",58)],
+      ["A distant Toffoli operation","At any chosen rank, with fixed input polarities, two controls toggle a target exactly when both are high. The rank fixes the preparation.",fanProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTripleFanCircuit","Fan.toffoli",46)],
+    ]],
     ["The same growing bank for every word",[
       ["Repeated decisions at a common address","Each pair of distinct input words repeatedly selects opposite types of memory operation at every higher controller. All inputs use the same addresses. A pair can split at different ticks within each window.",bankProof("CouplerStripeBankClockSignal","ClockLoad.programs",43)],
       ["A shared gate at every rank","For each rank one phase works for every width and every word. As the run continues, every complete block visits each combination of current bits exactly once.",bankProof("CouplerStripeBankClockGate","ClockLoad.commonCycle",45)],
@@ -1922,6 +1976,34 @@ export const currentProofs={
     ]]
   ],
   words:[
+    ["Follow one changed record into the next decision",[
+      ["An answer chooses which copy to change","The incoming address selects one of two records. Both copies of the selected bit flip and its new value selects the next destination.",fanProof("CouplerStripeSelectHandoff","Select.rewrite",41)],
+      ["Keep every unread block intact","Cut any finite program after a completed operation. The unused records and arbitrary tail match their initial contents and the next address is ready.",fanProof("CouplerStripeSelectPath","Select.route",35)],
+      ["One addressed write every 64 ticks","A second layout fits each operation in 128 cells. Its initial row encodes the future blocks in advance.",fanProof("CouplerStripeSelectCodeRun","Code.compact",61)],
+      ["Retain every earlier answer","A longer encoding presents all past writes again at every subsequent handoff. The initial patch grows with the program.",fanProof("CouplerStripeSelectCodeHistory","Code.saved",59)],
+      ["Remember an answer through two constant commands","An earlier bit returns four ticks after the handoff and steers another write. The delay is fixed, even when the program contains many such returns.",fanProof("CouplerStripeSelectReturnProgram","Return.useAgain",53)],
+      ["Compute any binary gate before choosing a record","For each of the sixteen truth tables, a receiver combines two live values. The result determines the next physical destination.",fanProof("CouplerStripeSelectGateWire","Gate.decideNext",53)],
+      ["Use one stored bit after any finite list of reads","A latch retains its value through address changes and can choose another write. Each read needs a prepared block.",fanProof("CouplerStripeSelectLatchStored","Latch.chooseAgain",49)],
+    ]],
+    ["Send a program result into a growing register",[
+      ["A comparison that restores the lower word","A register compares a request with a live pulse. At each return the lower bits recover their values and the answer alternates with its complement.",fanProof("CouplerStripeBankQueryReturn","Query.expose",38)],
+      ["Every five consecutive rays contain a response","When the comparison admits a change at a single data pin, it forces recurring fresh writes in every such band beyond the pin.",fanProof("CouplerStripeBankQueryWrites","Query.literalWrite",43)],
+      ["Feed both program outputs into one comparison","A finite two-bit program drives the register directly. The answer is available on every scheduled return, with all lower taps restored.",fanProof("CouplerStripeSelectFilterRun","Filter.execute",54)],
+      ["One instruction can depend on all the bits","For every positive width the output has full Boolean degree in the lower word and both program inputs. Each variable can affect the answer.",fanProof("CouplerStripeSelectFilterTable","Filter.degree",47)],
+      ["A surviving change drives simultaneous writes","If one literal input changes the answer, choose any number of distant receivers. They can all respond on the same tick, again and again.",fanProof("CouplerStripeSelectFilterCopy","Filter.copies",53)],
+    ]],
+    ["When the next write starts on its own",[
+      ["A previous return supplies the next command","A computed result and two live operands determine the next address signal. The intermediate record’s first return starts the next transfer.",fanProof("CouplerStripeSelectBankRelayResult","Relay.answerAt",58)],
+      ["Two launches can share a return","With both operands high, distinct launches use the same outgoing emission. Counting launches alone would overcount the available signals.",fanProof("CouplerStripeSelectBankRelayMerge","Relay.merged",36)],
+      ["First returns continue to arbitrarily high ranks","One finite patch starts a sequence with strictly later emissions at each rank. Every finite stage completes on the same orbit.",fanProof("CouplerStripeSelectBankCascadeStep","Cascade.limitless",59)],
+      ["Each rank sees all four pairs again","At any rank, arbitrarily late trials realize both possible old bits and both signal values independently. This holds for arrivals and for the following emissions.",fanProof("CouplerStripeSelectBankCascadeResult","Cascade.unbounded",67)],
+      ["Load a word followed by a live answer","The first emissions carry any chosen list of at least two bits and then the actual answer of a gate program. Subsequent triggers follow a fixed update.",fanProof("CouplerStripeSelectBankDispatchMachine","Dispatch.execute",40)],
+      ["One input changes every higher rank","When a program’s result changes, at each unprepared higher rank there is a common time when the two runs choose opposite operations. The observation time can depend on the rank and both preparations.",fanProof("CouplerStripeSelectBankResponseResult","Response.generated",32)],
+      ["Repeat the operation on the bit just emitted","At a first return the receiver acts on its previous output. A toggle takes one lower period to return and a hold takes two. Recognizing that return uses the whole lower field.",fanProof("CouplerStripeSelectBankResponseLoop","Response.execute",32)],
+      ["Four cells identify the current operation","A majority update gives idle, hold or toggle in a second reading of the register. One alternating polarity bit keeps the stored value consistent across ticks.",fanProof("CouplerStripeSelectBankLatchUpdate","Latch.update",25)],
+      ["The latest emitted bit survives between writes","At every settled register an enabled operation uses its predecessor’s output. Three adjacent cells preserve it through the intervening idle ticks.",fanProof("CouplerStripeSelectBankLatchResult","Latch.growing",43)],
+      ["A higher write can depend on any lower value","On one running system there are trials where changing one lower logical bit reverses the higher toggle. The other lower bits agree and either old target bit can occur.",fanProof("CouplerStripeSelectBankLatchTrials","Latch.sensitive",44)],
+    ]],
     ["What one input can do to another",[
       ["A choice between keeping and losing a bit","Only the two input sites vary. A low at 30 erases the western copy of the bit at 118 from tick 45 onward. A high keeps the two answers distinct forever.",bankProof("CouplerStripeBankWindowErase","Window.precise",56)],
       ["The two physical copies disagree about erasure","The copy moving east keeps the original bit with alternating polarity. Only the copy moving west loses the distinction.",bankProof("CouplerStripeBankWindowKeep","Window.twoDirections",42)],
