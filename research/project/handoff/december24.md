@@ -71,8 +71,14 @@ checkout. Work in this order.
    now chooses a depth-nine write or writes at unbounded depths
    at common launch times. A second bit can change the far answer
    and the next timing decision, leaving the near case unchanged.
-   Each row keeps choosing the same branch. Try to vary that
-   choice within the same orbit.
+   Each row keeps choosing the same branch. [A dynamic selector](../../coupler/stripe_select/BANK_VOTE_PIVOT.md)
+   now alternates on a single row between depth 15 and deeper reads
+   with no fixed ceiling. The bit written at depth 13 chooses the
+   delay, controls the next scan and is reused directly at the
+   next update. Over seventeen ticks the three literal inputs also
+   implement a controlled two-bit increment. The long return still
+   forces the alternation. Seek a new selector that depends on the
+   far result.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that

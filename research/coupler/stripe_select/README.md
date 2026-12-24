@@ -95,6 +95,10 @@ output from its three current inputs. On a recurring short scan
 both control cells return unchanged. [The selector](BANK_VOTE_FORK.md)
 then distinguishes a read at depth nine from one arbitrarily far
 away. The same initial cell selects the branch on every visit.
+On [one other layout](BANK_VOTE_PIVOT.md), the written bit
+alternates. It selects depth 15 and records of unbounded depth
+in turn. At the next update the same register still holds the
+previously written value.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
