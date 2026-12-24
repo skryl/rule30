@@ -19,6 +19,11 @@ carrying this decision across the gap inside Rule 30 is known. The
 theorem concerns this external reader and leaves Rule 30 universality
 open.
 
+[A comparison with a single moving marker](TWO_PROBE_WALL.md)
+shows that shared control can already recognize all two-counter
+termination on a very simple field. The comparison changes the
+control table while keeping the two-arm geometric constraints.
+
 ## The transition table
 
 Use (tick, ray) coordinates, with physical site 408 + tick − ray.

@@ -169582,3 +169582,61 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.full
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.flip
 }
+audit_batch {
+#print axioms Rule30.Two.ProbeWall.Rate.positive
+#print axioms Rule30.Two.ProbeWall.allowed
+#print axioms Rule30.Two.ProbeWall.aligned
+#print axioms Rule30.Two.ProbeWall.image
+#print axioms Rule30.Two.ProbeWall.drift
+#print axioms Rule30.Two.ProbeWall.line
+#print axioms Rule30.Two.ProbeWall.observed
+#print axioms Rule30.Two.ProbeWall.advance
+#print axioms Rule30.Two.ProbeWall.readout
+#print axioms Rule30.Two.ProbeWall.moved
+#print axioms Rule30.Two.ProbeWall.projection
+#print axioms Rule30.Two.ProbeWall.onLine
+#print axioms Rule30.Two.ProbeWall.Path.prepend
+#print axioms Rule30.Two.ProbeWall.Path.sooner
+#print axioms Rule30.Two.ProbeWall.exactView
+#print axioms Rule30.Two.ProbeWall.afterUp
+#print axioms Rule30.Two.ProbeWall.upOne
+#print axioms Rule30.Two.ProbeWall.firstUp
+#print axioms Rule30.Two.ProbeWall.climb
+#print axioms Rule30.Two.ProbeWall.back
+#print axioms Rule30.Two.ProbeWall.downOne
+#print axioms Rule30.Two.ProbeWall.send
+#print axioms Rule30.Two.ProbeWall.launchOne
+#print axioms Rule30.Two.ProbeWall.arrive
+#print axioms Rule30.Two.ProbeWall.load
+#print axioms Rule30.Two.ProbeWall.positive
+#print axioms Rule30.Two.ProbeWall.oddPower
+#print axioms Rule30.Two.ProbeWall.seven
+#print axioms Rule30.Two.ProbeWall.two
+#print axioms Rule30.Two.ProbeWall.raisedX
+#print axioms Rule30.Two.ProbeWall.raisedY
+#print axioms Rule30.Two.ProbeWall.aged
+#print axioms Rule30.Two.ProbeWall.testX
+#print axioms Rule30.Two.ProbeWall.testY
+#print axioms Rule30.Two.ProbeWall.rates
+#print axioms Rule30.Two.ProbeWall.moveSource
+#print axioms Rule30.Two.ProbeWall.halted
+#print axioms Rule30.Two.ProbeWall.reflects
+#print axioms Rule30.Two.ProbeWall.complete
+#print axioms Rule30.Two.ProbeWall.loaded
+#print axioms Rule30.Two.ProbeWall.exactStop
+#print axioms Rule30.Two.ProbeWall.small
+#print axioms Rule30.Two.ProbeWall.distinct
+#print axioms Rule30.Two.ProbeWall.finite
+#print axioms Rule30.Two.ProbeWall.states
+#print axioms Rule30.Two.ProbeWall.fixed
+#print axioms Rule30.Two.ProbeWall.detector
+#print axioms Rule30.Two.ProbeWall.clock
+}
+audit_batch {
+#print axioms Rule30.Two.ProbeWall.shift
+#print axioms Rule30.Two.ProbeWall.particle
+#print axioms Rule30.Two.ProbeWall.bit
+#print axioms Rule30.Two.ProbeWall.slopes
+#print axioms Rule30.Two.ProbeWall.fold
+#print axioms Rule30.Two.ProbeWall.motion
+}

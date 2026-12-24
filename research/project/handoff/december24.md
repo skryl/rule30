@@ -33,10 +33,9 @@ and its finite-state return obstruction are on main.
 
 * `EscortMate` explores independent sensors that interact only
   when co-located. Check their meeting and restart conditions.
-* `TwoProbeWall` tests a shared controller against a single
-  translating marker. The draft covers its geometry, projection
-  and one transfer. Complete both transfers and prove the exact
-  source equivalence before drawing conclusions.
+* `TwoProbeWall` is complete on main. It is a control experiment
+  for shared readers. Check the actual observations of the
+  independent reader separately.
 * `ForkTerminalTwinRepeatLive` and the growing register receiver
   in `CouplerStripeSelectBank` are now on main.
 * The conditional memory lab, revised proof page and 300-page
@@ -355,6 +354,11 @@ as the operation. Make a later packet act on the changed word.
    route for this decision or a local detector without this
    communication. A useful check is to ask whether a translating
    boundary and periodic texture already reproduce the readings.
+   [One moving marker](../../bobbin/relay/TWO_PROBE_WALL.md)
+   suffices for an alternative finite controller to recognize all
+   CM2 termination under the same normalized slope and reflection
+   laws. This comparison uses a different table. The position of
+   each arm relative to the marker stores an unbounded number.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
