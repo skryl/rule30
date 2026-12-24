@@ -410,7 +410,11 @@ initial data. The spacing grows exponentially with stream length.
 [One earlier XOR](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSeekWire.md)
 now controls a remote Toffoli write. The very next tick uses
 that changed target together with the result of a second XOR.
-Results cannot yet return to earlier addresses.
+[A leading comparison](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSeekWireRelay.md)
+can send that decision into an arbitrary finite stream of
+independent writes. A literal X must be high and Y must agree
+with a comparison bit. The preparation still spaces the marker
+exponentially far away. Results cannot yet return to earlier addresses.
 Two consecutive single-cell advances are excluded by the column
 identity. Seek a way past gaps without losing the next command.
 
