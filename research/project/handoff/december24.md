@@ -300,8 +300,11 @@ carry that propagates beyond the two bits without new preparation.
 [Three independent data bits](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingNor.md)
 now return together. One visit changes the middle bit, and the
 next uses the changed value to toggle the last bit. Their combined
-transition is affine. Seek a nonlinear transition with continuing
-physical reuse.
+transition is affine. A [fourth bit](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingNorMux.md)
+now toggles according to one of two independent cells, selected
+by the first. All four updated values return for the next pair
+of operations. The selector alternates. Seek a link from the
+newly written fourth bit to a continuing memory operation.
 
 Start with these integrated targets.
 
