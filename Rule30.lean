@@ -9715,3 +9715,6 @@ import Rule30.QueueDialChasePhysical
 import Rule30.QueueDialChaseTicks
 import Rule30.QueueDialChaseEarly
 import Rule30.QueueDialChaseResult
+
+import Rule30.Period20MemoryBankSurvey
+import Rule30.Period20MemoryBankCarry

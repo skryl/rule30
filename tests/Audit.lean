@@ -161807,3 +161807,18 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.Bobbin.runs
 }
+audit_batch {
+#print axioms Rule30.Period20.Memory.Bank.cross
+#print axioms Rule30.Period20.Memory.Bank.deeper
+#print axioms Rule30.Period20.Memory.Bank.Shows.lower
+#print axioms Rule30.Period20.Memory.Bank.Shows.extend
+#print axioms Rule30.Period20.Memory.Bank.switched
+#print axioms Rule30.Period20.Memory.Bank.once
+#print axioms Rule30.Period20.Memory.Bank.slotAt
+#print axioms Rule30.Period20.Memory.Bank.complete
+#print axioms Rule30.Period20.Memory.Bank.transfer
+#print axioms Rule30.Period20.Memory.Bank.firstSlot
+#print axioms Rule30.Period20.Memory.Bank.resample
+#print axioms Rule30.Period20.Memory.Bank.later
+#print axioms Rule30.Period20.Memory.Bank.feed
+}

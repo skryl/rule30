@@ -52,6 +52,10 @@ a physical XOR combines the selected value with each digit. On a
 common schedule a single pin changes a write at any chosen tile depth.
 The local NAND and the pulse are parallel computations. Every such
 synchronized launch still selects the same pulse.
+[Adjacent carries](../../../Rule30/Period20MemoryBankCarry.lean)
+now transfer each changing result into the next digit. Every possible
+finite setting of consecutive digits occurs on this orbit. The carry
+rule is fixed.
 
 **Next test.** Use a changing digit to select a later instruction
 without losing access to the remaining digits. Seek a controller

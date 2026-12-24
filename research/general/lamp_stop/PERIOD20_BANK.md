@@ -74,6 +74,25 @@ $12\lfloor d_i/20\rfloor$ plus the [twenty-entry offset table](../../../Rule30/R
 called `xorWait`. The display occurs before the next visit to that
 digit. These are theorems about one uninterrupted evolution.
 
+## A changing digit controls the next write
+
+Sample the joint read of digit $i$ on visits $m=0,1,2,\ldots$. Let
+$X_m$ be the bit there and $Y_m$ the bit at the next digit's location
+at that same tick. All these are raw moving cells. The
+[carry theorem](../../../Rule30/Period20MemoryBankCarry.lean) gives
+
+$$Y_{m+1}=Y_m\oplus X_m\oplus c_i,\qquad
+ c_i=Y_0\oplus Y_1\oplus X_0.$$
+
+The sign is constant for that pair of locations. On every even visit
+$2m$, the value of $Y_{2m}$ is also available up to a fixed sign on
+the next digit's own read schedule at visit $m+1$, strictly later.
+The [survey proof](../../../Rule30/Period20MemoryBankSurvey.lean)
+shows that every assignment to any $n$ consecutive taps occurs exactly
+once in **every** block of $2^n$ visits to the first of those taps.
+This includes all settings of the two operands and any finite number
+of farther digits. Successive updates follow a fixed carry rule.
+
 ## Common writes for different inputs
 
 For every $r,m\geq0$ set $u=P\,2^{20r}m$. At tick $u$, all four
@@ -104,3 +123,30 @@ check the initial patch, marker, local NAND, padding, full pulse and
 each subsequent tile write. With the wide option the native runner
 checks 8,192 tiles for each input and eight local counter visits. The
 large dyadic return times are covered by the proof.
+
+### A shorter numerical return
+
+Run the [second check](../../../tests/python/general/test_lamp_stop_period20_bank.py)
+with `RULE30_BANK_LONG=1 python3 -m unittest tests.python.general.test_lamp_stop_period20_bank`.
+The [packed runner](period20_bank.cpp) follows the 128 sites from −78 to
+49. The moving rule uses only the current site and its two eastern
+neighbors, so these sites require just two external bits per tick.
+Both come directly from the fixed period-five background. Short runs
+are checked against the full light cones.
+
+All four programs returned from −19 eastward after 335,544,320 ticks.
+Tripling this date aligns with the twelve-tick tile period. Using
+$Q=1,006,632,960$ in place of the larger proof bound, the runner checked
+every update up to tick 8,053,063,763. These are the nearest changed
+distances from the launch at tick 24, measured again at
+$24+Q$, $24+2Q$, $24+4Q$ and $24+8Q$.
+
+| Initial count | First | Second | Third | Fourth |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 8 | 11 | 16 | 17 |
+| 1 | 3 | 9 | 11 | 15 |
+| 2 | 3 | 7 | 8 | 10 |
+| 3 | 0 | 4 | 8 | 9 |
+
+The replay checks the XOR, adjacent carries and finite assignments
+on these shorter schedules. The infinite Lean results above use $P$.
