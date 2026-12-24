@@ -259,6 +259,11 @@ new target controls a second gate and then a third. Each reset
 of the protected prefix recovers the old data. Seek a return
 that retains the updated logical word.
 
+[Arbitrary finite lists](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendTape.md)
+of conditional writes now use the previous output to enable the
+next zero test on a fresh literal word. The list repeats on one
+orbit. The number of tests and their widths are fixed at launch.
+
 Start with these integrated targets.
 
 ```sh
