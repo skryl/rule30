@@ -1,0 +1,31 @@
+\study{crossedwrite}{ROUTE D \quad / \quad RECURRENT MEMORY}{A crossing predicts the next write}
+Follow the first \readat{readreset}{answer} from $J-1$ at one site east per tick. Call its current site $B$. Each later launch sends a pair west. Discard that pair if either cell falls before it reaches the position in the table.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Original fall & West cell reaches & Accept if\\
+\midrule
+East & $B+1$ & Eastern cell high\\
+West & $B+2$ & Both cells high\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first accepted pair identifies the first launch to read a deeper record. The different tests separate two records reached after the same wait, such as depths seven and eight. A launch numbered $2^k(2n+1)$ finds this deeper successor $2^k$ launches later.
+
+\sectiontitle{What to look for at the meeting}
+Call the meeting tick $R$. Two ticks earlier, on the same moving path, read $U,X,Y,Z$ in order from $B+1$ to $B-2$. On tick $R$ the last of these moving cells contains
+\[
+ Z'=Z\oplus\bigl(U\land[X=Y]\bigr).
+\]
+The blank gap ahead of the new record preserves this decision from the return of the old answer until the final pair of ticks.
+
+\trial{If $U=1$}The new record is one place deeper. Its answer at $B-1$ will be $X\oplus Y$. Look one tick later if the original fall was east, two ticks later if it was west. Thus $Z$ changes exactly on an adjacent record whose new answer is zero.
+\trial{If $U=0$}The next record lies farther away. The pair leaves $Z$ unchanged. The reader can follow the new scan onward.
+
+\aside{Four initial cells suffice to realize all sixteen input combinations at a chosen visit. The same row repeats its combination sixteen visits later. The detector still follows separate scans, arbitrarily many of which can overlap.}
+
+\evidence{\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicDepthCarryMarker.lean}{Geometry}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicDepthCarryObserve.lean}{Detector}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicDepthCarryTell.lean}{Prediction}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicDepthCarryLocal.lean}{All cases}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/bobbin/logic_return/DepthCrossing.md}{Replay}}

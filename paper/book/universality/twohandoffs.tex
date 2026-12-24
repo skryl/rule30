@@ -1,0 +1,30 @@
+\study{twohandoffs}{ROUTE E \quad / \quad GROWING WORDS}{Two transfers compute a Toffoli target}
+Watch the \readat{guardsteps}{chain} when the guard first permits a transfer. Call four adjacent cells $X,A,B,0$, from west to east. The middle two bits will become $A\oplus B$ at the new source. At the same time, the bit just west of them changes to $X\oplus(A\lor B)$.
+
+\sectiontitle{An AND survives the waiting time}
+The two new values invert together during any wait. When the next transfer fires, their XOR is
+\[
+  \bigl[X\oplus(A\lor B)\bigr]\oplus[A\oplus B]=X\oplus(A\land B).
+\]
+This holds for every neighboring pair of transfers. It gives the target of a Toffoli gate and supplies the next source. A complete Toffoli gate also has to preserve $A$ and $B$.
+
+\sectiontitle{When both controls return}
+Suppose the three sites $X,A,B$ have the six cells \code{000001} immediately east of them. In the frame moving one site east per tick, the same three positions now have the following values at completion.
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+$B$ & Elapsed ticks & Target & Controls\\
+\midrule
+0 & 2 & $X$ & $A,0$\\
+1 & 4 & $X\oplus A$ & $A,1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The six-cell suffix recurs seven ticks after each short launch at $4096+8192n$. When both controls are high, the next depth scan receives the new target directly and flips it back.
+
+\aside{All eight triples occur across eight preparations. The three bits at the open tick already depend nonlinearly on the initial cells. For literal inputs $U,V,W$ at sites $-7,-6,-5$, the first completed target simplifies to $U\oplus W$. The Toffoli law applies at the stated open tick.}
+
+\evidence{\href{\repo/blob/baaab01599483cdd6d69e2d1ccb78391a6056141/Rule30/CouplerStripeSelectBankVoteTriplePair.lean}{Target}\quad
+\href{\repo/blob/baaab01599483cdd6d69e2d1ccb78391a6056141/Rule30/CouplerStripeSelectBankVoteTripleRestore.lean}{Controls}\quad
+\href{\repo/blob/baaab01599483cdd6d69e2d1ccb78391a6056141/Rule30/CouplerStripeSelectBankVoteTripleResult.lean}{Recurrence}\quad
+\href{\repo/blob/baaab01599483cdd6d69e2d1ccb78391a6056141/research/coupler/stripe_select/BANK_VOTE_TRIPLE.md}{Replay}}

@@ -2,6 +2,7 @@
 \input{universality/openings/routes.tex}
 
 \beginlist
+\setlength{\parskip}{1.4pt}
 \liststudy{comparison}{Which work happens in the cells?}
 \liststudy{limits}{Which shortcuts are ruled out?}
 \liststudy{tags}{Turn one pass into the next}
@@ -10,11 +11,17 @@
 \liststudy{rule110}{Can Rule 30 run Rule 110?}
 \liststudy{counters}{One instruction on two counters}
 \liststudy{counterclock}{One clock divides every input}
+\liststudy{changedcount}{Find the first set bit after a debit}
+\liststudy{meetingzero}{A second meeting means zero}
+\liststudy{zeroprogram}{Zero selects a list of gates}
 \liststudy{return-route}{Can a program reuse a record?}
 \liststudy{arraygates}{Three moving bits run 128 gates}
 \liststudy{priorityrace}{Four senders share one station}
 \liststudy{twoaddresses}{Where does an erased bit go?}
 \liststudy{twodecisions}{Two decisions feed one common gate}
+\liststudy{readreset}{One answer selects the next record}
+\liststudy{crossedwrite}{A crossing predicts the next write}
+\liststudy{sameevents}{Which input did a long read come from?}
 \liststudy{growing-route}{Let a growing word choose the next step}
 \liststudy{striphead}{Seven ways for a head to return}
 \liststudy{comparewrite}{An answer controls the next write}
@@ -24,6 +31,10 @@
 \liststudy{clockword}{Load a word into a growing clock}
 \liststudy{longflight}{A product travels for 43,731 ticks}
 \liststudy{growingarray}{One command reaches every rank}
+\liststudy{copiesatonce}{One gate writes in many places at once}
+\liststudy{returnpair}{Both outputs come back as inputs}
+\liststudy{guardsteps}{An infinite chain of controlled XORs}
+\liststudy{twohandoffs}{Two transfers compute a Toffoli target}
 \liststudy{search-route}{Search for a solution to an equation}
 \liststudy{wordtriples}{Every word, followed by any two others}
 \finishlist
@@ -250,6 +261,12 @@ For input 3 and divisor 2 the front reads 1 at tick 257,055, then 0 at tick 411,
 \href{\repo/blob/422acaed0cecc4d5927d8ba5713c6a3c36a486b8/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDigits.lean}{Quotients}\quad
 \href{\repo/blob/422acaed0cecc4d5927d8ba5713c6a3c36a486b8/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_DIGITS.md}{Replay}}
 
+\input{universality/changedcount.tex}
+
+\input{universality/meetingzero.tex}
+
+\input{universality/zeroprogram.tex}
+
 \study{return-route}{ROUTE D \quad / \quad RECURRENT MEMORY}{Can a program reuse a record?}
 A machine with a bank of records needs a way to ask for a particular one. After changing it, the machine has to be ready to ask again. Two constructions separate the choice of record from the ability to repeat a read.
 
@@ -282,6 +299,12 @@ The addressable lookup gives a single read. The repeating device restores a limi
 \input{universality/twoaddresses.tex}
 
 \input{universality/twodecisions.tex}
+
+\input{universality/readreset.tex}
+
+\input{universality/crossedwrite.tex}
+
+\input{universality/sameevents.tex}
 
 \study{growing-route}{ROUTE E \quad / \quad GROWING WORDS}{Let a growing word choose the next step}
 A row can encode an integer in the finite string of cells just beyond a moving head. The head rewrites that string, advances one place and tests again. A decision to turn back sends a physical message toward a fixed site.
@@ -358,6 +381,14 @@ One family first counts down to zero. On this same orbit, the two-step handoff r
 \input{universality/longflight.tex}
 
 \input{universality/growingarray.tex}
+
+\input{universality/copiesatonce.tex}
+
+\input{universality/returnpair.tex}
+
+\input{universality/guardsteps.tex}
+
+\input{universality/twohandoffs.tex}
 
 \study{search-route}{ROUTE F \quad / \quad ARITHMETIC SEARCH}{Search for a solution to an equation}
 A program can also be represented by an equation. The Davis--Putnam--Robinson--Matiyasevich theorem gives a fixed integer polynomial $P$ for a universal machine $U$ such that

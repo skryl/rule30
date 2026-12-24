@@ -1,0 +1,22 @@
+\study{sameevents}{ROUTE D \quad / \quad RECURRENT MEMORY}{Which input did a long read come from?}
+Keep the \readat{readreset}{39-cell controller} and vary the data to its west. Consider an alarm tested in exactly the same way at every positive launch. A hit must have a finite witness in the launch row. The number of cells needed for a witness may grow without bound.
+
+\sectiontitle{Why long waits erase a distinction}
+A pair stays high for the first $T$ steps precisely when the first $2T$ cells west of the controller are blank at launch. Suppose an input permits arbitrarily long waits. Then any finite initial segment of the blank extension reappears on this input. The future of a finite observation depends on only finitely many of those cells.
+
+The converse uses the periodic return of every finite prefix. If a long wait puts that prefix in its blank state, wait for the rest of the period. Starting from blank, this yields the original prefix. For any chosen finite depth and time span a phase shift aligns the observations on the two runs.
+
+\aside{Consequently every input with unbounded delays admits exactly the same positive events of this kind. Testing for a particular address and comparison somewhere in the scan history cannot separate two such inputs.}
+
+\sectiontitle{What if no launch waits that long?}
+If a threshold $T$ is blocked, every address is at most $2T$. For a test reading at most $w$ more bits, the first $2^{2T+w}$ launches cover a full period. When $T$ is given and the test on a single launch is decidable, this gives a finite search.
+
+A single successful witness on the blank seed gives a bound for the same test across all inputs. Either a sufficiently long wait reproduces it or that threshold is blocked. Both values of the comparison bit have witnesses.
+
+\trial{Still open}A test absent on the blank seed may distinguish inputs with a finite but unknown delay bound. Following a particular chain with memory across launches is a different observation rule.
+
+\evidence{\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitOrbit.lean}{Orbit}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitOrbitEvent.lean}{Events}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitOrbitBound.lean}{Period}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitOrbitWitness.lean}{Common bound}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitOrbit.md}{Replay}}

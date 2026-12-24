@@ -1,0 +1,33 @@
+\study{returnpair}{ROUTE E \quad / \quad GROWING WORDS}{Both outputs come back as inputs}
+Put the low bit of the following integer at site zero, the next bit at site one, and so on through site 31. The rest of the line is blank. The independent inputs are $p,q,r$.
+\[
+  \mathtt{0xde0d3d31}+2p+8q+2^{21}r
+\]
+A round begins at tick $T=2048k$. A single 38-cell window recognizes every round on all eight inputs.
+
+\sectiontitle{Follow a round}
+Write $v$ for elapsed time and read ray $j$ at site $T+j-v$. A sender emits $q$. A receiver holds $r$ on ray 27 and emits a copy in the opposite polarity. At $v=13$, the receiver enables a write exactly when $q=1$. One tick later it contains $r\oplus(q\land p)$.
+
+At $v=15$, sites $T+16$ and $T+18$ contain the new operands
+\[
+ p'=p\oplus\neg(q\land r),\qquad q'=q\oplus r.
+\]
+These cells supply the same values at sites $T+2049$ and $T+2051$ when the next round begins. The original $r$ returns unchanged.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+$r$ & Start & Round 1 & Round 2 & Round 3\\
+\midrule
+0 & 11 & 01 & 11 & 01\\
+1 & 11 & 10 & 01 & 00\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Each entry is $pq$. With $r=1$ the circuit subtracts one modulo four from $2p+q$. The fourth round returns to 11.}
+
+\aside{Reusing both operands closes a finite loop. The all-high setting also launches reads that reach unbounded depths. Can their answers feed a computation that outgrows this four-state cycle?}
+
+\evidence{\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/CouplerStripeSelectBankVoteResult.lean}{Return}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/CouplerStripeSelectBankVoteRoute.lean}{Two paths}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/CouplerStripeSelectBankVoteClockResult.lean}{Round marker}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/coupler/stripe_select/BANK_VOTE.md}{Replay}}

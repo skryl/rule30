@@ -1,0 +1,22 @@
+\study{copiesatonce}{ROUTE E \quad / \quad GROWING WORDS}{One gate writes in many places at once}
+Set seven cells to \code{11010AB}, starting at site zero. Leave the rest blank. The two literal inputs $A,B$ compute $Q=(\neg A)\land B$. For ray $j$ read physical site $j-t$ at tick $t$. Ray 7 has $\neg Q$ at tick two. Ray 29 has $Q$ at tick 33, then complements every four ticks.
+
+\sectiontitle{Thirteen simultaneous writes}
+At tick $3384+4n$, let $c$ be the bit on ray 29. For each of the following values of $j$, the triple of rays $(j-2,j-1,j)$ holds $(c,0,1)$.
+\begin{center}
+\code{93\quad105\quad130\quad134\quad150\quad162\quad177\quad188\quad226\quad294\quad303\quad335\quad370}
+\end{center}
+Rule 30 gives $c\oplus(0\lor1)=\neg c$ on ray $j$ one tick later. The old bit is high again by the next visit. The thirteen responses are $Q$ on even visits and $\neg Q$ on odd visits, starting with visit zero.
+
+\sectiontitle{Choose any number of receivers}
+For every requested number and minimum distance there are disjoint receivers writing simultaneously, with a common polarity and a common period. The same four starting rows work for every request. The three rows with $Q=0$ agree on all rays through $2+2t$. The $Q=1$ row carries a persistent phase difference. Waiting for the common region to reach all chosen receivers removes the unwanted input differences.
+
+\sectiontitle{Send the answer to a register}
+A separate layout puts a delayed input $C$ beside a copy of this gate. One chosen register receives $C\oplus Q$ while thirteen other receivers can take $Q$. Every higher register eventually makes a recurring hold or toggle decision sensitive to the gate.
+
+\aside{Many copies make one choice available in several places. The remaining task is to use the resulting writes to supply new operands to a later choice.}
+
+\evidence{\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicThirteen.lean}{Thirteen}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead.lean}{Arbitrary size}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/CouplerStripeSelectMailboxSendResult.lean}{Register}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/coupler/stripe_select/MAILBOX_SEND.md}{Replay}}

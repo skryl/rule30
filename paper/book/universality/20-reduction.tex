@@ -14,6 +14,7 @@
 \liststudy{gatecontact}{Two cells split at the threshold}
 \liststudy{frontcard}{Read an instruction in 54 pairs}
 \liststudy{frontreturn}{Where does the reader turn?}
+\liststudy{stopcopy}{A nonhalting run copies the stop}
 \liststudy{proofmodel}{One table runs every program}
 \liststudy{proofstep}{How an observer follows the queue}
 \liststudy{proofschedule}{Select a test from the width}
@@ -102,6 +103,8 @@ The halt equivalence survives this replacement. The distance between the probes 
 \input{universality/frontcard.tex}
 
 \input{universality/frontreturn.tex}
+
+\input{universality/stopcopy.tex}
 
 \study{proofmodel}{EXTERNAL READER \quad / \quad THE SOURCE}{One table runs every program}
 We compile the program and its initial state in two stages. First we encode both in the counters of a fixed interpreter. Then we encode its starting state as a binary queue. Only the initial queue depends on the instance.

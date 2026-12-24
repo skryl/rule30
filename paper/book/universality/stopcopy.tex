@@ -1,0 +1,28 @@
+\study{stopcopy}{THE OBSERVATION MODEL}{A nonhalting run copies the stop}
+Two passive probes start at site $-45002$. On a low they take separate journeys. Each follows observations in Rule 30, obtains an instruction, returns and emits a train of pulses. Exactly one pulse from each train shares its date and site with a pulse from the other. That meeting authorizes a new visit. The probes check a single bit there. A high ends the computation.
+
+\sectiontitle{Why the meeting matters}
+The detector reports a high at a genuine visit if and only if the encoded two-counter program halts. Can a fixed neighborhood around that high tell us whether the visit is genuine?
+
+Take any radius $K$ and any positive grid period $m$. Choose one program that halts exactly when its first counter is positive.
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Counters & Program & Observation\\
+\midrule
+$(1,K)$ & Halts & Region around the terminal pin\\
+$(0,0)$ & Runs forever & The same region arbitrarily late\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The copy includes all ticks from $K$ before the pin through $K$ afterward. It extends $K$ cells east and indefinitely far west. The dates and sites even agree modulo $m$. A search for that region anywhere therefore produces a false positive on the second input.
+
+\sectiontitle{A second test of the observer}
+Replace the field underneath the probes by two independent motions. One periodic stripe moves east and one boundary moves west. The same probes take exactly the same paths, see the same observations and meet at the same sites and times on every input. Their paths and meeting rule do substantial computational work.
+
+\aside{The obstruction applies to recognizing this terminal pin. It leaves room for a signal elsewhere in the row, for an observer that keeps a different history or for a different encoding.}
+
+\evidence{\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFixed.lean}{Detector}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse.lean}{Nonhalting copy}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md}{Two motions}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_COPY.md}{Replay}}

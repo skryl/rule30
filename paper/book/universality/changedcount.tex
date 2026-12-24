@@ -1,0 +1,32 @@
+\study{changedcount}{ROUTE C \quad / \quad TWO COUNTERS}{Find the first set bit after a debit}
+Imagine that the front counter is 12. A rear counter tells it to subtract one or leave the value alone. How can the next device locate a useful bit of the result without knowing either input?
+
+\sectiontitle{Retain the decision with the count}
+For two $n$-bit counts $i,j$, load $2i$ in front and $j$ behind. Let $p=[j\ne0]$ and assume $i\ge p$. The bank spacing makes the number $R$ of pulses satisfy
+\[
+  R\equiv 2i-p=2k+p\pmod{2^{n+1}},\qquad k=i-p.
+\]
+The low bit remembers whether the debit happened. A receiver with $n+1$ bits of capacity holds the other digits. Each digit has a fixed address $J_s$, the first place a change at digit $s$ can affect the bank.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Rear & $R\bmod 32$ & $k$ & Low set bit of $k$ & First difference\\
+\midrule
+Zero & 24 & 12 & 2 & $J_3$\\
+Positive & 23 & 11 & 0 & $J_1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Read five cells at a time}
+A moving window of fourteen cells finds the first alert and reads $p$. After a 21-tick transfer the reader scans five cells at a time. It compares them with a short reference table selected by $p$. The table holds its last column after ten advances.
+
+If $k>0$ and $m$ is its lowest set bit, the first disagreement occurs at $J_{m+1}$. All earlier rays still agree with the reference. A difference on the first unequal ray persists because the two eastern inputs to its next update agree.
+
+\aside{On the selected ray the eastern neighbor goes low within five more ticks. The selected bit then controls a physical XOR. The reader can witness a write at an unknown address. It still needs a way to recognize zero.}
+
+\evidence{\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinRelayRailTwinStageTurnGatedParityHeadOutput.lean}{Alert}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepFirst.lean}{First difference}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepFlash.lean}{XOR}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepMachine.lean}{Walk}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/bobbin/relay/TWIN_GATED_PARITY_SWEEP.md}{Replay}}
