@@ -109,9 +109,13 @@ checkout. Work in this order.
    now survives every selected launch on an advancing trajectory.
    Its first clock period can depend on the input. On `00` and `01`
    the first replies agree, the next outputs differ, and the next
-   addresses are 17 and 19 in raw replay. Seek a uniform decoder
-   and repeated dependence on these inputs. The present clock
-   compares the full input and the observer keeps the record depth.
+   addresses are 17 and 19. [The exact feedback theorem](../../coupler/stripe_select/BANK_VOTE_EAST_BIT.md)
+   now shows that on `01` the CNOT reply selects the following
+   address. The very same bit becomes the operand of the next
+   CNOT. Every clock participates. The reply alternates, one
+   branch visits unbounded depths and the other always reads depth
+   19. Seek a controller whose future choices depend on the deep
+   answers. The present eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that

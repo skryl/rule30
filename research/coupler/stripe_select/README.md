@@ -116,8 +116,9 @@ now signals bounded depth exactly. The passive token checks two
 raw cells and a flag. It stays silent on all unbounded runs.
 [Every finite eastern input](BANK_VOTE_EAST.md)
 retains an advancing trajectory. The input returns intact at
-each selected launch, and one changed cell can alter the next
-address in physical replay.
+each selected launch. On [one input](BANK_VOTE_EAST_BIT.md) the
+CNOT result chooses the next address and supplies the next CNOT.
+One branch reaches unbounded depths. The control alternates.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
