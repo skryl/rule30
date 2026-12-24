@@ -163468,3 +163468,62 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Tag.Reader.compact
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Tag.Reader.fixed
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.binary
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.gap
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.absent
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.alternate
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.pulse
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.multiple
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.special
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.usual
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.passes
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.decimated
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.marked
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.stable
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.seen
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.joined
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.memory
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.current
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.historyAt
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.carries
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.chain
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.coincides
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.search
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.missing
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.emptySlot
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.reached
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.recorded
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.arrived
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.waited
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.returned
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.sameTrip
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.timed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.picked
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.blocks
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.decoded
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.popAt
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.locally
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.pushed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.written
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.physical
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.restricted
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.messages
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.opening
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.begins
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.step
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.invariant
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.route
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.through
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.turns
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.shift
+}
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.keeps
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.extent
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.exact
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.equivalent
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.unique
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.agrees
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Sieve.fixed
+}

@@ -71,6 +71,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [A delayed western field with a literal moving queue](seal/README.md) | — | [1 of 5](../../Rule30/QueueDialSealBoard.lean "Rule30.QueueDialSealBoard") |
 | [A recurring AND pulse and XOR update in a five-block loop](seesaw/README.md) | [queue_dial_seesaw.py](seesaw/queue_dial_seesaw.py) | [1 of 6](../../Rule30/QueueDialSeesawResult.lean "Rule30.QueueDialSeesawResult") |
 | [Following one decision through successive clock contacts](serial/README.md) | [queue_dial_serial.py](serial/queue_dial_serial.py) | [1 of 7](../../Rule30/QueueDialSerialPath.lean "Rule30.QueueDialSerialPath") |
+| [One binary comparison stream and one startup marker](sieve/README.md) | [queue_dial_sieve.py](sieve/queue_dial_sieve.py) | [1 of 5](../../Rule30/QueueDialSieveResult.lean "Rule30.QueueDialSieveResult") |
 | [Two moving probes read each queue command](skate/README.md) | [queue_dial_skate.py](skate/queue_dial_skate.py) | [1 of 6](../../Rule30/QueueDialSkateResult.lean "Rule30.QueueDialSkateResult") |
 | [A four-cell reset selects the live queue path](solo/README.md) | [queue_dial_solo.py](solo/queue_dial_solo.py) | [1 of 7](../../Rule30/QueueDialSoloCheck.lean "Rule30.QueueDialSoloCheck") |
 | [One ordinary tick per switch](spark/README.md) | [queue_dial_spark.py](spark/queue_dial_spark.py) | [1 of 8](../../Rule30/QueueDialSparkResult.lean "Rule30.QueueDialSparkResult") |
