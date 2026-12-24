@@ -45,8 +45,10 @@ checkout. Work in this order.
 2. **Use a preserved count at a later switch.** A [physical gate](../../bobbin/relay/TWIN_GATED_PARITY.md)
    decides whether the checkerboard is repaired. The [two inputs](../../bobbin/relay/TWIN_GATED_PARITY_RETURN.md)
    remain recoverable from a growing word after a debit, a second
-   read and a parity test. Replace external reconstruction by a new
-   physical test on that word.
+   read and a parity test. A [cursor reading fourteen sites](../../bobbin/relay/TWIN_GATED_PARITY_HEAD.md)
+   finds the first result without a clock and predicts the next switch
+   from that result alone. Seek a second count digit at the following
+   switch. The cursor follows the edge passively.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
    are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
@@ -76,7 +78,7 @@ Start with these integrated targets.
 lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.CouplerStripeSelectBankCascadeResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
-  Rule30.BobbinRelayRailTwinStageTurnGatedParityReturnPhysical \
+  Rule30.BobbinRelayRailTwinStageTurnGatedParityHeadOutput \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse
 make orbit_fast
 python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade \
