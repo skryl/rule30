@@ -34,15 +34,11 @@ the draft are from an earlier build. Regenerate them from the book
 sources. Rebuild the offline ZIP from the site sources and check the
 site replay and Chromium before publication.
 
-The research drafts are `EscortWake` (samples around a turn),
-`StripeDock` (a stationary interface), `OrderBridgeDeep` (longer
-transfers) and `StrikeDial` (a delayed gate). For the latter use
-the first changed primary write with lead parameter 4n. Cut the
-timer from the preceding 92n ticks. A 46-tick repeat makes the data
-contribution to the target cancel over each pair of periods. Finish
-the cancellation proof and use fixed input polarities to obtain
-a controlled XOR on the last tick. Replay all eight triples and
-check the entire earlier trace. The delay is set in advance.
+Look for newer versions of `EscortWake` (samples around a turn),
+`StripeDock` (a stationary interface) and `OrderBridgeDeep` (longer
+transfers) before using these drafts. The delayed gate is now on main.
+Its next test is to hold and recover a whole word through the delay
+with no external resetting.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -131,7 +127,11 @@ check the entire earlier trace. The delay is set in advance.
    now recovers the same words on a single moving path, with
    external launch time and selection of sparse samples. Test whether
    Rule 30 itself groups the digits, checks a property of each word
-   and emits an exact signal.
+   and emits an exact signal. A [timed write](../../bobbin/relay/TWENTY_THREE_STRIKE_DIAL.md)
+   now takes three literal inputs. For every positive n the first
+   missed 46-tick repeat occurs at 92n. The next tick displays the
+   controlled XOR in one cell. Let an earlier write choose when a
+   new operation starts. The current delay is an input parameter.
 4. A [moving boundary](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_EDGE.md)
    replaces every sample used by the two-probe interpreter. Look past
    the initial low on the divider, where the boundary model has no
@@ -171,6 +171,7 @@ lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainDispatchBoar
 lake build Rule30.BobbinRelayRailTwentyThreeStrikeRestore
 lake build Rule30.BobbinRelayRailTwentyThreeStrikeInstruction
 lake build Rule30.BobbinRelayRailTwentyThreeStrikeRepeat
+lake build Rule30.BobbinRelayRailTwentyThreeStrikeDialRead
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareTimerMemory
 lake build Rule30.CouplerStripeAbacusResult
 lake build Rule30.CouplerStripeDuplexResult

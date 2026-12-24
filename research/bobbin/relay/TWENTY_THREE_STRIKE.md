@@ -126,3 +126,7 @@ do not attempt to simulate the large period bound.
 
 For data after the head has passed, [one cell per tile](TWENTY_THREE_STRIKE_PINS.md)
 suffices at any known tick to recover every initial digit.
+
+A [timed controlled write](TWENTY_THREE_STRIKE_DIAL.md) uses the first
+exceptional primary write to schedule a gate for any positive multiple
+of 92 ticks plus one. The three inputs occupy adjacent initial sites.
