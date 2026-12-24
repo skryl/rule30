@@ -37,6 +37,10 @@ A [four-cell travelling word](../../bobbin/logic_return/PrimeSwitchMarker.md)
 now passes a computed bit from one conditional write to the next at
 ticks 4 and 10. Its correction bits depend on the prepared operand
 pairs, independently of the incoming control.
+A [five-cell version](../../bobbin/logic_return/PrimeSwitchMarkerTape.md)
+performs any finite sequence while preserving the entire unread
+suffix. The delays grow as a tower of powers of two. It still has
+a single bit of control and a finite list of destinations.
 
 **Next test.** Vary one data bit while holding the control cells fixed.
 Prove that the computed value changes the next protected write and that

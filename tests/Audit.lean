@@ -161676,3 +161676,35 @@ audit_batch {
 #print axioms Rule30.Period20.Memory.Loaded.nand
 #print axioms Rule30.Period20.Memory.Loaded.nands
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Marker.packetBits
+#print axioms Rule30.WriteChain.Marker.literals
+#print axioms Rule30.WriteChain.Marker.clear
+#print axioms Rule30.WriteChain.Marker.offset
+#print axioms Rule30.WriteChain.Marker.coast
+#print axioms Rule30.WriteChain.Marker.approach
+#print axioms Rule30.WriteChain.Marker.markedOf
+#print axioms Rule30.WriteChain.Marker.collision
+#print axioms Rule30.WriteChain.Marker.west
+#print axioms Rule30.WriteChain.Marker.blankPeriod
+#print axioms Rule30.WriteChain.Marker.comparison
+#print axioms Rule30.WriteChain.Marker.retained
+#print axioms Rule30.WriteChain.Marker.spacing
+#print axioms Rule30.WriteChain.Marker.delayMin
+#print axioms Rule30.WriteChain.Marker.one
+#print axioms Rule30.WriteChain.Marker.room
+#print axioms Rule30.WriteChain.Marker.size
+#print axioms Rule30.WriteChain.Marker.independentTail
+#print axioms Rule30.WriteChain.Marker.start
+#print axioms Rule30.WriteChain.Marker.replace
+#print axioms Rule30.WriteChain.Marker.Ready.mark
+#print axioms Rule30.WriteChain.Marker.Ready.move
+#print axioms Rule30.WriteChain.Marker.Ready.consume
+#print axioms Rule30.WriteChain.Marker.layout
+#print axioms Rule30.WriteChain.Marker.Ready.unread
+#print axioms Rule30.WriteChain.Marker.exterior
+#print axioms Rule30.WriteChain.Marker.pin
+#print axioms Rule30.WriteChain.Marker.initial
+#print axioms Rule30.WriteChain.Marker.execution
+#print axioms Rule30.WriteChain.Marker.write
+}

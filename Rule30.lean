@@ -9692,3 +9692,8 @@ import Rule30.Period20MemoryPayload
 import Rule30.Period20MemoryRipple
 import Rule30.Period20MemoryZero
 import Rule30.Period20MemoryNand
+
+import Rule30.BobbinLogicTailPrimeEpochSwitchMarkerPacket
+import Rule30.BobbinLogicTailPrimeEpochSwitchMarkerReturn
+import Rule30.BobbinLogicTailPrimeEpochSwitchMarkerRead
+import Rule30.BobbinLogicTailPrimeEpochSwitchMarkerTape
