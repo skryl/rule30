@@ -156,8 +156,13 @@ a physical way to select and reuse the intended measurements.
 [A 13-cell marker](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunch.md)
 now starts a scan on each positive occurrence at the moving edge.
 A pair of cells locates the first record and both writes. Arbitrarily
-many scans can be pending together. Try to recognize when the
-answer will be used again without an external schedule.
+many scans can be pending together. [The comparison](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInput.md)
+now controls which record the next launch sees. At depth seven
+it selects depth eight carrying the previous answer, or skips to
+depth ten or farther. Both paths recur on the same row. Their
+alternation is fixed. At any rank, one literal payload can change
+the next address after a rank-dependent delay. Try to recognize
+that return without an external schedule.
 
 Start with these integrated targets.
 
