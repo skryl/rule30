@@ -32,8 +32,8 @@ checkout. The draft is a snapshot of several concurrent lines of work.
 
 1. The [two-count comparison](../../bobbin/logic_return/PrimeSwitchStripCompare.md)
    routes a separate data bit at a fixed site. Use it to change the
-   next countdown or to reload one operand. Inspect `StripCompareLoop`
-   and `StripComparePorts`. Test a return of the
+   next countdown or to reload one operand. The [finite return](../../bobbin/logic_return/PrimeSwitchStripCompareLoop.md)
+   now lasts until both timers expire. Test a return of the
    [recurring write](../../bobbin/logic_return/PrimeSwitchStripRearm.md)
    that depends on the growing payload.
 2. The [second cyclic tag write](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
@@ -179,6 +179,10 @@ arrival, site 4 reports equality or strict order according to a stored
 selector. Five ticks later Rule 30 clears, copies or negates another
 bit at site 10 according to the order. The same geometry produces
 both results. The storage continues to grow through this comparison.
+[Further returns](../../bobbin/logic_return/PrimeSwitchStripCompareLoop.md)
+now use the residual timer. One computed test selects another test or
+an independent data bit and affects the next test on eastward visits.
+The representation survives until the larger count runs out.
 
 **Next test.** Recover two freshly computed bits as independent
 operands after the return. Preserve the rest of the word at a cut

@@ -164333,3 +164333,29 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Charged.Frontier.unrestricted
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Charged.Frontier.fixed
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.translated
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.compose
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.initial
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.tests
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.boundary
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.reduced
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.words
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.outputs
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.cost
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.move
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.physical
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.survives
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.signals
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.exit
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.final
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.branch
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.returns
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.payload
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.memory
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.carry
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.sender
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.aligned
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.cascade
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Loop.eastward
+}
