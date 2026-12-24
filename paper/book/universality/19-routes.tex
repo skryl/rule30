@@ -5,11 +5,14 @@
 \liststudy{comparison}{Which work happens in the cells?}
 \liststudy{limits}{Which shortcuts are ruled out?}
 \liststudy{tags}{Turn one pass into the next}
+\liststudy{tagstep}{A second append from the new tape}
 \liststudy{livealarms}{How much can a fixed clock tell us?}
 \liststudy{rule110}{Can Rule 30 run Rule 110?}
 \liststudy{counters}{One instruction on two counters}
+\liststudy{counterclock}{One clock divides every input}
 \liststudy{return-route}{Can a program reuse a record?}
 \liststudy{growing-route}{Let a growing word choose the next step}
+\liststudy{striphead}{Seven ways for a head to return}
 \liststudy{search-route}{Search for a solution to an equation}
 \finishlist
 
@@ -70,6 +73,39 @@ The \readat{tagqueue}{blank-tail} encoding supports a complete trace. A \readat{
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
 \source{Plan/Pass}{Pass}\quad\source{Plan/Pass}{Reachability}\quad\source{Plan/Growth}{Memory}\quad
 \href{\repo/blob/e9c46393a0f3327abc2fcfb8f92289ea46ca5cf3/Rule30/BobbinLogicReturnCyclerTwinPulseAlarm.lean}{Five-rule halt word}}
+
+\study{tagstep}{ROUTE A \quad / \quad CYCLIC TAGS}{A second append from the new tape}
+A rule table, a phase and a nonempty binary queue specify the next configuration. One Rule 30 orbit now gives the tape and phase after two steps. The key is to let the first answer select the second instruction.
+
+\sectiontitle{Where is the queue head?}
+Give the empty word code 1. Put a bit $b$ at the head of $w$ by setting $C(bw)=2C(w)+b$. The terminal 1 distinguishes words that end in zeros. For example, \code{10} has code 5 while \code{1} has code 3.
+
+Let the table have $m$ phases and let $p$ be the current phase, starting at zero. Divide $mC(bw)+p$ by $2m$. The quotient is $C(w)$. The remainder $mb+p$ gives both the head bit and the phase. They select two operations in the same table.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Head & Add to the quotient & Write in the other register\\
+\midrule
+0 & 0 & $(p+1)\bmod m$\\
+1 & $2^{|w|}\big(C(A_p)-1\big)$ & $(p+1)\bmod m$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Here $A_p$ is the word to append. The power of two moves its bits past the remaining queue. The compiler uses the tail length to place every alternative in the initial patch.
+
+\sectiontitle{One cell distinguishes empty from nonempty}
+The updated code $c$ gives $c$ high readings followed by a low. Since $c\geq1$, the second reading is low exactly when $c=1$. For a one-rule program that appends \code{1}, read site 199,666 at tick 199,258. Starting with \code{0} gives a low, while \code{1} gives a high. Direct replay checked both 249,804-cell patches.
+
+\sectiontitle{How the first answer selects a second write}
+A second layout preserves the original digit $z=mb+p$. Let $t$ be the new tape. A moving test first goes low at slot $k=2mC(t)+z$. For nonempty $t$, the remainder of $k$ modulo $4m$ gives its head and $z$. These determine the next phase, appendant and shift given the original length. The quotient gives the new tail code.
+
+The periodic background carries every alternative. Timing identifies the one that writes the second answer. With input \code{1} and the single appendant \code{1}, the second tape reads \code{1} at tick 4,437,285. The proof covers the eight-rule source. The western period still depends on the initial length. No general return handles later changes in length.
+
+\evidence{\href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagFixed.lean}{Eight-rule step}\quad
+\href{\repo/blob/97134300653c7841eea121720757b066057cf788/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReturnFixed.lean}{Second write}\quad
+\href{\repo/blob/bb9e57cfc81035eb686fbf53b6effec177f3dccd/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md}{Examples and replay}}
 
 \study{livealarms}{ROUTE A \quad / \quad CYCLIC TAGS}{How much can a fixed clock tell us?}
 A moving reader can identify the empty queue. Can a listener at one cell do the same without knowing the queue's length or position? The answer depends on the program and the preparation of the row.
@@ -158,10 +194,49 @@ For any finite table with $M$ labels and $n$ input digits, a layout of $1+M+3(n+
 
 \sectiontitle{A conditional subtraction that stays readable}
 A different circuit starts with a positive front count $I$ and a rear count $J$. Site 377 already carries $b=[J>0]$. One command spends $b$ pulses. A repeating tail presents $I-b$ every 1,365 ticks, however long we wait. With a countdown tail the first failed debit occurs at command $I+1-b$, counting from zero. Sample site $-253-593r$ at tick $1704+1365r$ for command $r$.
-\trial{Next experiment}Preserve $J$ through the subtraction. Use the changed counts to compute the next zero test and select the next command.
+\trial{A repeated comparison}A \href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainOrbitShared.lean}{second construction} retains both counts. Watch site $68-6931r$ at tick $780+14865r$. A low first occurs at $r=I$ exactly when $I<J$. Can that result choose a new operation?
 \evidence{\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Dudenhefner, CM2, Definition 2 and Theorem 6}\quad\source{TwoCM}{Instruction convention}\\
 \notes{TWO_SIX}{Base-six register}\quad\notes{TWO_SIX_CELL}{Eight-tick experiment}\quad\source{TwoSixCell}{Physical outputs}\quad\notes{PENTA_TOLL_SWIFT_RIPPLE}{Transfer}\quad
 \href{\repo/blob/e9c46393a0f3327abc2fcfb8f92289ea46ca5cf3/Rule30/BobbinRelayRailTwinStageTurnGatedRearGrid.lean}{Subtraction}}
+
+\study{counterclock}{ROUTE C \quad / \quad TWO COUNTERS}{One clock divides every input}
+Let the western pattern choose a divisor $d>0$. Put the natural number $i$ in a finite patch to its east, then use zeros forever. The same clock handles every $i$. Choosing a larger input requires no estimate of the number of stages to install.
+
+\sectiontitle{A clock made of two counts}
+The front starts at $i$ and the rear at zero. On a positive rear, subtract one from the rear. On zero, reload the rear with $d$ and add one to the front. Every step restores the unused records. The $d+1$ records in a period have $21{,}796+1{,}687d$ cells each. The signs of the successive rear counts are already present in that period.
+
+\sectiontitle{Wait for the front to meet the stage number}
+Sample a single bit at stage $r=0,1,\ldots$ on this path.
+\[
+ t=(14{,}865+1{,}140d)r,\qquad x=408-(6{,}931+547d)r.
+\]
+The front starts ahead by $i$. Each step with a positive rear closes the gap by one. A reload leaves the gap unchanged. The first low marks equality at $r=i+\lceil i/d\rceil$. Read a second bit 780 ticks later and 340 sites west. It is high exactly when $d$ divides $i$.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrll@{}}
+\toprule
+$d$ & $i$ & Stage & Second tick & Second site & Bit\\
+\midrule
+3 & 3 & 4 & 73,920 & $-34{,}220$ & 1\\
+3 & 4 & 6 & 110,490 & $-51{,}364$ & 0\\
+3 & 6 & 8 & 147,060 & $-68{,}508$ & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Where are the quotient and remainder?}
+Count whole clock periods before the first low. This gives the quotient $\lfloor r/(d+1)\rfloor=\lfloor i/d\rfloor$. From the second bit, advance $14{,}850+1{,}140d$ ticks and move $6{,}946+547d$ sites west per sample until a high. The number of moves is $(-i)\bmod d$. At most $d-1$ moves suffice.
+
+\sectiontitle{Read the quotient again}
+Call the number of moves $z$. Starting at the original port, follow $2(r+z)+d+1$ records and spend $r+1$ pulses, plus one more if $z>0$. The rear is zero again. The front now holds the quotient. Repeating this procedure divides the new value by $d$ on the same orbit.
+
+For input 3 and divisor 2 the front reads 1 at tick 257,055, then 0 at tick 411,285. The cells supply the new values. The reader supplies the timing of each return.
+
+\evidence{\href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowStep.lean}{Return}\quad
+\href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowShared.lean}{Periodic row}\quad
+\href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDivision.lean}{Division theorem}\quad
+\href{\repo/blob/422acaed0cecc4d5927d8ba5713c6a3c36a486b8/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDigits.lean}{Quotients}\quad
+\href{\repo/blob/422acaed0cecc4d5927d8ba5713c6a3c36a486b8/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_DIGITS.md}{Replay}}
 
 \study{return-route}{ROUTE D \quad / \quad RECURRENT MEMORY}{Can a program reuse a record?}
 A machine with a bank of records needs a way to ask for a particular one. After changing it, the machine has to be ready to ask again. Two constructions separate the choice of record from the ability to repeat a read.
@@ -220,6 +295,39 @@ This machine has both an expanding word and a fixed detector. We would need a wa
 
 \evidence{\notes{QUICK_LIBRARY_STEER_WORD}{Rewrite rule}\quad\notes{QUICK_LIBRARY_STEER_SIGNAL}{Two inputs}\quad
 \source{QuickLibrarySteerSignal}{Detector}\quad\source{QuickLibrarySteerSignalRead}{Decision}\quad\href{\site\#proof?route=words}{Growing words}}
+
+\study{striphead}{ROUTE E \quad / \quad GROWING WORDS}{Seven ways for a head to return}
+A finite active word lies between alternating cells on the west and zeros on the east. At a return it starts with \code{00}. Read the next eight bits as $ab\,ef\,gh\,ij$, padding on the right with zeros. They determine how long the head takes to come back and how much data it then holds.
+
+\sectiontitle{Read the first matching row}
+A tick extends the eastern edge by one cell. Each pair absorbed by the alternating west removes two cells from the active interval. A return after $t$ ticks with $p$ absorbed pairs changes the data width by $t-2p$.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Start of data & Ticks $t$ & Pairs $p$ & Width change\\
+\midrule
+$ab\ne\mathtt{00}$ & 2 & 0 & $+2$\\
+\code{001} & 3 & 1 & $+1$\\
+\code{0000} & 2 & 1 & 0\\
+\code{0001} with $g\wedge(h\vee i)$ & 3 & 2 & $-1$\\
+\code{0001001} & 3 & 3 & $-3$\\
+\code{00010001} & 4 & 4 & $-4$\\
+All remaining cases & 4 & 3 & $-2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Apply Rule 30 for those ticks. The new active word begins with \code{00} again. The table describes a change of reading position. It never instructs the reader to clear cells. The preceding word can be recovered without a record of which row applied.
+
+\sectiontitle{A result selects the next operation}
+Start the data with \code{10} followed by $efg$. In two ticks the data grows by two cells and begins with $00S$, where $S=e\vee\neg(f\vee g)$. If $S=1$, the second operation adds one cell. If $S=0$, the old $f$ determines whether the width holds or shrinks.
+
+One family first counts down to zero. On this same orbit, the two-step handoff recurs at arbitrarily late instructions and the width tends to infinity. An independent replay visited all seven cases within 1,024 instructions. The missing step is an encoding that keeps a program and its changing registers readable through every visit.
+
+\evidence{\href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/Rule30/BobbinLogicTailPrimeEpochSwitchStripHeadSelect.lean}{First return}\quad
+\href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/Rule30/BobbinLogicTailPrimeEpochSwitchStripHeadRun.lean}{Inverse}\quad
+\href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/Rule30/BobbinLogicTailPrimeEpochSwitchStripHeadFeed.lean}{Repeated handoff}\quad
+\href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/research/bobbin/logic_return/PrimeSwitchStripHead.md}{Replay}}
 
 \study{search-route}{ROUTE F \quad / \quad ARITHMETIC SEARCH}{Search for a solution to an equation}
 A program can also be represented by an equation. The Davis--Putnam--Robinson--Matiyasevich theorem gives a fixed integer polynomial $P$ for a universal machine $U$ such that

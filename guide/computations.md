@@ -204,7 +204,7 @@ false positives. It misses halts if the length of any word actually
 appended is not a multiple of the phase count. The installer prepares
 the pulse at startup. A [stationary tag machine](../research/hidden_tile/holly_sixteen_tag/README.md)
 can keep checking its own writes indefinitely on ten starting tapes.
-The [book](https://rule30.computer/rule30-computer.pdf#page=255)
+The [book](https://rule30.computer/rule30-computer.pdf#page=256)
 compares the two guarantees and the remaining gap.
 
 **A queue can now stop a clock during execution.** For the program
