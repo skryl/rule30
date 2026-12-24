@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [14:42 UTC draft](https://github.com/skryl/rule30/commit/8c1d158af5c67e57f7fb4412b895401e02bbcc3b)
+Use `main` for integrated results. The [15:12 UTC draft](https://github.com/skryl/rule30/commit/12e9e12914dc7b2aa89a0a498efe12270b0ddc96)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 50 changed files against `3be0c075a`. Compare each draft
+preserves 59 changed files against `530db564b`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,20 +28,24 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. The two-decision receiver, the third pin in the long
-memory circuit, the four-way arrival station and the transmission
-from ray 87,867 to all later ranks are now on main.
+checkout. The chain of addressed writes, the five-direction reader
+and its finite-state return obstruction are on main.
 
-* `EscortDwell` tests whether five directions and one physical pulse
-  can replace the decoded 53-bit instruction. The external return
-  line remains a separate problem.
-* `CouplerStripeSwitchRegister` combines the four-way race with
-  independent data, aiming at two consecutive controlled writes.
-* `ForkTripleFanChain` tries to connect successive nonlinear writes
-  with independent higher bits on one finite initialization.
-* The conditional memory simulator and ten book studies are included
-  in the draft. Test both before publishing. The draft book omits
-  regenerated binaries until the full build is verified.
+* `CouplerStripeSelectCode` is the short 64-tick encoding. Keep the
+  future-data decoder separate from the literal suffix theorem.
+* `CouplerStripeSelectTrailGate` is the end of a proposed second
+  read. Numerically the next transfer returns b AND NOT P, NOT P,
+  b on rays 7, 8, 9, where P is the first record after the
+  preceding write and b is the incoming address. Prove this through
+  the gap, then apply the gate to the newly written Q.
+* `EscortBeacon` tests a periodic marker with a separate enable
+  window. Check that the width assumptions are explicit.
+* `ForkTerminal` tests a pair of computed decisions on four literal
+  pins. The 16 native replays are finite checks.
+* The conditional memory lab, revised proof page and 300-page
+  book are in the draft. The PDF passed the full archive and link
+  checks. Finish Chromium verification and remap the guide's page
+  references before publishing.
 
 The [three-bit lab](https://rule30.computer/#proof?lab=strike),
 proof index and [290-page book](https://rule30.computer/rule30-computer.pdf)
