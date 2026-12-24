@@ -153,6 +153,14 @@ restores equal padding on both branches and accepts a common sequence
 of later increments, decrements and holds. The selector test covers
 both sides of zero and a separate rear value of ten.
 
+[A different replay](../../bobbin/relay/bobbin_relay_rail_twin_gated_bundle_choice.py)
+keeps the original rear zero flag on an unchanging selector stream.
+For initial pairs (1,0) and (1,1), the first six observed pairs are
+(1,m) and (0,1) for m from zero to five. The front readings are
+direct, and inverse scans recover the rear and flag. This is
+finite evidence of repeated selection by the **original** test.
+After a change to the count, the old flag can be wrong.
+
 **Next test.** Prove the common return for every admissible pair.
 Use a changed value to select the next write, including a change
 from positive to zero, and restore both counts again.
