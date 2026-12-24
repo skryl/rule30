@@ -227,7 +227,7 @@ module.exports=async function checkComputers(page,base){
   await page.waitForSelector(".proof-route");
   assert.equal(await page.locator(".lab-top,.lab-nav").count(),0);
   assert.deepEqual(await page.locator("[data-lab]").evaluateAll(items=>items.map(d=>[d.closest(".proof-route").dataset.route,d.dataset.lab])),
-    [["tags","alarm"],["tags","five"],["counters","timing"],["words","fanout"],["words","bank"],["words","strip"],["memory","strike"],["memory","storage"],["memory","return"],["simulation","logic"]]);
+    [["tags","alarm"],["tags","five"],["counters","timing"],["words","join"],["words","fanout"],["words","bank"],["words","strip"],["memory","strike"],["memory","storage"],["memory","return"],["simulation","logic"]]);
   await page.click('[data-lab="alarm"]');
   // The details element renders its trials on the asynchronous toggle event.
   await page.waitForSelector('.lab-grid [data-trial-id]');
@@ -244,6 +244,32 @@ module.exports=async function checkComputers(page,base){
     const readout=await page.textContent(stripPanel+" .lab-metrics");
     assert.ok(readout.includes("Tick "+tick)&&readout.includes(change),readout);
   }
+  await page.goto(base+"#proof?lab=join");
+  const joinCard='[data-lab="join"] + .lab-content';
+  await page.waitForSelector(joinCard+' .join-chart');
+  const joinText=cls=>page.textContent(joinCard+" .join-"+cls);
+  assert.equal(await joinText("count"),"1 position");
+  assert.match(await joinText("note"),/Site 26 · 28 transfers/);
+  await page.click('[data-join-seed="0"]');
+  assert.equal(await joinText("count"),"2 positions");
+  await page.selectOption("[data-join-track]","7");
+  assert.match(await joinText("note"),/Site 32/);
+  await page.click('[data-join-step="-1"]');
+  assert.equal(await joinText("tick"),"Tick 60 → 61");
+  await page.click('[data-join-jump="20"]');
+  assert.equal(await page.isDisabled('[data-join-step="-1"]'),true);
+  assert.equal(await page.inputValue("[data-join-track]"),"0");
+  await page.click('[data-join-size="4"]');
+  assert.equal(await joinText("tick"),"Tick 27 → 28");
+  assert.match(await joinText("outcome"),/meet at tick 33/);
+  await page.click('[data-join-seed="1"]');
+  assert.match(await joinText("outcome"),/meet at tick 26/);
+  assert.match(await joinText("note"),/Site 10 · 10 transfers/);
+  await page.locator("[data-join-time]").press("End");
+  assert.equal(await joinText("tick"),"Tick 39 → 40");
+  assert.equal(await page.isDisabled('[data-join-step="1"]'),true);
+  await page.locator("[data-join-map]").click();
+  assert.equal(await joinText("tick"),"Tick 25 → 26");
   await page.goto(base+"#proof?lab=fanout");
   const fanCard='[data-lab="fanout"] + .lab-content';
   await page.waitForSelector(fanCard+' .fan-map');
