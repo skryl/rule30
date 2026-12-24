@@ -121,6 +121,9 @@ late first alarm. All reports then form one arithmetic progression.
 At [arbitrarily deep data slots](BANK_VOTE_PAYLOAD.md) a physical
 write can become the next marker, flip a fresh target and send
 the record alarm. Its value still encodes one initial bit.
+[A finite command list](BANK_VOTE_SCRIPT.md) can choose the order
+of two physical writes per instruction. A single edit ends the
+list with a tie. The order and ending are programmed in advance.
 [Every finite eastern input](BANK_VOTE_EAST.md)
 retains an advancing trajectory. The input returns intact at
 each selected launch. On [one input](BANK_VOTE_EAST_BIT.md) the

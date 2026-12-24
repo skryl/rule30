@@ -113,6 +113,12 @@ checkout. Work in this order.
    [A physical write](../../coupler/stripe_select/BANK_VOTE_PAYLOAD.md)
    can become a marker and cause a tie at arbitrarily deep data
    slots. This signal still recovers the initial bit at the slot.
+   [Arbitrary binary command lists](../../coupler/stripe_select/BANK_VOTE_SCRIPT.md)
+   select the order of two distinct physical writes per bit. A
+   single initial change can end the sequence with a tie while
+   preserving all earlier commands. Without it the probes continue
+   forever at unbounded depths. The schedule still depends on
+   external comparisons. Both order and cutoff are preloaded.
    Try to make bounded access coincide with a real termination condition. [Any finite eastern word](../../coupler/stripe_select/BANK_VOTE_EAST.md)
    now survives every selected launch on an advancing trajectory.
    Its first clock period can depend on the input. On `00` and `01`

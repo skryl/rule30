@@ -174062,3 +174062,67 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Index.operation
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Index.binary
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.start
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.half
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.splitDigit
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.first
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.odd
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.carry
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.fourth
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.order
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.reset
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.uncut
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Cap.mismatch
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Cap.initial
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Cap.deep
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Cap.last
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.loadWide
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.cap
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.change
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.flipped
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.trimmed
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.small
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.short
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.delay
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.quick
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.writes
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.beat
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.grows
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.timetable
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.safe
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Seen.unique
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Turn.unique
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.see
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.distinct
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.slots
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.drive
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.high
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.low
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.exchange
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.issue
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.resetZero
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.resetBit
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Block.unique
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.positive
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.nextSync
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.block
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.runWord
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Follow.pos
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Follow.unique
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Program.reached
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.follows
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Follow.invariant
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.Alert.result
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.blank
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.padding
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.silent
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.tie
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.stop
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.play
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.full
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.clipped
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Delay.Pair.Script.program
+}
