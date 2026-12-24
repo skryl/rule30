@@ -9671,3 +9671,16 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedDoubleForkRun
 
 import Rule30.BobbinLogicTailPrimeEpochSwitchLink
 import Rule30.BobbinLogicTailPrimeEpochSwitchCrossing
+
+import Rule30.Period20MemoryWord
+import Rule30.Period20Memory
+import Rule30.Period20MemoryDelay
+import Rule30.Period20MemoryRead
+import Rule30.Period20MemorySignal
+import Rule30.Period20MemoryGate
+import Rule30.Period20MemoryPins
+import Rule30.Period20MemoryWind
+import Rule30.Period20MemoryTable
+import Rule30.Period20MemoryReturn
+import Rule30.Period20MemoryMark
+import Rule30.Period20MemoryBeacon

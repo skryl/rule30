@@ -26,6 +26,13 @@ command 30 agrees with the later value at index 13 by command 62 in
 both cases. A separate dyadic register lemma describes how two writes
 can become the next inputs.
 
+A [literal reader](../../general/lamp_stop/PERIOD20_MEMORY.md)
+now restores its trigger and reads its changed bit on the next pass.
+A second layout repeatedly toggles a target conditional on a stored
+bit. Both have exact moving visit signals. The data west of the target
+is arbitrary. The [write-chain lemma](../../bobbin/logic_return/PrimeSwitchLink.md)
+traces an observed disagreement back to a single differing pin.
+
 **Next test.** Vary one data bit while holding the control cells fixed.
 Prove that the computed value changes the next protected write and that
 the remaining higher digits still decode correctly. Seek a return to the

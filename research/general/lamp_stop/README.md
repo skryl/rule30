@@ -1,5 +1,10 @@
 # A new write on every pass controls the eventual return
 
+[Two programs restore their own trigger](PERIOD20_MEMORY.md) after
+160 or 2,560 ticks. One reads a changed bit on its next pass. The
+other uses a stored bit to toggle a target. Both have local moving
+words that signal exactly one read per enabled visit.
+
 [A 48-tick clock alarm](CRYSTAL_STOP.md) detects the end of a pulse
 train. A separate timed comparison reads a payload bit from the same
 physical cells.
