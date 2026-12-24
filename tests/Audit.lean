@@ -163080,3 +163080,27 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Launch.connected
 #print axioms Rule30.WriteChain.Strip.Launch.continuation
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.extension
+#print axioms Rule30.WriteChain.Strip.raw_take
+#print axioms Rule30.WriteChain.Strip.forward_take
+#print axioms Rule30.WriteChain.Strip.grow_take
+#print axioms Rule30.WriteChain.Strip.body_take
+#print axioms Rule30.WriteChain.Strip.body_add
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.guarded
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.stable
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.table
+#print axioms Rule30.WriteChain.Strip.Paint.forward
+#print axioms Rule30.WriteChain.Strip.atTake
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.positioned
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.port
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.gates
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.moves
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.branch
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.plateau
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.seen
+#print axioms Rule30.WriteChain.Strip.place_add
+#print axioms Rule30.WriteChain.Strip.padAppend
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.returned
+#print axioms Rule30.WriteChain.Strip.Launch.Pins.reuse
+}
