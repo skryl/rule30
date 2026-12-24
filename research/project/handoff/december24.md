@@ -11,6 +11,39 @@ This review starts at [`ead65d228`](https://github.com/skryl/rule30/commit/ead65
 The priorities below rank the gaps in the simulation. Each proposed test
 is a research target.
 
+## Where to resume
+
+Use `main` for integrated results. The [research drafts](https://github.com/skryl/rule30/tree/wip/dec24-research)
+are separate. The [first checkpoint](https://github.com/skryl/rule30/commit/27b8fa13ab56030a33eff680c23f09db8ddda32a)
+records 111 changed files against `8db595c8a`. To inspect a later
+checkpoint, compare its first parent with its tree. Use the current
+main branch for files that have since been integrated. A draft may
+lack imports, fail a check, or have a stronger replacement on main.
+
+1. Prioritize the **two-counter stream**. Try to refresh the zero bit
+   after the branch and restore the same marker on both outcomes.
+   Use `BobbinRelayRailTwinStageTurnGatedBundleStream*` and the
+   [reference replay](../../bobbin/relay/TWIN_GATED_BUNDLE_STREAM.md).
+2. In `BobbinLogicTailPrimeEpochSwitchScan*`, find a moving control
+   boundary that accepts feedback from the growing end. The fixed
+   prefix only sends information outward. For the independent
+   `SwitchFlightResult` proof, rebuild the actual `CascadeBoard`
+   dependency before trusting any earlier calculations.
+3. Compare the queue alarms from `QueueDialFresh*` and
+   `QueueDialTint*`. Record how the observer chooses the command
+   instants. A clock stream common to every input of a given length
+   cannot select the program on its own.
+4. Recheck `RotorMemoryNandAlarm`, `RouteVectorPatch` and
+   `RouteTreeAnswer` against their complete dependencies. Check
+   the simulator proof links, browser tests and offline archive before
+   publishing the pending site changes.
+
+Build individual modules with the version in `lean-toolchain` and
+audit all public results. The full root build, Python discovery and
+browser tests were still running at the first checkpoint. The book
+and its PDF checks passed earlier in the session. Repeat the full
+checks after integrating new work.
+
 ## 1. Make a stored result control a later write
 
 The [protected register](../../bobbin/logic_return/PrimeFork.md) has
@@ -57,6 +90,12 @@ now transfer each changing result into the next digit. Every possible
 finite setting of consecutive digits occurs on this orbit. The carry
 rule is fixed.
 
+[An unbounded sequence of writes](../../bobbin/logic_return/PrimeSwitchScanEndless.md)
+uses seven cells on a blank background. The newest output supplies
+the next input. Every finite prefix repeats on this installation.
+The destination bits alternate, so the machine has no way yet to use
+those destinations as independently writable registers.
+
 **Next test.** Use a changing digit to select a later instruction
 without losing access to the remaining digits. Seek a controller
 that returns with a different pulse as the stored data changes.
@@ -94,9 +133,16 @@ conditional debit. The new front supports further commands. The full
 rear is readable by an exponentially late forward sample. The native
 test verifies it by inverse evolution.
 
-**Next test.** Keep both counts accessible through the second branch.
-Restore their common representation and repeat the operation with
-the changed values, including when the subtraction crosses zero.
+A [second read](../../bobbin/relay/TWIN_GATED_BUNDLE_REREAD.md) now
+uses the changed front's zero bit in XOR while preserving both
+counts. A [finite replay](../../bobbin/relay/TWIN_GATED_BUNDLE_STREAM.md)
+restores equal padding on both branches and accepts a common sequence
+of later increments, decrements and holds. The selector test covers
+both sides of zero and a separate rear value of ten.
+
+**Next test.** Prove the common return for every admissible pair.
+Use a changed value to select the next write, including a change
+from positive to zero, and restore both counts again.
 
 ## 3. Reuse a routed instruction after the alarm
 
@@ -176,6 +222,13 @@ commands of a compiled five-rule program. For the fixed universal
 source, two externally maintained widths agree exactly on exhaustion.
 The probe needs a clock and uses previous answers to steer. The
 absolute dates still encode the queue.
+
+[Wake](../../queue_dial/wake/README.md) replaces the front width
+with a distributed read-only pulse relay. One rear width still
+controls appends and the timeout. The Fresh draft gives a positive
+external alarm without this timeout. It tests a first return at one
+side, followed by a second return after a small number of pulses.
+A second design counts pulses at the existing marker.
 
 **Next test.** Generate the waiting intervals and the endpoint test
 on the Rule 30 row. A region of growing size can supply two of the waits.
