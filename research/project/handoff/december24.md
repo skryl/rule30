@@ -272,6 +272,12 @@ that retains the updated logical word.
 of conditional writes now use the previous output to enable the
 next zero test on a fresh literal word. The list repeats on one
 orbit. The number of tests and their widths are fixed at launch.
+[A station on a 59-cell patch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwing.md)
+now alternates a comparison, writes a result and uses it to toggle
+a second cell. Its next operation reads that changed cell exactly.
+One mode counts modulo four. The other toggles only the high bit.
+A test on 52 cells recognizes all operations in both modes. Seek a
+carry that propagates beyond the two bits without new preparation.
 
 Start with these integrated targets.
 
