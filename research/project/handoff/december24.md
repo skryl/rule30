@@ -180,8 +180,11 @@ checkout. Work in this order.
    word can now be loaded](../../bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_PORT.md)
    alongside a live comparison at the next tap. All combinations
    stay distinct at every common future tick. The loader prepares
-   the first nonlinear control. Seek a fresh nonlinear dependence
-   beyond the prepared region.
+   the first nonlinear control. [A fresh AND result](../../bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_PORT_MIX.md)
+   now develops 3, 7 or 12 cells beyond the loaded arithmetic tap.
+   It combines a lower bit with the live debit, up to fixed
+   polarities. This output region starts identical across the
+   lower-word choices. Seek a later operation fed by that result.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
