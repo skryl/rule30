@@ -22,11 +22,29 @@ import { GATES, INPUTS, PRINT, program, experiment, evolve } from "../../docs/en
 
 import {approaches,proof,proofRevision} from "../../docs/research.mjs";
 import {roadmap} from "../../docs/proof-view.mjs";
+import {stripReturns} from "../../docs/research-lab.mjs";
+
+// Cross-check the live light-cone display against the independently
+// replayed strip examples. Each run starts at the same physical site.
+{
+  const ends=["001000111011011","000101000101","00001100000101","00011000100101",
+    "001110001011011","001110100111011","001110110011011","000101001111011"];
+  for(let i=0;i<8;i++){
+    const rows=stripReturns(i.toString(2).padStart(3,"0"));
+    const last=rows.at(-1);
+    assert.equal(rows[0].start,1);
+    assert.equal(rows[2].word[4],i===0||i>=4?"1":"0");
+    assert.deepEqual(rows.filter(r=>r.word.startsWith("00")).map(r=>r.tick),[0,2,last.tick]);
+    assert.equal(last.word,ends[i]);
+    assert.equal(last.start,i===1?7:3);
+  }
+  assert.throws(()=>stripReturns("0101"),RangeError);
+}
 
 // Each result has one home in the index and a line in a specific revision.
 // Keep the proof inventory separate from counts of runnable circuits.
 {
-  const ids=["tags","complexity","simulation","counters","memory","words","arithmetic","misc"];
+  const ids=["tags","counters","words","memory","complexity","simulation","arithmetic","misc"];
   assert.deepEqual(approaches.map(route=>route.id),ids);
   assert.match(proofRevision,/^[a-f0-9]{40}$/);
   const titles=new Set(),sources=new Set();
@@ -47,7 +65,7 @@ import {roadmap} from "../../docs/proof-view.mjs";
       }
     }
   }
-  assert.equal(titles.size,2117);
+  assert.equal(titles.size,2142);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 

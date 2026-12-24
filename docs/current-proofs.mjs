@@ -124,6 +124,8 @@ const pulseRoute=(file,name,line)=>[file,name,"e16829077ad5d440f44da4bf6af9b9160
 
 const countTransfer=(file,name,line)=>[file,name,"e9c46393a0f3327abc2fcfb8f92289ea46ca5cf3",line];
 
+const returnProof=(file,name,line)=>[file,name,"11003652a23e40e08b91ea83c9c10c07d6f6d881",line];
+
 export const currentProofs={
   complexity:[
     ["Which moving zero columns can admit variable commands?",[
@@ -420,6 +422,18 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["How much of the eight-rule machine runs in the cells?",[
+      ["One complete step of the universal source","For any nonempty queue, a finite patch gives the updated tape code, the next phase and a single low exactly when the output is empty. Its size depends on the input length and numerical values of the appendants.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagFixed","Tag.fixed",62)],
+      ["Test an empty output with one cell","A terminal one makes the code of the empty tape 1. The second unary reading is low exactly for that code. All phases at a given length share the same sampling schedule.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagRun","Tag.halt",75)],
+      ["Read the head the first command wrote","A second encoding stores a complemented tape code and the next payload. A three-cell window selects a write when the new head is high and the payload is nonempty.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReaderEnd","Reader.outputs",31)],
+      ["Recognize an empty queue through two steps","Four cells identify emptiness through two steps of the fixed eight-rule source. The second write decision is available. Appending its payload for a third decision remains open.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReaderEnd","Reader.fixed",52)],
+      ["Compare two initial heads","With one appendant 1, changing the initial bit from 0 to 1 changes the output code from 1 to 3. A single low at tick 199,258 distinguishes the empty case.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagCompact","Tag.compact",53)],
+    ]],
+    ["Which operations still belong to the external receiver?",[
+      ["Receive a packet every six ticks","A passive network can separate the incoming comparison signals at site zero. The seed is a single high cell whose position encodes the input.",returnProof("QueueDialOrbitResult","Orbit.fixed",84)],
+      ["Eliminate the two stored timing distances","Neighboring filters retain four colors each. A temporary echo path supplies the delay. The comparison network and echo paths can grow without bound.",returnProof("QueueDialRippleResult","Ripple.fixed",52)],
+      ["Send a tag through the filters and back","The path now uses a temporary bit at each visited filter. A command can leave a copy of the encoded queue in this external memory.",returnProof("QueueDialRidgeResult","Ridge.fixed",52)],
+    ]],
     ["A loaded count chooses the next operand in the five-rule source",[
       ["Select a fresh count every five sweeps","A count congruent to 0 or 3 modulo five selects one of two new counts. The same source then acts on the selected value. Each instruction consumes a pair supplied in the input.",countTransfer("BobbinLogicReturnCyclerTwinPulseReload","Reload.reload",130)],
       ["Let a bit choose the program and a count choose the operand","At sweep eight the selected program keeps the independent count. Five sweeps later that count has selected an operand from the chosen pair.",countTransfer("BobbinLogicReturnCyclerTwinPulseForkTrain","Fork.cascade",78)],
@@ -974,6 +988,20 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["Division on a fixed periodic background",[
+      ["Choose the divisor once for every input","The finite patch carries the dividend. A western period reloads one count while a second grows. Both registers have exact readings on the same run.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowShared","Flow.shared",53)],
+      ["A divisibility bit at a fixed offset","Wait for the first low on the prescribed path. A cell 780 ticks later and 340 sites west is high exactly for a multiple of the divisor.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDetector","Flow.detector",46)],
+      ["Read the whole remainder","After the first low, go to the second track. At most d readings on that track recover the remainder for divisor d.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowResidue","Flow.lagRead",46)],
+      ["Locate the quotient in time","The number of complete periods before the trigger is the quotient. Reading it numerically requires an external counter. A physical reload from that value is open.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDivision","Flow.division",48)],
+      ["Return the entire unused program","One preset consumes a single record and restores the rest. For this result the initial records contain the future rear signs.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowStep","Flow.advance",31)],
+    ]],
+    ["Can the updated counts choose a new operation?",[
+      ["Compare two inputs without a depth budget","At stage r read site 68 − 6,931r at tick 780 + 14,865r. A low first appears at r = i exactly for i &lt; j. The same initial row supports every stage.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainOrbitShared","Orbit.uniform",14)],
+      ["Retain magnitudes after a refused debit","A second timing convention keeps both counts nonnegative. The rear is read from the run of future positive markers, which can be arbitrarily long.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainOrbitDecode","Orbit.recover",29)],
+      ["Make the next instruction act on both retained counts","A live debit can precede any legal sequence of five kinds of command. The command stream is installed in advance.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleStreamShared","Stream.shared",54)],
+      ["Choose two outputs with a computed remainder","The digit selects how much to add to the quotient and what value to load in the other register. The physical table includes every branch.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainDivideTableRun","Table.mapped",27)],
+      ["Feed the selected rear value to a second table","Two prepared selections act on the same pair. The first choice controls the index for the next operation.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainDivideTableRun","Table.follow",36)],
+    ]],
     ["One count controls subtraction from another",[
       ["Keep a conditional subtraction readable indefinitely","A nonzero rear count subtracts one from the front count. Zero leaves it unchanged. Rule 30 keeps presenting the result every 1,365 ticks. The rear magnitude has no such guarantee.",countTransfer("BobbinRelayRailTwinStageTurnGatedRearGrid","Grid.keep",76)],
       ["Count down from the changed value","With a different repeating tail, one cell sampled along a moving line reports the first failed debit. Spending a unit in the first command brings that report forward by one command.",countTransfer("BobbinRelayRailTwinStageTurnGatedRearGrid","Grid.spend",85)],
@@ -1516,6 +1544,10 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Repeated operations on literal stored bits",[
+      ["Read a returned bit on every pass","A moving pattern marks a read of a previously written bit. The physical line carries this marker through all visits.",returnProof("Period20MemoryBeacon","Loaded.signalledRead",42)],
+      ["Compute NAND again on the next visit","Two changing bits supply the operands of a repeating NAND while counting down modulo four.",returnProof("Period20MemoryNand","Loaded.nands",40)],
+    ]],
     ["Can a 58-tick carrier return to the faster clock?",[
       ["A reset test becomes decisive at 884 rays","For the standard divider output, a different 293-bit prefix can pass 883 returning rays. With 884 rays, every bit of the prefix is forced.",countTransfer("LampStopCarrier29RailLockTheorem","RailLock.threshold",30)],
       ["Two equal halves cannot return","With this input and every intervening ray reset after 58 ticks, no exit pair repeats its first 29 ticks in the second half.",countTransfer("LampStopCarrier29RailLockTheorem","Window.noHalf",13)],
@@ -1813,6 +1845,13 @@ export const currentProofs={
     ]]
   ],
   words:[
+    ["A moving head returns to a growing word",[
+      ["Seven ways to return in two to four ticks","The first eight data bits select an update of the active word. Its width can change by any integer from −4 to +2.",returnProof("BobbinLogicTailPrimeEpochSwitchStripHeadSelect","Head.first",59)],
+      ["Reverse a visit without a branch history","The later word and instruction count determine the entire initial word. The inverse is used for verification.",returnProof("BobbinLogicTailPrimeEpochSwitchStripHeadRun","Head.complete",96)],
+      ["Let a fresh bit steer the next instruction","The first instruction writes e OR NOT (f OR g). Reading that bit chooses growth or a second decision between holding and shrinking.",returnProof("BobbinLogicTailPrimeEpochSwitchStripHeadFeed","Head.independent",63)],
+      ["Repeat the handoff at unbounded widths","On a single growing orbit the write and next decision recur at arbitrarily late instructions. The remaining goal is a program encoding that survives every return.",returnProof("BobbinLogicTailPrimeEpochSwitchStripHeadFeed","Head.forever",68)],
+      ["Use a delayed NAND to choose a new head site","Two independent initial bits give five results after a variable countdown. The NAND changes the return position and one operand is read again.",returnProof("BobbinLogicTailPrimeEpochSwitchStripReadback","Pins.reuse",53)],
+    ]],
     ["Finite descriptions of growing queues",[
       ["Recover a candidate’s original length","Remove the proposed writes from the end of the deletion sequence. A packed arithmetic check rejects mismatching suffixes before looking at the physical row.",snapshot("Packed","filterCorrect",56)],
       ["A width that can repeat indefinitely","Once a halting input’s block fits the budget, the same number of cells can certify it at arbitrarily late observations.",snapshot("Current","Width.reach",83)],
