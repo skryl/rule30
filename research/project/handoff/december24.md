@@ -45,11 +45,19 @@ The [two-ended train](../../bobbin/relay/TWIN_GATED_REAR.md) now passes
 a rear zero predicate into the front marker. One command subtracts
 from the front exactly when the rear is nonzero. The modified front
 can be read forever. The initial encoding already exposes the predicate
-at site 377. The rear magnitude has no proved representation after this test.
+at site 377. That transfer offered no way to recover the rear magnitude.
 
-**Next test.** Restore both counts and repeat the branch on evolving
-data. In particular, let a subtraction change whether a subsequent
-zero test succeeds. The command positions are still preinstalled.
+The [407-ray transfer](../../bobbin/relay/TWIN_GATED_DOUBLE.md)
+preserves both counts at launch. The next debit tests whether the
+conditional subtraction left the front at zero. Both debits can be
+read on a simple moving line. Recovering the entire rear from the
+earlier transfer uses exponentially late samples on the same orbit.
+The practical replay checks that value by inverse evolution.
+
+**Next test.** Use the changed front's zero test to control another
+operation. Keep the rear value accessible to the running controller
+through both operations. Prove that a return restores both operands
+for the next iteration.
 
 ## 3. Reuse a routed instruction after the alarm
 
@@ -107,6 +115,10 @@ eight sweeps. At sweep thirteen that count can select the next field.
 The [capacity bound](../../bobbin/logic_return/CyclerTwinPulseCapacity.md)
 excludes a nonempty cycle of these particular reload programs even
 if the spellings need only agree after four sweeps.
+
+The [multiply-add script](../../bobbin/logic_return/CyclerTwinProduct.md)
+passes the complete value of `(k+1)y+z` to the next instruction.
+Each instruction still requires two delay fields encoding its multiplier.
 
 **Next test.** Regenerate the operands as well as the controller.
 Distinguish an autonomous sequence of unbounded duration from arbitrarily
