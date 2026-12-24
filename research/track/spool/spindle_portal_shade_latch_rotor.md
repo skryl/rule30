@@ -5,6 +5,10 @@ at three. A separate Boolean flag gives eight possible results. Any function
 on these eight states can be applied repeatedly. The output can control a
 counter on periodic stock or reach a stationary detector.
 
+The [one-cell NAND replay](spindle_portal_shade_latch_rotor_nand.md)
+tests whether a generated bit can take a second input, return in the
+same format and choose the next counter load.
+
 ## Reproduce the runs
 
 ```sh
