@@ -123,11 +123,63 @@ function feedback(){
     `<a href="#proof?route=tags">Queue checklist →</a>`);
 }
 
+// Simulate one physical row on a complete light cone. The moving boundary
+// is read from matching pairs. It never changes the simulated cells.
+export function stripReturns(operand){
+  if(!/^[01]{3}$/.test(operand))throw new RangeError("Expected three bits");
+  const seed="0010"+operand+"00101";
+  const maxTick=8, minX=1-maxTick, span=seed.length+maxTick;
+  let cells=Array.from({length:span+maxTick-minX+1},(_,index)=>{
+    const x=minX+index;
+    return x<1?Number(x%2===0):Number(seed[x-1]??0);
+  });
+  const rows=[];
+  for(let tick=0;tick<=maxTick;tick++){
+    const at=x=>cells[x-minX-tick];
+    const end=seed.length+tick;
+    let start=1;
+    while(start+1<=end&&!at(start)&&at(start+1))start+=2;
+    const word=cells.slice(start-minX-tick,end-minX-tick+1).join("");
+    rows.push({tick,start,word});
+    if(tick>2&&word.startsWith("00"))return rows;
+    cells=cells.slice(1,-1).map((c,x)=>cells[x]^(c|cells[x+2]));
+  }
+  throw new Error("No second return");
+}
+
+function stripExample(operand="001"){
+  const rows=stripReturns(operand),middle=rows[2],last=rows.at(-1);
+  const delta=last.word.length-middle.word.length;
+  const width=Math.max(...rows.map(r=>r.start+r.word.length-1));
+  const grid=rows.map(({tick,start,word})=>{
+    const line=Array.from({length:width},(_,index)=>{
+      const x=index+1,active=x>=start&&x<start+word.length;
+      const cell=active?word[x-start]:Number(x<start&&x%2===0);
+      const mark=(tick===0&&x>=5&&x<=7)||(tick===2&&x===5);
+      return '<span class="'+(active?"active ":"")+(mark?"marked ":"")+(+cell?"on":"")+'">'+cell+'</span>';
+    });
+    return '<div aria-label="Tick '+tick+', active word '+word+'"><b>'+tick+'</b>'+line.join("")+'</div>';
+  }).join("");
+  const change=delta>0?"Grows by "+delta:delta<0?"Shrinks by "+(-delta):"Unchanged";
+  return card(
+    '<p>Change the three highlighted inputs. At tick 2 the head has written a new bit in their place. It reads that bit to decide how the word changes next.</p>'+
+    '<p>Watch the <strong>00</strong> header return twice. Each line is one Rule 30 tick. Dim digits have settled into the alternating background or lie in the blank region.</p>'+
+    '<p>All cells evolve together. The moving head can repeat this operation on a growing word. How to store an arbitrary program there is open.</p>',
+    '<div class="lab-key">Input bits <span>e f g</span></div><div class="lab-grid">'+
+      Array.from({length:8},(_,i)=>i.toString(2).padStart(3,"0")).map(s=>
+        '<button type="button" data-strip-input="'+s+'" aria-pressed="'+(operand===s)+'">'+s+'</button>').join("")+
+    '</div><div class="strip-trace" style="--strip-width:'+width+'">'+grid+'</div>'+
+    '<div class="lab-metrics" aria-live="polite"><span>Bit at tick 2<b>'+middle.word[4]+'</b></span>'+
+    '<span>Next return<b>Tick '+last.tick+'</b></span><span>Second step<b>'+change+'</b></span></div>',
+    '<a href="'+repo+'research/bobbin/logic_return/PrimeSwitchStripHead.md">All seven transitions →</a>');
+}
+
 // Each example belongs to the approach it informs. Keep the original
 // link keys so bookmarked examples still open directly inside the page.
 const examples=[
   ["tags","alarm","Can one signal certify a halt?",alarm],
   ["tags","five","How five rules branch on a computed bit",five],
+  ["words","strip","Watch a new bit steer the next write",stripExample],
   ["simulation","logic","All 16 two-input logic gates at one site",logic],
   ["counters","timing","Detecting a simulated halt from pulse timing",timing],
   ["memory","storage","Recover five writes from a single row",storage],
@@ -156,7 +208,10 @@ export function attachExamples(root){
       if(!b)return;
       const d=b.dataset;
       let selected;
-      if(d.trialId!==undefined){
+      if(d.stripInput){
+        panel.innerHTML=stripExample(d.stripInput);
+        selected="[data-strip-input]";
+      }else if(d.trialId!==undefined){
         panel.innerHTML=alarm(+d.trialId);
         selected="[data-trial-id]";
       }else if(d.pair){

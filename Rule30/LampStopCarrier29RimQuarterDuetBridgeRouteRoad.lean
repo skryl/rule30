@@ -44,14 +44,15 @@ structure Road (x : Row) (n r : Nat) (v : Cells) : Prop where
 
 variable {x : Row} {v : Cells} {n r k i : Nat} {a : Bool}
 
-theorem Road.pass (g : Road x n r v)
+theorem passAt (path' : Pair.Stack x (n+2838) 16 (path r))
+    (rest' : Packed x (n+3037+481*r) (17+4*r) (space r))
     (f : Pair.Signal x (n+2838) 16 (2043+29*k) (some a)) :
     Arrival x (n+width r) 23 (boot r+(6+29*(k+r*a.toNat))) := by
-  obtain ⟨q,y,_⟩ := Pair.loop r f (by omega) (v:=[.release]) g.use
+  obtain ⟨q,y,_⟩ := Pair.loop r f (by omega) (v:=[.release]) path'
   have m := Pair.release q (by omega) y
   rw [show n+2838+481*r+199=n+3037+481*r by omega,
     show 16+4*r+1=17+4*r by omega] at m
-  have h := (m.through (u:=space r) (v:=[]) (by omega) (by rw [List.append_nil];exact g.rest)).1
+  have h := (m.through (u:=space r) (v:=[]) (by omega) (by rw [List.append_nil];exact rest')).1
   simp only [space,List.length_replicate,Carrier29.cost,List.count_replicate,
     Bool.false_eq_true,show (false==true)=false by decide,if_false,Nat.mul_zero,Nat.add_zero] at h
   rw [show n+3037+481*r+715*compensate r=n+width r by unfold width;omega,
@@ -62,6 +63,11 @@ theorem Road.pass (g : Road x n r v)
   refine ⟨by omega,?_,h.active⟩
   intro i l
   exact (h.prior i l).trans (clock_congr (by omega))
+
+theorem Road.pass (g : Road x n r v)
+    (f : Pair.Signal x (n+2838) 16 (2043+29*k) (some a)) :
+    Arrival x (n+width r) 23 (boot r+(6+29*(k+r*a.toNat))) :=
+  passAt g.use g.rest f
 
 theorem Road.initial (g : Road x n r v) (h : Before x (n+width r) 23 (boot r)) :
     Fresh (translate x n r) 2 v := by
