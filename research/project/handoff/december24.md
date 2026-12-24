@@ -169,7 +169,12 @@ the next address after a rank-dependent delay. [Every intervening
 launch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWait.md)
 reads a shallower address. For any fixed waiting threshold the
 launches that reach it are absent or form one periodic class.
-Try to detect the first deeper read from the moving cells.
+[The crossing test](../../bobbin/logic_return/DepthCrossing.md)
+now recognizes the first deeper read. A two-tick toggle predicts
+an adjacent record and a zero answer exactly. All 16 local inputs
+are attainable by varying four initial cells. The crossing detector
+uses a separate survival flag for every active scan. Try to make
+the new answer start a further operation on an unbounded run.
 
 Start with these integrated targets.
 
@@ -177,7 +182,7 @@ Start with these integrated targets.
 lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.CouplerStripeSelectMailboxSendResult \
   Rule30.CouplerStripeSelectBankVoteFlowResult \
-  Rule30.BobbinLogicDepthCarryResult \
+  Rule30.BobbinLogicDepthCarryLocal \
   Rule30.CouplerStripeSelectBankLatchResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
   Rule30.BobbinRelayRailTwinStageTurnGatedParitySweepJoinMachine \
