@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [07:30 UTC draft](https://github.com/skryl/rule30/commit/455c628cf9a73af8df0a8d753aa178eb60f90f01)
+Use `main` for integrated results. The [07:58 UTC draft](https://github.com/skryl/rule30/commit/5bcd9fd2589b7f919e1b4f7de826d9245c57a8a9)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 58 changed files against `56c88e967`. Compare each draft
+preserves 44 changed files against `b2b90c01d`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -30,20 +30,20 @@ git log --oneline "$draft^1"..origin/main
 Check the histories before bringing individual files into a clean
 checkout. The draft is a snapshot of several concurrent lines of work.
 
-1. Connect the [second cyclic tag decision](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_READER.md)
-   to the [periodic divider](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_FLOW.md).
-   The draft `ChoiceChainFlowDigits` gives every quotient on one orbit.
-   Locate each return with bounded local operations. Check whether
-   a generated remainder can change the next write, including the
-   power of two for the next queue length. Examine `TagReturn*`.
-2. In the [interior strip](../../bobbin/logic_return/PrimeSwitchStrip.md)
-   look for a recurrent branch that returns computed bits as new,
-   independently changeable operands. The [two-pin result](../../bobbin/logic_return/PrimeSwitchStripPins.md)
-   already gives a conditional move and a second read.
-3. The [external queue receiver](../../queue_dial/sieve/README.md)
-   now consumes a binary packet stream and an activation marker.
-   Look for a physical replacement for the chain of filters.
-   The filters can collectively hold the whole queue.
+1. The [fixed two-probe interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_PROBES.md)
+   has one common initial exterior, one external table and an exact
+   raw alarm at scheduled positions. Determine whether a simple moving
+   threshold could give the very same inputs to these probes. The
+   unbounded separation and change of coordinates may carry the
+   computation. Look for a physical replacement for the timing.
+2. The [second cyclic tag write](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
+   now [reopens the same program](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN_PORT.md).
+   Recover a new length shift for arbitrary later appends. Inspect
+   `TagReturnNeedle*` for the work on timing.
+3. Use the [interior moving register](../../bobbin/logic_return/PrimeSwitchStripWire.md)
+   to let its own writes change its future inputs. Inspect
+   `StripTrainRearm*`. On the [queue route](../../queue_dial/glint/README.md)
+   remove the last distributed saved word. See `QueueDialArc*`.
 4. Recheck `RouteVectorPatch` and `RouteTreeAnswer` against
    the full LampStop dependencies. The NAND alarm has passed.
    Keep the moving bus and addressed tree in the drafts until
@@ -51,15 +51,15 @@ checkout. The draft is a snapshot of several concurrent lines of work.
 
 ### Verification and entry points
 
-The first four build targets are on main. The last three depend on
+The first five build targets are on main. The last two depend on
 draft work in the checkpoint.
 
 ```sh
 cat lean-toolchain
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReaderHalt
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDivision
-lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripHeadRun
-lake build Rule30.QueueDialSieveResult
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReturnIncoming
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowFixed
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripTrainThree
+lake build Rule30.QueueDialGlintResult
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDigits
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteVectorPatch
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteTreeAnswer
@@ -154,6 +154,12 @@ NAND determines the next head site. One operand survives for a
 second conditional move. A count, decision and repeated later
 operations are thus present on the same orbit. [All seven transitions](../../bobbin/logic_return/PrimeSwitchStripHead.md)
 now have exact return times and a physical readout on that orbit.
+
+[A moving register](../../bobbin/logic_return/PrimeSwitchStripTrain.md)
+now flips its data every eight ticks when enabled. Its accumulated bit
+selects a later write. [A remote update](../../bobbin/logic_return/PrimeSwitchStripWire.md)
+combines this result with two other pins and preserves the more distant
+word. Initial spacing controls the one encounter.
 
 **Next test.** Recover two freshly computed bits as independent
 operands after the return. Preserve the rest of the word at a cut
@@ -267,19 +273,39 @@ the later tape read and cannot have been caused by it.
 [The new head](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_READER.md)
 now combines with the next payload's nonempty bit to choose the
 second append. A four-cell test detects exhaustion within two steps.
-A conditional second write and an unbounded execution law remain open.
+[Two full steps](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
+now include the second append. The weighted first output selects a
+periodic slot carrying the new length and payload. [Reopening](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN_PORT.md)
+restores the entire program, new dividend and zero rear on a later
+row. A changed length can still invalidate the shift of a later append.
 
 [The periodic divider](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_FLOW.md)
-also restores the entire unused suffix. A first low followed by a
-bounded phase scan gives the remainder. The divisible case needs
-only two cells at the first low. In the draft, a later translated
-row admits the quotient and a reset rear. Check `Flow.repeated` and
-independently replay the locations from a single seed.
+restores the unused suffix. A first low followed by a bounded phase
+scan gives the remainder. [A translated later row](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_DIGITS.md)
+admits the quotient and a reset rear. Every successive quotient is
+a unary front on this one orbit.
 
-**Next test.** Make the quotient carry a data-dependent correction
-into an identical next instruction. Recover the required shift from
-the current tape without preloading further commands. The current
-periodic reload signs depend only on the chosen divisor.
+[Two external probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_PROBES.md)
+use a meeting to return at a frame with count a floor(i/d)+b.
+Two trips implement an arbitrary residue table. The first keeps the
+number while choosing a motion for the second. A raw cell 780 ticks
+after and 340 sites west of the first low gives the halt bit at
+each instruction. The initial direct compiler depends on external
+program data. Two three-instruction tables with opposite answers
+can use the very same seed.
+
+`Relay.Fixed.correct` uses a single external table for the existing
+719-label interpreter, with programs and input in the finite patch.
+Its western period is 31,584,937,156 cells and the east is blank.
+A single observation rule now gives a positive answer exactly for
+CM2 termination. The reference probe can be arbitrarily far from the
+first low. Its meeting with the reading probe is external.
+
+**Next test.** In record and pulse coordinates s,k compare each gate
+to (d+1)k < (d+1)i+s and each lag point to the same threshold with
+s+1. Prove or refute that a simple translating signal with a periodic
+phase can supply every scheduled answer. If it can, seek return marks
+caused by the evolving storage away from these scheduled paths.
 
 ## 3. Reuse a routed instruction after the alarm
 
@@ -444,6 +470,12 @@ along a series of external filters. Only one activation packet varies
 with input after aligning the first high. The filters recover both
 commands and return the halt answer to a stationary receiver. The
 amount of distributed state still has no fixed bound.
+
+[Anchor](../../queue_dial/anchor/README.md) gives locally recognizable
+ends under all translations. [Glint](../../queue_dial/glint/README.md)
+uses up to six actual returns of Rule 30 cells for each timing operation.
+Its external saved word can still distinguish every live queue of the
+same length.
 
 **Next test.** Generate the waiting intervals on the Rule 30 row.
 An unbounded scheduler can make a simple periodic stream appear
