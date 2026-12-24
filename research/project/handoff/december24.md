@@ -134,6 +134,11 @@ first answer and a simultaneous comparison. The eight input
 triples are proved over eight initial preparations at each
 chosen marker. Show that the result survives the next return
 at arbitrary depths, and find an internal start for each scan.
+[Two adjacent receivers](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTrace.md)
+already see every finite word of hold or flip decisions on one
+orbit, at selected offsets. These words run in counter order
+under a reversible relabeling. A prescribed instruction still needs
+a physical way to select and reuse the intended measurements.
 
 Start with these integrated targets.
 
