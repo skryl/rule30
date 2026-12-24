@@ -97,8 +97,12 @@ period at a known relative start. A [single original input](../../coupler/stripe
 can now select opposite memory operations at every higher rank.
 Even the change sequence of the target identifies the input and its
 address given the rank and relative time. The two runs can have
-different addresses. Prove a common transfer schedule through
-unbounded ranks on two different physical inputs.
+different addresses. A [shared phase encoding](../../coupler/stripe_bank/CLOCK.md)
+fixes the addresses and times of the inspection windows for all
+words and all ranks. It realizes each word as a different time
+shift of the same orbit. The split inside a window can depend on
+the pair. Seek a physical use of these different actions that
+changes which operation runs next.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.

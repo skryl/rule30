@@ -135,3 +135,7 @@ other stays visible forever at the western register.
 [A single tick](DEGREE.md) can also use all n lower bits together,
 at any chosen width. Each prepared row visits every assignment on
 a fixed recurring schedule. The control has odd truth-table parity.
+
+[Common growing addresses](CLOCK.md) work for all finite words on
+one clock. Even beyond the last loaded bit, different inputs
+repeatedly select different memory operations at the same site.
