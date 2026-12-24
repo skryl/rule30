@@ -127,3 +127,7 @@ prefix of a finite list with its unread suffix fully restored.
 The [growing clock](LINK.md) accepts the last instruction's output on
 the same row. Two live registers can then jointly control a later
 write. The initial preparation uses the expected arrival time.
+
+For a fixed rank this [timing requirement is exact](WINDOW.md).
+With just two literal inputs, one clock bit also decides whether the
+other stays visible forever at the western register.

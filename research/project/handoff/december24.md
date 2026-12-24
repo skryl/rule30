@@ -64,8 +64,13 @@ now uses the loaded bit on the same schedule for both outcomes.
 survive that update and jointly control one subsequent write on a
 shared recurring schedule. Swapping the two remote counts leaves
 the entire western preparation unchanged, but it still needs their
-minimum. Try an arrival whose date can vary without preparing a new
-receiver. An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
+minimum. At a fixed rank, the [timing theorem](../../coupler/stripe_bank/WINDOW.md)
+proves that this dependence is necessary for the current invariant.
+The same study gives a two-input conditional storage operation on a
+119-cell patch. A low first input erases the western copy of the
+second at tick 45. A high input preserves it forever. Look for the
+next site retaining the old input after erasure and whether its return
+can decide another such operation. An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
 now links consecutive triples on a single orbit. Each link compares
 two stretches of that orbit, with a potentially different shift per
 link. Prove that operations and logical data can be selected together
@@ -203,6 +208,7 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.CouplerStripeBankWindowSharp Rule30.CouplerStripeBankWindowKeep Rule30.CouplerStripeBankWindowPhase
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankTrioOrbit
 lake build Rule30.CouplerStripeQuartetResult
 lake build Rule30.CouplerStripeBankLinkCascade Rule30.CouplerStripeBankLinkExample

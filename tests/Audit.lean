@@ -166954,3 +166954,62 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Trio.pins
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Trio.independent
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Bank.Window.marked
+#print axioms Rule30.WriteChain.Bank.Window.less
+#print axioms Rule30.WriteChain.Bank.Window.unique
+#print axioms Rule30.WriteChain.Bank.Window.same
+#print axioms Rule30.WriteChain.Bank.Window.growing
+#print axioms Rule30.WriteChain.Bank.Window.fixed
+#print axioms Rule30.WriteChain.Bank.Window.distance
+#print axioms Rule30.WriteChain.Bank.Window.past
+#print axioms Rule30.WriteChain.Bank.Window.wait
+#print axioms Rule30.WriteChain.Bank.Window.necessary
+#print axioms Rule30.WriteChain.Bank.Window.single
+#print axioms Rule30.WriteChain.Bank.Window.separated
+#print axioms Rule30.WriteChain.Bank.Window.iffMin
+#print axioms Rule30.WriteChain.Bank.Window.change
+#print axioms Rule30.WriteChain.Bank.Window.sameRank
+#print axioms Rule30.WriteChain.Bank.Window.nextRank
+#print axioms Rule30.WriteChain.Bank.Window.after
+#print axioms Rule30.WriteChain.Bank.Window.shiftBy
+#print axioms Rule30.WriteChain.Bank.Window.high
+#print axioms Rule30.WriteChain.Bank.Window.add
+#print axioms Rule30.WriteChain.Bank.Window.low44
+#print axioms Rule30.WriteChain.Bank.Window.high44
+#print axioms Rule30.WriteChain.Bank.Window.both
+#print axioms Rule30.WriteChain.Bank.Window.continuous
+#print axioms Rule30.WriteChain.Bank.Window.right
+#print axioms Rule30.WriteChain.Bank.Window.digits
+#print axioms Rule30.WriteChain.Bank.Window.literal
+#print axioms Rule30.WriteChain.Bank.Window.idle
+#print axioms Rule30.WriteChain.Bank.Window.armed
+#print axioms Rule30.WriteChain.Bank.Window.initial
+#print axioms Rule30.WriteChain.Bank.Window.identical
+#print axioms Rule30.WriteChain.Bank.Window.coincide
+#print axioms Rule30.WriteChain.Bank.Window.unshift
+#print axioms Rule30.WriteChain.Bank.Window.sharp
+#print axioms Rule30.WriteChain.Bank.Window.literalPins
+#print axioms Rule30.WriteChain.Bank.Window.free
+#print axioms Rule30.WriteChain.Bank.Window.word
+#print axioms Rule30.WriteChain.Bank.Window.changeBit
+#print axioms Rule30.WriteChain.Bank.Window.lower
+#print axioms Rule30.WriteChain.Bank.Window.selected
+#print axioms Rule30.WriteChain.Bank.Window.at44
+#print axioms Rule30.WriteChain.Bank.Window.at45
+#print axioms Rule30.WriteChain.Bank.Window.below
+#print axioms Rule30.WriteChain.Bank.Window.erased
+#print axioms Rule30.WriteChain.Bank.Window.retained
+#print axioms Rule30.WriteChain.Bank.Window.precise
+#print axioms Rule30.WriteChain.Bank.Window.again
+#print axioms Rule30.WriteChain.Bank.Window.repeats
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Bank.Window.reading
+#print axioms Rule30.WriteChain.Bank.Window.initialPhase
+#print axioms Rule30.WriteChain.Bank.Window.sign
+#print axioms Rule30.WriteChain.Bank.Window.tip
+#print axioms Rule30.WriteChain.Bank.Window.copy
+#print axioms Rule30.WriteChain.Bank.Window.twoDirections
+#print axioms Rule30.WriteChain.Bank.Window.unlimited
+}
