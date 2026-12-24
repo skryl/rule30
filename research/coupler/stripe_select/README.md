@@ -36,6 +36,10 @@ writes.
 Boolean function of the incoming address and first record.
 The answer chooses which of the next two operands to change.
 
+[A stored bit](LATCH.md) now survives any finite number of
+address changes and repeated reads. The same value can steer
+another write. Each operation uses one prepared receiver.
+
 [A six-tick receiver](REARM.md) can follow a compact finite
 program and keep operating indefinitely. Each cycle regenerates
 the same initial operands. In hold mode a local word reports a

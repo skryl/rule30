@@ -169284,3 +169284,62 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Prism.singles
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Prism.stopsOn
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Latch.transfer
+#print axioms Rule30.WriteChain.Select.Latch.visible
+#print axioms Rule30.WriteChain.Select.Latch.enter
+#print axioms Rule30.WriteChain.Select.Latch.settle
+#print axioms Rule30.WriteChain.Select.Latch.width
+#print axioms Rule30.WriteChain.Select.Latch.program
+#print axioms Rule30.WriteChain.Select.Latch.marker
+#print axioms Rule30.WriteChain.Select.Latch.same
+#print axioms Rule30.WriteChain.Select.Latch.Carry.first
+#print axioms Rule30.WriteChain.Select.Latch.mirror
+#print axioms Rule30.WriteChain.Select.Latch.Carry.known
+#print axioms Rule30.WriteChain.Select.Latch.identify
+#print axioms Rule30.WriteChain.Select.Latch.starter
+#print axioms Rule30.WriteChain.Select.Latch.above
+#print axioms Rule30.WriteChain.Select.Latch.spare
+#print axioms Rule30.WriteChain.Select.Latch.restored
+#print axioms Rule30.WriteChain.Select.Latch.ready
+#print axioms Rule30.WriteChain.Select.Latch.future
+#print axioms Rule30.WriteChain.Select.Latch.idle
+#print axioms Rule30.WriteChain.Select.Latch.travel
+#print axioms Rule30.WriteChain.Select.Latch.arrive
+#print axioms Rule30.WriteChain.Select.Latch.pins
+#print axioms Rule30.WriteChain.Select.Latch.packet
+#print axioms Rule30.WriteChain.Select.Latch.small
+#print axioms Rule30.WriteChain.Select.Latch.readyWall
+#print axioms Rule30.WriteChain.Select.Latch.shield
+#print axioms Rule30.WriteChain.Select.Latch.delivery
+#print axioms Rule30.WriteChain.Select.Latch.grow
+#print axioms Rule30.WriteChain.Select.Latch.initial
+#print axioms Rule30.WriteChain.Select.Latch.loaded
+#print axioms Rule30.WriteChain.Select.Latch.finite
+#print axioms Rule30.WriteChain.Select.Latch.only
+#print axioms Rule30.WriteChain.Select.Latch.step
+#print axioms Rule30.WriteChain.Select.Latch.raw
+#print axioms Rule30.WriteChain.Select.Latch.route
+#print axioms Rule30.WriteChain.Select.Latch.visit
+#print axioms Rule30.WriteChain.Select.Latch.release
+#print axioms Rule30.WriteChain.Select.Latch.append
+#print axioms Rule30.WriteChain.Select.Latch.pushed
+#print axioms Rule30.WriteChain.Select.Latch.preserve
+#print axioms Rule30.WriteChain.Select.Latch.saved
+#print axioms Rule30.WriteChain.Select.Latch.length
+#print axioms Rule30.WriteChain.Select.Latch.recall
+#print axioms Rule30.WriteChain.Select.Latch.lastVisit
+#print axioms Rule30.WriteChain.Select.Latch.handed
+#print axioms Rule30.WriteChain.Select.Latch.next
+#print axioms Rule30.WriteChain.Select.Latch.distinguish
+#print axioms Rule30.WriteChain.Select.Latch.onward
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Latch.cat
+#print axioms Rule30.WriteChain.Select.Latch.held
+#print axioms Rule30.WriteChain.Select.Latch.poll
+#print axioms Rule30.WriteChain.Select.Latch.releaseLast
+#print axioms Rule30.WriteChain.Select.Latch.enterLine
+#print axioms Rule30.WriteChain.Select.Latch.recovered
+#print axioms Rule30.WriteChain.Select.Latch.chooseAgain
+}

@@ -66,8 +66,14 @@ way to decide locally when to release it.
 A [programmable receiver](../../coupler/stripe_select/GATES.md)
 uses both signals to implement all sixteen two-input Boolean
 functions on the same schedule. The answer now selects the next
-destination. Preserve an independent live value alongside the
-answer over repeated calls. [Two further schedules](../../coupler/stripe_select/CODE.md)
+destination. [A stored bit](../../coupler/stripe_select/LATCH.md)
+now survives any finite number of address changes and repeated
+reads. The first record of a physical write can be read after
+each change and used to choose a later destination. There is
+still only one such stored value, and each instruction takes
+fresh space. Use a computed bit to decide when to release it or
+arrange an unbounded supply of independently updated values.
+[Two further schedules](../../coupler/stripe_select/CODE.md)
 use a passive inverse on future tape. One gives one operation per
 64 ticks. A longer schedule restores all previously changed
 records and all generated addresses at every later boundary.
