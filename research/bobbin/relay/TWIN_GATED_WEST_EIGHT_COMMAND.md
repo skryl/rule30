@@ -6,7 +6,9 @@ whole program is encoded. Each instruction takes eight Rule 30
 ticks. The contact moves one cell west and becomes an input to
 the next instruction. When the instructions run out, the same
 orbit continues [ordinary WestEight feedback](TWIN_GATED_WEST_EIGHT.md)
-indefinitely.
+indefinitely. An [alternative controller](TWIN_GATED_WEST_EIGHT_LOOP.md)
+runs a chosen cycle of commands forever. A [distant half adder](TWIN_GATED_WEST_EIGHT_COMMAND_RETURN.md)
+shows how an old command bit can enter a later physical gate.
 
 [Single command](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightCommandPin.lean) ·
 [Whole program](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightCommandProgram.lean) ·

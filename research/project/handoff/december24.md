@@ -270,7 +270,13 @@ checkout. Work in this order.
    adder produces both sum and carry at tick 5,715. A third
    command can complement the carry. The ordinary gate at tick
    5,728 uses the modified carry and the second input together.
-   Have the same controller recover another pair and repeat.
+   [Any fixed cycle](../../bobbin/relay/TWIN_GATED_WEST_EIGHT_LOOP.md)
+   of the ten commands can now run forever on a periodic west
+   independent of its input. The entire eastern word gains nine
+   bits each turn, retaining the input and every instruction.
+   The period can depend on the cycle. The order of operations
+   is preset. Have the same controller recover another pair and
+   repeat, or use a computed bit to choose between operations.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
    are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
