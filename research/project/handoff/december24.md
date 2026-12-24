@@ -77,8 +77,10 @@ checkout. Work in this order.
    now finds the least set digit after a payment without knowing
    the count or address. [Two local probes](../../bobbin/relay/TWIN_GATED_PARITY_SWEEP_MARK.md)
    can now test the updated count for zero or equality. A physical
-   marker sets the width. The probes communicate only by meeting.
-   Use this test inside the dynamics to start the next operation.
+   marker sets the width. [An extra digit](../../bobbin/relay/TWIN_GATED_PARITY_SWEEP_JOIN.md)
+   now lets two fully independent probes recognize the same tests.
+   Any positive meeting is enough. Neither probe observes the other
+   even on contact. Use the selected cell to operate on new input.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
@@ -166,7 +168,7 @@ lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.BobbinLogicDepthCarryResult \
   Rule30.CouplerStripeSelectBankLatchResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
-  Rule30.BobbinRelayRailTwinStageTurnGatedParityBankMachine \
+  Rule30.BobbinRelayRailTwinStageTurnGatedParitySweepJoinMachine \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse
 make orbit_fast
 python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade \
