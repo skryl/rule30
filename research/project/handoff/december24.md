@@ -13,15 +13,15 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [19:42 UTC draft](https://github.com/skryl/rule30/commit/051843a56200e190b7f6d305861374e35d1b8f28)
+Use `main` for integrated results. The [20:06 UTC draft](https://github.com/skryl/rule30/commit/e0059aed269d4f9aabbc767fe52cdd3defd3efd8)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 19 changed files against `b87eebf50`. Compare each draft
+preserves 25 changed files against `f5fe941a0`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements. This snapshot
-includes `GatedParityWaveWakeWrite`, `WaitSlotSerialPortSend` and
-the first seven `CouplerStripeFlowMerge` modules. The inverse
-step and finite merger have since been completed on main.
+includes the first `VoteBounce`, `WakeWireBus` and `SendSwing`
+modules, a new example of joining gate chains and 57 more
+entries in the proof index.
 
 ```sh
 git fetch origin main wip/dec24-research
