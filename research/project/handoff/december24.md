@@ -217,8 +217,11 @@ nine, their XOR determines whether the maximum depth is nine.
 now suffices for a different exact alarm. A clock, one moving
 pair and a point at the largest read depth recognize precisely
 when the set of addresses is bounded. A single changed input
-can produce an arbitrarily late first alarm. No reduction from a
-universal program to this boundedness property is known.
+can produce an arbitrarily late first alarm. At an accepted
+contact [the earlier comparison ray](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPort.md)
+keeps its bit for an alarm and flips it for a new record. A nearby
+conditional write completes in two ticks. The observer still has
+to follow the record point. No reduction from a universal program to this boundedness property is known.
 
 Start with these integrated targets.
 
