@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [10:26 UTC draft](https://github.com/skryl/rule30/commit/d32a42ef9e08858a8ecaa79e7c58dc32286280a5)
+Use `main` for integrated results. The [10:55 UTC draft](https://github.com/skryl/rule30/commit/6fb93de8f2ca0076bc00e31349dd977cd527b44b)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 26 changed files against `2aa16a254`. Compare each draft
+preserves 39 changed files against `05054339b`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,10 +28,12 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. This checkpoint includes the three-bit lab and proof index
-under test. The drafts of the growth switch and competing starts on
-the fixed line have been superseded by the verified versions on main.
-Rebuild the offline ZIP from the source after running the site checks.
+checkout. This checkpoint includes the three-bit lab, its proof index
+and eight new book pages under test. It also includes work on local
+communication between probes, passage through a loaded slot and the
+effect of the upper comparison bit. Build the book from source to
+regenerate the PDF and source archive. Rebuild the offline ZIP from
+the site sources. Check site replay and Chromium before publication.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -54,7 +56,13 @@ Rebuild the offline ZIP from the source after running the site checks.
    repeated commands. Find a way for later physical writes to choose
    the same operation again. A [comparison wake](../../bobbin/logic_return/PrimeSwitchStripCompareOrderWake.md)
    has repeated transfers at unbounded depths, measured across dates.
-   The next test is whether a literal operand can steer such a transfer.
+   A [comparison-loaded latch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderLatch.md)
+   counts modulo four every five ticks. The deep transfers differ
+   even at equal latch phase. Find an operation that reads them.
+   The [two-lane relay](../../coupler/stripe_relay/README.md) sends both
+   literal writes to the next slot through any number of empty
+   receivers. A loaded slot uses the incoming comparison and masks
+   the fastest path onward. Try a later path through a loaded slot.
 2. The [second cyclic tag write](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
    [reopens the same program](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN_PORT.md).
    Recover a new length shift for arbitrary later appends. The
@@ -69,7 +77,7 @@ Rebuild the offline ZIP from the source after running the site checks.
    now isolate one instruction without a prior trigger, for an
    arbitrary starting state. [Three physical fields](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_JUNCTION.md)
    and a single external meeting suffice for every step. The
-   [latest interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE.md)
+   [straight-line interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE.md)
    uses a single moving reader and a single fixed line through
    the origin. All its movements are causal. Its distance from
    that line still acts as an external register.
@@ -78,7 +86,14 @@ Rebuild the offline ZIP from the source after running the site checks.
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
    cannot select the intended visits even with the whole western
    half-line and an arbitrary fixed margin east of the reference.
-   Look for a return signal farther to the east or change the layout.
+   [Two cell readers](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TANDEM.md)
+   remove position, time and meeting tests. Each can move causally.
+   A shared finite controller still reacts instantaneously to either
+   reader. At later visits their separation is exactly
+   181116 G d floor(i/(8229 G−1)), unbounded on every infinite run.
+   Find a physical return signal or separate their control until
+   they can communicate locally. Check the same schedule against
+   simple moving boundaries before treating the observer as weak.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
@@ -111,6 +126,9 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTandemFixed
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderLatchWake
+lake build Rule30.CouplerStripeRelayResult
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasReject
 lake build Rule30.CouplerStripeIgnitionResult
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderLive
@@ -146,7 +164,7 @@ lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteTreeAnswer
 Audit all new public results in `tests/Audit.lean` and add each
 verified module to `Rule30.lean`. Use the [build guide](../../../guide/build.md).
 The full root build and Python discovery remain in progress.
-The simulator replay checked all 280 readback circuits on 4,668
+The last published simulator replay checked all 280 readback circuits on 4,668
 rows. Chromium passed the interactive tests at six viewport widths.
 The offline archive passed with and without WebAssembly. The book
 and PDF checks passed earlier. Repeat the full checks after integrating
