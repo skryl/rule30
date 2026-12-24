@@ -161651,3 +161651,28 @@ audit_batch {
 #print axioms Rule30.WriteChain.Marker.restored
 #print axioms Rule30.WriteChain.Marker.twoWrites
 }
+audit_batch {
+#print axioms Rule30.Period20.Memory.Fits.prepend
+#print axioms Rule30.Period20.Memory.Covers.boundary
+#print axioms Rule30.Period20.Memory.Covers.next
+#print axioms Rule30.Period20.Memory.Loaded.cover
+#print axioms Rule30.Period20.Memory.Loaded.write
+#print axioms Rule30.Period20.Memory.Loaded.history
+#print axioms Rule30.Period20.Memory.rippleTable
+#print axioms Rule30.Period20.Memory.oneCell
+#print axioms Rule30.Period20.Memory.Loaded.rippleStep
+#print axioms Rule30.Period20.Memory.decBits
+#print axioms Rule30.Period20.Memory.Loaded.decrement
+#print axioms Rule30.Period20.Memory.Loaded.down
+#print axioms Rule30.Period20.Memory.tapsAtTwenty
+#print axioms Rule30.Period20.Memory.Loaded.reveal
+#print axioms Rule30.Period20.Memory.Loaded.report
+#print axioms Rule30.Period20.Memory.held
+#print axioms Rule30.Period20.Memory.Loaded.zero
+#print axioms Rule30.Period20.Memory.twoCells
+#print axioms Rule30.Period20.Memory.nandTable
+#print axioms Rule30.Period20.Memory.triggerTable
+#print axioms Rule30.Period20.Memory.Loaded.trigger
+#print axioms Rule30.Period20.Memory.Loaded.nand
+#print axioms Rule30.Period20.Memory.Loaded.nands
+}

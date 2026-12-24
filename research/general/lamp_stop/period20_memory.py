@@ -41,6 +41,14 @@ def board(k, b, go, target=0, *, shield=False):
     return Row(data, -204 if shield else 18, "01", "10011")
 
 
+def counter(value, target=0, *, enabled=True, control=1):
+    """Sites 16 to 19 hold the NAND target, high bit, low bit and control."""
+    if value not in range(4) or target not in (0, 1) or control not in (0, 1):
+        raise ValueError("expected a two-bit count and binary target and control")
+    base = board(1, 1-control, enabled, value % 2)
+    return Row(f"{int(target)}{value // 2}"+base.data, 16, "01", base.right)
+
+
 def reply(row, until, backend="auto"):
     """First of four replies in a bounded replay. The proof covers all ticks."""
     if until < 0:

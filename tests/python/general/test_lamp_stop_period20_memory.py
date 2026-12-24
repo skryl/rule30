@@ -68,6 +68,35 @@ class Period20Memory(TestCase):
                 target = y ^ (alt & (1-(k & b)))
                 self.assertEqual(w, mem.board(k, store, go, target).data)
 
+    def test_live_nand(self):
+        for value, control, target in product(range(4), range(2), range(2)):
+            row = mem.counter(value, target, control=control)
+            _, (marker, after) = sample(row, [(20, 36, 16), (21, 37, 1)], "python")
+            z, y = divmod(value, 2)
+            self.assertEqual(marker[:4], f"{target ^ (1 ^ z ^ (control & y))}{z}{y}{control}")
+            self.assertTrue(marker.startswith(mem.MARKS[1], 5))
+            if control:
+                self.assertEqual(int(after), target ^ (1-(z & y)))
+
+    @skipUnless(EXE.is_file(), "build orbit_fast for full visits")
+    def test_decrement_and_zero(self):
+        step = mem.STRIDES[1]
+        windows = [(t, t+16, 16) for t in range(8*step+1)]
+        for value, target in product(range(4), range(2)):
+            x = mem.counter(value, target)
+            _, rows = sample(x, windows)
+            tests = []
+            for i in range(8):
+                n = i*step
+                v = (value-i) % 4
+                self.assertEqual(int(rows[n][1:3], 2), v)
+                self.assertEqual(rows[n+20][1:4], rows[n][1:4])
+                self.assertEqual(int(rows[n+21][0]), int(rows[n][0]) ^ (v != 3))
+            for t, w in enumerate(rows[:-1]):
+                if w.startswith(mem.MARKS[1], 5) and w[0] == rows[t+1][0]:
+                    tests.append(t)
+            self.assertEqual(tests, [step*i+20 for i in (value, value+4)])
+
     def test_short_cycle(self):
         self.check_visits("python", 0, 2)
 

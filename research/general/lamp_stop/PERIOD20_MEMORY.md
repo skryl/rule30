@@ -96,6 +96,29 @@ have fixed finite state on the inspected patch. These markers report
 visits. A general halt detector would also have to certify that the
 simulated program halts exactly when the detector fires.
 
+## A counter drives a NAND operation
+
+Use the long program with the trigger on and a one at site 19
+($b=0$). Its current count is $2z+y$, using sites 17 and 18. Leave
+a separate target $s$ at 16. On every visit the following events occur.
+
+| Offset | Physical result relative to the start of the visit |
+| ---: | --- |
+| 20 | The marker appears. Sites 17 and 18 still show $z,y$. Site 16 holds $s\oplus\neg(z\oplus y)$. |
+| 21 | Site 16 holds $s\oplus\neg(z\land y)$. |
+| 2,560 | The next visit starts with count $(2z+y-1)\bmod4$. |
+
+The [decrement proof](../../../Rule30/Period20MemoryRipple.lean)
+and [repeated NAND](../../../Rule30/Period20MemoryNand.lean) use the
+evolving target at the beginning of each visit. At the marker, site
+16 keeps its value over the next tick exactly when the count is zero.
+The [zero test](../../../Rule30/Period20MemoryZero.lean) gives both
+directions for every tick of the original run.
+
+The [payload invariant](../../../Rule30/Period20MemoryPayload.lean)
+also gives the exact update of any finite number of adjacent western
+bits at every return. It makes no assumption that those bits are reset.
+
 ## Independent replay
 
 ~~~sh

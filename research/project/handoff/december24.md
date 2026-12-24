@@ -29,8 +29,9 @@ can become the next inputs.
 A [literal reader](../../general/lamp_stop/PERIOD20_MEMORY.md)
 now restores its trigger and reads its changed bit on the next pass.
 A second layout repeatedly toggles a target conditional on a stored
-bit. Both have exact moving visit signals. The data west of the target
-is arbitrary. The [write-chain lemma](../../bobbin/logic_return/PrimeSwitchLink.md)
+bit. With a high control it decrements a two-bit count modulo four
+and computes a NAND from its current bits at every visit. Both layouts
+have exact moving visit signals. The data farther west is arbitrary. The [write-chain lemma](../../bobbin/logic_return/PrimeSwitchLink.md)
 traces an observed disagreement back to a single differing pin.
 A [four-cell travelling word](../../bobbin/logic_return/PrimeSwitchMarker.md)
 now passes a computed bit from one conditional write to the next at
