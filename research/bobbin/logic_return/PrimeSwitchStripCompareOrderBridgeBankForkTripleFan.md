@@ -101,6 +101,10 @@ construction.
 
 ## Finite replay at ray 87867
 
+[The fixed eight-input construction](PrimeSwitchStripCompareOrderBridgeBankForkTripleFanDirect.md)
+now has a Lean proof of the exact address, causal path and write
+at tick 220,502. The following replay uses a later visit.
+
 The [native replay](bobbin_logic_return_tail_prime_epoch_switch_strip_compare_order_bridge_bank_fork_triple_fan.py)
 checks the first target numerically. The general theorems above do
 not rely on this address. At tick 176768 the reference prefix
