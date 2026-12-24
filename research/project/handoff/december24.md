@@ -13,12 +13,14 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [17:09 UTC draft](https://github.com/skryl/rule30/commit/64c3a09d3cb5452bbc3bda88aff81e2c8a536879)
+Use `main` for integrated results. The [17:36 UTC draft](https://github.com/skryl/rule30/commit/f606f207758d43a06bad8f7774363814e250f9ce)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 51 changed files against `9d75487c2`. Compare each draft
+preserves 41 changed files against `03f12d5b1`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
-dependencies, fail checks or have stronger replacements.
+dependencies, fail checks or have stronger replacements. This snapshot
+includes `GatedParityHead`, `SelectBankResponse`, `PinFlowPriority`
+and the two examples in `fanout-lab.mjs`.
 
 ```sh
 git fetch origin main wip/dec24-research
@@ -63,13 +65,17 @@ comparison forces arbitrarily many simultaneous periodic writes.
 Try to turn one of those writes into a fresh request.
 A [nine-cell patch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowFanout.md)
 now supplies arbitrarily many simultaneous periodic copies of one
-input. Try using the copies to drive separate memory operations.
+input. A [seven-cell gate](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogic.md)
+now copies **(NOT A) AND B** to arbitrarily many receivers. Thirteen
+explicit receivers write on the same tick even with arbitrary data
+above the control bit. Try using the copies to drive separate memory
+operations.
 Start with these integrated targets.
 
 ```sh
 lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.CouplerStripeSelectBankCascadeResult \
-  Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinEcho \
+  Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
   Rule30.BobbinRelayRailTwinStageTurnGatedParityReturnPhysical \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse
 make orbit_fast
