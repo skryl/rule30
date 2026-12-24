@@ -76,7 +76,10 @@ link. Prove that operations and logical data can be selected together
 on a common schedule across independent initial states. [Transfers](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankRail.md)
 between same-parity rays now carry a written bit eastward at maximum
 speed. For each flight the mask comes entirely from the eastern side
-of its departure point.
+of its departure point. A [shared route](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankCross.md)
+now works on the same dates with the same mask for both sender
+values and both old target values, with the other operands held
+fixed. This still picks a single link.
 
 The [ten-cell controllers](../../coupler/stripe_quartet/README.md)
 execute all four unary instructions at every generated clock rank.
