@@ -164915,3 +164915,48 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Balanced.correct
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Abacus.bounds
+#print axioms Rule30.WriteChain.Abacus.enclosed
+#print axioms Rule30.WriteChain.Abacus.Loaded.flight
+#print axioms Rule30.WriteChain.Abacus.Loaded.contact
+#print axioms Rule30.WriteChain.Abacus.period
+#print axioms Rule30.WriteChain.Abacus.far
+#print axioms Rule30.WriteChain.Abacus.repeats
+#print axioms Rule30.WriteChain.Abacus.leading
+#print axioms Rule30.WriteChain.Abacus.Loaded.launch
+#print axioms Rule30.WriteChain.Abacus.Loaded.arrival
+#print axioms Rule30.WriteChain.Abacus.Loaded.triggered
+#print axioms Rule30.WriteChain.Abacus.Patch.next
+#print axioms Rule30.WriteChain.Abacus.Patch.later
+#print axioms Rule30.WriteChain.Abacus.Loaded.initial
+#print axioms Rule30.WriteChain.Abacus.Loaded.window
+#print axioms Rule30.WriteChain.Abacus.intervals
+#print axioms Rule30.WriteChain.Abacus.distinct
+#print axioms Rule30.WriteChain.Abacus.latch
+#print axioms Rule30.WriteChain.Abacus.clocked
+#print axioms Rule30.WriteChain.Abacus.tags
+#print axioms Rule30.WriteChain.Abacus.quiet.before
+#print axioms Rule30.WriteChain.Abacus.Armed.fire
+#print axioms Rule30.WriteChain.Abacus.Armed.switch
+#print axioms Rule30.WriteChain.Abacus.parity
+#print axioms Rule30.WriteChain.Abacus.complement
+#print axioms Rule30.WriteChain.Abacus.Loaded.first
+#print axioms Rule30.WriteChain.Abacus.Loaded.latch
+#print axioms Rule30.WriteChain.Abacus.Loaded.rearmed
+#print axioms Rule30.WriteChain.Abacus.Loaded.second
+#print axioms Rule30.WriteChain.Abacus.Loaded.reset8
+#print axioms Rule30.WriteChain.Abacus.Loaded.tagged
+#print axioms Rule30.WriteChain.Abacus.embedded
+#print axioms Rule30.WriteChain.Abacus.Loaded.preserved
+#print axioms Rule30.WriteChain.Abacus.Loaded.higher
+#print axioms Rule30.WriteChain.Abacus.Loaded.samples
+#print axioms Rule30.WriteChain.Abacus.unpack.phase
+#print axioms Rule30.WriteChain.Abacus.Loaded.input
+#print axioms Rule30.WriteChain.Abacus.Loaded.sum
+#print axioms Rule30.WriteChain.Abacus.Loaded.exact
+#print axioms Rule30.WriteChain.Abacus.separated
+#print axioms Rule30.WriteChain.Abacus.Loaded.runSpec
+#print axioms Rule30.WriteChain.Abacus.closed
+#print axioms Rule30.WriteChain.Abacus.contrast
+}
