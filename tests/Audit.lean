@@ -170688,3 +170688,61 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Head.unbounded
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Head.updated
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Response.returns
+#print axioms Rule30.WriteChain.Select.Bank.Response.direct
+#print axioms Rule30.WriteChain.Select.Bank.Response.later
+#print axioms Rule30.WriteChain.Select.Bank.Response.decode
+#print axioms Rule30.WriteChain.Select.Bank.Response.mode
+#print axioms Rule30.WriteChain.Select.Bank.Response.reset
+#print axioms Rule30.WriteChain.Select.Bank.Response.pair
+#print axioms Rule30.WriteChain.Select.Bank.Response.aligned
+#print axioms Rule30.WriteChain.Select.Bank.Response.periodic
+#print axioms Rule30.WriteChain.Select.Bank.Response.flips
+#print axioms Rule30.WriteChain.Select.Bank.Response.invariant
+#print axioms Rule30.WriteChain.Select.Bank.Response.again
+#print axioms Rule30.WriteChain.Select.Bank.Response.restores
+#print axioms Rule30.WriteChain.Select.Bank.Response.varies
+#print axioms Rule30.WriteChain.Select.Bank.Response.extend
+#print axioms Rule30.WriteChain.Select.Bank.Response.line
+#print axioms Rule30.WriteChain.Select.Bank.Response.live
+#print axioms Rule30.WriteChain.Select.Bank.Response.identify
+#print axioms Rule30.WriteChain.Select.Bank.Response.separates
+#print axioms Rule30.WriteChain.Select.Bank.Response.short
+#print axioms Rule30.WriteChain.Select.Bank.Response.routine
+#print axioms Rule30.WriteChain.Select.Bank.Response.both
+#print axioms Rule30.WriteChain.Select.Bank.Response.future
+#print axioms Rule30.WriteChain.Select.Bank.Response.lower
+#print axioms Rule30.WriteChain.Select.Bank.Response.period
+#print axioms Rule30.WriteChain.Select.Bank.Response.two
+#print axioms Rule30.WriteChain.Select.Bank.Response.returnsAt
+#print axioms Rule30.WriteChain.Select.Bank.Response.earliest
+#print axioms Rule30.WriteChain.Select.Bank.Response.step
+#print axioms Rule30.WriteChain.Select.Bank.Response.size
+#print axioms Rule30.WriteChain.Select.Bank.Response.execute
+#print axioms Rule30.WriteChain.Select.Bank.Response.free
+#print axioms Rule30.WriteChain.Select.Bank.Response.holds
+#print axioms Rule30.WriteChain.Select.Bank.Response.choose
+#print axioms Rule30.WriteChain.Select.Bank.Response.program
+#print axioms Rule30.WriteChain.Select.Bank.Response.frame
+#print axioms Rule30.WriteChain.Select.Bank.Response.engine
+#print axioms Rule30.WriteChain.Select.Bank.Response.laterThan
+#print axioms Rule30.WriteChain.Select.Bank.Response.follows
+#print axioms Rule30.WriteChain.Select.Bank.Response.stamp
+#print axioms Rule30.WriteChain.Select.Bank.Response.launch
+#print axioms Rule30.WriteChain.Select.Bank.Response.move
+#print axioms Rule30.WriteChain.Select.Bank.Response.many
+#print axioms Rule30.WriteChain.Select.Bank.Response.send
+#print axioms Rule30.WriteChain.Select.Bank.Response.paired
+#print axioms Rule30.WriteChain.Select.Bank.Response.chain
+#print axioms Rule30.WriteChain.Select.Bank.Response.zero
+#print axioms Rule30.WriteChain.Select.Bank.Response.source
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Response.marker
+#print axioms Rule30.WriteChain.Select.Bank.Response.launchBit
+#print axioms Rule30.WriteChain.Select.Bank.Response.patch
+#print axioms Rule30.WriteChain.Select.Bank.Response.directPin
+#print axioms Rule30.WriteChain.Select.Bank.Response.generated
+#print axioms Rule30.WriteChain.Select.Bank.Response.opposite
+}

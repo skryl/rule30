@@ -67,6 +67,12 @@ launch carry any chosen lower bits followed by the answer of a
 finite program. The initialized word subsequently follows a fixed
 triangular update on every launch.
 
+[One input changes every higher rank](BANK_RESPONSE.md) in this
+layout. For any unprepared higher rank there is a time when the two
+inputs give opposite first-emission updates. The chosen update
+acts on its own result again when the lower field returns. Finding
+that return currently requires comparing the full lower field.
+
 ## A single transfer
 
 Use R(t,j) for physical site j+t at tick t. At the start of one

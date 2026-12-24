@@ -38,7 +38,10 @@ checkout. Work in this order.
    have explicit Boolean formulas. Farther along, the signals can
    invert in flight and launches can merge. The [command loader](../../coupler/stripe_select/BANK_DISPATCH.md)
    now sets any finite list of initial emissions and adds an unknown
-   program result. The subsequent update remains fixed. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
+   program result. A [recurring hold or toggle](../../coupler/stripe_select/BANK_RESPONSE.md)
+   now reacts at every unprepared higher rank. Each operation acts
+   again on its own answer. The observer still selects the start
+   time and compares a growing lower field to find the return. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
    a later command can use the stored answer without precomputing
    a new installation for it.
