@@ -158,6 +158,20 @@ Distinguish an autonomous sequence of unbounded duration from arbitrarily
 long lists compiled in advance. A physical simulation would still need
 a preserved encoding and an exact halt event.
 
+## 6. Reduce the work of the cyclic tag observer
+
+[A continuous probe](../../queue_dial/chase/README.md) reads at most
+two adjacent cells per tick. It follows one moving path through all
+commands of a compiled five-rule program. For the fixed universal
+source, two externally maintained widths agree exactly on exhaustion.
+The probe needs a clock and uses previous answers to steer. The
+absolute dates still encode the queue.
+
+**Next test.** Generate the waiting intervals and the endpoint test
+on the Rule 30 row. A region of growing size can supply two of the waits.
+Truncating that particular region to any fixed width permits arbitrarily
+many premature matches.
+
 ## What counts as a proof?
 
 Use an established universal model and cite its universality theorem.

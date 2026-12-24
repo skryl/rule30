@@ -161754,3 +161754,56 @@ audit_batch {
 #print axioms Rule30.Period20.Memory.Bank.onePin
 #print axioms Rule30.Period20.Memory.Bank.controlled
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.periodic
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.world
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.compare
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.encounter
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.reached
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.address
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.measured
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.increasing
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.inside
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.four
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.eight
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.safe
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.listen
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.sameMove
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.route
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.observed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.exhausted
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.correct
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.positive
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.gap
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.later
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.walking
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.ordered
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.bounded
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.active
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.origin
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.speed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.interval
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.period
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.sample
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.returned
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.physical
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.onTime
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.periodFactor
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.divides
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.duration
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.timer
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.found
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.lock
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.follow
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.buried
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.clipped
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.premature
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.misleading
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.fixed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.clippedFailure
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.Bobbin.selected
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.Bobbin.stops
+}
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Chase.Bobbin.runs
+}

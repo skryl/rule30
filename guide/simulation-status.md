@@ -172,6 +172,15 @@ how a single stored bit changes the next result.
 
 ## What the reader has to do
 
+[One continuously moving probe](../research/queue_dial/chase/README.md)
+can read the head of a compiled cyclic tag queue on one uninterrupted
+Rule 30 orbit. It reads at most two adjacent cells per tick and moves
+one cell east or west. For the fixed five-rule source, two external
+widths become equal exactly when the encoded two-counter program
+halts. The observer schedules each read, updates the widths, and
+checks equality. Replacing those operations with a signal generated
+by the cells remains open.
+
 A [separate reader](../Rule30/TrackPairReadSnapshotTheorem.lean#L69)
 checks a proposed history using the width of one row. A
 [control using Rule 60](../research/general/rule60_control/README.md)

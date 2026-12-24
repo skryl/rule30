@@ -20,6 +20,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [Repeated generations with two input cells and a moving stop signal](braid/README.md) | [queue_dial_braid.py](braid/queue_dial_braid.py) | [1 of 9](../../Rule30/QueueDialBraid.lean "Rule30.QueueDialBraid") |
 | [Reading the first generated one](branch/README.md) | [queue_dial_branch.py](branch/queue_dial_branch.py) | [1 of 5](../../Rule30/QueueDialBranchFilm.lean "Rule30.QueueDialBranchFilm") |
 | [Blocking a launch at an unknown warning number](cantor/README.md) | [queue_dial_cantor.py](cantor/queue_dial_cantor.py) | [1 of 9](../../Rule30/QueueDialCantorResult.lean "Rule30.QueueDialCantorResult") |
+| [A continuous two-cell probe on the original queue schedule](chase/README.md) | [queue_dial_chase.py](chase/queue_dial_chase.py) | [1 of 9](../../Rule30/QueueDialChaseScan.lean "Rule30.QueueDialChaseScan") |
 | [Blocking a generated five-rule head at its launch](choir/README.md) | [queue_dial_choir.py](choir/queue_dial_choir.py) | [1 of 10](../../Rule30/QueueDialChoirBank.lean "Rule30.QueueDialChoirBank") |
 | [A live queue turns mixed inputs into a common train of flags](chorus/README.md) | [queue_dial_chorus.py](chorus/queue_dial_chorus.py) | [1 of 4](../../Rule30/QueueDialChorusTiming.lean "Rule30.QueueDialChorusTiming") |
 | [Two switches that cost at most six ordinary ticks](click/README.md) | [queue_dial_click.py](click/queue_dial_click.py) | [1 of 7](../../Rule30/QueueDialClickGrid.lean "Rule30.QueueDialClickGrid") |
