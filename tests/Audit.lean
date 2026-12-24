@@ -165953,3 +165953,47 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.interpreter
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.correct
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.carried
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.dropped
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.one
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.many
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.shrink
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.longer
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.certify
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.Forces.thenRun
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.next
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.checkStep
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.counter
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.visible
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.update
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.repeated
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.grow
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.fromRow
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.evaluate
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.direct
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.active
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.returned
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.low
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.zero
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.begin
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.origin
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.generated
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.west
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.east
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.ready
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.window
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.independent
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.allFive
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.readBack
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.place
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.after
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.live
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.control
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.successive
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.half
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.selected
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.either
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.beyond
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.High.always
+}
