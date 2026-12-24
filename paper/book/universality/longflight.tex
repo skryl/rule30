@@ -1,0 +1,35 @@
+\study{longflight}{ROUTE E \quad / \quad GROWING WORDS}{A product travels for 43,731 ticks}
+We want a change at the far target $Z$ precisely when $A$ and $B$ are both high. To make this a computation inside the automaton we can follow the product all the way from its formation to the final update.
+
+\sectiontitle{Three input phases}
+Start from the bits of \code{0x2473}, low bit at site zero and blanks outside. Take the row at time $4A+8(1-B)+16Z$ in moving coordinates as the input. Every choice fits in sites 0 through 69. The logical inputs can be chosen independently. Each choice can affect several physical cells.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrl@{}}
+\toprule
+Tick & Ray & Value or operation\\
+\midrule
+176,582 & 32 & $A$ departs\\
+176,765 & 398 & $A$ arrives beside a target holding $\neg B$ at 400\\
+176,766 & 400 & $M=A\oplus\neg B$\\
+176,767 & 403 & Old latch $A\land\neg B$\\
+176,768 & 403 & $M$ controls the write, leaving $M$\\
+176,769 & 403 & $B$ controls the write, leaving $\neg A\land B$\\
+176,770 & 403 & $B$ controls the write, leaving $A\land B$\\
+176,771 & 405 & $\neg(A\land B)$ departs\\
+220,501 & 87,865 & $\neg(A\land B)$ arrives, with $\neg Z$ at 87,867\\
+220,502 & 87,867 & $Z\oplus(A\land B)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Ray $j$ is site $j-t$. From ray 403 to ray 87,865 each hop advances two ray numbers, or one physical cell east per tick.}
+
+\sectiontitle{Repeat the trip}
+Add $16k$ to every date. On odd visits both the old and new target complement. The three latch instructions and their results are unchanged. The path from ray 403 to 87,865 takes 43,731 ticks. Its first hop inverts the product. Further inversions cancel in pairs.
+
+\aside{The target behaves as in a Toffoli gate. Chaining such gates would require feeding a computed output back as a freely usable operand while retaining the other logical bits.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTripleFanFirst.lean}{First trip}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTripleFanLatch.lean}{Latch}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTripleFanDirect.lean}{Long trip}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTripleFanDirect.md}{Replay}}

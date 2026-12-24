@@ -1,0 +1,40 @@
+\study{frontreturn}{THE OBSERVATION MODEL}{Where does the reader turn?}
+The hardest part of the \readat{frontcard}{54-pair reader} is returning to the next starting point. One calculation shows exactly what the external line supplies.
+
+\sectiontitle{Coordinates for the visits}
+Write points as (tick, ray), so the physical site is 408 plus the tick minus the ray. For radix $d=4314$ define
+\[
+ \begin{aligned}
+ C&=54d,\qquad B=C+54,\qquad L=B+C,\\
+ W(R,v)&=(370290R+15v,\,543348R),\\
+ g&=(31665,46413).
+ \end{aligned}
+\]
+For initial argument $i>0$, the reader starts at $g$ and takes strides $W(54,C)$ until the first split. It takes exactly $i$ strides. Each subsequent visit for a current argument $j$, including the case $j=i$, starts at
+\[
+ W(Bj-Ci,Ci)+g.
+\]
+A live visit adds 53 strides $W(1,0)$ to collect the command.
+
+\sectiontitle{An intersection does the counting}
+Measured from the start of the contact frame without $g$, return hop $m\ge1$ reaches
+\[
+ W(Bj-Ci+Cm,\, Ci-Lm).
+\]
+The reference line consists of points $W(R,-R)$. At a crossing the sum of the two arguments of $W$ must vanish. That sum is
+\[
+ Bj+Cm-Lm=B(j-m).
+\]
+So the unique crossing occurs at $m=j$. There the front again holds $Lj$ units. The reader has neither stored $j$ nor read it as a binary integer.
+
+\sectiontitle{From the line to the next split}
+The instruction maps $r+dq$ to $b+aq$. From the crossing, sample $W(Bz-Lt,Lt)+g$ for $t=r+dk$, $z=b+ak$ and successive $k$ starting at zero. Surplus $L(j-t)$ first vanishes when $t=j$. Substituting gives the stated visit formula with $z$ in place of $j$.
+
+\aside{Every hop fits inside the light cone. The distance to the reference line is unbounded. No Rule 30 signal is known to mark that line for the reader.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFlashInitial.lean}{First visit}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFlashReturn.lean}{Return}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFlashLine.lean}{Line}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFlashRestart.lean}{Restart}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFlashHalt.lean}{Exact test}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_FLASH.md}{Replay}}

@@ -39,17 +39,14 @@ and its finite-state return obstruction are on main.
   independent reader separately.
 * `ForkTerminalTwinRepeatLive` and the growing register receiver
   in `CouplerStripeSelectBank` are now on main.
-* The conditional memory lab, revised proof page and 300-page
-  book are in the draft. The PDF passed the full archive and link
-  checks. Finish Chromium verification and remap the guide's page
-  references before publishing.
 
-The [three-bit lab](https://rule30.computer/#proof?lab=strike),
-proof index and [290-page book](https://rule30.computer/rule30-computer.pdf)
-are now on main, including eleven new studies. The site replay,
-Chromium at six widths, offline ZIP with both engines and book checks
-passed. The public lab, index, ZIP, PDF and source archive matched
-the local build.
+The [conditional memory lab](https://rule30.computer/#proof?lab=bank),
+the proof index with 37 more verified results and the
+[300-page book](https://rule30.computer/rule30-computer.pdf)
+are now on main. The book includes ten new studies. The replay,
+Chromium checks at six widths, offline ZIP with and without
+WebAssembly, PDF and source archive checks passed. The guide's
+links now follow the new page numbering.
 
 **First priority.** A [chain of addressed writes](../../coupler/stripe_select/README.md)
 now chooses P or Q, toggles both copies of the selected bit and

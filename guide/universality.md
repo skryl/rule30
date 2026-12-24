@@ -38,36 +38,66 @@ illustrates how much a width-based observer can do even with a linear update rul
 
 ### Where the readers still help
 
-The [one-reader construction](https://rule30.computer/rule30-computer.pdf#page=274)
+The [one-reader construction](https://rule30.computer/rule30-computer.pdf#page=280)
 checks when it crosses a fixed line. Reading the stop cell everywhere on
 that line would accept programs that run forever. In the
-[small example](https://rule30.computer/rule30-computer.pdf#page=275)
+[small example](https://rule30.computer/rule30-computer.pdf#page=281)
 the first skipped argument has a genuine stop command. The running program
-only visits even arguments. Even a [finite controller](https://rule30.computer/rule30-computer.pdf#page=276)
+only visits even arguments. Even a [finite controller](https://rule30.computer/rule30-computer.pdf#page=282)
 watching the entire western half-line with a fixed extra margin cannot
 pick out every genuine visit on a particular infinite run.
 
-[Two readers](https://rule30.computer/rule30-computer.pdf#page=277)
+[Two readers](https://rule30.computer/rule30-computer.pdf#page=283)
 remove the line test. Each moves at most one cell per tick. One detects
 the instruction and the other signals the end of the return trip.
 In this version their shared controller reacts to either reader
 immediately, even when they are arbitrarily far apart.
 
-[Independent readers](https://rule30.computer/rule30-computer.pdf#page=278)
+[Independent readers](https://rule30.computer/rule30-computer.pdf#page=284)
 can now turn on separate first lows and meet at a single cell on a
 single tick. That meeting starts the next instruction. The [proof](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT.md)
 covers every two-counter program. To run on Rule 30 alone the cells
 must produce the signals and their interaction, or otherwise select
 the same visits.
 
+The [meeting cell](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_CATCH.md)
+now carries the stop bit itself. At a live visit, the
+[current instruction](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_LAUNCH.md)
+can be read at this very site over a fixed time. A
+[separate version](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_TRIGGER.md)
+uses one possible pulse time per command. Exactly one pulse appears.
+It selects a straight data path. The clock observer still turns on
+the first low and the two paths must meet. If the data path is
+ignored, the clock passes other complete instructions, including
+false stops. Both observers are read-only.
+
+The [adjacent-pair test](https://rule30.computer/rule30-computer.pdf#page=286)
+takes the first split of two cells on an outward scan. One order
+halts immediately. The other continues. A [54-pair version](https://rule30.computer/rule30-computer.pdf#page=287)
+also reads the whole instruction that way. The [return calculation](https://rule30.computer/rule30-computer.pdf#page=288)
+shows where the external reference is used.
+
+[Five fixed directions](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_DWELL.md)
+now suffice with one delayed pulse. Missing the reference gives a false
+stop on a specific nonhalting input. A [lower bound](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_DWELL_FENCE.md)
+rules out finding every turn with finite memory just by watching along
+this return. A different [moving pair](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE_LAG.md)
+records a register before the following visit. It still needs the start
+signals and an unbounded decoding procedure.
+
 ### What the cells do on their own
 
 | Result | What still needs to happen |
 | --- | --- |
+| [One fixed orbit](../research/coupler/stripe_bank/DEGREE.md) generates registers of every width. At each rank a single tick can use all lower bits. [The same addresses](../research/coupler/stripe_bank/CLOCK.md) work for all finite inputs. | Move beyond different phases of the same clock and let the current result choose the next instruction. |
+| [A literal control](../research/coupler/stripe_bank/WINDOW.md) decides whether the western copy of a bit survives from tick 45 onward. [Try both values](https://rule30.computer/#proof?lab=bank). | Use the eastern copy in a new decision without resetting the board. |
+| [Four independent arrivals](https://rule30.computer/rule30-computer.pdf#page=262) select a command. [Two linked writes](../research/coupler/stripe_switch/REGISTER.md) act on a separate register. | Feed the changed word to a later instruction before reset. |
+| [A locally erased bit](https://rule30.computer/rule30-computer.pdf#page=263) survives at another address. [Two address decisions](https://rule30.computer/rule30-computer.pdf#page=264) drive one common gate. | Make the gate choose another address on the same run. |
+| [A computed product](https://rule30.computer/rule30-computer.pdf#page=272) reaches a distant register. [Every adjacent link](../research/bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTripleFanChain.md) can use a fresh result. | Make one preparation carry the computation through every link. |
 | [Three moving bits](https://rule30.computer/rule30-computer.pdf#page=261) perform all 128 triangular gates repeatedly. [Try a gate](https://rule30.computer/#proof?lab=strike). | Let the computed bits choose a later gate. |
-| [Two comparisons](https://rule30.computer/rule30-computer.pdf#page=264) feed a write. Its answer [controls a third digit](https://rule30.computer/rule30-computer.pdf#page=266) repeatedly. | Regenerate the comparison inputs and repeat the program. |
-| [Two cells](https://rule30.computer/rule30-computer.pdf#page=265) decide whether a word stays bounded or grows indefinitely. [Two writes](https://rule30.computer/rule30-computer.pdf#page=267) can cross any number of empty slots. A [new preparation](../research/coupler/stripe_splice/README.md) sends a write from an occupied slot into another countdown. | Renew this connection without prearranging the next arrival time. |
-| [Every triple of words](https://rule30.computer/rule30-computer.pdf#page=269) appears on fixed, widely spaced moving cells for each length. | Recognize and test a candidate on the orbit without choosing its time externally. |
+| [Two comparisons](https://rule30.computer/rule30-computer.pdf#page=267) feed a write. Its answer [controls a third digit](https://rule30.computer/rule30-computer.pdf#page=269) repeatedly. | Regenerate the comparison inputs and repeat the program. |
+| [Two cells](https://rule30.computer/rule30-computer.pdf#page=268) decide whether a word stays bounded or grows indefinitely. [Two writes](https://rule30.computer/rule30-computer.pdf#page=270) can cross any number of empty slots. A [new preparation](../research/coupler/stripe_splice/README.md) sends a write from an occupied slot into another countdown. | Renew this connection without prearranging the next arrival time. |
+| [Every triple of words](https://rule30.computer/rule30-computer.pdf#page=275) appears on fixed, widely spaced moving cells for each length. | Recognize and test a candidate on the orbit without choosing its time externally. |
 
 ## What two instructions establish
 
@@ -663,9 +693,9 @@ a four-rule queue empties or grows forever.
 
 ## Six routes in book order
 
-The [reader construction](https://rule30.computer/rule30-computer.pdf#page=270) follows the
+The [reader construction](https://rule30.computer/rule30-computer.pdf#page=276) follows the
 [comparison of approaches](https://rule30.computer/rule30-computer.pdf#page=252).
-The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=288)
+The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=298)
 describe the stronger goal. The first column links to the Lean results for each approach. The [online index](https://rule30.computer/#proof) groups them by research priority.
 
 | Approach | What works | Next step toward local detection |
