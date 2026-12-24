@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [16:41 UTC draft](https://github.com/skryl/rule30/commit/7596fa78ea40598592829f6b54a0f8a6b2af698d)
+Use `main` for integrated results. The [17:09 UTC draft](https://github.com/skryl/rule30/commit/64c3a09d3cb5452bbc3bda88aff81e2c8a536879)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 33 changed files against `6c394d778`. Compare each draft
+preserves 51 changed files against `9d75487c2`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,23 +28,40 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. The chain of addressed writes, the five-direction reader
-and its finite-state return obstruction are on main.
+checkout. Work in this order.
 
-* `TowerWords` studies simultaneous loading and update of the
-  active registers on a computed switching orbit.
-* [A physical terminal gate](../../bobbin/relay/TWIN_GATED_PARITY.md)
-  is on main. It combines a moving bit with the parity of an
-  unbounded count. Its NOR determines whether the checkerboard
-  boundary is repaired two ticks later. Continue by transmitting
-  or retaining that result after the repair.
-* `EscortMateField` is now integrated. It reproduces all the
-  observations of the independent probes in a simpler medium.
-  Look outside the two passive signals for an intrinsic event.
-* For the next memory experiment, start with the two actual
-  [first returns](../../coupler/stripe_select/BANK_RELAY.md).
-  Try to make a result choose a later operation without losing
-  the next independent command.
+1. **Use a returned bit to select the next write.** [Physical first returns](../../coupler/stripe_select/BANK_CASCADE.md)
+   now extend through unboundedly many ranks on one finite-patch
+   orbit. The first two [live transfers](../../coupler/stripe_select/BANK_RELAY.md)
+   have explicit Boolean formulas. Farther along, the signals can
+   invert in flight and launches can merge. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
+   reach arbitrarily high registers at first contact. Check that
+   a later command can use the stored answer without precomputing
+   a new installation for it.
+2. **Keep a count through a second decision.** A [physical gate](../../bobbin/relay/TWIN_GATED_PARITY.md)
+   combines the parity of an unbounded count with a moving marker.
+   Its NOR decides whether the checkerboard is repaired. Send this
+   decision onward with the magnitude still recoverable.
+3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
+   recognize two-counter termination exactly. Their observations
+   are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
+   A [nonhalting Rule 30 run](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_COPY.md)
+   copies any fixed neighborhood of the final pin. Look beyond
+   the periodic region or change the physical encoding.
+
+In this draft, `CouplerStripeBankQuery*` compares three pins with a
+growing register, `TowerWordsPinFlow*` follows a single changed pin,
+and `GatedParityReturn*` follows both registers after the rear command.
+The Cascade files are now on main. Start with these integrated targets.
+
+```sh
+lake build Rule30.CouplerStripeSelectBankCascadeResult \
+  Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinEcho \
+  Rule30.BobbinRelayRailTwinStageTurnGatedParityPaired \
+  Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse
+make orbit_fast
+python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade
+```
 
 The [conditional memory lab](https://rule30.computer/#proof?lab=bank),
 the proof index with 37 more verified results and the
@@ -102,9 +119,8 @@ NOT (a XOR b) on its first return. The upper pair emits
 c XOR (a OR b) on its own first return. Both response times are
 data-dependent. Every eight successive launches cover all eight
 triples. Two launches can merge at the final receiver. Find a
-way to continue through unboundedly many ranks and preserve
-distinct instructions. The register recurrence still sets the
-instruction order.
+way to preserve distinct instructions through the [higher ranks](../../coupler/stripe_select/BANK_CASCADE.md).
+The register recurrence still sets the instruction order.
 
 The [six-tick receiver](../../coupler/stripe_select/REARM.md)
 now regenerates its initial operand pair forever after a compact

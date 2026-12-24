@@ -11,9 +11,9 @@ The computation uses ordinary autonomous Rule 30 on a finite patch
 with the period-28 western background and blank east.
 
 This supplies a recurrent nonlinear operation on live operands.
-The later input triples follow a particular counter cycle. Choosing
-a new arbitrary instruction at every return and carrying the same
-protocol through unboundedly many registers remain open.
+The later input triples follow a particular counter cycle. [First returns at all ranks](BANK_CASCADE.md) continue the
+protocol through unboundedly many registers with variable masks.
+Choosing an arbitrary new instruction at each return remains open.
 
 ## A physical trigger and two first returns
 
