@@ -37,9 +37,8 @@ and its finite-state return obstruction are on main.
   translating marker. The draft covers its geometry, projection
   and one transfer. Complete both transfers and prove the exact
   source equivalence before drawing conclusions.
-* `ForkTerminalTwinRepeatLive` explores the data that survive
-  reloading two different addresses. The growing register
-  receiver in `CouplerStripeSelectBank` is already on main.
+* `ForkTerminalTwinRepeatLive` and the growing register receiver
+  in `CouplerStripeSelectBank` are now on main.
 * The conditional memory lab, revised proof page and 300-page
   book are in the draft. The PDF passed the full archive and link
   checks. Finish Chromium verification and remap the guide's page
@@ -162,8 +161,13 @@ ray by tick 7,056. The surviving bit selects permanent register
 87,867 or 229,338. A [cyclic loader](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeat.md)
 now revisits both addresses forever. In this case the address is
 the first ray to change in a finite measurement window. The
-program decides the order of visits in advance. Use the result
-of a visit to control which pulse is sent next.
+program decides the order of visits in advance.
+[A NOR result](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLive.md)
+now chooses the address on every visit. Opposite results give
+opposite destinations indefinitely and a known phase recovers
+the bit even while it changes. The clock still alternates hold
+and complement. Use the value at the chosen address to decide
+which pulse is sent next.
 A different
 [17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
 already routes R, rewrites an independent S and feeds three results
