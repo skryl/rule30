@@ -131,6 +131,8 @@ selects the next scan with two previous answers and passes its
 result into the next chain. The selection interval can grow.
 [Eight alternate decisions](BANK_VOTE_EAST_ROUTE.md) now keep every
 previous selected address, date and consumed result intact.
+[The first n transfers](BANK_VOTE_EAST_STRIP.md) have a common
+finite time bound on every sufficiently deep scan.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first

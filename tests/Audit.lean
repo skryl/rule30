@@ -173877,3 +173877,36 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Route.here
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Route.binary
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.shift
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.following
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.double
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.widen
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.grow
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.fixed
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.initial
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.base
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.two
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.reset
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.dark
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.sticky
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.light
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.extend
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.drift
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.sweep
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.last
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.visible
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.support
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.many
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.waitBound
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.line
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.sourceTime
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.near
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.issued
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.bounded
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.early
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.room
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.prior
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.uniform
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Strip.binary
+}

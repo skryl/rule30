@@ -129,7 +129,10 @@ checkout. Work in this order.
    preserves the entire earlier selection history under all eight
    variations of a later decision. The proof of indefinite selection
    applies to the original western background. Extend it through
-   repeated changes. The eastern clock compares the full input.
+   repeated changes. [The first n handoffs](../../coupler/stripe_select/BANK_VOTE_EAST_STRIP.md)
+   now have a common time bound at all sufficiently deep slots.
+   Try to make variable answers choose each new launch before 4S.
+   The eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
@@ -380,7 +383,8 @@ cells. The index has 2,332 proof links with 57 additions through
 `2be01510b`. All 280 memory circuits passed replay on 4,668 rows.
 Chromium passed the 64 gate cases and six viewport widths. The
 new offline ZIP worked with and without WebAssembly and made no
-network requests.
+network requests. The deployed scripts, index, styles and archive
+matched `e2ed6df72`.
 
 The [simultaneous copies lab](https://rule30.computer/#proof?lab=fanout)
 compares a single input with 44 receivers and a two-input gate
