@@ -75,6 +75,12 @@ now copies **(NOT A) AND B** to arbitrarily many receivers. Thirteen
 explicit receivers write on the same tick even with arbitrary data
 above the control bit. Try using the copies to drive separate memory
 operations.
+
+A [priority receiver](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriority.md)
+now reports the first occupied record on a single moving cell,
+with no time limit or false alarm on empty input. It overwrites
+an old bit and compares both values. Produce the record during
+execution, or preserve a second unread record for a later visit.
 Start with these integrated targets.
 
 ```sh
