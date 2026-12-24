@@ -131,3 +131,7 @@ write. The initial preparation uses the expected arrival time.
 For a fixed rank this [timing requirement is exact](WINDOW.md).
 With just two literal inputs, one clock bit also decides whether the
 other stays visible forever at the western register.
+
+[A single tick](DEGREE.md) can also use all n lower bits together,
+at any chosen width. Each prepared row visits every assignment on
+a fixed recurring schedule. The control has odd truth-table parity.
