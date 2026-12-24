@@ -167318,3 +167318,57 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Launch.packet
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Launch.available
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Quartet.Signal.checked
+#print axioms Rule30.WriteChain.Quartet.Signal.check0
+#print axioms Rule30.WriteChain.Quartet.Signal.check1
+#print axioms Rule30.WriteChain.Quartet.Signal.check2
+#print axioms Rule30.WriteChain.Quartet.Signal.check3
+#print axioms Rule30.WriteChain.Quartet.Signal.check4
+#print axioms Rule30.WriteChain.Quartet.Signal.check5
+#print axioms Rule30.WriteChain.Quartet.Signal.check6
+#print axioms Rule30.WriteChain.Quartet.Signal.check7
+#print axioms Rule30.WriteChain.Quartet.Signal.check8
+#print axioms Rule30.WriteChain.Quartet.Signal.Path.cycle
+#print axioms Rule30.WriteChain.Quartet.Signal.Path.active
+#print axioms Rule30.WriteChain.Quartet.Signal.Path.records
+#print axioms Rule30.WriteChain.Quartet.Signal.Related.record
+#print axioms Rule30.WriteChain.Quartet.Signal.Data.Constrains.bound
+#print axioms Rule30.WriteChain.Quartet.Signal.Related.rises
+#print axioms Rule30.WriteChain.Quartet.Signal.Related.half
+#print axioms Rule30.WriteChain.Quartet.Signal.Related.agree
+#print axioms Rule30.WriteChain.Quartet.Signal.Driven.route
+#print axioms Rule30.WriteChain.Quartet.Signal.Driven.path
+#print axioms Rule30.WriteChain.Quartet.Signal.observed
+#print axioms Rule30.WriteChain.Quartet.Signal.Driven.nextLabel
+#print axioms Rule30.WriteChain.Quartet.Signal.uniqueAction
+#print axioms Rule30.WriteChain.Quartet.Signal.fixed
+#print axioms Rule30.WriteChain.Quartet.Signal.decode
+#print axioms Rule30.WriteChain.Quartet.Signal.rows
+#print axioms Rule30.WriteChain.Quartet.Signal.ranked
+#print axioms Rule30.WriteChain.Quartet.Signal.append
+#print axioms Rule30.WriteChain.Quartet.Signal.visible
+#print axioms Rule30.WriteChain.Quartet.Signal.repeats
+#print axioms Rule30.WriteChain.Quartet.Signal.driven
+#print axioms Rule30.WriteChain.Quartet.Signal.Prefix.symm
+#print axioms Rule30.WriteChain.Quartet.Signal.Prefix.advance
+#print axioms Rule30.WriteChain.Quartet.Signal.Prefix.west
+#print axioms Rule30.WriteChain.Quartet.Signal.Prefix.order
+#print axioms Rule30.WriteChain.Quartet.Signal.Prefix.readAt
+#print axioms Rule30.WriteChain.Quartet.Signal.Prefix.unique
+#print axioms Rule30.WriteChain.Quartet.Signal.echo
+#print axioms Rule30.WriteChain.Quartet.Signal.recurring
+#print axioms Rule30.WriteChain.Quartet.Signal.compare
+#print axioms Rule30.WriteChain.Quartet.Signal.eastern
+#print axioms Rule30.WriteChain.Quartet.Signal.lift
+#print axioms Rule30.WriteChain.Quartet.Signal.isolate
+#print axioms Rule30.WriteChain.Quartet.Signal.identify
+#print axioms Rule30.WriteChain.Quartet.Signal.acts
+#print axioms Rule30.WriteChain.Quartet.Signal.distinguish
+#print axioms Rule30.WriteChain.Quartet.Signal.recover
+#print axioms Rule30.WriteChain.Quartet.Signal.every
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Quartet.Signal.onePin
+#print axioms Rule30.WriteChain.Quartet.Signal.decisions
+}

@@ -91,8 +91,12 @@ Each instruction acts on the previous result, and their periods grow
 without bound across ranks. Each fixed rank is ultimately periodic.
 [One unguarded target](../../coupler/stripe_quartet/CARRY.md) now
 distinguishes any two loaded words through their changes over one
-period at a known relative start. Prove a common transfer schedule
-through unbounded ranks on two different physical inputs.
+period at a known relative start. A [single original input](../../coupler/stripe_quartet/SIGNAL.md)
+can now select opposite memory operations at every higher rank.
+Even the change sequence of the target identifies the input and its
+address given the rank and relative time. The two runs can have
+different addresses. Prove a common transfer schedule through
+unbounded ranks on two different physical inputs.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.

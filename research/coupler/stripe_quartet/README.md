@@ -112,3 +112,8 @@ Each individual controller eventually runs periodically. Its
 instruction order follows the tap. There is no compiler here for
 an arbitrary sequence, and the higher registers cannot directly
 write back to earlier rays. Rule 30 universality remains open.
+
+The [loaded-word comparison](CARRY.md) uses a single target to
+distinguish all inputs. The [extension to every rank](SIGNAL.md)
+shows how a changed cell in the initial row alters later memory
+operations even at arbitrarily high addresses.
