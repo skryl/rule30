@@ -237,6 +237,12 @@ external alarm without this timeout. It tests a first return at one
 side, followed by a second return after a small number of pulses.
 A second design counts pulses at the existing marker.
 
+[The stationary receiver](../../queue_dial/tint/README.md) delivers the
+scheduled head or stop to sites −1 and 0 through an external relay.
+Its full ungated stream is identical on equal-length inputs to the
+same table. Two such inputs have opposite halting behavior. This
+rules out every detector using only that stream on raw table inputs.
+
 **Next test.** Generate the waiting intervals and the endpoint test
 on the Rule 30 row. A region of growing size can supply two of the waits.
 Truncating that particular region to any fixed width permits arbitrarily

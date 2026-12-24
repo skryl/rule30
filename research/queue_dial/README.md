@@ -72,6 +72,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [One moving strip clocks eight generated queue words](tall/README.md) | [queue_dial_tall.py](tall/queue_dial_tall.py) | [1 of 12](../../Rule30/QueueDialCommon.lean "Rule30.QueueDialCommon") |
 | [Exact command times for positive and silent eight-rule trials](tempo/README.md) | [queue_dial_tempo.py](tempo/queue_dial_tempo.py) | [1 of 8](../../Rule30/QueueDialTempoResult.lean "Rule30.QueueDialTempoResult") |
 | [The depth comparison crosses the generated head](tide/README.md) | [queue_dial_tide.py](tide/queue_dial_tide.py) | [1 of 10](../../Rule30/QueueDialTideTwin.lean "Rule30.QueueDialTideTwin") |
+| [A stationary endpoint for the queue's scheduled head and stop tests](tint/README.md) | [queue_dial_tint.py](tint/queue_dial_tint.py) | [1 of 7](../../Rule30/QueueDialTintResult.lean "Rule30.QueueDialTintResult") |
 | [An unbounded train of writes before a generated contact](train/README.md) | [queue_dial_train.py](train/queue_dial_train.py) | [1 of 6](../../Rule30/QueueDialCrossing.lean "Rule30.QueueDialCrossing") |
 | [A majority gate on three generated queue symbols](tri/README.md) | [queue_dial_tri.py](tri/queue_dial_tri.py) | [1 of 8](../../Rule30/QueueDialTri.lean "Rule30.QueueDialTri") |
 | [Transport of the three generated symbols](tri_transport/README.md) | — | [1 of 2](../../Rule30/QueueDialTriSlots.lean "Rule30.QueueDialTriSlots") |
