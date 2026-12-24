@@ -18,6 +18,11 @@ observed field. They do more than recognize a pattern indicating halt.
 A useful next test is to replace their meeting rule by a feature that
 Rule 30 itself produces at the right visits.
 
+On actual Rule 30 rows, [a nonhalting input copies the terminal
+neighborhood](TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_COPY.md) for any fixed
+radius and observation duration. This is a separate result about
+local recognition at the pin.
+
 ## The comparison field
 
 The alphabet has two components. At each tick the first component copies

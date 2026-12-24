@@ -26,6 +26,10 @@ A [passive comparison field](TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md)
 now reproduces all observations, paths and visits with the very same
 probes. Its periodic stripe and moving boundary evolve independently.
 
+[The full neighborhood of a halt pin](TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_COPY.md)
+can reappear in a nonhalting Rule 30 run, however large a fixed
+neighborhood is chosen. Distinguishing genuine visits is essential.
+
 ## What a probe does
 
 Write a displacement as a pair (ticks, rays), with physical shift

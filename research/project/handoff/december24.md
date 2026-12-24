@@ -397,8 +397,13 @@ as the operation. Make a later packet act on the changed word.
    independent motions. One periodic pattern slides east and
    one straight edge slides west. This rules out inferring the
    computational power of the underlying dynamics from these
-   observations alone. Find a local signature of a genuine visit
-   or move a decision into a part of the row outside this model.
+   observations alone. On the [actual Rule 30 rows](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_COPY.md)
+   the nonhalting input (0,0) copies the terminal neighborhood of
+   input (1,K) for every K. The copy agrees through K sites east,
+   all the way west, from K ticks before to K ticks after and on
+   any fixed phase grid. Searching at bounded offsets from the
+   meeting cannot certify the visit. Seek a new event beyond the
+   periodic stock or a different encoding.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
