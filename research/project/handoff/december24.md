@@ -96,9 +96,16 @@ the next input. Every finite prefix repeats on this installation.
 The destination bits alternate, so the machine has no way yet to use
 those destinations as independently writable registers.
 
-**Next test.** Use a changing digit to select a later instruction
-without losing access to the remaining digits. Seek a controller
-that returns with a different pulse as the stored data changes.
+A [two-tick controller](../../bobbin/logic_return/PrimeSwitchScanCycle.md)
+now runs on the same seven cells. A newly computed bit selects
+between distinct reversible updates of the entire remaining word.
+Every tick extends the occupied word by one pair. A fixed control
+prefix remains independent of every deeper pair.
+
+**Next test.** Move the controller far enough along the growing
+word that a previously generated pair can select the next update.
+Check whether unread data and the changing read position survive
+each move.
 
 ## 2. Make the signed counter branch on its own count
 

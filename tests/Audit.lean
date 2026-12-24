@@ -162048,3 +162048,32 @@ audit_batch {
 #print axioms Rule30.WriteChain.Scan.Relay.Seven.sensitive
 #print axioms Rule30.WriteChain.Scan.Relay.Seven.chain
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Scan.Cycle.flowPast
+#print axioms Rule30.WriteChain.Scan.Cycle.across
+#print axioms Rule30.WriteChain.Scan.Cycle.restore
+#print axioms Rule30.WriteChain.Scan.Cycle.run
+#print axioms Rule30.WriteChain.Scan.Cycle.reversible
+#print axioms Rule30.WriteChain.Scan.Cycle.preserved
+#print axioms Rule30.WriteChain.Scan.Cycle.effect
+#print axioms Rule30.WriteChain.Scan.Cycle.distinct
+#print axioms Rule30.WriteChain.Scan.Cycle.updated
+#print axioms Rule30.WriteChain.Scan.Cycle.nextRead
+#print axioms Rule30.WriteChain.Scan.Cycle.count
+#print axioms Rule30.WriteChain.Scan.adjacent
+#print axioms Rule30.WriteChain.Scan.Edge.next
+#print axioms Rule30.WriteChain.Scan.Edge.forever
+#print axioms Rule30.WriteChain.Scan.Edge.changed
+#print axioms Rule30.WriteChain.Scan.Cycle.decoded
+#print axioms Rule30.WriteChain.Scan.Cycle.read
+#print axioms Rule30.WriteChain.Scan.Cycle.installed
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.matching
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.controller
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.everyTick
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.atCycle
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.counting
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.holding
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.edgeStart
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.growing
+#print axioms Rule30.WriteChain.Scan.Relay.Seven.deep
+}

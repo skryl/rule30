@@ -9764,3 +9764,8 @@ import Rule30.QueueDialWakeResult
 
 import Rule30.BobbinLogicTailPrimeEpochSwitchScanSeven
 import Rule30.BobbinLogicTailPrimeEpochSwitchScanEndless
+
+import Rule30.BobbinLogicTailPrimeEpochSwitchScanCycle
+import Rule30.BobbinLogicTailPrimeEpochSwitchScanGrowth
+import Rule30.BobbinLogicTailPrimeEpochSwitchScanReadout
+import Rule30.BobbinLogicTailPrimeEpochSwitchScanSevenCycle
