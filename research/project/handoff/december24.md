@@ -29,11 +29,9 @@ git log --oneline "$draft^1"..origin/main
 
 Check the histories before bringing individual files into a clean
 checkout. This checkpoint includes the three-bit lab and proof index
-under test, `CouplerStripeIgnition*` on data-dependent growth and
-`*SpineAtlas*` on competing starts along the fixed line. The first
-two Atlas modules build. The load proof is an incomplete draft.
+under test. The drafts of the growth switch and competing starts on
+the fixed line have been superseded by the verified versions on main.
 Rebuild the offline ZIP from the source after running the site checks.
-Use this handoff on main in preference to the older draft copy.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -51,7 +49,12 @@ Use this handoff on main in preference to the older draft copy.
    operate a repeating gate beside the growing region. The same
    future of any fixed number of these rays recurs at arbitrarily
    different spacings. Look for an interior route from a later
-   operand to another write.
+   operand to another write. A [two-bit switch](../../coupler/stripe_ignition/README.md)
+   now selects between a bounded word and a growing interior with
+   repeated commands. Find a way for later physical writes to choose
+   the same operation again. A [comparison wake](../../bobbin/logic_return/PrimeSwitchStripCompareOrderWake.md)
+   has repeated transfers at unbounded depths, measured across dates.
+   The next test is whether a literal operand can steer such a transfer.
 2. The [second cyclic tag write](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
    [reopens the same program](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN_PORT.md).
    Recover a new length shift for arbitrary later appends. The
@@ -69,9 +72,13 @@ Use this handoff on main in preference to the older draft copy.
    [latest interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE.md)
    uses a single moving reader and a single fixed line through
    the origin. All its movements are causal. Its distance from
-   that line still acts as an external register. Determine which
-   returns on the line belong to the requested starting state.
-   A signal present at an unrelated candidate would be a false halt.
+   that line still acts as an external register.
+   [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
+   are also available, including infinitely many low stop cells
+   on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
+   cannot select the intended visits even with the whole western
+   half-line and an arbitrary fixed margin east of the reference.
+   Look for a return signal farther to the east or change the layout.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
@@ -104,6 +111,9 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasReject
+lake build Rule30.CouplerStripeIgnitionResult
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderLive
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineHistory
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJunctionFixed
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderWrite
