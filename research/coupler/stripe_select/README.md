@@ -24,6 +24,11 @@ one write every 64 ticks or a longer layout that restores all
 previous results simultaneously at every handoff. Both use a
 precomputed encoding of future blocks.
 
+[A second signal](TRAIL.md) carries the first record after the
+preceding write. Even when the next address is a constant and the
+next seven outputs agree, the following tick can recover the
+original decision in a single site.
+
 ## A single transfer
 
 Use R(t,j) for physical site j+t at tick t. At the start of one

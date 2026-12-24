@@ -168923,3 +168923,31 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.chosen
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Trail.hold
+#print axioms Rule30.WriteChain.Select.Trail.enter
+#print axioms Rule30.WriteChain.Select.Trail.next
+#print axioms Rule30.WriteChain.Select.Trail.flyAdd
+#print axioms Rule30.WriteChain.Select.Trail.march
+#print axioms Rule30.WriteChain.Select.Trail.settled
+#print axioms Rule30.WriteChain.Select.Trail.packedAt
+#print axioms Rule30.WriteChain.Select.Trail.front
+#print axioms Rule30.WriteChain.Select.Trail.transport
+#print axioms Rule30.WriteChain.Select.Trail.arrive
+#print axioms Rule30.WriteChain.Select.Trail.check
+#print axioms Rule30.WriteChain.Select.Trail.join
+#print axioms Rule30.WriteChain.Select.Trail.signal
+#print axioms Rule30.WriteChain.Select.Trail.combine
+#print axioms Rule30.WriteChain.Select.Trail.useBoth
+#print axioms Rule30.WriteChain.Select.Trail.previous
+#print axioms Rule30.WriteChain.Select.Trail.linked
+#print axioms Rule30.WriteChain.Select.Trail.lastBit
+#print axioms Rule30.WriteChain.Select.Trail.recall
+#print axioms Rule30.WriteChain.Select.Trail.through
+#print axioms Rule30.WriteChain.Select.Trail.length
+#print axioms Rule30.WriteChain.Select.Trail.tandem
+#print axioms Rule30.WriteChain.Select.Trail.sameAddress
+#print axioms Rule30.WriteChain.Select.Trail.flip
+#print axioms Rule30.WriteChain.Select.Trail.compact
+#print axioms Rule30.WriteChain.Select.Trail.reset
+}

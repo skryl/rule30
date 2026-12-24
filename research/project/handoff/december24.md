@@ -31,11 +31,10 @@ Check the histories before bringing individual files into a clean
 checkout. The chain of addressed writes, the five-direction reader
 and its finite-state return obstruction are on main.
 
-* `CouplerStripeSelectTrailGate` is the end of a proposed second
-  read. Numerically the next transfer returns b AND NOT P, NOT P,
-  b on rays 7, 8, 9, where P is the first record after the
-  preceding write and b is the incoming address. Prove this through
-  the gap, then apply the gate to the newly written Q.
+* `CouplerStripeSelectTrail` has since been proved and integrated.
+  At the next stage, look for a two-cell command at offsets 1, 2
+  four ticks after a second write of 00 in old mode. The inlet
+  should be high, with the previous first bit behind it.
 * The conditional memory lab, revised proof page and 300-page
   book are in the draft. The PDF passed the full archive and link
   checks. Finish Chromium verification and remap the guide's page
@@ -55,8 +54,11 @@ any finite list on one ordinary Rule 30 orbit, with the entire
 unread suffix restored in the literal encoding. This still consumes
 a pair per step. Preserve access to one of the changed pairs through
 a later choice, or generate a new pair without using an initially
-reserved block. Test the trailing bits behind the first address
-signal as a possible second read. [Two further schedules](../../coupler/stripe_select/CODE.md)
+reserved block. A [second signal](../../coupler/stripe_select/TRAIL.md)
+now reaches the following pair even if the address is constant.
+The previous first bit acts on a new Q one tick after its write.
+Use the recovered bit as a fresh command while protecting all
+later blocks. [Two further schedules](../../coupler/stripe_select/CODE.md)
 use a passive inverse on future tape. One gives one operation per
 64 ticks. A longer schedule restores all previously changed
 records and all generated addresses at every later boundary.
