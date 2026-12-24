@@ -10,6 +10,8 @@ site 118−t. Two runs with different R give opposite readings
 If Q is low, at tick 45 the readings become equal and stay equal
 forever. Every cell farther west also agrees. The eastern copy
 at 118+t still carries R on every tick, with alternating polarity.
+With one more high at site 122, [another western ray](FORK.md)
+carries R indefinitely even after the local erasure.
 
 ## Four inputs, one physical operation
 

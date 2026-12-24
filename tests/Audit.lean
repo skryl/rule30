@@ -167697,3 +167697,25 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.nearRead
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.hugeRead
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Bank.ForkCheck.join
+#print axioms Rule30.WriteChain.Bank.ForkCheck.finish
+#print axioms Rule30.WriteChain.Bank.ForkCheck.carrier
+#print axioms Rule30.WriteChain.Bank.ForkCheck.neighbor
+#print axioms Rule30.WriteChain.Bank.ForkCheck.step
+#print axioms Rule30.WriteChain.Bank.ForkCheck.chop
+#print axioms Rule30.WriteChain.Bank.ForkCheck.trim
+#print axioms Rule30.WriteChain.Bank.ForkCheck.period
+#print axioms Rule30.WriteChain.Bank.ForkCheck.advance
+#print axioms Rule30.WriteChain.Bank.ForkCheck.shared
+#print axioms Rule30.WriteChain.Bank.ForkCheck.read
+#print axioms Rule30.WriteChain.Bank.ForkCheck.outside
+#print axioms Rule30.WriteChain.Bank.ForkCheck.loaded
+#print axioms Rule30.WriteChain.Bank.ForkCheck.checked
+#print axioms Rule30.WriteChain.Bank.ForkCheck.sound
+#print axioms Rule30.WriteChain.Bank.ForkCheck.verified
+#print axioms Rule30.WriteChain.Bank.ForkCheck.certificate
+#print axioms Rule30.WriteChain.Bank.ForkCheck.address
+#print axioms Rule30.WriteChain.Bank.ForkCheck.readAt
+#print axioms Rule30.WriteChain.Bank.ForkCheck.simultaneous
+}

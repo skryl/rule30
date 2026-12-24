@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [13:18 UTC draft](https://github.com/skryl/rule30/commit/cf67b447c5f931f4811acfdaf5a0dbdfae8ce5ca)
+Use `main` for integrated results. The [13:44 UTC draft](https://github.com/skryl/rule30/commit/90e4245e0fb48f7034f33f4dbe66f4ba45a1a8ef)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 42 changed files against `9b225ab33`. Compare each draft
+preserves 70 changed files against `2a88237b5`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,12 +28,13 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. Look for `OrderBridgeBankPhase` (copying one literal
-input to all later ranks), `EscortTrigger` (a separate raw pin
-for each command) and `StripeSwitch` (data determining the location
-of the next controller). The first two have native replays. The
-third was still in development at this checkpoint. Read the latest
-results on main before reviving any draft.
+checkout. Look for `OrderBridgeBankForkTriple` (write an independent
+third input), `StripeBankFork` (where the second input survives
+after a local erasure), `EscortGuardRun` (joint visits and guard
+values) and `StripeSwitchTower` (chaining controller locations).
+The two long packed orbits in `ForkCompute` compiled at this point.
+The final connection in `ForkResult` was still being checked. Read
+the latest results on main before reviving any draft.
 
 The [three-bit lab](https://rule30.computer/#proof?lab=strike),
 proof index and [290-page book](https://rule30.computer/rule30-computer.pdf)
@@ -68,9 +69,12 @@ minimum. At a fixed rank, the [timing theorem](../../coupler/stripe_bank/WINDOW.
 proves that this dependence is necessary for the current invariant.
 The same study gives a two-input conditional storage operation on a
 119-cell patch. A low first input erases the western copy of the
-second at tick 45. A high input preserves it forever. Look for the
-next site retaining the old input after erasure and whether its return
-can decide another such operation. An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
+second at tick 45. A high input preserves it forever. With a fixed
+high at 122, [the erased bit survives at 214,124](../../coupler/stripe_bank/FORK.md).
+From tick 310,000 the first differing ray is 118 or 214,124 according
+to the first input. Both return the raw second input on a common
+32-tick schedule. Try making site 122 independent, then ask whether
+the stored decision can select the next write. An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
 now links consecutive triples on a single orbit. Each link compares
 two stretches of that orbit, with a potentially different shift per
 link. Prove that operations and logical data can be selected together
