@@ -33,8 +33,11 @@ and its finite-state return obstruction are on main.
 
 * `TowerWords` studies simultaneous loading and update of the
   active registers on a computed switching orbit.
-* `GatedParity` studies a physical terminal gate that combines
-  the parity of an incoming count with a moving marker.
+* [A physical terminal gate](../../bobbin/relay/TWIN_GATED_PARITY.md)
+  is on main. It combines a moving bit with the parity of an
+  unbounded count. Its NOR determines whether the checkerboard
+  boundary is repaired two ticks later. Continue by transmitting
+  or retaining that result after the repair.
 * `EscortMateField` is now integrated. It reproduces all the
   observations of the independent probes in a simpler medium.
   Look outside the two passive signals for an intrinsic event.
