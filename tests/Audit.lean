@@ -174886,3 +174886,39 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Return.readAgain
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Return.independent
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.assigned
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.following
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.offset
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.deeper
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.first
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.atTurn
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.between
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.site
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.entry
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.ordinary
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.bound
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.forward
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.halfTime
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.lower
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.tail_code
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.through
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.open_guard
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.active
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.first_guard
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.answered
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.flip
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.codes
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.ready
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.controlled
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.source
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.step
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.reading
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.returns
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.relay
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.phase
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.separator
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.ordered
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.result
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Suffix.binary
+}

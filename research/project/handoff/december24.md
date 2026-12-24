@@ -168,8 +168,12 @@ checkout. Work in this order.
    now reads the same word in different reversible codes before
    selecting its marker. These blocks repeat forever across
    all words. The word width and block size fix the sampling
-   schedule. Try to preserve the rest of the word after consuming
-   the matching prefix.
+   schedule. [The remaining digits](../../coupler/stripe_select/BANK_VOTE_EAST_RULER_SUFFIX.md)
+   survive the selected change as timing choices on the chain.
+   Their first mismatch determines the next strictly deeper
+   marker. Even a digit sharing the selected slot participates.
+   The order still follows the binary counter. Try to change it
+   with an independent stored input.
    The eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
