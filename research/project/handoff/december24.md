@@ -62,8 +62,11 @@ checkout. Work in this order.
    finds the first result without a clock and predicts the next switch
    from that result alone. A [second physical test](../../bobbin/relay/TWIN_GATED_PARITY_BANK.md)
    now uses two low digits of the changed count to choose a hold or
-   flip after repair. Both signals use the same count. Get the first
-   switch to control the second directly. The cursor is passive.
+   flip after repair. [Every digit](../../bobbin/relay/TWIN_GATED_PARITY_WRITE.md)
+   can now drive a local hold or toggle. Two unequal results at the
+   same width have equal old targets and opposite new bits at a
+   common delay after their respective alerts. Use that write to
+   start a new operation on the updated count. The cursor is passive.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
    are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
