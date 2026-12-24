@@ -171328,3 +171328,34 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Use.Range.branches
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Use.Range.unbounded
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.single
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.edge
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.pair
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.prior
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.add
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.before
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.arrives
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.loaded
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.meeting
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.align
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.copy
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.finite
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.pins
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.fixed
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.through
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.above
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.common
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.priorCopies
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.parallel
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.positions
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.address
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.matchNext
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.matchChange
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.matchBit
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.enough
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.different
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.command
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.together
+#print axioms Rule30.WriteChain.Select.Mailbox.Send.continuing
+}

@@ -92,6 +92,10 @@ occupied slot, a new input combines with the result. The answer
 reaches two further writes. Thirteen receivers can copy the old
 value on the same tick as the first write.
 
+[One incoming bit](MAILBOX_SEND.md) can now carry that answer
+into a growing bank. Every higher rank reuses a nonlinear choice
+at a time common to all four gate inputs.
+
 ## A single transfer
 
 Use R(t,j) for physical site j+t at tick t. At the start of one
