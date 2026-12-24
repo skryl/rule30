@@ -9927,3 +9927,14 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChain
 import Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSource
 import Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainRead
 import Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainShared
+
+import Rule30.QueueDialKiteTrack
+import Rule30.QueueDialKiteRank
+import Rule30.QueueDialKiteMark
+import Rule30.QueueDialKiteColor
+import Rule30.QueueDialKiteTransit
+import Rule30.QueueDialKiteReturn
+import Rule30.QueueDialKiteTiming
+import Rule30.QueueDialKiteClock
+import Rule30.QueueDialKitePath
+import Rule30.QueueDialKiteResult

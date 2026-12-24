@@ -49,6 +49,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [Variable launch dates at a fixed clock rate](herald/README.md) | [queue_dial_herald.py](herald/queue_dial_herald.py) | [1 of 10](../../Rule30/QueueDialHeraldEscort.lean "Rule30.QueueDialHeraldEscort") |
 | [A one-period switch with one speed for all ballots](interval/README.md) | [queue_dial_interval.py](interval/queue_dial_interval.py) | [1 of 6](../../Rule30/QueueDialIntervalResult.lean "Rule30.QueueDialIntervalResult") |
 | [One stationary verdict depends on every stage](keys/README.md) | [queue_dial_keys.py](keys/queue_dial_keys.py) | [1 of 6](../../Rule30/CyclicScanDuetChain.lean "Rule30.CyclicScanDuetChain") |
+| [A stationary receiver with no requested tap addresses](kite/README.md) | [queue_dial_kite.py](kite/queue_dial_kite.py) | [1 of 10](../../Rule30/QueueDialKiteResult.lean "Rule30.QueueDialKiteResult") |
 | [Repeated full generations before a live or terminal read](ladder/README.md) | [queue_dial_ladder.py](ladder/queue_dial_ladder.py) | [1 of 5](../../Rule30/QueueDialLadder.lean "Rule30.QueueDialLadder") |
 | [Five ticks from an input bit to a clock signal](lead/README.md) | [queue_dial_lead.py](lead/queue_dial_lead.py) | [1 of 7](../../Rule30/QueueDialLeadPort.lean "Rule30.QueueDialLeadPort") |
 | [A generated head at an identical date and site](mirror/README.md) | [queue_dial_mirror.py](mirror/queue_dial_mirror.py) | [1 of 10](../../Rule30/QueueDialMirrorResult.lean "Rule30.QueueDialMirrorResult") |

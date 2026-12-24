@@ -375,6 +375,12 @@ one, follows that side east and samples for exhaustion eight front
 laps after launch. If live it obtains the head after twelve laps.
 The delay between launches still uses two external scales.
 
+[Kite](../../queue_dial/kite/README.md) puts the receiver at site
+zero. A regular external network reports a colored packet every six
+ordinary ticks. It selects the correct commands using local messages
+and two moving reflectors. Its state spreads over unbounded space.
+The Rule 30 row never receives a message.
+
 **Next test.** Generate the waiting intervals on the Rule 30 row.
 An unbounded scheduler can make a simple periodic stream appear
 to compute. Check where each decision is made and stored.
