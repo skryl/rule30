@@ -9644,3 +9644,7 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedRearGrid
 import Rule30.BobbinLogicReturnCyclerTwinProductClock
 import Rule30.BobbinLogicReturnCyclerTwinProduct
 import Rule30.BobbinLogicReturnCyclerTwinProductChain
+
+import Rule30.BobbinLogicTailPrimeEpochSwitchWind
+import Rule30.BobbinLogicTailPrimeEpochSwitchAge
+import Rule30.BobbinLogicTailPrimeEpochSwitchAnchor

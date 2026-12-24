@@ -161405,3 +161405,20 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.scriptSize
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.delaySize
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.synchronizes
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.reconstruct
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.pull
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.absolute
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.rollback
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.evolve
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.recent
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.Fresh.border
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.Fresh.used
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.Fresh.unique
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.detects
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.translated
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.captured
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.exterior
+#print axioms Rule30.Grid.Revisit.Visit.Three.SyncWest.exact_age
+}
