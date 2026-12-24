@@ -123,6 +123,11 @@ checkout. Work in this order.
    now control alternating NAND and OR writes at arbitrary depth.
    They select a marker by XOR. The target and both inputs return
    every four pulses. The record report requires a known location.
+   [A separate comparison](../../coupler/stripe_select/BANK_VOTE_SEEK.md)
+   recognizes the 10 case without any supplied location. The
+   schedule is fixed across all ranks. Extra finite data beyond
+   a common guard leaves the answer unchanged. Neither detector
+   establishes a halt for arbitrary computation.
    Try to make bounded access coincide with a real termination condition. [Any finite eastern word](../../coupler/stripe_select/BANK_VOTE_EAST.md)
    now survives every selected launch on an advancing trajectory.
    Its first clock period can depend on the input. On `00` and `01`
