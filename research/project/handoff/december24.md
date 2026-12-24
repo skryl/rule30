@@ -13,15 +13,15 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [18:29 UTC draft](https://github.com/skryl/rule30/commit/38392a2fa49da2d0160664375040954ae076e753)
+Use `main` for integrated results. The [18:53 UTC draft](https://github.com/skryl/rule30/commit/c75e3acef159378ab87f98a32b1e588b9428572c)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 45 changed files against `395679b00`. Compare each draft
+preserves 45 changed files against `4586e23e8`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements. This snapshot
-includes `SelectBankVoteDepth`, `GatedParitySweep`,
-`PriorityLinkReturnDepthUseRange`, `SelectMailboxSend` and the
-new `fanout-lab.mjs` controls.
+includes `SelectBankVoteFlow`, `GatedParitySweepJoin`,
+`GatedParitySweepGate`, `PriorityLinkReturnDepthTraceLaunchInput`
+and `DepthCarryPass`.
 
 ```sh
 git fetch origin main wip/dec24-research
@@ -77,8 +77,10 @@ checkout. Work in this order.
    now finds the least set digit after a payment without knowing
    the count or address. [Two local probes](../../bobbin/relay/TWIN_GATED_PARITY_SWEEP_MARK.md)
    can now test the updated count for zero or equality. A physical
-   marker sets the width. The probes communicate only by meeting.
-   Use this test inside the dynamics to start the next operation.
+   marker sets the width. [An extra digit](../../bobbin/relay/TWIN_GATED_PARITY_SWEEP_JOIN.md)
+   now lets two fully independent probes recognize the same tests.
+   Any positive meeting is enough. Neither probe observes the other
+   even on contact. Use the selected cell to operate on new input.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
@@ -166,7 +168,7 @@ lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.BobbinLogicDepthCarryResult \
   Rule30.CouplerStripeSelectBankLatchResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
-  Rule30.BobbinRelayRailTwinStageTurnGatedParityBankMachine \
+  Rule30.BobbinRelayRailTwinStageTurnGatedParitySweepJoinMachine \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse
 make orbit_fast
 python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade \
