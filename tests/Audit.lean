@@ -171016,3 +171016,44 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.demoLength
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.machine
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Mailbox.raw
+#print axioms Rule30.WriteChain.Select.Mailbox.returns
+#print axioms Rule30.WriteChain.Select.Mailbox.trace
+#print axioms Rule30.WriteChain.Select.Mailbox.occupied
+#print axioms Rule30.WriteChain.Select.Mailbox.clear
+#print axioms Rule30.WriteChain.Select.Mailbox.width
+#print axioms Rule30.WriteChain.Select.Mailbox.coast
+#print axioms Rule30.WriteChain.Select.Mailbox.approach
+#print axioms Rule30.WriteChain.Select.Mailbox.hit
+#print axioms Rule30.WriteChain.Select.Mailbox.before
+#print axioms Rule30.WriteChain.Select.Mailbox.recur
+#print axioms Rule30.WriteChain.Select.Mailbox.blockLow
+#print axioms Rule30.WriteChain.Select.Mailbox.blockHigh
+#print axioms Rule30.WriteChain.Select.Mailbox.east
+#print axioms Rule30.WriteChain.Select.Mailbox.meet
+#print axioms Rule30.WriteChain.Select.Mailbox.table
+#print axioms Rule30.WriteChain.Select.Mailbox.transfer
+#print axioms Rule30.WriteChain.Select.Mailbox.receive
+#print axioms Rule30.WriteChain.Select.Mailbox.cells
+#print axioms Rule30.WriteChain.Select.Mailbox.gate
+#print axioms Rule30.WriteChain.Select.Mailbox.launch
+#print axioms Rule30.WriteChain.Select.Mailbox.finite
+#print axioms Rule30.WriteChain.Select.Mailbox.empty
+#print axioms Rule30.WriteChain.Select.Mailbox.fire
+#print axioms Rule30.WriteChain.Select.Mailbox.silent
+#print axioms Rule30.WriteChain.Select.Mailbox.earliest
+#print axioms Rule30.WriteChain.Select.Mailbox.iffFirst
+#print axioms Rule30.WriteChain.Select.Mailbox.positive
+#print axioms Rule30.WriteChain.Select.Mailbox.cycle
+#print axioms Rule30.WriteChain.Select.Mailbox.periodic
+#print axioms Rule30.WriteChain.Select.Mailbox.restores
+#print axioms Rule30.WriteChain.Select.Mailbox.operation
+#print axioms Rule30.WriteChain.Select.Mailbox.actions
+#print axioms Rule30.WriteChain.Select.Mailbox.ahead
+#print axioms Rule30.WriteChain.Select.Mailbox.waiting
+#print axioms Rule30.WriteChain.Select.Mailbox.previous
+#print axioms Rule30.WriteChain.Select.Mailbox.joint
+#print axioms Rule30.WriteChain.Select.Mailbox.spread
+#print axioms Rule30.WriteChain.Select.Mailbox.horizon
+}

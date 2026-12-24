@@ -84,6 +84,13 @@ explicit receivers write on the same tick even with arbitrary data
 above the control bit. Try using the copies to drive separate memory
 operations.
 
+The [delayed record](../../coupler/stripe_select/MAILBOX.md) now
+puts the seven-cell gate and a three-bit record on the same orbit.
+One answer is copied while being updated and two subsequent cells
+use the new bit. This sequence repeats on the same moving cells.
+Use a later record to change the next repetition or load the answer
+into a continuing program.
+
 A [priority receiver](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriority.md)
 now reports the first occupied record on a single moving cell,
 with no time limit or false alarm on empty input. It overwrites
@@ -97,7 +104,8 @@ Start with these integrated targets.
 
 ```sh
 lake build Rule30.CouplerStripeSelectFilterCopy \
-  Rule30.CouplerStripeSelectBankCascadeResult \
+  Rule30.CouplerStripeSelectMailboxSpread \
+  Rule30.CouplerStripeSelectBankLatchResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
   Rule30.BobbinRelayRailTwinStageTurnGatedParityBankMachine \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse

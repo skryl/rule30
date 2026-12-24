@@ -80,6 +80,12 @@ uses that value, even after an arbitrary idle interval. Every lower
 value can affect a higher toggle. The schedule of operations still
 comes from the register dynamics.
 
+[An incoming three-bit record](MAILBOX.md) can arrive after an
+arbitrary number of rounds of a seven-cell gate. At the first
+occupied slot, a new input combines with the result. The answer
+reaches two further writes. Thirteen receivers can copy the old
+value on the same tick as the first write.
+
 ## A single transfer
 
 Use R(t,j) for physical site j+t at tick t. At the start of one
