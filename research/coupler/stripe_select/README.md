@@ -87,6 +87,9 @@ a third bit cycles through all four states every 8,192 ticks.
 on all eight inputs from a single row. A [29-cell pattern](BANK_VOTE_DEPTH.md)
 now marks launches of variable-depth memory scans on the high
 seed. The last output controls a write at the address just read.
+[A chain of CNOT gates](BANK_VOTE_FLOW.md) starts from every
+such answer. The new target becomes the next source. A single
+neighbor decides whether the transfer can happen immediately.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first

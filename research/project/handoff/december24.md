@@ -56,8 +56,12 @@ checkout. Work in this order.
    now launches reads at unbounded depths. The preceding circuit
    output controls a write to the same moving slot. Arbitrarily
    deep slots undergo infinitely many physical toggles. A fixed
-   inversion between visits can undo that change. Find a way for
-   the payload to decide where to send the next write.
+   inversion between visits can undo that change. Each result also
+   [starts an infinite CNOT chain](../../coupler/stripe_select/BANK_VOTE_FLOW.md).
+   Each new answer feeds the next gate. The previous source can
+   reverse the next wait decision, and n initial bits can specify n
+   timing choices. Look for nonlinear logic that reuses those
+   decisions or links two chains together.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
@@ -169,7 +173,7 @@ Start with these integrated targets.
 ```sh
 lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.CouplerStripeSelectMailboxSendResult \
-  Rule30.CouplerStripeSelectBankVoteDepthResult \
+  Rule30.CouplerStripeSelectBankVoteFlowResult \
   Rule30.BobbinLogicDepthCarryResult \
   Rule30.CouplerStripeSelectBankLatchResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
