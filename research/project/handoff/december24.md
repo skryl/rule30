@@ -13,14 +13,15 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [18:04 UTC draft](https://github.com/skryl/rule30/commit/1cbb8f7be13af4d217dbc076408e7fc207175891)
+Use `main` for integrated results. The [18:29 UTC draft](https://github.com/skryl/rule30/commit/38392a2fa49da2d0160664375040954ae076e753)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 56 changed files against `7fff9091d`. Compare each draft
+preserves 45 changed files against `395679b00`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements. This snapshot
-includes `GatedParityBank`, `PriorityLinkReturn`, `SelectMailbox`
-and the two examples in `fanout-lab.mjs`.
+includes `SelectBankVoteDepth`, `GatedParitySweep`,
+`PriorityLinkReturnDepthUseRange`, `SelectMailboxSend` and the
+new `fanout-lab.mjs` controls.
 
 ```sh
 git fetch origin main wip/dec24-research
@@ -120,8 +121,12 @@ bit with an old value. The observer still selects the starting
 epochs. At [the first depth](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthUse.md)
 the generated payload already chooses a hold or toggle on X.
 That answer enters the next write on Y. The payload also chooses
-the instant of this write. Look for the same sequence at
-unbounded depths and for an internal way to start each scan.
+the instant of this write. At [every generated depth](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthUseRange.md)
+one site performs two consecutive writes. The second uses the
+first answer and a simultaneous comparison. The eight input
+triples are proved over eight initial preparations at each
+chosen marker. Show that the result survives the next return
+at arbitrary depths, and find an internal start for each scan.
 
 Start with these integrated targets.
 
