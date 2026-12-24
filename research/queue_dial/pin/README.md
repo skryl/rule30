@@ -13,6 +13,9 @@ two-counter machine termination. The external source theorem is
 **The schedule is doing computational work.** This construction does
 not establish Rule 30 universality.
 
+The [one-cell variant](TONE.md) needs just one positive raw bit for
+the alarm. On continuation it reads data later along the same line.
+
 ## What runs on the row
 
 Start with one live cell in a blank row. For queue word w define

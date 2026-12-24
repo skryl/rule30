@@ -33,10 +33,9 @@ lack imports, fail a check, or have a stronger replacement on main.
    prefix only sends information outward. The [flight proof](../../bobbin/logic_return/PrimeSwitchFlight.md)
    now builds against the full `CascadeBoard` dependencies. It proves
    a remote choice with a finite preloaded strip.
-3. [Pin](../../queue_dial/pin/README.md) gives two raw bits per
-   command starting at tick four. Replace the external schedule
-   with a physical gate. Check the seed obstruction before testing
-   patterns on the same orbit.
+3. [The one-cell alarm](../../queue_dial/pin/TONE.md) gives exact
+   stopping at scheduled visits. Make the gate physical. Check
+   the seed obstruction before testing ungated patterns.
 4. Recheck `RotorMemoryNandAlarm`, `RouteVectorPatch` and
    `RouteTreeAnswer` against their complete dependencies. Check
    the simulator proof links, browser tests and offline archive before
@@ -315,6 +314,13 @@ proves a unique scheduled alarm exactly for source termination.
 Every seed starts on the same comoving orbit, so even a test of
 the entire future comoving row at every tick cannot give the correct
 answer on all raw inputs.
+
+[A single positive cell](../../queue_dial/pin/TONE.md) now suffices
+at each visit. At tick 2, site −2 gives the first alarm. A low leads
+to a second sample at tick 4, site 0 for the data bit. Every later
+visit uses one moving line with a rank-dependent phase and offset.
+The data read strictly precedes the next visit even for an empty
+appendant. The schedule is external.
 
 **Next test.** Generate the waiting intervals on the Rule 30 row.
 An unbounded scheduler can make a simple periodic stream appear

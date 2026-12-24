@@ -162717,3 +162717,30 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Retest.waiting
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Retest.linear
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.flip
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.period
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.start
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.four
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.alert
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.head
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.near
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.adjust
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.orbit
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.early
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.alarm
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.data
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.same
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.margin
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.ready
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.ordered
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.consecutive
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.agrees
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.firstSite
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.opening
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.exactHit
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.singleHit
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.timed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.empties
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.Tone.compiled
+}
