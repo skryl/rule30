@@ -165471,3 +165471,46 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Junction.correct
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Junction.periodic
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Valve.higher
+#print axioms Rule30.WriteChain.Valve.lower
+#print axioms Rule30.WriteChain.Valve.bounded
+#print axioms Rule30.WriteChain.Valve.program
+#print axioms Rule30.WriteChain.Valve.sum
+#print axioms Rule30.WriteChain.Valve.sufficient
+#print axioms Rule30.WriteChain.Valve.unbounded
+#print axioms Rule30.WriteChain.Valve.present
+#print axioms Rule30.WriteChain.Valve.monotone
+#print axioms Rule30.WriteChain.Valve.chronological
+#print axioms Rule30.WriteChain.Valve.literal
+#print axioms Rule30.WriteChain.Valve.unaltered
+#print axioms Rule30.WriteChain.Valve.start
+#print axioms Rule30.WriteChain.Valve.ongoing
+#print axioms Rule30.WriteChain.Valve.frame
+#print axioms Rule30.WriteChain.Valve.window
+#print axioms Rule30.WriteChain.Valve.update
+#print axioms Rule30.WriteChain.Valve.dataBit
+#print axioms Rule30.WriteChain.Valve.controlBit
+#print axioms Rule30.WriteChain.Valve.gate
+#print axioms Rule30.WriteChain.Valve.admits
+#print axioms Rule30.WriteChain.Valve.compile
+#print axioms Rule30.WriteChain.Valve.Stream.step
+#print axioms Rule30.WriteChain.Valve.Stream.hit
+#print axioms Rule30.WriteChain.Valve.Stream.order
+#print axioms Rule30.WriteChain.Valve.Stream.inputs
+#print axioms Rule30.WriteChain.Valve.prelude
+#print axioms Rule30.WriteChain.Valve.spacing
+#print axioms Rule30.WriteChain.Valve.fixed
+#print axioms Rule30.WriteChain.Valve.clocked
+#print axioms Rule30.WriteChain.Valve.accumulate
+#print axioms Rule30.WriteChain.Valve.returns
+#print axioms Rule30.WriteChain.Valve.inside
+#print axioms Rule30.WriteChain.Valve.repeated
+#print axioms Rule30.WriteChain.Valve.Stream.forever
+#print axioms Rule30.WriteChain.Valve.eventual
+#print axioms Rule30.WriteChain.Valve.indistinguishable
+#print axioms Rule30.WriteChain.Valve.separation
+#print axioms Rule30.WriteChain.Valve.operates
+#print axioms Rule30.WriteChain.Valve.programmable
+#print axioms Rule30.WriteChain.Valve.fixedLocation
+}

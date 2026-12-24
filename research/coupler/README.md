@@ -70,6 +70,7 @@ python3 -m research.catalog --find COUPLER
 | [Growing the addition register on the orbit](stripe_forge/README.md) | [coupler_stripe_forge.py](stripe_forge/coupler_stripe_forge.py) | [1 of 9](../../Rule30/CouplerStripeForgeCharge.lean "Rule30.CouplerStripeForgeCharge") |
 | [A stored OR changes an unbounded physical spacing](stripe_halo/README.md) | [coupler_stripe_halo.py](stripe_halo/coupler_stripe_halo.py) | [1 of 12](../../Rule30/CouplerStripeHaloLoad.lean "Rule30.CouplerStripeHaloLoad") |
 | [A clock boundary falls behind a queue moving one site per tick](stripe_speed/README.md) | — | [1 of 9](../../Rule30/CouplerStripeVisits.lean "Rule30.CouplerStripeVisits") |
+| [A recurring gate on three rays](stripe_valve/README.md) | [coupler_stripe_valve.py](stripe_valve/coupler_stripe_valve.py) | [Open](../../Rule30/CouplerStripeValveResult.lean "Rule30.CouplerStripeValveResult") |
 | [A generated command returns through the active half of the tape](study_return/README.md) | [coupler_return.py](study_return/coupler_return.py) | [1 of 6](../../Rule30/DoubleRelayBobbinTrack.lean "Rule30.DoubleRelayBobbinTrack") |
 | [Repeated westbound signals from an eight-rule data bit](surge/README.md) | [coupler_surge.py](surge/coupler_surge.py) | [1 of 9](../../Rule30/CopperGuardKnock.lean "Rule30.CopperGuardKnock") |
 | [A clock waits through arbitrarily many writes of a draining program](tide/README.md) | [coupler_tide.py](tide/coupler_tide.py) | [Open](../../Rule30/CouplerTideResult.lean "Rule30.CouplerTideResult") |
