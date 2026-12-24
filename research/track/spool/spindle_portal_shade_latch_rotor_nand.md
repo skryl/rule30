@@ -4,7 +4,8 @@
 [Reference tests](../../../tests/python/track/test_track_spool_spindle_portal_shade_latch_rotor_nand.py) ·
 [Eight-state processor](spindle_portal_shade_latch_rotor.md)
 
-These are finite experiments on ordinary Rule 30 orbits. A generated
+The [return proof](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMemoryNandLoop.lean)
+identifies every NAND operation on one ordinary Rule 30 orbit. A generated
 bit expands into a 35-ray register. A single command cell selects a
 write. The result returns to a one-cell input that can start the next
 operation. A counter can also supply this input and receive a new count.
@@ -62,7 +63,35 @@ at site −6. For the single command `1,1,0`, input 1 produced the first
 match at tick 139,789. On input 0 the replay saw no match through
 141,934. A finite run alone cannot establish all-time silence.
 
+## What holds for all time
+
+[Pin](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMemoryNandPin.lean)
+and [Loop](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMemoryNandLoop.lean)
+prove every stage of the 180-tick operation and its reuse. The
+compiler prepares the command supply independently of the incoming
+bit. An eventually periodic command stream has an eventually periodic
+physical supply.
+
+[Count](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMemoryNandCount.lean)
+uses the result to choose the next count.
+[Cycle](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMemoryNandCycle.lean)
+proves the repeated case. For every positive k, repeating the command
+`1,k,0` from a low input alternates k and zero indefinitely.
+The two possible incoming bits share the same periodic exterior
+for this fixed command. The period can depend on the command.
+
+After any finite script,
+[Flow](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMemoryNandFlow.lean)
+uses its last nonzero test to choose between growth and zero for
+every subsequent visit on a common periodic tail. On the separate
+closed layout,
+[Alarm](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMemoryNandAlarm.lean)
+proves that the eight-bit word occurs at site −6 **if and only if**
+the script ends with a false bit. This includes all-time silence
+on the other branch. The script length is fixed at installation.
+
 ```sh
+lake build Rule30.TrackSpoolSpindlePortalShadeLatchRotorMemoryNandAlarm
 make orbit_fast hidden_tile_pin
 python -m research.track.spool.spindle_portal_shade_latch_rotor_nand 0 1,3,0 1,2,0 --visits 4
 python -m research.track.spool.spindle_portal_shade_latch_rotor_nand 1 1,3,0 1,2,0 --visits 4

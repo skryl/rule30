@@ -179,9 +179,12 @@ rewrite and can report this bit at a stationary receiver. The proof for
 successive operations reloads the board. Separately, [four 96-tick commands](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMemoryGate.lean)
 preserve a common 35-ray representation of two live bits.
 
-A [returning NAND replay](../../track/spool/spindle_portal_shade_latch_rotor_nand.md)
-makes one result select a counter load. This branch discards the
-old magnitude.
+A [returning NAND](../../track/spool/spindle_portal_shade_latch_rotor_nand.md)
+makes one result select a counter load. The same command can
+alternate any preset positive amount with zero indefinitely. A
+separate stationary alarm at site −6 reports a false bit after any
+finite script and stays silent forever on a true bit. The load
+discards the old magnitude.
 
 **Next test.** Each rewritten word must
 supply the next strip and alarm input on the original Rule 30 orbit.
