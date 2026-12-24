@@ -107,8 +107,10 @@ checkout. Work in this order.
    of raw cells. Unbounded runs stay silent. [One extra high](../../coupler/stripe_select/BANK_VOTE_LIMIT.md)
    can choose an arbitrarily late first alarm. On every bounded
    input the successive reports form a single arithmetic progression.
-   Try to make bounded
-   access coincide with a real termination condition. [Any finite eastern word](../../coupler/stripe_select/BANK_VOTE_EAST.md)
+   [A physical write](../../coupler/stripe_select/BANK_VOTE_PAYLOAD.md)
+   can become a marker and cause a tie at arbitrarily deep data
+   slots. This signal still recovers the initial bit at the slot.
+   Try to make bounded access coincide with a real termination condition. [Any finite eastern word](../../coupler/stripe_select/BANK_VOTE_EAST.md)
    now survives every selected launch on an advancing trajectory.
    Its first clock period can depend on the input. On `00` and `01`
    the first replies agree, the next outputs differ, and the next
