@@ -38,10 +38,11 @@ checkout. Work in this order.
    reach arbitrarily high registers at first contact. Check that
    a later command can use the stored answer without precomputing
    a new installation for it.
-2. **Keep a count through a second decision.** A [physical gate](../../bobbin/relay/TWIN_GATED_PARITY.md)
-   combines the parity of an unbounded count with a moving marker.
-   Its NOR decides whether the checkerboard is repaired. Send this
-   decision onward with the magnitude still recoverable.
+2. **Use a preserved count at a later switch.** A [physical gate](../../bobbin/relay/TWIN_GATED_PARITY.md)
+   decides whether the checkerboard is repaired. The [two inputs](../../bobbin/relay/TWIN_GATED_PARITY_RETURN.md)
+   remain recoverable from a growing word after a debit, a second
+   read and a parity test. Replace external reconstruction by a new
+   physical test on that word.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
    are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
@@ -54,14 +55,16 @@ a request with a physical signal, keeps or clears the stored bit and
 restores every lower tap. On a match, one pin changes later writes in
 [every five-ray band](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlow.md).
 Next supply the request and stored bit directly from an earlier program.
-`GatedParityReturn*` in the draft follows both registers after the rear
-command. Start with these integrated targets.
+A [nine-cell patch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowFanout.md)
+now supplies arbitrarily many simultaneous periodic copies of one
+input. Try using the copies to drive separate memory operations.
+Start with these integrated targets.
 
 ```sh
 lake build Rule30.CouplerStripeBankQueryWrites \
   Rule30.CouplerStripeSelectBankCascadeResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinEcho \
-  Rule30.BobbinRelayRailTwinStageTurnGatedParityPaired \
+  Rule30.BobbinRelayRailTwinStageTurnGatedParityReturnPhysical \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse
 make orbit_fast
 python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade
