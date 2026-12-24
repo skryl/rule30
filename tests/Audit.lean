@@ -165170,3 +165170,40 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Joint.patch
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Joint.linear
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Forge.charged
+#print axioms Rule30.WriteChain.Forge.prefixCycle
+#print axioms Rule30.WriteChain.Forge.create
+#print axioms Rule30.WriteChain.Forge.Six.evolves
+#print axioms Rule30.WriteChain.Forge.Six.clear
+#print axioms Rule30.WriteChain.Forge.carrier
+#print axioms Rule30.WriteChain.Forge.inverse
+#print axioms Rule30.WriteChain.Forge.offset
+#print axioms Rule30.WriteChain.Forge.western
+#print axioms Rule30.WriteChain.Forge.eastern
+#print axioms Rule30.WriteChain.Forge.shifted
+#print axioms Rule30.WriteChain.Forge.evenStripe
+#print axioms Rule30.WriteChain.Forge.size
+#print axioms Rule30.WriteChain.Forge.align
+#print axioms Rule30.WriteChain.Forge.left
+#print axioms Rule30.WriteChain.Forge.launched
+#print axioms Rule30.WriteChain.Forge.rightSide
+#print axioms Rule30.WriteChain.Forge.position
+#print axioms Rule30.WriteChain.Forge.seed
+#print axioms Rule30.WriteChain.Forge.drift
+#print axioms Rule30.WriteChain.Forge.Seed.flight
+#print axioms Rule30.WriteChain.Forge.Seed.loaded
+#print axioms Rule30.WriteChain.Forge.Seed.triggered
+#print axioms Rule30.WriteChain.Forge.coincide
+#print axioms Rule30.WriteChain.Forge.atContact
+#print axioms Rule30.WriteChain.Forge.compute
+#print axioms Rule30.WriteChain.Forge.shiftedRim
+#print axioms Rule30.WriteChain.Forge.shiftedMark
+#print axioms Rule30.WriteChain.Forge.rim
+#print axioms Rule30.WriteChain.Forge.recurs
+#print axioms Rule30.WriteChain.Forge.fromPulse
+#print axioms Rule30.WriteChain.Forge.inputBody
+#print axioms Rule30.WriteChain.Forge.preparedRim
+#print axioms Rule30.WriteChain.Forge.Ongoing.after
+#print axioms Rule30.WriteChain.Forge.fromRegister
+}

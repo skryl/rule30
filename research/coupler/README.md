@@ -66,6 +66,7 @@ python3 -m research.catalog --find COUPLER
 | [A sharp inverse bound from an alternating background](stripe/README.md) | [coupler_stripe.py](stripe/coupler_stripe.py) | [1 of 5](../../Rule30/CouplerStripeGate.lean "Rule30.CouplerStripeGate") |
 | [Addition followed by two physical decisions](stripe_abacus/README.md) | [coupler_stripe_abacus.py](stripe_abacus/coupler_stripe_abacus.py) | [1 of 13](../../Rule30/Counter.lean "Rule30.Counter") |
 | [Two sparse address lanes and one physical comparison](stripe_duplex/README.md) | [coupler_stripe_duplex.py](stripe_duplex/coupler_stripe_duplex.py) | [1 of 10](../../Rule30/CouplerStripeDuplexWire.lean "Rule30.CouplerStripeDuplexWire") |
+| [Growing the addition register on the orbit](stripe_forge/README.md) | [coupler_stripe_forge.py](stripe_forge/coupler_stripe_forge.py) | [1 of 9](../../Rule30/CouplerStripeForgeCharge.lean "Rule30.CouplerStripeForgeCharge") |
 | [A stored OR changes an unbounded physical spacing](stripe_halo/README.md) | [coupler_stripe_halo.py](stripe_halo/coupler_stripe_halo.py) | [1 of 12](../../Rule30/CouplerStripeHaloLoad.lean "Rule30.CouplerStripeHaloLoad") |
 | [A clock boundary falls behind a queue moving one site per tick](stripe_speed/README.md) | — | [1 of 9](../../Rule30/CouplerStripeVisits.lean "Rule30.CouplerStripeVisits") |
 | [A generated command returns through the active half of the tape](study_return/README.md) | [coupler_return.py](study_return/coupler_return.py) | [1 of 6](../../Rule30/DoubleRelayBobbinTrack.lean "Rule30.DoubleRelayBobbinTrack") |
