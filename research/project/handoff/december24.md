@@ -35,14 +35,20 @@ Use the version on main, including its wider address spacing.
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
    [Two six-cell records](../../bobbin/logic_return/PrimeSwitchStripCompareDualPair.md)
-   now feed the comparison into a Toffoli update. Use the result
-   to select the next count or to regenerate a record.
+   now feed the comparison into a Toffoli update. A
+   [second comparison](../../bobbin/logic_return/PrimeSwitchStripCompareOrder.md)
+   uses the previous answer as a physical input. Every stage restores
+   the next receiver. Turn the one-pass program into a loop that can
+   generate a new count or regenerate a record.
    The [physical adder](../../coupler/stripe_abacus/README.md)
    uses two digits of a sum for successive repairs. A
    [short pulse](../../coupler/stripe_forge/README.md) generates its
    moving operand. The [higher digits](../../coupler/stripe_bridge/README.md)
-   each drive two writes. Test whether those writes can redirect
-   the same gate on an indefinite sequence of new operands.
+   each drive two writes. Two [literal inputs](../../coupler/stripe_valve/README.md)
+   operate a repeating gate beside the growing region. The same
+   future of any fixed number of these rays recurs at arbitrarily
+   different spacings. Look for an interior route from a later
+   operand to another write.
 2. The [second cyclic tag write](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
    [reopens the same program](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN_PORT.md).
    Recover a new length shift for arbitrary later appends. The
@@ -55,9 +61,14 @@ Use the version on main, including its wider address spacing.
    removes the residue counter. The [single pulse](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_JOINT.md)
    and [six fixed tracks](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_DISPATCH.md)
    now isolate one instruction without a prior trigger, for an
-   arbitrary starting state. Recover the successor on that orbit.
-   A physical replacement for the marker between contacts is still
-   needed for the recurring interpreter.
+   arbitrary starting state. [Three physical fields](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_JUNCTION.md)
+   and a single external meeting suffice for every step. The
+   [latest interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE.md)
+   uses a single moving reader and a single fixed line through
+   the origin. All its movements are causal. Its distance from
+   that line still acts as an external register. Determine which
+   returns on the line belong to the requested starting state.
+   A signal present at an unrelated candidate would be a false halt.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
@@ -68,7 +79,10 @@ Use the version on main, including its wider address spacing.
    storage. At the same time as any given gate, the
    [distant register](../../bobbin/relay/TWENTY_THREE_STRIKE_SPARSE.md)
    displays any three prescribed words on consecutive ticks.
-   Test whether Rule 30 itself verifies a property of these words
+   A [periodic scan](../../bobbin/relay/TWENTY_THREE_STRIKE_SERIAL.md)
+   now recovers the same words on a single moving path, with
+   external launch time and selection of sparse samples. Test whether
+   Rule 30 itself groups the digits, checks a property of each word
    and emits an exact signal.
 4. A [moving boundary](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_EDGE.md)
    replaces every sample used by the two-probe interpreter. Look past
@@ -87,6 +101,11 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineHistory
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJunctionFixed
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderWrite
+lake build Rule30.CouplerStripeValveResult
+lake build Rule30.BobbinRelayRailTwentyThreeStrikeExtension
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareDualPairRetain
 lake build Rule30.CouplerStripeBridgeResult
 lake build Rule30.CouplerStripeForgeResult
