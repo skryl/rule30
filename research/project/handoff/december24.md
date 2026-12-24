@@ -88,6 +88,12 @@ now turns the modified front's zero test into a physical control bit.
 If the result is positive a new register grows by one each visit.
 Otherwise it stays at zero. The branch consumes the front magnitude.
 
+A [longer preparation](../../bobbin/relay/TWIN_GATED_BUNDLE.md)
+preserves both counts at the modified front's location after the
+conditional debit. The new front supports further commands. The full
+rear is readable by an exponentially late forward sample. The native
+test verifies it by inverse evolution.
+
 **Next test.** Keep both counts accessible through the second branch.
 Restore their common representation and repeat the operation with
 the changed values, including when the subtraction crosses zero.
