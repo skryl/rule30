@@ -165696,3 +165696,31 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Spine.Atlas.signals
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Spine.Atlas.falseHits
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.zero
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.plus
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.duplicate
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.retreat
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.separate
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.localAge
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.terminalAgree
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.inside
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.outside
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.front
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.range
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.later
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.monotone
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.holds
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.fire
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.blocked
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.twoSteps
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.mustMove
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.between
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.hidden
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.sequence
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.deep
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.limited
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.recurring
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.placed
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Wake.live
+}
