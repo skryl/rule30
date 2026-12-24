@@ -101,7 +101,11 @@ checkout. Work in this order.
    clock matches, two inputs keeping unbounded reads have the same
    finite space-time patterns. A distinguishing alarm absent on an
    unbounded input must reach at least as far in the moving frame
-   as every marker on the firing input. [Any finite eastern word](../../coupler/stripe_select/BANK_VOTE_EAST.md)
+   as every marker on the firing input. A [record tie](../../coupler/stripe_select/BANK_VOTE_STOP.md)
+   now reports bounded depth exactly on every allowed western edit.
+   It uses the external record token, orientation, flags and a pair
+   of raw cells. Unbounded runs stay silent. Try to make bounded
+   access coincide with a real termination condition. [Any finite eastern word](../../coupler/stripe_select/BANK_VOTE_EAST.md)
    now survives every selected launch on an advancing trajectory.
    Its first clock period can depend on the input. On `00` and `01`
    the first replies agree, the next outputs differ, and the next

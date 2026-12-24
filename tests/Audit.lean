@@ -173204,3 +173204,36 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.frontAt
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.rearAt
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.reference
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.compare
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.distinct
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.exceeds
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.last
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.Last.finite
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.deepest
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.between
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.terminal
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.again
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.tieFrom
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.tieAt
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.detects
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.tie
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.strict
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.clocked
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.real
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.actual
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.start
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.firstContact
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.advance
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.chase
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.earliest
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.quiet
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.noEarlier
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.sound
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.complete
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.exactAlarm
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.quietIff
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.noFalsePositive
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Rise.Offset.Stop.unboundedSilence
+}
