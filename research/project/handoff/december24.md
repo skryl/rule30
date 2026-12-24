@@ -108,6 +108,13 @@ shift of the same orbit. The split inside a window can depend on
 the pair. Seek a physical use of these different actions that
 changes which operation runs next.
 
+A [fixed comparison station](../../coupler/stripe_switch/README.md)
+takes two sparse changes to a 980-cell periodic background. The
+first `001000010` at sites −1910 through −1902 announces the result
+of comparing the two unbounded addresses. One tick later site
+−1902 itself gives the answer. Test whether this signal can load
+a fresh operand or selectively launch a new count.
+
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
    [Two six-cell records](../../bobbin/logic_return/PrimeSwitchStripCompareDualPair.md)
