@@ -338,6 +338,10 @@ new command selected by one of these writes.
 now feed the following candidates. Where two marker depths are
 adjacent the XOR output can serve both a second write and a third
 address choice. Eight finite inputs show this at level one.
+[One initial bit](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineGap.md)
+now switches a recurring XOR operation between depth 7 with
+alternating operands and unbounded depths. A previous answer
+returns as the command, but repeats the same initial choice.
 Two consecutive single-cell advances are excluded by the column
 identity. Seek a way past gaps without losing the next command.
 
