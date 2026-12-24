@@ -10419,3 +10419,6 @@ import Rule30.CouplerStripeForgeFlow
 import Rule30.CouplerStripeForgeView
 import Rule30.CouplerStripeForgeRecur
 import Rule30.CouplerStripeForgeResult
+
+import Rule30.BobbinRelayRailTwentyThreeStrikePins
+import Rule30.BobbinRelayRailTwentyThreeStrikeInverse

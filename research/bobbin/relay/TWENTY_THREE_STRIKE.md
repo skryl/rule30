@@ -123,3 +123,6 @@ For 100 and 110, contact at tile 1 is at tick 529 in both cases.
 Only 110 changes Y′ there. The primary command changes at 530
 on both runs. These [finite tests](../../../tests/python/bobbin/test_bobbin_relay_rail_twenty_three_strike.py)
 do not attempt to simulate the large period bound.
+
+For data after the head has passed, [one cell per tile](TWENTY_THREE_STRIKE_PINS.md)
+suffices at any known tick to recover every initial digit.
