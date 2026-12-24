@@ -351,6 +351,11 @@ address choice. Eight finite inputs show this at level one.
 now switches a recurring XOR operation between depth 7 with
 alternating operands and unbounded depths. A previous answer
 returns as the command, but repeats the same initial choice.
+[An alternating XOR answer](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSpan.md)
+selects a later read and enables a controlled equality gate on
+the same visit. All sixteen inputs are independently available
+on any chosen visit. Try to feed the new target back into future
+selection.
 Two consecutive single-cell advances are excluded by the column
 identity. Seek a way past gaps without losing the next command.
 
