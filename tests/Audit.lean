@@ -168139,3 +168139,31 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.Fan.both
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.Fan.toffoli
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Bank.Gate.finishPair
+#print axioms Rule30.WriteChain.Bank.Gate.literal
+#print axioms Rule30.WriteChain.Bank.Gate.independent
+#print axioms Rule30.WriteChain.Bank.Gate.west
+#print axioms Rule30.WriteChain.Bank.Gate.load
+#print axioms Rule30.WriteChain.Bank.Gate.localErase
+#print axioms Rule30.WriteChain.Bank.Gate.verified
+#print axioms Rule30.WriteChain.Bank.Gate.stable
+#print axioms Rule30.WriteChain.Bank.Gate.setup
+#print axioms Rule30.WriteChain.Bank.Gate.output
+#print axioms Rule30.WriteChain.Bank.Gate.markedPins
+#print axioms Rule30.WriteChain.Bank.Gate.reference
+#print axioms Rule30.WriteChain.Bank.Gate.installation
+#print axioms Rule30.WriteChain.Bank.Gate.send
+#print axioms Rule30.WriteChain.Bank.Gate.masked
+#print axioms Rule30.WriteChain.Bank.Gate.selected
+#print axioms Rule30.WriteChain.Bank.Gate.controls
+#print axioms Rule30.WriteChain.Bank.Gate.transmit
+#print axioms Rule30.WriteChain.Bank.Gate.downstream
+#print axioms Rule30.WriteChain.Bank.Gate.running
+#print axioms Rule30.WriteChain.Bank.Gate.reads
+#print axioms Rule30.WriteChain.Bank.Gate.nand
+#print axioms Rule30.WriteChain.Bank.Gate.afterLoss
+#print axioms Rule30.WriteChain.Bank.Gate.selectedWrites
+#print axioms Rule30.WriteChain.Bank.Gate.far
+#print axioms Rule30.WriteChain.Bank.Gate.clocked
+}

@@ -78,8 +78,12 @@ second at tick 45. A high input preserves it forever. With a fixed
 high at 122, [the erased bit survives at 214,124](../../coupler/stripe_bank/FORK.md).
 From tick 310,000 the first differing ray is 118 or 214,124 according
 to the first input. Both return the raw second input on a common
-32-tick schedule. Try making site 122 independent, then ask whether
-the stored decision can select the next write. A different
+32-tick schedule. [A third literal at 122](../../coupler/stripe_bank/GATE.md)
+gives a recurring NAND when the first input is low. The second
+input determines whether the third survives at 214,124, even as
+the western prefix through 118 forgets the second. Different gate
+answers select different operations at every higher rank.
+A different
 [17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
 already routes R, rewrites an independent S and feeds three results
 to the same latch. All eight clear/invert programs occur, with the

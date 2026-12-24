@@ -1,7 +1,8 @@
 # The erased bit has a second address
 
 Start with the [119-cell conditional store](WINDOW.md). Set site 122
-high. Only Q at site 30 and R at 118 can vary. A low Q still erases
+high. Only Q at site 30 and R at 118 can vary. [Freeing site 122](GATE.md)
+gives a third input and a recurring NAND. A low Q still erases
 all trace of R at and west of site 73 at tick 45. Yet R survives on
 a different path, and **both choices give the original R at exactly
 the same later times**.
