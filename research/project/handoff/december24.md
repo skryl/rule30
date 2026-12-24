@@ -32,7 +32,21 @@ the remaining higher digits still decode correctly. Seek a return to the
 same input format so a single controller can do this repeatedly without
 a new packet for every step.
 
-## 2. Reuse a routed instruction after the alarm
+## 2. Make the signed counter branch on its own count
+
+The [15-tick marker NAND](../../bobbin/relay/TWIN_GATED.md) preserves an
+arbitrary pulse count. The [signed stream](../../bobbin/relay/TWIN_GATED_RUN.md)
+proves the two-gate arithmetic and readback on every legal visit.
+With a shared periodic background, two adjacent cells distinguish
+growth forever from an arbitrarily late first underflow. The underflow
+test samples a moving cell on a fixed schedule.
+
+**Next test.** Retain the magnitude through a branch on zero and use
+the result to change the next command. The current marker controls
+arithmetic but the next command is preinstalled. A two-counter
+simulation would also need an independent second store.
+
+## 3. Reuse a routed instruction after the alarm
 
 [Route](../../general/lamp_stop/CARRIER29_RIM_DUET_ROUTE.md) picks an
 instruction using the input weight and a computed Boolean selector.
@@ -49,7 +63,7 @@ eventually visits every record still needs a proof of which result is
 used and how the controller restarts. Keep single-site edits separate
 as causal tests.
 
-## 3. Remove the reload from the eight-rule simulation
+## 4. Remove the reload from the eight-rule simulation
 
 The [fixed source](../../track/spool/forecast.md) has a precise halt bit
 at offset 162,321 in each selected strip. A physical board displays one
@@ -59,17 +73,13 @@ preserve a common 35-ray representation of two live bits.
 
 A [returning NAND replay](../../track/spool/spindle_portal_shade_latch_rotor_nand.md)
 makes one result select a counter load. This branch discards the
-old magnitude. In a separate 15-tick representation, a
-[marker NAND](../../bobbin/relay/TWIN_GATED.md) preserves an arbitrary
-incoming pulse count. Two such gates with speed changes give a signed
-counter in finite replays.
+old magnitude.
 
-**Next test.** Make a zero test control a preserving branch
-and derive the next command from the evolving data. To close the gap, each rewritten word must
+**Next test.** Each rewritten word must
 supply the next strip and alarm input on the original Rule 30 orbit.
 Prove silence between valid reports as well as correctness on a rewrite.
 
-## 4. Reuse the five-rule count after the emitter disappears
+## 5. Reuse the five-rule count after the emitter disappears
 
 The [five-rule queue](../../bobbin/logic_return/CyclerTwinStreamRepeat.md)
 can use a generated length to select a continuation. A [second count](../../../Rule30/BobbinLogicReturnCyclerTwinPulseTransfer.lean)

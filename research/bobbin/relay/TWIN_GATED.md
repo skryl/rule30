@@ -4,7 +4,7 @@ A [266-ray gate](../../../Rule30/BobbinRelayRailTwinStageTurnGated.lean)
 combines the moving speed marker with a command bit. It leaves an
 arbitrary incoming count available. The next speed record can act on the
 new marker. Two copies of the gate with opposite speed records give a
-candidate for signed arithmetic on the same orbit.
+[signed counter](TWIN_GATED_RUN.md) on the same orbit.
 
 [Replay](bobbin_relay_rail_twin_gated.py) ·
 [Tests](../../../tests/python/bobbin/test_bobbin_relay_rail_twin_gated.py) ·
@@ -48,8 +48,8 @@ The count readout follows ray `n−1` from the chosen cut, counting
 highs 15 ticks apart until the first low. Five ticks after the low,
 ray `n−2` supplies the marker. These are optional moving diagnostics.
 The underflow check uses only one cell per instruction, at tick
-`1354+1365j` and site `−625−593j`. The first low is the candidate
-signal for an attempted subtraction at zero.
+`1354+1365j` and site `−625−593j`. The first low signals an
+attempted subtraction at zero.
 
 ```sh
 make orbit_fast
@@ -65,10 +65,8 @@ The AVX-512 replay gave the following counts at instruction boundaries.
 | 01 01 01 00 | 0, 1, 2, 3, 3, 2, 1, 0 | Tick 10,909 at site −4,776 |
 | 01 01 01 01 | 0, 1, 2, 3, 4, 5, 6, 7 | None |
 
-Only the adjacent pair for the last `d` differs. The gate and pulse
-stability have kernel proofs. These runs are finite checks of the
-composed arithmetic and its detector. No command is chosen by an
-external reader. The operand stream is prepared in advance. This gate
-reads the speed marker, leaving open how to feed the full count's zero
-test into a preserving branch, recover after underflow and supply another
-independent unbounded register. The detector moves on a prescribed line.
+Only the adjacent pair for the last `d` differs. The [stream proof](TWIN_GATED_RUN.md)
+now covers arbitrary counts and every legal visit up to the first
+underflow. It proves the second example stays silent forever. The
+operand stream is prepared in advance. Feeding the zero test back into
+the computation while preserving access to the counter is still open.
