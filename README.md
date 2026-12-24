@@ -7,7 +7,7 @@
 **[Complexity](https://rule30.computer/#proof?route=complexity)** ·
 **[Book (PDF)](https://rule30.computer/rule30-computer.pdf)** ·
 **[Book source (TeX)](https://rule30.computer/rule30-book-source.tar.gz)** ·
-**[Research handoff · 21 December](research/project/handoff/december21.md)**
+**[Research priorities · 24 December](research/project/handoff/december24.md)**
 
 Can the same rule that draws a triangle from a single black cell run a
 program? [Watch a two-bit register print `RULE 30`](https://rule30.computer/).
@@ -543,11 +543,10 @@ A smaller eight-rule program with payload `0101` has a
 [recurring physical alarm](research/general/lamp_stop/SHUTTLE.md)
 on a mixed-input family. Lean now [decides its halting problem](research/track/spool/settle.md)
 for every Weave input at phase 0 or 4. That rules out a universal
-halting reduction to these starts. The [current research checkpoint](research/project/handoff/december21.md)
-tracks the larger source, the five-rule controller and a
-[stationary zero alarm](research/general/lamp_stop/CARRIER29_RIM_DUET.md)
-that leaves its countdown running. The next step is to use the
-same decision to start another operation.
+halting reduction to these starts. The [199-ray bridge](research/general/lamp_stop/CARRIER29_RIM_DUET_BRIDGE.md)
+now uses a zero decision to start the next count. The
+[research priorities](research/project/handoff/december24.md) focus on
+reusing a stored result to control later memory operations.
 
 [Compare the constructions](guide/universality.md#where-does-the-computation-happen) ·
 [Examine the reader](https://rule30.computer/#simulator?computer=eight&study=current-row) ·
