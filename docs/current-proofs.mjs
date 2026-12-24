@@ -126,6 +126,8 @@ const countTransfer=(file,name,line)=>[file,name,"e9c46393a0f3327abc2fcfb8f92289
 
 const returnProof=(file,name,line)=>[file,name,"11003652a23e40e08b91ea83c9c10c07d6f6d881",line];
 
+const arrayProof=(file,name,line)=>[file,name,"c2bd1fc6d1fe653486888762a4650ca94e7d1cd4",line];
+
 export const currentProofs={
   complexity:[
     ["Which moving zero columns can admit variable commands?",[
@@ -422,11 +424,17 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["From the first head to the second append",[
+      ["Two complete writes of the eight-rule source","The first tape supplies the head and length used by the next step, including a second nonempty append. The result holds for every nonempty initial queue of the fixed universal program.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReturnFixed","Return.fixed",71)],
+      ["Change the whole cyclic tag table","For any cyclic tag program the construction gives the tape and phase through two steps, including exhaustion. The prepared shift bank depends on the initial length and appendants.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReturnFixed","Return.stepsTwo",60)],
+      ["Reopen the program after the second write","A translated view of the original run carries a new dividend, zero rear and the complete program in its starting phase. The translation still uses the timing of the output.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReturnIncoming","Return.fixedReturn",29)],
+      ["Find the next register using two meetings","Fixed strides, finite control and two contacts suffice to find the translated register. The separation of external probes can grow without bound.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReturnNeedleRoute","Needle.complete",59)],
+    ]],
     ["How much of the eight-rule machine runs in the cells?",[
       ["One complete step of the universal source","For any nonempty queue, a finite patch gives the updated tape code, the next phase and a single low exactly when the output is empty. Its size depends on the input length and numerical values of the appendants.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagFixed","Tag.fixed",62)],
       ["Test an empty output with one cell","A terminal one makes the code of the empty tape 1. The second unary reading is low exactly for that code. All phases at a given length share the same sampling schedule.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagRun","Tag.halt",75)],
       ["Read the head the first command wrote","A second encoding stores a complemented tape code and the next payload. A three-cell window selects a write when the new head is high and the payload is nonempty.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReaderEnd","Reader.outputs",31)],
-      ["Recognize an empty queue through two steps","Four cells identify emptiness through two steps of the fixed eight-rule source. The second write decision is available. Appending its payload for a third decision remains open.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReaderEnd","Reader.fixed",52)],
+      ["Recognize an empty queue through two steps","Four cells identify emptiness through two steps of the fixed eight-rule source. The second write decision is available. A separate construction now makes the second append. Repeating the return indefinitely remains open.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReaderEnd","Reader.fixed",52)],
       ["Compare two initial heads","With one appendant 1, changing the initial bit from 0 to 1 changes the output code from 1 to 3. A single low at tick 199,258 distinguishes the empty case.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagCompact","Tag.compact",53)],
     ]],
     ["Which operations still belong to the external receiver?",[
@@ -988,6 +996,20 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["One meeting per step of a universal interpreter",[
+      ["Three physical reads and one external meeting","For the fixed 719-label interpreter a branch reads the command, an adjustment and a payment. Its meeting with a reference sets up the next step. An external reader finds a stop exactly on halting runs.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJunctionFixed","Junction.correct",46)],
+      ["Keep one periodic program for every visit","Starting directly on periodic stock also gives the exact external alarm for arbitrary input. The reader still tests a first low, steers and compares moving positions.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJunctionFixed","Junction.periodic",52)],
+      ["Return the front and clear the rear","At a successful meeting a translated view has the scaled successor at its front, zero at the rear and the program ready for another operation.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJunctionRestart","Junction.restored",28)],
+      ["A unique next visit at every depth","The crossing and its data determine a unique next visit at every depth. Checking the crossing externally can require unbounded space.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJunctionLoop","Junction.unique",58)],
+      ["One initial command on six straight tracks","Exactly one low occurs across all six tracks and all dates, selecting a multiplier or stop. This isolates the starting instruction. Later instructions still need a new origin.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainDispatchBoard","Dispatch.fixed",42)],
+      ["A single flash when a register clears","One guard cell is high at precisely the clearing stage on the sampled track, even after arbitrarily many later stages. A command uses the flash to read its correction.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJointOrbit","Joint.oneHigh",75)],
+      ["Put the residue correction in the row","For the unscaled input, the repeated stock supplies the adjustment that used to require a separate residue counter in the external reader.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainBalancedFixed","Balanced.correct",48)],
+    ]],
+    ["Which part of a counter simulation is external?",[
+      ["A periodic shape gives the signed reader the same answers","A moving half-line with an extra mark reproduces every signed report of the four-meeting reader. This test alone cannot tell where the computation takes place.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowSilhouetteOutcome","Comparison.fixed",42)],
+      ["Combine the sign and payment in a physical collision","A guard and its one-tick successor distinguish waiting, releasing at zero and releasing with a positive payment. Reading those two cells suffices for the branch.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainChargedDualCollisionGate","Collision.readout",65)],
+      ["Rule out a rigid copy with constant ends","On the fixed source no translating profile with constant tails can supply every required guard observation. This leaves more general replacements and external timing open.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainChargedDualCollisionFixed","Collision.noFixed",42)],
+    ]],
     ["Division on a fixed periodic background",[
       ["Choose the divisor once for every input","The finite patch carries the dividend. A western period reloads one count while a second grows. Both registers have exact readings on the same run.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowShared","Flow.shared",53)],
       ["A divisibility bit at a fixed offset","Wait for the first low on the prescribed path. A cell 780 ticks later and 340 sites west is high exactly for a multiple of the divisor.",returnProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDetector","Flow.detector",46)],
@@ -1544,6 +1566,19 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["An array with recurring gates",[
+      ["Every triangular three-bit gate in one tick","All 128 ways to flip X, conditionally flip Y using X and conditionally flip Z using X and Y occur by tick 7,992. Each acts on the current bits.",arrayProof("BobbinRelayRailTwentyThreeStrikeInstruction","Three.complete",15)],
+      ["The same 128 gates return forever","Each operation recurs with one schedule for all initial arrays. A way to choose the order from computed data is still missing.",arrayProof("BobbinRelayRailTwentyThreeStrikeInstruction","Three.recurrent",36)],
+      ["A recurring Toffoli operation","The third site flips precisely when both controls are high. The first two bits stay unchanged. The finite replay finds this gate first at tick 1,579.",arrayProof("BobbinRelayRailTwentyThreeStrikeInstruction","Three.toffoli",41)],
+      ["One site per tile retains the input","At any known tick two arrays agree on a prefix of observed bits exactly when their initial prefixes agree. This holds for every finite depth.",arrayProof("BobbinRelayRailTwentyThreeStrikePins","Strike.exactPrefix",69)],
+      ["Recover all the original bits","A triangular inverse recovers the original array from those sites. The inverse is a mathematical decoder, with no proof yet that Rule 30 runs it.",arrayProof("BobbinRelayRailTwentyThreeStrikeInverse","Strike.left",42)],
+      ["Read every original bit in one pass","A passive reader inspects a twelve-cell window, moves at most one cell per tick and advances at the first disturbance of each tile.",arrayProof("BobbinRelayRailTwentyThreeStrikeRead","Strike.passive",77)],
+      ["Separate consecutive first contacts","First contacts of adjacent tiles are at least 249 ticks apart. This leaves enough time to move to the next tile without missing its first signal.",arrayProof("BobbinRelayRailTwentyThreeStrikeMargin","Contact.gap",32)],
+    ]],
+    ["What the recurring arithmetic gate can see",[
+      ["Program a recurring gate on three rays","Two adjacent inputs select the accumulator and a guard bit. One fixed triple of moving sites accepts arbitrarily long finite lists of selected commands. Intervening ticks also act.",arrayProof("CouplerStripeValveResult","Valve.fixedLocation",45)],
+      ["Compare identical futures at different widths","The gate and any fixed extension to its west can have exactly the same future while the physical defects are arbitrarily far apart. These cells cannot recover the growing spacing.",arrayProof("CouplerStripeValveSplit","Valve.separation",79)],
+    ]],
     ["Repeated operations on literal stored bits",[
       ["Read a returned bit on every pass","A moving pattern marks a read of a previously written bit. The physical line carries this marker through all visits.",returnProof("Period20MemoryBeacon","Loaded.signalledRead",42)],
       ["Compute NAND again on the next visit","Two changing bits supply the operands of a repeating NAND while counting down modulo four.",returnProof("Period20MemoryNand","Loaded.nands",40)],
@@ -1845,6 +1880,13 @@ export const currentProofs={
     ]]
   ],
   words:[
+    ["Carry a comparison into the next write",[
+      ["Two independent comparisons control one write","Four counts and a target enter as separate data. Comparing A with B sets the first bit. The next stage flips the target exactly when A ≤ B and D &lt; C.",arrayProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderWrite","Order.transmit",23)],
+      ["Keep the rest of the program unchanged","Swapping two unequal counts changes the first result at the same time, with the same neighbor and the entire remaining command region identical.",arrayProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderWrite","Order.swapped",43)],
+      ["Pass a bit through any finite program","Every stage restores the next receiver and hands over its result. Commands are loaded once and consumed in order.",arrayProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderRun","Order.prefixRun",48)],
+      ["A five-tick return after the last command","The final bit continues to travel and invert every five ticks. The trailing motion does not regenerate the command list.",arrayProof("BobbinLogicTailPrimeEpochSwitchStripCompareOrderTail","Order.endless",80)],
+      ["Race two six-cell records to select a gate","The first arrival selects one of two independently encoded Toffoli updates. The counts determine arrival order without evaluating either Boolean result at setup.",arrayProof("BobbinLogicTailPrimeEpochSwitchStripCompareDualPairSelect","Pair.toffoli",71)],
+    ]],
     ["A moving head returns to a growing word",[
       ["Seven ways to return in two to four ticks","The first eight data bits select an update of the active word. Its width can change by any integer from −4 to +2.",returnProof("BobbinLogicTailPrimeEpochSwitchStripHeadSelect","Head.first",59)],
       ["Reverse a visit without a branch history","The later word and instruction count determine the entire initial word. The inverse is used for verification.",returnProof("BobbinLogicTailPrimeEpochSwitchStripHeadRun","Head.complete",96)],
@@ -1858,6 +1900,18 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["Every finite word on one fixed run",[
+      ["Three arbitrary words on three consecutive ticks","For each length, fixed widely separated moving sites display every triple of words infinitely often, alongside any chosen triangular gate. The required waiting time can be enormous.",arrayProof("BobbinRelayRailTwentyThreeStrikeWindow","Strike.enumerate",48)],
+      ["Toggle a chosen mask and restore the data","On selected distant bits one tick applies a prescribed XOR mask and the next restores the input. The same times work for all data arrays.",arrayProof("BobbinRelayRailTwentyThreeStrikeRestore","Strike.restore",18)],
+      ["Read the same words on one moving path","Each 230-tick cycle visits another tile. The three successive samples at the selected tiles recover the same three words. Choosing when to launch and which samples to keep is external.",arrayProof("BobbinRelayRailTwentyThreeStrikeTrace","Strike.broadcast",29)],
+      ["Preserve the whole earlier trace","One distant tile can show any prescribed three bits while the complete future on an earlier region repeats. The near trace alone cannot select the distant values.",arrayProof("BobbinRelayRailTwentyThreeStrikeExtension","Strike.extend",48)],
+    ]],
+    ["Use sum digits to control new writes",[
+      ["Order arbitrary counts by a physical repair","Two sparse marks on alternating exteriors compare the counts. The first repair takes four, six or eight ticks depending on the outcome.",arrayProof("CouplerStripeDuplexResult","Duplex.comparison",34)],
+      ["Add and keep the higher digits","Two low digits of an arbitrary-width sum control successive repairs. Higher digits survive in a moving register on that same run.",arrayProof("CouplerStripeAbacusResult","Abacus.closed",36)],
+      ["Make the moving operand from a short pulse","A local change starts a growing register. Later changes in spacing occur arbitrarily far into the same computation.",arrayProof("CouplerStripeForgeResult","Forge.fromPulse",24)],
+      ["Feed each higher digit into two writes","Two adjacent rays receive the higher digits in order. Each crossing updates a target which can depend on every earlier result. Precision is fixed at setup.",arrayProof("CouplerStripeBridgeResult","Bridge.arbitrary",42)],
+    ]],
     ["Use the low digits of a live count",[
       ["A full adder from a count and a marker","A weighted sum on a finite row supplies two low bits and a marker bit. The full adder exposes their sum and carry as physical cells.",laneProof("GridRevisitMajorityHigherOrbit","Board.add",29)],
       ["Increment three bits and read both carries","The three low bits of a count plus a marker appear alongside two intermediate carries. The read times are relative to the incoming count.",laneProof("GridRevisitMajorityHigherOrbit","Board.increment",54)],

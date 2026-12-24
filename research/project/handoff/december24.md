@@ -54,7 +54,13 @@ Rebuild the offline ZIP from the source after running the site checks.
    repeated commands. Find a way for later physical writes to choose
    the same operation again. A [comparison wake](../../bobbin/logic_return/PrimeSwitchStripCompareOrderWake.md)
    has repeated transfers at unbounded depths, measured across dates.
-   The next test is whether a literal operand can steer such a transfer.
+   A [comparison-loaded latch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderLatch.md)
+   counts modulo four every five ticks. The deep transfers differ
+   even at equal latch phase. Find an operation that reads them.
+   The [two-lane relay](../../coupler/stripe_relay/README.md) sends both
+   literal writes to the next slot through any number of empty
+   receivers. A loaded slot uses the incoming comparison and masks
+   the fastest path onward. Try a later path through a loaded slot.
 2. The [second cyclic tag write](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
    [reopens the same program](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN_PORT.md).
    Recover a new length shift for arbitrary later appends. The
@@ -69,7 +75,7 @@ Rebuild the offline ZIP from the source after running the site checks.
    now isolate one instruction without a prior trigger, for an
    arbitrary starting state. [Three physical fields](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_JUNCTION.md)
    and a single external meeting suffice for every step. The
-   [latest interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE.md)
+   [straight-line interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE.md)
    uses a single moving reader and a single fixed line through
    the origin. All its movements are causal. Its distance from
    that line still acts as an external register.
@@ -78,7 +84,14 @@ Rebuild the offline ZIP from the source after running the site checks.
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
    cannot select the intended visits even with the whole western
    half-line and an arbitrary fixed margin east of the reference.
-   Look for a return signal farther to the east or change the layout.
+   [Two cell readers](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TANDEM.md)
+   remove position, time and meeting tests. Each can move causally.
+   A shared finite controller still reacts instantaneously to either
+   reader. At later visits their separation is exactly
+   181116 G d floor(i/(8229 G−1)), unbounded on every infinite run.
+   Find a physical return signal or separate their control until
+   they can communicate locally. Check the same schedule against
+   simple moving boundaries before treating the observer as weak.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
@@ -111,6 +124,9 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTandemFixed
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderLatchWake
+lake build Rule30.CouplerStripeRelayResult
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasReject
 lake build Rule30.CouplerStripeIgnitionResult
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderLive

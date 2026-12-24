@@ -1,3 +1,4 @@
+import {strikeExample,strikeTick,strikeStep} from "./strike-lab.mjs";
 import {researchPath} from "./research-links.mjs";
 import {contact} from "./contact.mjs";
 import {latchTable,record} from "./track-engine.mjs";
@@ -182,6 +183,7 @@ const examples=[
   ["words","strip","Watch a new bit steer the next write",stripExample],
   ["simulation","logic","All 16 two-input logic gates at one site",logic],
   ["counters","timing","Detecting a simulated halt from pulse timing",timing],
+  ["memory","strike","Inspect 128 gates on three moving bits",strikeExample],
   ["memory","storage","Recover five writes from a single row",storage],
   ["memory","return","Does a signal reach its own input?",feedback]
 ];
@@ -198,7 +200,7 @@ export function attachExamples(root){
   for(const [,id,,render] of examples){
     const heading=root.querySelector('[data-lab="'+id+'"]');
     const region=heading.parentElement,panel=region.querySelector(".lab-content");
-    let axis="column",gate=7;
+    let axis="column",gate=7,strikeBits="110",strikeTime;
     function load(){
       if(!panel.childElementCount)panel.innerHTML=render();
     }
@@ -208,6 +210,21 @@ export function attachExamples(root){
       if(!b)return;
       const d=b.dataset;
       let selected;
+      if(id==="strike"){
+        strikeTime??=strikeTick(64);
+        if(d.strikeInput)strikeBits=d.strikeInput;
+        else if(d.strikeGate!==undefined)strikeTime=strikeTick(+d.strikeGate);
+        else if(d.strikeStep)strikeTime+=+d.strikeStep;
+        else if(d.strikeSwitch!==undefined){
+          const {code}=strikeStep(strikeBits,strikeTime);
+          strikeTime=strikeTick(code^(1<<+d.strikeSwitch));
+        }else return;
+        const k=b.getAttributeNames().find(name=>name.startsWith("data-strike-"));
+        panel.innerHTML=strikeExample(strikeBits,strikeTime);
+        const where=panel.querySelector("["+k+'="'+b.getAttribute(k)+'"]');
+        (where.disabled?panel.querySelector("[data-strike-step]:enabled"):where).focus({preventScroll:true});
+        return;
+      }
       if(d.stripInput){
         panel.innerHTML=stripExample(d.stripInput);
         selected="[data-strip-input]";

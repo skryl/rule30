@@ -1,0 +1,38 @@
+\study{pairedscans}{THE OBSERVATION MODEL \quad / \quad TWO READERS}{Two readers can dispense with the line}
+Can the \readat{oneline}{single reader} tell when to stop its return journey using just cell values? A second moving reader supplies exactly this signal. It reads a single bit on the same row at the same tick, sometimes very far away.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,48);
+\foreach \x/\a/\b in {17/1/{\cdot},25/1/{\cdot},33/1/{\cdot},41/0/{\cdot},90/{\cdot}/1,98/{\cdot}/1,106/{\cdot}/1,114/{\cdot}/0}{
+  \node[text=navy] at (\x,30) {$\a$};
+  \node[text=navy] at (\x,19) {$\b$};
+}
+\draw[teal,rounded corners=1pt,thick] (13,26) rectangle (45,34);
+\draw[teal,rounded corners=1pt,thick] (86,15) rectangle (118,23);
+\draw[teal,thick,->] (46,30) -- (51,30);
+\draw[teal,thick,->] (119,19) -- (124,19);
+\node[font=\scriptsize,text=navy] at (64,30) {Read fields};
+\node[font=\scriptsize,text=navy] at (137,19) {Next visit};
+\node[font=\scriptsize,text=teal] at (29,41) {Data scan};
+\node[font=\scriptsize,text=teal] at (102,41) {Clock scan};
+\node[font=\scriptsize,text=graytext] at (78,6) {Only the boxed readings matter. Each scan ends at its first low.};
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{Two scans of the same length}
+Take argument $i$ and write $i=Bq+u$ with $B=8229G-1$ and $0\le u<B$. The readers start together. At subsequent visits the data reader sees $di$ pulses left and the clock reader sees $du$. Their separation accounts for the missing $Bq$.
+
+The first scan sees $i$ highs and a low at the data reader. This is where it checks the stop cell. If execution continues, three fields specify the update $n=(ai+c)/d$. By the end of the bounded repositioning that follows, the clock reader moves to a view with $di$ pulses left. Now its own scan sees $i$ highs and a low. The data reader moves with strides set by the fields, arriving at the next visit with $dn$ pulses left.
+
+\sectiontitle{Where is the unbounded work?}
+Each reader moves at most one cell per tick. The shared controller uses just bits and finite phases. It never tests position, distance, elapsed time or contact. The two readers together give an exact halting test for every two-counter program.
+
+At each later visit the readers are $181116Gd\,q$ sites apart. This distance tends to infinity on every infinite run. A single controller still acts on both readings without waiting for a signal to travel between them. Making that exchange physical remains open.
+
+\evidence{\href{\repo/blob/99bbc27d1450b79efd701e440c525adb4689db12/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTandemFront.lean}{Views}\quad
+\href{\repo/blob/99bbc27d1450b79efd701e440c525adb4689db12/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTandemPeriod.lean}{Phases}\quad
+\href{\repo/blob/99bbc27d1450b79efd701e440c525adb4689db12/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTandemPath.lean}{Motion}\quad
+\href{\repo/blob/99bbc27d1450b79efd701e440c525adb4689db12/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTandemHistory.lean}{Separation}\quad
+\href{\repo/blob/99bbc27d1450b79efd701e440c525adb4689db12/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTandemFixed.lean}{Exact test}\quad
+\href{\repo/blob/99bbc27d1450b79efd701e440c525adb4689db12/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TANDEM.md}{Replay}}

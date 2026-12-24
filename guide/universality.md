@@ -11,6 +11,7 @@ physical implementation performs.
 
 | Construction | Universal source | Input and feedback in Rule 30 | Reusable memory | Fixed physical alarm |
 | --- | --- | --- | --- | --- |
+| [Two cell readers](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TANDEM.md) | Every two-counter program and input through a fixed 719-label interpreter. | A stop bit and three data fields come from a single orbit. Both readers change course on actual cell values. | The probes retain an unbounded distance between them. A shared controller coordinates their motion. | Exact at selected visits. Some nonhalting programs encounter infinitely many stop bits at skipped visits. |
 | [Five-rule compiler](../Rule30/BobbinLogicReturnCallsTag.lean) | Arbitrary cyclic-tag programs through a chosen number of instructions. | This proof is about Bobbin itself. The full physical simulation is open. | Twelve sweeps per instruction. Controls for later instructions are prepared in advance. | Queue exhaustion is exact for the chosen bound in Bobbin. |
 | [Bit-controlled count](../research/bobbin/relay/GROWTH.md) | One unbounded count and one control bit. | The current bit chooses a signed update and the next bit. A zero comparison can restart with a fresh count. | All 36 tables, with a guard on decrement. The reset loses the previous magnitude. | External moving observations. |
 | [Meter](../Rule30/LampStopOctaveMeterSelect.lean) | Finite signed comparison. | The first request and its stored bit choose the input. A control bit contributes signed changes. | The number can go below zero and return before the final comparison. | A 536-cell word fires exactly for a positive final count. No request gives permanent silence. |
@@ -34,6 +35,34 @@ and rereading data without a preset bound.
 The [research handoff](../research/project/handoff/README.md) records the latest proof checkpoints and open integration tests. The [book comparison](https://rule30.computer/rule30-computer.pdf#page=252)
 summarizes the distinctions. A [Rule 60 control](../research/general/rule60_control/README.md)
 illustrates how much a width-based observer can do even with a linear update rule.
+
+### Where the readers still help
+
+The [one-reader construction](https://rule30.computer/rule30-computer.pdf#page=272)
+checks when it crosses a fixed line. Reading the stop cell everywhere on
+that line would accept programs that run forever. In the
+[small example](https://rule30.computer/rule30-computer.pdf#page=273)
+the first skipped argument has a genuine stop command. The running program
+only visits even arguments. Even a [finite controller](https://rule30.computer/rule30-computer.pdf#page=274)
+watching the entire western half-line with a fixed extra margin cannot
+pick out every genuine visit on a particular infinite run.
+
+[Two readers](https://rule30.computer/rule30-computer.pdf#page=275)
+remove the line test. Each moves at most one cell per tick. One detects
+the instruction and the other signals the end of the return trip.
+Their shared controller reacts to either reader immediately, even when
+they are arbitrarily far apart. A physical replacement needs a way for
+each side to learn when the other has finished, or a different way to
+identify the correct visits.
+
+### What the cells do on their own
+
+| Result | What still needs to happen |
+| --- | --- |
+| [Three moving bits](https://rule30.computer/rule30-computer.pdf#page=261) perform all 128 triangular gates repeatedly. [Try a gate](https://rule30.computer/#proof?lab=strike). | Let the computed bits choose a later gate. |
+| [Two comparisons](https://rule30.computer/rule30-computer.pdf#page=264) feed a write. Its answer can [load a recurring counter](../research/bobbin/logic_return/PrimeSwitchStripCompareOrderLatch.md). | Regenerate the comparison inputs and repeat the program. |
+| [Two cells](https://rule30.computer/rule30-computer.pdf#page=265) decide whether a word stays bounded or grows indefinitely. [Two writes](../research/coupler/stripe_relay/README.md) can pass through any number of empty slots. | Carry an updated bit through an occupied slot to a later operation. |
+| [Every triple of words](https://rule30.computer/rule30-computer.pdf#page=267) appears on fixed, widely spaced moving cells for each length. | Recognize and test a candidate on the orbit without choosing its time externally. |
 
 ## What two instructions establish
 
@@ -627,21 +656,21 @@ limitations on test programs. A different [active word](../research/watch_head/b
 can change the orbit near both fronts. Every bit can decide whether
 a four-rule queue empties or grows forever.
 
-## Six routes under study
+## Six routes in book order
 
-The [reader construction](https://rule30.computer/rule30-computer.pdf#page=264) follows the
-[comparison of approaches](https://rule30.computer/rule30-computer.pdf#page=254).
-The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=277)
-describe the stronger goal. The first column links to the Lean results for each approach.
+The [reader construction](https://rule30.computer/rule30-computer.pdf#page=268) follows the
+[comparison of approaches](https://rule30.computer/rule30-computer.pdf#page=252).
+The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=285)
+describe the stronger goal. The first column links to the Lean results for each approach. The [online index](https://rule30.computer/#proof) groups them by research priority.
 
 | Approach | What works | Next step toward local detection |
 | --- | --- | --- |
-| [1. Cyclic tag systems](https://rule30.computer/#proof?route=tags) | An [external verifier](../Rule30/TrackPairReadSnapshotTheorem.lean) checks candidate histories for a fixed eight-rule table. [Five rules](../research/bobbin/hinge/README.md) give delayed decisions and restricted fixed alarms. | Detect a marked one directly, including arbitrarily late marks. Exclude false positives on every nonhalting input. |
-| [2. Simulation](https://rule30.computer/#proof?route=simulation) | [Two full rows](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957), [any chosen finite depth](../research/forward_loom/carousel/README.md) and [a recurring four-cell ring](../research/double_relay/reel_four/README.md) | Feed a growing region of generated neighbors into successive updates for unbounded time and transfer Cook’s halt event to a physical signal. |
-| [3. Two-counter machines](https://rule30.computer/#proof?route=counters) | [A positive transfer](../research/penta_toll_swift/ripple/README.md) reaches a measured halt. [The two-counter route](../research/two/counter/README.md) covers [every finite table](../research/two_ray/overview/README.md) with an external clock and a physical zero gate. [One base-six scan](../research/two_six/overview/README.md) per instruction suffices in the symbolic model. [Eight physical ticks](../research/two_six/cell/README.md) give the selected label, both updated registers and a sampled halt bit on one row. [Halving](../research/two/halve/README.md) and [live zero feedback](../research/two_feedback/full/README.md) have stationary detectors for specific programs. | Let the cells select the next valid register update for arbitrary programs and keep a stationary halt detector silent between instructions. |
-| [4. Recurrent memory and control](https://rule30.computer/#proof?route=memory) | A [signed result](../research/quad/fetch/README.md) selects and changes one record. A [feedback loop](../research/quad/shuttle/README.md) reuses its answer. | Repeat the entire read, compute and write cycle over growing storage while preserving every other record. |
-| [5. Growing word machines](https://rule30.computer/#proof?route=words) | A [single cell](../research/quick_library/steer_signal/README.md) signals a genuine turn of the growing register. | Encode a universal program whose data survive each rewrite. Make the turn correspond exactly to halting. |
-| [6. Arithmetic search](https://rule30.computer/#proof?route=arithmetic) | [One proposed solution](../Rule30/Diophantine.lean) can be tested on each run. | Generate every candidate and repeat the equation test on the same run until a solution is found. |
+| [A. Cyclic tag systems](https://rule30.computer/#proof?route=tags) | An [external verifier](../Rule30/TrackPairReadSnapshotTheorem.lean) checks candidate histories for a fixed eight-rule table. [Five rules](../research/bobbin/hinge/README.md) give delayed decisions and restricted fixed alarms. | Detect a marked one directly, including arbitrarily late marks. Exclude false positives on every nonhalting input. |
+| [B. Simulation](https://rule30.computer/#proof?route=simulation) | [Two full rows](https://rule30.computer/#circuits?demo=growth&mode=fold2&t=957), [any chosen finite depth](../research/forward_loom/carousel/README.md) and [a recurring four-cell ring](../research/double_relay/reel_four/README.md) | Feed a growing region of generated neighbors into successive updates for unbounded time and transfer Cook’s halt event to a physical signal. |
+| [C. Two-counter machines](https://rule30.computer/#proof?route=counters) | [A positive transfer](../research/penta_toll_swift/ripple/README.md) reaches a measured halt. [The two-counter route](../research/two/counter/README.md) covers [every finite table](../research/two_ray/overview/README.md) with an external clock and a physical zero gate. [One base-six scan](../research/two_six/overview/README.md) per instruction suffices in the symbolic model. [Eight physical ticks](../research/two_six/cell/README.md) give the selected label, both updated registers and a sampled halt bit on one row. [Halving](../research/two/halve/README.md) and [live zero feedback](../research/two_feedback/full/README.md) have stationary detectors for specific programs. | Let the cells select the next valid register update for arbitrary programs and keep a stationary halt detector silent between instructions. |
+| [D. Recurrent memory and control](https://rule30.computer/#proof?route=memory) | A [signed result](../research/quad/fetch/README.md) selects and changes one record. A [feedback loop](../research/quad/shuttle/README.md) reuses its answer. | Repeat the entire read, compute and write cycle over growing storage while preserving every other record. |
+| [E. Growing word machines](https://rule30.computer/#proof?route=words) | A [single cell](../research/quick_library/steer_signal/README.md) signals a genuine turn of the growing register. | Encode a universal program whose data survive each rewrite. Make the turn correspond exactly to halting. |
+| [F. Arithmetic search](https://rule30.computer/#proof?route=arithmetic) | [One proposed solution](../Rule30/Diophantine.lean) can be tested on each run. | Generate every candidate and repeat the equation test on the same run until a solution is found. |
 
 [Misc](https://rule30.computer/#proof?route=misc) collects the shared
 results on logic, information flow and detector limits.
