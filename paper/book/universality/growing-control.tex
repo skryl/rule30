@@ -1,0 +1,91 @@
+\study{comparewrite}{ROUTE E \quad / \quad GROWING WORDS}{An answer controls the next write}
+Give the machine four nonnegative counts $A,B,C,D$ and a separate bit $R$. The first instruction compares $A$ and $B$. The second reads that answer and compares $D$ and $C$. Its target flips only when both comparisons pass.
+\[
+ Q=[A\le B],\qquad Z=R\mathbin{\oplus}(Q\land[D<C]).
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,39);
+\fill[teal] (9,14) rectangle (46,29);
+\fill[navy] (76,14) rectangle (120,29);
+\node[font=\small,text=white] at (27.5,21.5) {$A\le B$};
+\node[font=\small,text=white] at (98,21.5) {Write if $D<C$};
+\draw[->,teal,very thick] (46,21.5) -- (75,21.5);
+\node[text=teal] at (61,26) {$Q$};
+\draw[->,navy,very thick] (120,21.5) -- (144,21.5);
+\node[text=navy] at (133,26) {$Z$};
+\draw[->,navy] (98,6) -- (98,13);
+\node[font=\scriptsize,text=navy,anchor=east] at (95,7) {Target $R$};
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{Hold the next command fixed}
+Compare 53 with 74, then exchange the counts. The meeting with the second instruction occurs at the same time in both runs. Every remaining command cell agrees. The live bit changes from 1 to 0. This makes it possible to isolate its contribution.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+First counts & $Q$ & $(C,D)$ & $R$ & $Z$\\
+\midrule
+53, 74 & 1 & 9, 4 & 0 & 1\\
+74, 53 & 0 & 9, 4 & 0 & 0\\
+53, 74 & 1 & 4, 9 & 0 & 0\\
+74, 53 & 0 & 4, 9 & 0 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Keep going}
+The next receiver is restored with its incoming answer and the whole unused part of the program. This holds through any finite list. After the last instruction the answer travels and inverts every five ticks. More distant sites continue to carry differences through successive XOR gates.
+
+The list is consumed once. An autonomous machine needs to use an earlier answer to restore a command or to supply new operands indefinitely.
+
+\evidence{\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderWrite.lean}{Two comparisons}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderRun.lean}{Finite list}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderTail.lean}{Final cycle}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderLive.lean}{Distant writes}}
+
+\study{startword}{ROUTE E \quad / \quad GROWING WORDS}{Two cells switch on a growing word}
+Can a computation decide whether to start using more space? Two neighboring input cells select between a word of width at most one and a word whose width eventually exceeds every bound.
+
+\sectiontitle{Try the four inputs}
+The western background is high on even sites. Put \code{110001110100111000} at sites 0 through 17 and repeat \code{101000} to the east. Choose the last two bits of the initial string independently. Call them $d,q$. At tick 4 the eastern tail is blank. At tick 10 the cell at site 17 gives $d\vee q$.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+$d,q$ & Site 17 & First \code{0010} & Head index & Exit\\
+\midrule
+0,0 & 0 & Never & --- & Idle\\
+1,0 & 1 & 15 & 7 & Ready\\
+0,1 & 1 & 16 & 8 & Clear\\
+1,1 & 1 & 17 & 7 & High\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\trial{Find the head}Drop complete \code{01} pairs eastwards from site 1. After $i$ pairs, the head starts at $2i+1$. Look for \code{0010} at this head after tick 10. The same four symbols deeper inside the word do not count. The OR reports which branch the row takes.
+
+\sectiontitle{A repeated physical operation}
+When this instruction occurs, its four sites become \code{0000} two ticks later. Read the two cells immediately east of those four. They determine the exit two ticks after that.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Pair & Exit & New index & Net growth\\
+\midrule
+\code{00} & Ready & $i+1$ & 2\\
+\code{01} & Clear & $i+2$ & 0\\
+\code{10} or \code{11} & High & $i+1$ & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Each active input gives arbitrarily late instructions of this kind. The finite word recovers the load and elapsed time. It remains open whether later outputs can control independently addressable storage in the growing region.
+
+\evidence{\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/CouplerStripeIgnitionFirst.lean}{First exits}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/CouplerStripeIgnitionChoose.lean}{Return choices}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/CouplerStripeIgnitionDecode.lean}{Recovery}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/CouplerStripeIgnitionResult.lean}{Infinite behavior}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/research/coupler/stripe_ignition/README.md}{Replay}}

@@ -1,0 +1,34 @@
+\study{wordtriples}{ROUTE F \quad / \quad ARITHMETIC SEARCH}{Every word, followed by any two others}
+Fix a single initial row. Choose a length $n$ and any three binary words of that length. There are $n$ moving sites on which the three words appear in order at consecutive ticks. The sites depend only on the length. The triple recurs infinitely often.
+
+\sectiontitle{The same array as the three-bit gate}
+Use the \readat{arraygates}{activated memory array}, even with all stored data initially zero. Write $X_i(t)$ for the cell at $t-5-372i$. The first three sites run the gates. Reserve distant sites $X_{d_1},\ldots,X_{d_n}$ using the following sufficient spacing.
+\[
+ D(i)=2^{11(34i+36)},\quad d_0=2,\quad d_{j+1}=d_j+1+2D(d_j).
+\]
+The first chosen tile already has index $3+2^{1145}$. The size is a cost of the proof. Smaller gaps can work in finite experiments.
+
+\begin{center}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+One possible request & $X_{d_1}$ & $X_{d_2}$ & $X_{d_3}$ & $X_{d_4}$\\
+\midrule
+Tick $t$ & 1 & 1 & 0 & 1\\
+Tick $t+1$ & 0 & 0 & 1 & 1\\
+Tick $t+2$ & 1 & 1 & 0 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Choose one column at a time}
+Begin at a tick that performs a desired gate. Through tile $i$, all primary bits return after $D(i)$ ticks. Add a multiple of this period. All columns already chosen keep their values. The new tile is far enough away to follow its original 46-tick pattern.
+
+Adding $D(i)$ advances that pattern by 24 modulo 46. This visits all 23 phases of the same parity. Each of the eight possible columns of three bits occurs at both parities. Choose the multiple that supplies the next column and repeat.
+
+\aside{\textbf{The remaining step.} A moving reader can also recover the words in sequence. Choosing when to launch and which samples to keep remains external. A physical search needs to collect complete candidates, test the equation and report only a genuine solution.}
+
+\evidence{\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwentyThreeStrikePhase.lean}{Phases}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwentyThreeStrikeSparse.lean}{Spacing}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwentyThreeStrikeWindow.lean}{All triples}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwentyThreeStrikeRestore.lean}{Restore a word}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwentyThreeStrikeTrace.lean}{Moving reader}}

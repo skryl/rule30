@@ -11,9 +11,15 @@
 \liststudy{counters}{One instruction on two counters}
 \liststudy{counterclock}{One clock divides every input}
 \liststudy{return-route}{Can a program reuse a record?}
+\liststudy{arraygates}{Three moving bits run 128 gates}
 \liststudy{growing-route}{Let a growing word choose the next step}
 \liststudy{striphead}{Seven ways for a head to return}
+\liststudy{comparewrite}{An answer controls the next write}
+\liststudy{startword}{Two cells switch on a growing word}
+\liststudy{highgate}{A comparison reaches a third digit}
+\liststudy{twochannels}{Pass a write to the next station}
 \liststudy{search-route}{Search for a solution to an equation}
+\liststudy{wordtriples}{Every word, followed by any two others}
 \finishlist
 
 \input{universality/comparison.tex}
@@ -263,6 +269,8 @@ In the \readat{shuttle}{two-stage return}, the bit at site 1 travels out and ret
 The addressable lookup gives a single read. The repeating device restores a limited set of stations. A general memory needs a loop that reaches an arbitrary record, updates just that record, preserves the others and accepts the next computed address. The \readat{reclaim}{slot allocator} already reuses a released address, but the arithmetic of its scan determines the order.
 
 \evidence{\notes{QUAD_FETCH}{Addressed lookup}\quad\source{Quad/GliderFetchOrbit}{Readout}\quad\notes{QUAD_SHUTTLE}{Repeated transfers}\quad\href{\site\#proof?route=memory}{Recurrent memory experiments}}
+\input{universality/array-gates.tex}
+
 \study{growing-route}{ROUTE E \quad / \quad GROWING WORDS}{Let a growing word choose the next step}
 A row can encode an integer in the finite string of cells just beyond a moving head. The head rewrites that string, advances one place and tests again. A decision to turn back sends a physical message toward a fixed site.
 
@@ -329,6 +337,10 @@ One family first counts down to zero. On this same orbit, the two-step handoff r
 \href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/Rule30/BobbinLogicTailPrimeEpochSwitchStripHeadFeed.lean}{Repeated handoff}\quad
 \href{\repo/blob/3c4ea9f6ce596be757133f399a1369fb473e7960/research/bobbin/logic_return/PrimeSwitchStripHead.md}{Replay}}
 
+\input{universality/growing-control.tex}
+
+\input{universality/physical-writes.tex}
+
 \study{search-route}{ROUTE F \quad / \quad ARITHMETIC SEARCH}{Search for a solution to an equation}
 A program can also be represented by an equation. The Davis--Putnam--Robinson--Matiyasevich theorem gives a fixed integer polynomial $P$ for a universal machine $U$ such that
 \[
@@ -363,3 +375,5 @@ A physical implementation must preserve $x$, present each tuple to the verifier 
 
 \evidence{\href{https://doi.org/10.2307/2273588}{Jones, \emph{Universal Diophantine Equation}}\quad
 \source{Diophantine}{Integer reduction}\quad\source{PolynomialLatch}{Clock reduction}\quad\notes{POLYNOMIALS}{Quantifiers}}
+
+\input{universality/candidate-words.tex}

@@ -1,0 +1,89 @@
+\study{highgate}{ROUTE E \quad / \quad GROWING WORDS}{A comparison reaches a third digit}
+Start the \readat{comparewrite}{two comparisons} with both target bits zero. The result $Q=[A\le B]\land[D<C]$ enters a register beside a second independently chosen bit $S$. How far into the moving word can this decision reach?
+
+\sectiontitle{Carry the result}
+Number sites east from the moving head. After a short setup, positions 1 and 16 count modulo four. By cycle 115, position 111 joins as a third digit $R$. Every five ticks the head moves three sites west and
+\[
+ Q'=\neg Q,\qquad S'=S\oplus Q,\qquad R'=R\oplus(Q\land S).
+\]
+These are the low, middle and high bits of a counter modulo eight. The same physical word contains all three. The equations relate samples in a moving frame. No message travels 95 sites in five ticks.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,35);
+\draw[navy,thick] (7,18) -- (150,18);
+\foreach \x/\b/\d in {12/Q/1,30/S/16,144/R/111}{
+  \fill[teal] (\x,18) circle(4);
+  \node[text=white,font=\small] at (\x,18) {$\b$};
+  \node[text=navy,font=\scriptsize] at (\x,7) {$\d$};
+}
+\draw[graytext,<->] (30,27) -- (144,27);
+\node[fill=paper,font=\scriptsize,text=navy] at (87,27) {95 sites};
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{Hold the old target fixed}
+Choose $C=2$, $D=1$ and $S=1$. The native replay reads $R$ at site $-586$ on tick 961 and at site $-589$ on tick 966.
+\begin{center}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+$(A,B)$ & $(Q,S,R)$ before & $(Q,S,R)$ after & High digit\\
+\midrule
+$(1,2)$ & $(1,1,1)$ & $(0,0,0)$ & Flip\\
+$(2,1)$ & $(0,1,1)$ & $(1,1,1)$ & Hold\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+At cycles $116+4n$ the high digit flips precisely if both initial comparisons succeed and the initial $S$ is high. Both values of the old target occur on every consecutive pair of these visits.
+
+\aside{Two independently loaded configurations show that the bit at depth 113 can affect the later bit at 111. Returning a bit from arbitrarily deep storage to the head is still open.}
+
+\evidence{\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderHighGrow.lean}{Formation}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderHighPins.lean}{Inward read}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderHighDrive.lean}{Comparison}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderHighUse.lean}{Both targets}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderHighBeyond.lean}{Further writes}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/research/bobbin/logic_return/PrimeSwitchStripCompareOrderHigh.md}{Replay}}
+
+\study{twochannels}{ROUTE E \quad / \quad GROWING WORDS}{Pass a write to the next station}
+An isolated command crosses any number of empty stations. Each station computes two bits. Six ticks later the next station uses those same two cells as its inputs. What happens when the command meets stored data?
+
+\sectiontitle{Send a comparison}
+Use a fixed alternating background with the prescribed finite enclosure. Load $A,B$ at sites 29 and 30. Put one high at $53+12a$ and another at $54+12b$ for arbitrary nonnegative $a,b$. All other station inputs are low. On the moving ray $34+t$ the first arrival is at
+\[
+ T=12+6\min(a,b).
+\]
+The receiver can wait an arbitrarily long time. Starting at tick 6 its two sites alternate between $(A\oplus B,B)$ and $(A,B)$.
+
+\sectiontitle{Read the three answers}
+Columns give offsets from $29+t$ on each row. Brackets stand for one bit.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+Tick & 0 & 1 & 2 & 3\\
+\midrule
+$T$ & $A\oplus B$ & $B$ & 0 & 0\\
+$T+1$ & $A$ & $B$ & $[a\le b]$ & 1\\
+$T+2$ & $A\oplus(B\lor[a\le b])$ & $\neg B$ & $[a>b]$ & $[a=b]$\\
+$T+3$ & $A\oplus\neg(B\oplus[a\le b])$ & $B\oplus[a<b]$ & & \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The two updated bits appear one tick apart. Equality has a separate output. At an empty station the two writes are $[a\le b]$ and $[a<b]$. They distinguish all three orders.
+
+\sectiontitle{Follow the leading signal}
+The next station lies twelve sites west in the moving frame. Its two six-tick input cones each have thirteen sites. The easternmost site of each cone is the corresponding actual write at the preceding station. This explains how a chain of empty stations can transmit the answer without a separate copy at each station.
+
+With this preparation, an occupied station blocks the fastest path for the first write. A high masks it immediately or one tick later.
+
+\aside{\textbf{A second countdown.} Change the preparation west of a station holding \code{10}. Switching one remote command cell changes the write. The difference now travels one site west per tick for $4+2n$ ticks, where $n=3m+1$ for any $m\ge0$. At zero the next pair of sites settles to \code{01} after four or eight ticks according to that write. The encoder needs the first arrival time in advance.}
+
+\evidence{\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/CouplerStripeRelayKeep.lean}{Waiting}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/CouplerStripeRelayLink.lean}{Six ticks}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/CouplerStripeRelayWave.lean}{All stations}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/CouplerStripeRelayCompare.lean}{Comparison}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/Rule30/CouplerStripeRelayStop.lean}{Limit}\quad
+\href{\repo/blob/bcd53ef800a70f2239593b352375e3c3d5298e97/research/coupler/stripe_splice/README.md}{Countdown}\quad
+\href{\repo/blob/6871ab6290934296ce53099df429c5d2aba0d439/research/coupler/stripe_relay/README.md}{Replay}}
