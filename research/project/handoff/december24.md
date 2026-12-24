@@ -107,8 +107,12 @@ to implement X = Z XOR (A AND B). The [subsequent writes](../../bobbin/logic_ret
 on those same eight rows acquire dependence of degree three at
 every higher register. The action there depends on X for a subset
 of A,B chosen by a nonlinear test. The update times can be ordered.
-Find a representation in which the next address or command can
-be selected dynamically, preserving a still usable operand.
+An [ordered chain](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTripleFanChain.md)
+now uses the receiver as the next sender on every adjacent link.
+Changing a previous answer can change a later command. The
+sensitive input conditions can still differ from link to link.
+Seek a common run on which each link updates a usable operand
+and chooses a new operation.
 An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
 now links consecutive triples on a single orbit. Each link compares
 two stretches of that orbit, with a potentially different shift per
