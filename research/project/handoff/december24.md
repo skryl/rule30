@@ -170,8 +170,12 @@ The selected command is still fixed across cycles.
 lets four independent senders each choose a count and an operand.
 The minimum count determines which command acts on its own operand.
 The first of eight 13-cell words at a fixed station supplies all
-three local inputs. Try rearming the station with the result, so a
-later command can act on the updated memory.
+three local inputs. A [separate word](../../coupler/stripe_switch/REGISTER.md)
+of any finite width can now be loaded independently of all four
+counts. Twelve moving cells identify the winner and the next two
+writes are fixed delays away. Every old distinction in the word
+survives. The full return brings back the original data as well
+as the operation. Make a later packet act on the changed word.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
