@@ -1,0 +1,32 @@
+\study{growingarray}{ROUTE E \quad / \quad GROWING WORDS}{One command reaches every rank}
+Change one high cell at the origin to zero in a particular periodic background. The new row develops infinitely many separated controllers. Each repeatedly issues every operation on one bit. The same sites in the moving frame on the original orbit repeat after seven ticks.
+
+\sectiontitle{Select an operation with six cells}
+A different preparation on this background gives a choice of command. Group the six inputs into adjacent pairs at sites 188, 232 and 279 and their eastern neighbors. After one tick the three pairwise ORs $A,B,C$ appear at rays 189, 233 and 280. The first high wins.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllcr@{}}
+\toprule
+First high & Ray 283 & First use at 285 & Second use & First split\\
+\midrule
+$A$ & Hold & Hold & Clear & 197\\
+$B$ & Set & Invert & Clear & 388\\
+$C$ & Invert & Set & Invert & 328\\
+None & Clear & Set & Hold & 319\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{The last column is the first ray where two settled rows seven ticks apart disagree. Each choice starts the growing sequence at a different address.}
+
+\sectiontitle{Use both rows of the truth table}
+At tick $296+14k$, rays 281 and 282 give the command and ray 283 contains $q=\neg A\land(B\lor C)$. Four ticks later the same command finds $\neg q$. In each case the target changes according to the command. Its answer and its neighbor then operate on memory at ray 285. Both visits leave $\neg(A\lor B)$ in memory.
+
+\sectiontitle{Compare later operations}
+At any higher rank, take one settled period of the target. Even its successive changes distinguish the four choices, irrespective of the initial sampling phase. Two different choices always have a moment where equal old targets receive opposite writes.
+
+\aside{An arbitrarily high rank retains information about the initial decision. The controller still needs a way to select a new command from what it reads there.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeSwitchTowerSingle.lean}{Single cell}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeSwitchTowerResult.lean}{Array}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeSwitchTripleNext.lean}{Two uses}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeSwitchTripleResult.lean}{Later ranks}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/coupler/stripe_switch/TRIPLE.md}{Replay}}

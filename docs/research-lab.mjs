@@ -1,3 +1,4 @@
+import {bankExample,bankLast} from "./bank-lab.mjs";
 import {strikeExample,strikeTick,strikeStep} from "./strike-lab.mjs";
 import {researchPath} from "./research-links.mjs";
 import {contact} from "./contact.mjs";
@@ -180,6 +181,7 @@ function stripExample(operand="001"){
 const examples=[
   ["tags","alarm","Can one signal certify a halt?",alarm],
   ["tags","five","How five rules branch on a computed bit",five],
+  ["words","bank","Keep or erase a bit 88 cells away",bankExample],
   ["words","strip","Watch a new bit steer the next write",stripExample],
   ["simulation","logic","All 16 two-input logic gates at one site",logic],
   ["counters","timing","Detecting a simulated halt from pulse timing",timing],
@@ -200,6 +202,7 @@ export function attachExamples(root){
   for(const [,id,,render] of examples){
     const heading=root.querySelector('[data-lab="'+id+'"]');
     const region=heading.parentElement,panel=region.querySelector(".lab-content");
+    let bankQ=0,bankTime=44;
     let axis="column",gate=7,strikeBits="110",strikeTime;
     function load(){
       if(!panel.childElementCount)panel.innerHTML=render();
@@ -210,6 +213,17 @@ export function attachExamples(root){
       if(!b)return;
       const d=b.dataset;
       let selected;
+      if(id==="bank"){
+        if(d.bankQ!==undefined)bankQ=+d.bankQ;
+        else if(d.bankJump!==undefined)bankTime=+d.bankJump;
+        else if(d.bankStep)bankTime=Math.max(0,Math.min(bankLast,bankTime+Number(d.bankStep)));
+        else return;
+        const key=b.getAttributeNames().find(name=>name.startsWith("data-bank-"));
+        panel.innerHTML=bankExample(bankQ,bankTime);
+        const focus=panel.querySelector("["+key+'="'+b.getAttribute(key)+'"]');
+        (focus.disabled?panel.querySelector("[data-bank-step]:enabled"):focus).focus({preventScroll:true});
+        return;
+      }
       if(id==="strike"){
         strikeTime??=strikeTick(64);
         if(d.strikeInput)strikeBits=d.strikeInput;

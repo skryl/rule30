@@ -19,6 +19,6 @@ Approach & Demonstrated here & What a general machine still needs\\
 \endgroup
 
 \sectiontitle{Compare the quantifiers}
-For every input and every time limit we might be able to build a circuit large enough to run until that limit. Universal simulation asks for a single initialization for each input, one that keeps working for every required step. A proof of the former cannot simply interchange the order of these choices.
+A circuit built for a time limit may need rebuilding at a later deadline. Universal simulation needs one initialization per input that works for every required step.
 
-Another distinction is easy to miss. A detector may work on every program in a restricted class. A universal source compiler may work on a different class. To put the two theorems together, the output of the compiler has to satisfy all the hypotheses of the detector.
+A detector may work on every program in one class while a universal compiler produces programs in another. To combine the results, check every detector hypothesis on the compiler's output.
