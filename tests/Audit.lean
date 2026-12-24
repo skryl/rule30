@@ -163928,3 +163928,39 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Tag.Return.Needle.complete
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Tag.Return.Needle.uniquePath
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.Panel.controls
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.Panel.length
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.exactValue
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.flight_eq
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.arriving
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.later
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.reload
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.cycle
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.collision
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.decision
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.carry
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.repeated
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.suffix
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.east
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.west
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.total
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.length
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.packet
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.assembled
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.retained
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.together
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.initial
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.step
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.body
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.alive
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.controlled
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.edge
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.update
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.boundary
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.liveCarry
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.endCell
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.Panel.countNext
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.Panel.counting
+#print axioms Rule30.WriteChain.Strip.Head.Train.Rearm.Panel.four
+}
