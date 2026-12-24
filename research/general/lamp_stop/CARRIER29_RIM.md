@@ -12,9 +12,9 @@ fires. The computed count decides the first arrival's date, position and
 payload. A payload of zero still arrives. These results do not give an
 unbounded machine that decides for itself whether to halt.
 
-The [58-tick carrier search](CARRIER29_RAIL_LOCK.md) tests how much
-freedom is left in the repeating western stock and gives a finite
-patch that first fails at ray 884.
+The [58-tick carrier theorem](CARRIER29_RAIL_LOCK.md) proves that
+if the first 884 rays return, their first 293 bits are forced.
+A finite patch shows that 883 rays are insufficient.
 
 ## From a number to a wave
 

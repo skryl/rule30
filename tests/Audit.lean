@@ -161222,3 +161222,34 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Family.common
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Family.difference
 }
+audit_batch {
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut4
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut6
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut8
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut14
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut17
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut26
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut34
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut37
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut43
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut50
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut62
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.cut70
+#print axioms Rule30.LampStop.Carrier29.RailLock.Checked.certificate
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.window
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.short
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.full
+#print axioms Rule30.LampStop.Carrier29.RailLock.Strip.reset
+#print axioms Rule30.LampStop.Carrier29.RailLock.Seen.endPort
+#print axioms Rule30.LampStop.Carrier29.RailLock.copySeen
+#print axioms Rule30.LampStop.Carrier29.RailLock.copied
+#print axioms Rule30.LampStop.Carrier29.RailLock.advanceColumn
+#print axioms Rule30.LampStop.Carrier29.RailLock.copyAt
+#print axioms Rule30.LampStop.Carrier29.RailLock.Window.edges
+#print axioms Rule30.LampStop.Carrier29.RailLock.Window.lift
+#print axioms Rule30.LampStop.Carrier29.RailLock.Window.noHalf
+#print axioms Rule30.LampStop.Carrier29.RailLock.Window.forced
+#print axioms Rule30.LampStop.Carrier29.RailLock.threshold
+#print axioms Rule30.LampStop.Carrier29.RailLock.Window.interior
+#print axioms Rule30.LampStop.Carrier29.RailLock.uniqueWest
+}

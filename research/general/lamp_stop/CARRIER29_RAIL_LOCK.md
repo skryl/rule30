@@ -7,9 +7,9 @@ standard 58-tick output of the [divider](CARRIER29_RIM.md). Require
 every intervening ray to repeat after 58 ticks while waiting for
 the active pulse.
 
-The [scalar search](carrier29_rail_lock.py) finds exactly one
-indefinitely extendible choice in this class, the existing 293-ray
-carrier. There is a long finite alternative. It changes ray 132 and
+The [Lean theorem](../../../Rule30/LampStopCarrier29RailLockTheorem.lean)
+proves that exactly one continuation in this class extends indefinitely,
+the existing 293-ray carrier. There is a long finite alternative. It changes ray 132 and
 still passes the return test through ray 883. At ray 884 the return
 fails.
 
@@ -27,9 +27,24 @@ three facts about the resulting ordinary Rule 30 orbit.
   58 ticks later.
 * At ray 884 the actual values at ticks 0 and 58 differ.
 
-The [unbounded-length proof](../../../Rule30/LampStopCarrier29RailLockRigid.lean)
-currently takes the finite search certificate as a hypothesis. The
-complete kernel verification of that certificate is in progress.
+The [certificate](../../../Rule30/LampStopCarrier29RailLockCheck8.lean)
+and [induction](../../../Rule30/LampStopCarrier29RailLockRigid.lean)
+give a matching upper bound. It applies to an arbitrary initial row.
+The [finite-window version](../../../Rule30/LampStopCarrier29RailLockWindow.lean)
+only assumes the prescribed input on ticks 0 through 57. A ray passes
+when it has the same bit at ticks 0 and 58 in the moving coordinates.
+
+* If the first 884 rays pass, the initial bits on the first 293
+  are forced. The example at 883 makes this threshold exact.
+* If the first `w` rays pass, no output at the end of the strip
+  can have two identical 29-tick halves. This includes the final
+  boundary even if the following ray fails.
+* With at least `m+883` passing rays, every bit on ray `m` is
+  fixed throughout ticks 0 through 57. A permanent input and a
+  return on every ray force the entire western orbit at all times.
+
+Here a boundary reports a bit and its OR with the eastern neighbor.
+An isolated bit could have a shorter period than this pair.
 
 ## Why the search is finite
 
@@ -66,7 +81,7 @@ can still be unbounded.
 make orbit_fast
 python3 -m research.general.lamp_stop.carrier29_rail_lock --graph
 RULE30_RAIL_LOCK=1 python3 -m unittest tests.python.general.test_lamp_stop_carrier29_rail_lock
-lake build Rule30.LampStopCarrier29RailLockWitness Rule30.LampStopCarrier29RailLockRigid
+lake build Rule30.LampStopCarrier29RailLockTheorem
 ~~~
 
 The tests use both the scalar cone and the accelerated runner on
