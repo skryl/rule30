@@ -81,6 +81,10 @@ now reports the first occupied record on a single moving cell,
 with no time limit or false alarm on empty input. It overwrites
 an old bit and compares both values. Produce the record during
 execution, or preserve a second unread record for a later visit.
+[Linked slots](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLink.md)
+already make four successive writes at one moving cell. The gap
+before a later record chooses NOR, AND or a direct transfer. Try
+to replace the prepared spacing by an earlier computed choice.
 Start with these integrated targets.
 
 ```sh
