@@ -182,6 +182,12 @@ a fresh operand or selectively launch a new count.
    uses a single moving reader and a single fixed line through
    the origin. All its movements are causal. Its distance from
    that line still acts as an external register.
+   A [two-cell decision at impact](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_GUARD_RUN.md)
+   now ends a terminal trip without a return. On the selected path
+   the first pair different from 11 gives 01 for halt and 10 for
+   continue. Off the path those pairs have no such meaning. For
+   a live result, find a physical way to end the return and launch
+   the next trip without the straight-line reference.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
