@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [10:55 UTC draft](https://github.com/skryl/rule30/commit/6fb93de8f2ca0076bc00e31349dd977cd527b44b)
+Use `main` for integrated results. The [11:24 UTC draft](https://github.com/skryl/rule30/commit/205fc3bf950d7869ecb97df9e3ab5c2b1498d20c)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 39 changed files against `05054339b`. Compare each draft
+preserves 63 changed files against `9cfbe3251`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -29,11 +29,20 @@ git log --oneline "$draft^1"..origin/main
 
 Check the histories before bringing individual files into a clean
 checkout. This checkpoint includes the three-bit lab, its proof index
-and eight new book pages under test. It also includes work on local
-communication between probes, passage through a loaded slot and the
-effect of the upper comparison bit. Build the book from source to
-regenerate the PDF and source archive. Rebuild the offline ZIP from
-the site sources. Check site replay and Chromium before publication.
+and eleven new book pages under test. The PDF and source archive in
+the draft are from an earlier build. Regenerate them from the book
+sources. Rebuild the offline ZIP from the site sources and check the
+site replay and Chromium before publication.
+
+The research drafts are `EscortWake` (samples around a turn),
+`StripeDock` (a stationary interface), `OrderBridgeDeep` (longer
+transfers) and `StrikeDial` (a delayed gate). For the latter use
+the first changed primary write with lead parameter 4n. Cut the
+timer from the preceding 92n ticks. A 46-tick repeat makes the data
+contribution to the target cancel over each pair of periods. Finish
+the cancellation proof and use fixed input polarities to obtain
+a controlled XOR on the last tick. Replay all eight triples and
+check the entire earlier trace. The delay is set in advance.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -58,11 +67,21 @@ the site sources. Check site replay and Chromium before publication.
    has repeated transfers at unbounded depths, measured across dates.
    A [comparison-loaded latch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderLatch.md)
    counts modulo four every five ticks. The deep transfers differ
-   even at equal latch phase. Find an operation that reads them.
+   even at equal latch phase. A [third digit](../../bobbin/logic_return/PrimeSwitchStripCompareOrderHigh.md)
+   counts with the first two and can receive a bit from two positions
+   farther east. A [one-bit transfer](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridge.md)
+   delivers an answer through arbitrary distances to a new
+   comparison station. Every station uses fresh prepared space.
+   Send the high digit into a reusable receiver or make a distant
+   write return to the low pair.
    The [two-lane relay](../../coupler/stripe_relay/README.md) sends both
    literal writes to the next slot through any number of empty
    receivers. A loaded slot uses the incoming comparison and masks
-   the fastest path onward. Try a later path through a loaded slot.
+   the fastest path onward. With [different western preparation](../../coupler/stripe_splice/README.md)
+   the loaded slot now sends a computed bit into a second countdown.
+   Only one remote cell has to change to choose either exit.
+   The encoder still needs the date of the first contact. Remove that
+   requirement and let a later write start another countdown.
 2. The [second cyclic tag write](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
    [reopens the same program](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN_PORT.md).
    Recover a new length shift for arbitrary later appends. The
@@ -91,9 +110,13 @@ the site sources. Check site replay and Chromium before publication.
    A shared finite controller still reacts instantaneously to either
    reader. At later visits their separation is exactly
    181116 G d floor(i/(8229 G−1)), unbounded on every infinite run.
-   Find a physical return signal or separate their control until
-   they can communicate locally. Check the same schedule against
-   simple moving boundaries before treating the observer as weak.
+   The [independent pair](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT.md)
+   now uses no shared control in flight. Each path turns at its own
+   first low. Exactly one meeting of the return signals launches the
+   next instruction. These signals are external. Check whether cells
+   can carry a physical mark beyond the first low, or select the
+   same encounters by a different mechanism. The independent pair
+   is the strongest result here for local communication.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
@@ -126,6 +149,10 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFixed
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeUse
+lake build Rule30.CouplerStripeSpliceObserve
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderHighBeyond
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTandemFixed
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderLatchWake
 lake build Rule30.CouplerStripeRelayResult
