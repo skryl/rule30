@@ -191,6 +191,12 @@ events with finite witnesses. When delays are bounded, tests that
 use a fixed number of bits past the marker become periodic. This
 leaves an unknown bound on some inputs. Seek a way to retain the
 history of a specific chain or to change the controller.
+[All visited addresses](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlot.md)
+are now classified. Either the scan visits the entire list of
+generated depths or it visits an initial segment and one extra
+depth outside the list. At each visited depth the comparisons
+are constant or alternate. With two inputs at depths eight and
+nine, their XOR determines whether the maximum depth is nine.
 
 Start with these integrated targets.
 
