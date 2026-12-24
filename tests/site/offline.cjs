@@ -39,6 +39,7 @@ const assert=require("node:assert/strict");
       await go("simulator?computer=eight&run=a2&k=40","#bb-outcome","Halted");
       await go("simulator?computer=eight&run=track&k=141","#track-stage","Round 2 · write Y records");
       await go("simulator?computer=eight&run=latch","#listen-report","Report at pulse 261");
+      await go("proof?lab=join",".join-tick","Tick 61 → 62");
       await go("proof?lab=fanout",".fan-ones","44 of 44 high");
       await go("proof?lab=bank",".bank-tick","Tick 44 → 45");
       await go("proof?lab=strike",".strike-tick","Tick 1,579");
