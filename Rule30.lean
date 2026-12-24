@@ -9668,3 +9668,6 @@ import Rule30.BobbinLogicReturnCyclerTwinProductCost
 
 import Rule30.BobbinRelayRailTwinStageTurnGatedDoubleFork
 import Rule30.BobbinRelayRailTwinStageTurnGatedDoubleForkRun
+
+import Rule30.BobbinLogicTailPrimeEpochSwitchLink
+import Rule30.BobbinLogicTailPrimeEpochSwitchCrossing

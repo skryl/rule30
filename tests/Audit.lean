@@ -161535,3 +161535,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Double.Fork.periodic
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Double.Fork.both
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Link.written
+#print axioms Rule30.WriteChain.Link.mask
+#print axioms Rule30.WriteChain.Path.written
+#print axioms Rule30.WriteChain.Path.bounds
+#print axioms Rule30.WriteChain.history
+#print axioms Rule30.WriteChain.Path.transfer
+#print axioms Rule30.WriteChain.crossing
+#print axioms Rule30.WriteChain.Arrives.length
+}
