@@ -163550,3 +163550,47 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Flow.physical
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Flow.repeated
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.split
+#print axioms Rule30.WriteChain.Strip.Head.Train.splitTime
+#print axioms Rule30.WriteChain.Strip.Head.Train.splitPlace
+#print axioms Rule30.WriteChain.Strip.Head.Train.movie
+#print axioms Rule30.WriteChain.Strip.Head.Train.front
+#print axioms Rule30.WriteChain.Strip.Head.Train.checked
+#print axioms Rule30.WriteChain.Strip.Head.Train.actions
+#print axioms Rule30.WriteChain.Strip.Head.Train.clock
+#print axioms Rule30.WriteChain.Strip.Head.Train.update
+#print axioms Rule30.WriteChain.Strip.Head.Train.length
+#print axioms Rule30.WriteChain.Strip.Head.Train.certified
+#print axioms Rule30.WriteChain.Strip.Head.Train.flank
+#print axioms Rule30.WriteChain.Strip.Head.Train.east
+#print axioms Rule30.WriteChain.Strip.Head.Train.radius
+#print axioms Rule30.WriteChain.Strip.Head.Train.emit
+#print axioms Rule30.WriteChain.Strip.Head.Train.advance
+#print axioms Rule30.WriteChain.Strip.Head.Train.advanceUnit
+#print axioms Rule30.WriteChain.Strip.Head.Train.traverse
+#print axioms Rule30.WriteChain.Strip.Head.Train.mailLength
+#print axioms Rule30.WriteChain.Strip.Head.Train.addMail
+#print axioms Rule30.WriteChain.Strip.Head.Train.lineLength
+#print axioms Rule30.WriteChain.Strip.Head.Train.pass
+#print axioms Rule30.WriteChain.Strip.Head.Train.loop
+#print axioms Rule30.WriteChain.Strip.Head.Train.arrives
+#print axioms Rule30.WriteChain.Strip.Head.Train.undo
+#print axioms Rule30.WriteChain.Strip.Head.Train.read
+#print axioms Rule30.WriteChain.Strip.Head.Train.flipOnly
+#print axioms Rule30.WriteChain.Strip.Head.Train.load
+#print axioms Rule30.WriteChain.Strip.Head.Train.flip
+#print axioms Rule30.WriteChain.Strip.Head.Train.held
+#print axioms Rule30.WriteChain.Strip.Head.Train.parity
+#print axioms Rule30.WriteChain.Strip.Head.Train.test
+#print axioms Rule30.WriteChain.Strip.Head.Train.arrivalTime
+#print axioms Rule30.WriteChain.Strip.Head.Train.arrival
+#print axioms Rule30.WriteChain.Strip.Head.Train.decision
+#print axioms Rule30.WriteChain.Strip.Head.Train.choice
+#print axioms Rule30.WriteChain.Strip.Head.Train.write
+#print axioms Rule30.WriteChain.Strip.Head.Train.orbit
+#print axioms Rule30.WriteChain.Strip.Head.Train.migration
+#print axioms Rule30.WriteChain.Strip.Head.Train.reaches
+#print axioms Rule30.WriteChain.Strip.Head.Train.contact
+#print axioms Rule30.WriteChain.Strip.Head.Train.output
+}
