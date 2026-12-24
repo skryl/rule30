@@ -162638,3 +162638,31 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Switch.Register.Fixed.Flight.programmed
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Epoch.Half.Memory.Switch.Register.Fixed.Flight.arbitrary
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.tall
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.pos
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.double
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.indexed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.record
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.middle
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.later
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.copy
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.join
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.same
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.hit
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.sticky
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.more
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.tile
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.blockStep
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.stageStep
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.vectorSize
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.size
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.recur
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.reached
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.stepping
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.walked
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.captured
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.tintAlarm
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.reduction
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.fixedReduction
+}

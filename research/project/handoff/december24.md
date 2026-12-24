@@ -291,6 +291,15 @@ identify exactly the command dates. This holds even for the recurring
 raw input `10000`, with arbitrary fixed lag and warmup. An alarm that
 skips ordinary commands is outside this bound.
 
+[The alarm-only test](../../queue_dial/coda/README.md) covers any
+passive finite-state reader of these packets, including an arbitrary
+finite starting offset. Lean gives a finite procedure deciding whether
+it ever signals. A computable setup for all CM2 inputs with the correct
+eventual alarm would therefore decide CM2 halting, contradicting
+[Dudenhefner's Theorem 6](https://doi.org/10.4230/LIPIcs.FSCD.2022.16).
+The reduction uses that external theorem. It leaves active probes or
+unbounded timing mechanisms open.
+
 **Next test.** Make the observed row carry a difference between equal-length
 inputs before scheduling, and generate the waiting intervals on the
 Rule 30 row. Truncating the old front comparison to any fixed width

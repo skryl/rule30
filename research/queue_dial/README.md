@@ -25,6 +25,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [A live queue turns mixed inputs into a common train of flags](chorus/README.md) | [queue_dial_chorus.py](chorus/queue_dial_chorus.py) | [1 of 4](../../Rule30/QueueDialChorusTiming.lean "Rule30.QueueDialChorusTiming") |
 | [Two switches that cost at most six ordinary ticks](click/README.md) | [queue_dial_click.py](click/queue_dial_click.py) | [1 of 7](../../Rule30/QueueDialClickGrid.lean "Rule30.QueueDialClickGrid") |
 | [One continuous moving probe reads a five-rule computation](coast/README.md) | [queue_dial_coast.py](coast/queue_dial_coast.py) | [1 of 8](../../Rule30/QueueDialCoastResult.lean "Rule30.QueueDialCoastResult") |
+| [Deciding whether a finite reader ever signals](coda/README.md) | [queue_dial_coda.py](coda/queue_dial_coda.py) | [1 of 6](../../Rule30/QueueDialCodaResult.lean "Rule30.QueueDialCodaResult") |
 | [An early 0110 signal dies and a regenerated one gets through](collision/README.md) | [queue_dial_collision.py](collision/queue_dial_collision.py) | [1 of 12](../../Rule30/QueueDialCollisionResult.lean "Rule30.QueueDialCollisionResult") |
 | [One moving tap crosses many working vetoes](corridor/README.md) | [queue_dial_corridor.py](corridor/queue_dial_corridor.py) | [1 of 7](../../Rule30/WatchHeadCanalSafe.lean "Rule30.WatchHeadCanalSafe") |
 | [Two moving cursors for the same queue](cursor/README.md) | [queue_dial_cursor.py](cursor/queue_dial_cursor.py) | [1 of 8](../../Rule30/QueueDialCursorResult.lean "Rule30.QueueDialCursorResult") |
