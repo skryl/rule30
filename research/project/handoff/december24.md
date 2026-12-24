@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [06:58 UTC draft](https://github.com/skryl/rule30/commit/c3dc70104e94b9bacfae944892e788fe8e2e199b)
+Use `main` for integrated results. The [07:30 UTC draft](https://github.com/skryl/rule30/commit/455c628cf9a73af8df0a8d753aa178eb60f90f01)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 26 changed files against `c657d6723`. Compare each draft
+preserves 58 changed files against `56c88e967`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -30,21 +30,20 @@ git log --oneline "$draft^1"..origin/main
 Check the histories before bringing individual files into a clean
 checkout. The draft is a snapshot of several concurrent lines of work.
 
-1. Connect the [one-step cyclic tag machine](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG.md)
-   to the [depth-free comparison](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ORBIT.md).
-   In `ChoiceChainFlow*`, a single forward transition preserves the
-   unused records. Prove an infinite execution law, then isolate where
-   the next dividend, next length and command could come from. The
-   sign of each rear count is currently installed in the row.
+1. Connect the [second cyclic tag decision](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_READER.md)
+   to the [periodic divider](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_FLOW.md).
+   The draft `ChoiceChainFlowDigits` gives every quotient on one orbit.
+   Locate each return with bounded local operations. Check whether
+   a generated remainder can change the next write, including the
+   power of two for the next queue length. Examine `TagReturn*`.
 2. In the [interior strip](../../bobbin/logic_return/PrimeSwitchStrip.md)
    look for a recurrent branch that returns computed bits as new,
    independently changeable operands. The [two-pin result](../../bobbin/logic_return/PrimeSwitchStripPins.md)
    already gives a conditional move and a second read.
-3. The [external queue receiver](../../queue_dial/orbit/README.md)
-   reacquires the rear after each write. Try removing the remaining
-   front timer and account for the unbounded state of the receiver.
-   A space translation of one orbit cannot give an input-dependent
-   pattern that is recognized anywhere.
+3. The [external queue receiver](../../queue_dial/sieve/README.md)
+   now consumes a binary packet stream and an activation marker.
+   Look for a physical replacement for the chain of filters.
+   The filters can collectively hold the whole queue.
 4. Recheck `RouteVectorPatch` and `RouteTreeAnswer` against
    the full LampStop dependencies. The NAND alarm has passed.
    Keep the moving bus and addressed tree in the drafts until
@@ -57,11 +56,11 @@ draft work in the checkpoint.
 
 ```sh
 cat lean-toolchain
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagFixed
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainOrbitShared
-lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripReadback
-lake build Rule30.QueueDialOrbitResult
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowStep
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReaderHalt
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDivision
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripHeadRun
+lake build Rule30.QueueDialSieveResult
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowDigits
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteVectorPatch
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteTreeAnswer
 ```
@@ -153,7 +152,8 @@ tends to infinity. With [two initial pins](../../bobbin/logic_return/PrimeSwitch
 it can give NAND, XNOR and implication after an arbitrary countdown.
 NAND determines the next head site. One operand survives for a
 second conditional move. A count, decision and repeated later
-operations are thus present on the same orbit.
+operations are thus present on the same orbit. [All seven transitions](../../bobbin/logic_return/PrimeSwitchStripHead.md)
+now have exact return times and a physical readout on that orbit.
 
 **Next test.** Recover two freshly computed bits as independent
 operands after the return. Preserve the rest of the word at a cut
@@ -264,12 +264,22 @@ The program and input length set the observation date. Only smaller
 examples were replayed. The early phase outputs are prepared before
 the later tape read and cannot have been caused by it.
 
-**Next test.** Turn the front code and rear phase back into a
-dividend, and obtain the correct power-of-two shift for the new
-length without preloading an execution history. The draft
-`Flow.advance` restores the entire unconsumed suffix in forward
-time, with one restriction. The current block must have the correct
-rear sign. Check whether the front can affect any later reload.
+[The new head](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_READER.md)
+now combines with the next payload's nonempty bit to choose the
+second append. A four-cell test detects exhaustion within two steps.
+A conditional second write and an unbounded execution law remain open.
+
+[The periodic divider](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_FLOW.md)
+also restores the entire unused suffix. A first low followed by a
+bounded phase scan gives the remainder. The divisible case needs
+only two cells at the first low. In the draft, a later translated
+row admits the quotient and a reset rear. Check `Flow.repeated` and
+independently replay the locations from a single seed.
+
+**Next test.** Make the quotient carry a data-dependent correction
+into an identical next instruction. Recover the required shift from
+the current tape without preloading further commands. The current
+periodic reload signs depend only on the chosen divisor.
 
 ## 3. Reuse a routed instruction after the alarm
 
@@ -428,6 +438,12 @@ The Rule 30 row never receives a message.
 timing after each append and discards the temporary clocks. The
 receiver still holds a growing front distance and uses distributed
 comparison latches. The Rule 30 seeds differ only by translation.
+
+[Sieve](../../queue_dial/sieve/README.md) sends a single binary stream
+along a series of external filters. Only one activation packet varies
+with input after aligning the first high. The filters recover both
+commands and return the halt answer to a stationary receiver. The
+amount of distributed state still has no fixed bound.
 
 **Next test.** Generate the waiting intervals on the Rule 30 row.
 An unbounded scheduler can make a simple periodic stream appear
