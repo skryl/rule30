@@ -165318,3 +165318,45 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.Pair.addressB
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.Race.Dual.Pair.retained
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Bridge.firstTwo
+#print axioms Rule30.WriteChain.Bridge.geometry
+#print axioms Rule30.WriteChain.Bridge.order
+#print axioms Rule30.WriteChain.Bridge.later
+#print axioms Rule30.WriteChain.Bridge.uses
+#print axioms Rule30.WriteChain.Bridge.atContact
+#print axioms Rule30.WriteChain.Bridge.Track.write
+#print axioms Rule30.WriteChain.Bridge.laneWrite
+#print axioms Rule30.WriteChain.Bridge.starts
+#print axioms Rule30.WriteChain.Bridge.firstWrites
+#print axioms Rule30.WriteChain.Bridge.controls
+#print axioms Rule30.WriteChain.Bridge.Track.record
+#print axioms Rule30.WriteChain.Bridge.length
+#print axioms Rule30.WriteChain.Bridge.append
+#print axioms Rule30.WriteChain.Bridge.toggled
+#print axioms Rule30.WriteChain.Bridge.preserved
+#print axioms Rule30.WriteChain.Bridge.lowFixed
+#print axioms Rule30.WriteChain.Bridge.historyCycle
+#print axioms Rule30.WriteChain.Bridge.range
+#print axioms Rule30.WriteChain.Bridge.encode
+#print axioms Rule30.WriteChain.Bridge.decodePhase
+#print axioms Rule30.WriteChain.Bridge.readGate
+#print axioms Rule30.WriteChain.Bridge.enumerate
+#print axioms Rule30.WriteChain.Bridge.odd
+#print axioms Rule30.WriteChain.Bridge.returns
+#print axioms Rule30.WriteChain.Bridge.modulo
+#print axioms Rule30.WriteChain.Bridge.recover
+#print axioms Rule30.WriteChain.Bridge.choosePin
+#print axioms Rule30.WriteChain.Bridge.active
+#print axioms Rule30.WriteChain.Bridge.warm
+#print axioms Rule30.WriteChain.Bridge.atGate
+#print axioms Rule30.WriteChain.Bridge.realize
+#print axioms Rule30.WriteChain.Bridge.circuit
+#print axioms Rule30.WriteChain.Bridge.depends
+#print axioms Rule30.WriteChain.Bridge.entry
+#print axioms Rule30.WriteChain.Bridge.same
+#print axioms Rule30.WriteChain.Bridge.respond
+#print axioms Rule30.WriteChain.Bridge.grows
+#print axioms Rule30.WriteChain.Bridge.postRepair
+#print axioms Rule30.WriteChain.Bridge.arbitrary
+}
