@@ -165875,3 +165875,39 @@ audit_batch {
 #print axioms Rule30.WriteChain.Relay.physical
 #print axioms Rule30.WriteChain.Relay.repeatComparison
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.sweep_ok
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.tick
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.execute
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.slide
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.drop
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.beginAt
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.sub
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.pulse
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.again
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.size
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.first
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.cross
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.load
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.move
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.sites
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.input
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.write
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.forever
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.cycle
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.beginsWith
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.continueAt
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.east
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.single
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.start
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.handoff
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.arrives
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.west
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.along
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.live
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.result
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.control
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.periods
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.matched
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Latch.ongoing
+}
