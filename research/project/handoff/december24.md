@@ -30,19 +30,21 @@ git log --oneline 17caa07df..origin/main
 Check the histories before bringing individual files into a clean
 checkout. The draft is a snapshot of several concurrent lines of work.
 
-1. Prioritize the **two-counter stream**. The [finite chain](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_PROOF.md)
-   retains both counts through any prepared number of tests.
-   Align the first debit of every chain at one time and place,
-   then check for a common periodic continuation.
-2. In `BobbinLogicTailPrimeEpochSwitchScan*`, find a moving control
-   boundary that accepts feedback from the growing end. The fixed
-   prefix only sends information outward. The [flight proof](../../bobbin/logic_return/PrimeSwitchFlight.md)
-   now builds against the full `CascadeBoard` dependencies. It proves
-   a remote choice with a finite preloaded strip.
-3. [A moving pair](../../queue_dial/pin/ROVE.md) finds its contacts
-   without a tap table. [One scheduled positive cell](../../queue_dial/pin/TONE.md)
-   suffices with a tap table. Make the gate physical and account
-   for its timing resources.
+1. Connect the [one-step cyclic tag machine](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG.md)
+   to the [depth-free comparison](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ORBIT.md).
+   In `ChoiceChainFlow*`, a single forward transition preserves the
+   unused records. Prove an infinite execution law, then isolate where
+   the next dividend, next length and command could come from. The
+   sign of each rear count is currently installed in the row.
+2. In the [interior strip](../../bobbin/logic_return/PrimeSwitchStrip.md)
+   look for a recurrent branch that returns computed bits as new,
+   independently changeable operands. The [two-pin result](../../bobbin/logic_return/PrimeSwitchStripPins.md)
+   already gives a conditional move and a second read.
+3. The [external queue receiver](../../queue_dial/orbit/README.md)
+   reacquires the rear after each write. Try removing the remaining
+   front timer and account for the unbounded state of the receiver.
+   A space translation of one orbit cannot give an input-dependent
+   pattern that is recognized anywhere.
 4. Recheck `RouteVectorPatch` and `RouteTreeAnswer` against
    the full LampStop dependencies. The NAND alarm has passed.
    Keep the moving bus and addressed tree in the drafts until
@@ -50,15 +52,16 @@ checkout. The draft is a snapshot of several concurrent lines of work.
 
 ### Verification and entry points
 
-At the checkpoint, the active proof families outside the main
-import list included these build targets. Some may still be drafts.
+The first four build targets are on main. The last three depend on
+draft work in the checkpoint.
 
 ```sh
 cat lean-toolchain
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainShared
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleStreamShared
-lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripRecur
-lake build Rule30.QueueDialKiteResult
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagFixed
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainOrbitShared
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripReadback
+lake build Rule30.QueueDialOrbitResult
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowStep
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteVectorPatch
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteTreeAnswer
 ```
@@ -142,10 +145,19 @@ to fixed-depth exterior regions at both extremes. Its computable
 deadline can depend on the patch. A head falling farther behind a
 front or a stationary detector in the interior is outside this bound.
 
-**Next test.** Move the controller far enough along the growing
-word that a previously generated pair can select the next update.
-Check whether unread data and the changing read position survive
-each move.
+The [interior head](../../bobbin/logic_return/PrimeSwitchStrip.md)
+uses a finite word between an alternating west and a blank east.
+The head eventually leaves every bounded strip by the light front.
+A two-bit write, read and move recurs indefinitely while active width
+tends to infinity. With [two initial pins](../../bobbin/logic_return/PrimeSwitchStripPins.md)
+it can give NAND, XNOR and implication after an arbitrary countdown.
+NAND determines the next head site. One operand survives for a
+second conditional move. A count, decision and repeated later
+operations are thus present on the same orbit.
+
+**Next test.** Recover two freshly computed bits as independent
+operands after the return. Preserve the rest of the word at a cut
+that can actually occur again.
 
 ## 2. Make the signed counter branch on its own count
 
@@ -230,10 +242,34 @@ At a chosen depth the quotient, complemented remainder and direct
 remainder indicator cells are all proved. The finite encoder never
 computes a quotient.
 
-**Next test.** Align the chain of depth k at tick 28+2715k in a
-frame moving east. Check whether the resulting infinite row has
-fixed periodic exteriors, then prove the forward reports without
-any depth parameter.
+The [aligned comparison](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ORBIT.md)
+now removes the chosen depth. Stage r uses tick 780+14865r and site
+68−6931r for every input. A low first occurs at r = i exactly if i < j.
+The rear can be read by counting consecutive positive markers, possibly
+over many later stages. A single finite patch with a fixed 21,796-cell
+western period runs forever. The initial j positive records specify the
+entire future sequence of rear signs. They are a unary input.
+
+[All five commands](../../bobbin/relay/TWIN_GATED_BUNDLE_STREAM_PROOF.md)
+are now available after the live debit for every legal program prefix.
+A [programmable remainder table](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TABLE.md)
+sets both registers. The front gains the quotient and a digit-selected
+quantity. The rear takes a second digit-selected value.
+
+The [tag result](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG.md)
+uses that table with a least-significant-bit head and a terminal one.
+It handles one exact `CTS.next` at any nonempty configuration of the
+fixed eight-rule source, including one raw bit for an empty output.
+The program and input length set the observation date. Only smaller
+examples were replayed. The early phase outputs are prepared before
+the later tape read and cannot have been caused by it.
+
+**Next test.** Turn the front code and rear phase back into a
+dividend, and obtain the correct power-of-two shift for the new
+length without preloading an execution history. The draft
+`Flow.advance` restores the entire unconsumed suffix in forward
+time, with one restriction. The current block must have the correct
+rear sign. Check whether the front can affect any later reload.
 
 ## 3. Reuse a routed instruction after the alarm
 
@@ -387,6 +423,11 @@ zero. A regular external network reports a colored packet every six
 ordinary ticks. It selects the correct commands using local messages
 and two moving reflectors. Its state spreads over unbounded space.
 The Rule 30 row never receives a message.
+
+[Orbit](../../queue_dial/orbit/README.md) now recovers the rear
+timing after each append and discards the temporary clocks. The
+receiver still holds a growing front distance and uses distributed
+comparison latches. The Rule 30 seeds differ only by translation.
 
 **Next test.** Generate the waiting intervals on the Rule 30 row.
 An unbounded scheduler can make a simple periodic stream appear
