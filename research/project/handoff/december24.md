@@ -84,7 +84,11 @@ checkout. Work in this order.
    marker sets the width. [An extra digit](../../bobbin/relay/TWIN_GATED_PARITY_SWEEP_JOIN.md)
    now lets two fully independent probes recognize the same tests.
    Any positive meeting is enough. Neither probe observes the other
-   even on contact. Use the selected cell to operate on new input.
+   even on contact. [The primary path](../../bobbin/relay/TWIN_GATED_PARITY_SWEEP_GATE.md)
+   now reaches one of two lists of literal OR or NOR instructions
+   precisely on zero. On a positive result changing the lists never
+   changes the selected responses. Coincidental matches are possible.
+   Each slot still has separate operands. Feed a reply to a later slot.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
