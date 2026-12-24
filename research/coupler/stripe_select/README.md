@@ -154,7 +154,8 @@ select another marker.
 acts on the first mismatch. [Each intervening scan](BANK_VOTE_EAST_RULER_BLOCK.md)
 can read the same word in a different code. [All remaining digits](BANK_VOTE_EAST_RULER_SUFFIX.md)
 control transfers after selection and determine the next deeper marker.
-A counter still fixes the order.
+A counter still fixes the order of ranks. [Any finite timing program](BANK_VOTE_EAST_RULER_PROGRAM.md)
+can precede each variable word on the same chain.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first

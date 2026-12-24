@@ -174,6 +174,11 @@ checkout. Work in this order.
    marker. Even a digit sharing the selected slot participates.
    The order still follows the binary counter. Try to change it
    with an independent stored input.
+   [A literal timing program](../../coupler/stripe_select/BANK_VOTE_EAST_RULER_PROGRAM.md)
+   now controls a chain before its variable word. Every command
+   cell returns on each common launch. Every possible answer
+   word is realized. The program can change physical waits and
+   marker positions, though the rank order follows the counter.
    The eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
