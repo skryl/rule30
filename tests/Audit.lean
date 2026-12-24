@@ -174416,3 +174416,67 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Trace.Launch.Input.Wait.Slot.Serial.Port.Send.Swing.Tap.Line.Seek.exactValue
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Trace.Launch.Input.Wait.Slot.Serial.Port.Send.Swing.Tap.Line.Seek.propagation
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.step
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.ordered
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.small
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.choose
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.unique
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.factor
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.short
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.size
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.one
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.increasing
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.order
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.retained
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.west
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.history
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.scaled
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.square
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.room
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.burn
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.ratio
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.rates
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.enough
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.threshold
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.distance
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.lag
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.due
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.budgeted
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.position
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.preserved
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.response
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.start
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.answers
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.timing
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.faithful
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.read
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.sequence
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.code
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.consecutive
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.converts
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.phaseReady
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.appointment
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.spot
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.target
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.launch
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.first
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.pass
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.receiver
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.load
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.differences
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.values
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.correct
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.execute
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.experiment
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.literal
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.flipped
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.repeated
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.delay
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.useAt
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.atRank
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.forever
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Cadence.binary
+}

@@ -144,6 +144,9 @@ select the next address at a common launch. The address still
 encodes the first initial mismatch.
 [A growing block of answers](BANK_VOTE_EAST_RELAY.md) now crosses
 each launch. Two of them influence the next two delays.
+[The same variable word](BANK_VOTE_EAST_CADENCE.md) can survive
+arbitrarily many readings, control timing on each, and then
+select another marker.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first

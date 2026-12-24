@@ -147,8 +147,12 @@ checkout. Work in this order.
    differing input bit. Seek a decision with genuine dependence
    on earlier generated data. [An increasing block of answers](../../coupler/stripe_select/BANK_VOTE_EAST_RELAY.md)
    now crosses each handoff by a reversible change of code. Two
-   answers control the next two delays. Seek a single variable
-   block preserved across an arbitrary number of launches.
+   answers control the next two delays. [The same variable block](../../coupler/stripe_select/BANK_VOTE_EAST_CADENCE.md)
+   can now survive arbitrarily many successive readings and
+   control delays on every one. The next launch selects a
+   payload by first difference. The word and number of readings
+   are fixed at preparation. Try to write into the same store
+   while keeping the earlier answers independently readable.
    The eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
