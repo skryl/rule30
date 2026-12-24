@@ -164,6 +164,12 @@ checkout. Work in this order.
    next marker through a comparison with constant signs. The
    first mismatch is still fixed by the round number. Seek a
    way for stored program data to alter the order of addresses.
+   [An entire block of scans](../../coupler/stripe_select/BANK_VOTE_EAST_RULER_BLOCK.md)
+   now reads the same word in different reversible codes before
+   selecting its marker. These blocks repeat forever across
+   all words. The word width and block size fix the sampling
+   schedule. Try to preserve the rest of the word after consuming
+   the matching prefix.
    The eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
