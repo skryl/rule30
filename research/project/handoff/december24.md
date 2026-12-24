@@ -38,8 +38,6 @@ and its finite-state return obstruction are on main.
   b on rays 7, 8, 9, where P is the first record after the
   preceding write and b is the incoming address. Prove this through
   the gap, then apply the gate to the newly written Q.
-* `EscortBeacon` tests a periodic marker with a separate enable
-  window. Check that the width assumptions are explicit.
 * `ForkTerminal` tests a pair of computed decisions on four literal
   pins. The 16 native replays are finite checks.
 * The conditional memory lab, revised proof page and 300-page
@@ -275,9 +273,14 @@ as the operation. Make a later packet act on the changed word.
    is now ruled out for a finite-state turn detector with bounded
    view. Even granting the whole western half-line plus a margin of
    40,000,000 d j cells, a detector needs more than j states on the
-   return from argument j. A periodic beacon can help only if
-   something else first enables it near the crossing. Look outside
-   that region or change the physical trajectory.
+   return from argument j. A [periodic beacon](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_BEACON.md)
+   now picks the exact turn within a coarse external window. The
+   reader takes the same stride from every pulse and recovers the
+   direction from at most five cells after the turn. The window
+   can open 570,742,200 candidates early in the fixed interpreter.
+   Its location still depends on an external comparison at
+   unbounded distances. Look outside the periodic region for a
+   signal or change the physical trajectory.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
