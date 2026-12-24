@@ -90,9 +90,11 @@ checkout. Work in this order.
    between the next slot and more distant ones. Tests of three inputs
    at one level leave later unbounded growth open. [One moving point](../../coupler/stripe_select/BANK_VOTE_TRACK.md)
    and flags from the clock now recognize the selected visits by
-   local contact. The number of simultaneously active flags is
-   unbounded. Seek a bounded observer and a program that survives
-   these steps.
+   local contact. A [passive shuttle](../../coupler/stripe_select/BANK_VOTE_BOUNCE.md)
+   needs one flag on the original row and at most two across all
+   allowed edits. Both bounds are sharp. Its moving heads can be
+   arbitrarily far apart and the shuttle travels two sites per tick
+   outside Rule 30. Seek a program that survives these steps.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
