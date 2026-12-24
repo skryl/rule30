@@ -168198,3 +168198,67 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.Fan.Packed.answer
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.Fan.Packed.exactGate
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Switch.Arrival.encode
+#print axioms Rule30.WriteChain.Switch.Arrival.periodic
+#print axioms Rule30.WriteChain.Switch.Arrival.safe
+#print axioms Rule30.WriteChain.Switch.Arrival.absent
+#print axioms Rule30.WriteChain.Switch.Arrival.remote
+#print axioms Rule30.WriteChain.Switch.Arrival.empty
+#print axioms Rule30.WriteChain.Switch.Arrival.small
+#print axioms Rule30.WriteChain.Switch.Arrival.write
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.vacant
+#print axioms Rule30.WriteChain.Switch.Arrival.templateShift
+#print axioms Rule30.WriteChain.Switch.Arrival.exterior
+#print axioms Rule30.WriteChain.Switch.Arrival.travel
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.focused
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.raw
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.trace
+#print axioms Rule30.WriteChain.Switch.Arrival.same
+#print axioms Rule30.WriteChain.Switch.Arrival.common
+#print axioms Rule30.WriteChain.Switch.Arrival.follow
+#print axioms Rule30.WriteChain.Switch.Arrival.location
+#print axioms Rule30.WriteChain.Switch.Arrival.recognize
+#print axioms Rule30.WriteChain.Switch.Arrival.marker
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.early
+#print axioms Rule30.WriteChain.Switch.Arrival.settle
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.window
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.alarm
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.act
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.low
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.high
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.play
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.station
+#print axioms Rule30.WriteChain.Switch.Arrival.opposite
+#print axioms Rule30.WriteChain.Switch.Arrival.earliest
+#print axioms Rule30.WriteChain.Switch.Arrival.silence
+#print axioms Rule30.WriteChain.Switch.Arrival.unique
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.visit
+#print axioms Rule30.WriteChain.Switch.Arrival.contact
+#print axioms Rule30.WriteChain.Switch.Arrival.stored
+#print axioms Rule30.WriteChain.Switch.Arrival.Race.independent
+#print axioms Rule30.WriteChain.Switch.Arrival.Race.lead
+#print axioms Rule30.WriteChain.Switch.Arrival.Race.finite
+#print axioms Rule30.WriteChain.Switch.Arrival.Race.priority
+#print axioms Rule30.WriteChain.Switch.Arrival.symbols
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.delivery
+#print axioms Rule30.WriteChain.Switch.Arrival.Race.delivered
+#print axioms Rule30.WriteChain.Switch.Arrival.independentOperand
+#print axioms Rule30.WriteChain.Switch.Arrival.stepOne
+#print axioms Rule30.WriteChain.Switch.Arrival.motion
+#print axioms Rule30.WriteChain.Switch.Arrival.absentEverywhere
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Switch.Arrival.anywhere
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.breakAt
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.live
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.center
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.align
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.respond
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.differ
+#print axioms Rule30.WriteChain.Switch.Arrival.Leading.identify
+#print axioms Rule30.WriteChain.Switch.Arrival.verified
+#print axioms Rule30.WriteChain.Switch.Arrival.literalPacket
+#print axioms Rule30.WriteChain.Switch.Arrival.selectedBit
+#print axioms Rule30.WriteChain.Switch.Arrival.selectedCommand
+}

@@ -150,6 +150,12 @@ a new count while retaining the earlier answer.
 choose one of four commands on a common target and pass its answer
 to a second memory. Both old target values occur each cycle.
 The selected command is still fixed across cycles.
+[A four-way arrival test](../../coupler/stripe_switch/ARRIVAL.md)
+lets four independent senders each choose a count and an operand.
+The minimum count determines which command acts on its own operand.
+The first of eight 13-cell words at a fixed station supplies all
+three local inputs. Try rearming the station with the result, so a
+later command can act on the updated memory.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
