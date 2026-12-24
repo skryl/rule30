@@ -161375,3 +161375,33 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Rear.Grid.keep
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Rear.Grid.spend
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.beadThree
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.repeatBead
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.neutral
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.stored
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.wake
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.ageFlat
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.bank
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.release
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.chunk
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.collected
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.readback
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.operate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.loaded
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.binary
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.raw
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.drainsIff
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.concatenate
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.walk
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.install
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.checkpoint
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.continues
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.lineAfter
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.empties
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.proceed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.incrementBy
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.width
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.scriptSize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.delaySize
+}
