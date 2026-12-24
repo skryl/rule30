@@ -136,8 +136,13 @@ checkout. Work in this order.
    [Every pair of lower bits](../../bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_WRITE_FACE.md)
    yields a Toffoli table with this target at eight visits. Their
    positions and polarities are fixed across the visits. Other
-   cells can vary. Prove a causal path from inputs to outputs or
-   connect the output of one such gate to the next.
+   cells can vary. [An eastbound path](../../bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_WIRE.md)
+   can now reach arbitrarily distant register taps.
+   For a source and a higher tap of the same spatial parity, one
+   changed initial cell reverses the source and the new target
+   while retaining the old target and its guard. Distinct paths
+   can share that initial cell. Seek independent simultaneous
+   inputs and a second gate that uses the first output.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
