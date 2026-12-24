@@ -119,8 +119,11 @@ checkout. Work in this order.
    address. The very same bit becomes the operand of the next
    CNOT. Every clock participates. The reply alternates, one
    branch visits unbounded depths and the other always reads depth
-   19. Seek a controller whose future choices depend on the deep
-   answers. The present eastern clock compares the full input.
+   19. [A growing chain on each eastern input](../../coupler/stripe_select/BANK_VOTE_EAST_BRIDGE.md)
+   uses two previously delivered answers to select each new scan.
+   Its gate output starts the next chain. The observer compares
+   a growing interval. Try to preserve the whole selection history
+   while varying a later answer. The present eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that

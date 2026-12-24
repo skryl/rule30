@@ -124,6 +124,9 @@ retains an advancing trajectory. The input returns intact at
 each selected launch. On [one input](BANK_VOTE_EAST_BIT.md) the
 CNOT result chooses the next address and supplies the next CNOT.
 One branch reaches unbounded depths. The control alternates.
+[A transfer chain on every eastern input](BANK_VOTE_EAST_BRIDGE.md)
+selects the next scan with two previous answers and passes its
+result into the next chain. The selection interval can grow.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
