@@ -51,8 +51,13 @@ checkout. Work in this order.
    now returns both a new operand and a new enable unmasked
    for the next round, using the same local decoder every 2,048
    ticks. Its third bit remains fixed. A [38-cell test](../../coupler/stripe_select/BANK_VOTE_CLOCK.md)
-   recognizes exactly those turns on all eight inputs. Start a read
-   at a detected turn and test whether it uses the previous output.
+   recognizes exactly those turns on all eight inputs. On the high
+   seed a [29-cell pattern](../../coupler/stripe_select/BANK_VOTE_DEPTH.md)
+   now launches reads at unbounded depths. The preceding circuit
+   output controls a write to the same moving slot. Arbitrarily
+   deep slots undergo infinitely many physical toggles. A fixed
+   inversion between visits can undo that change. Find a way for
+   the payload to decide where to send the next write.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
@@ -152,7 +157,8 @@ Start with these integrated targets.
 ```sh
 lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.CouplerStripeSelectMailboxSendResult \
-  Rule30.CouplerStripeSelectBankVoteClockResult \
+  Rule30.CouplerStripeSelectBankVoteDepthResult \
+  Rule30.BobbinLogicDepthCarryResult \
   Rule30.CouplerStripeSelectBankLatchResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
   Rule30.BobbinRelayRailTwinStageTurnGatedParityBankMachine \

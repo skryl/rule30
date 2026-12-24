@@ -84,7 +84,9 @@ comes from the register dynamics.
 and the operand computed in the previous round. One setting of
 a third bit cycles through all four states every 8,192 ticks.
 [A spatial test](BANK_VOTE_CLOCK.md) recognizes every round
-on all eight inputs from a single row.
+on all eight inputs from a single row. A [29-cell pattern](BANK_VOTE_DEPTH.md)
+now marks launches of variable-depth memory scans on the high
+seed. The last output controls a write at the address just read.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
