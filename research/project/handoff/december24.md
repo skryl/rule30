@@ -292,6 +292,11 @@ a second cell. Its next operation reads that changed cell exactly.
 One mode counts modulo four. The other toggles only the high bit.
 A test on 52 cells recognizes all operations in both modes. Seek a
 carry that propagates beyond the two bits without new preparation.
+[Three independent data bits](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingNor.md)
+now return together. One visit changes the middle bit, and the
+next uses the changed value to toggle the last bit. Their combined
+transition is affine. Seek a nonlinear transition with continuing
+physical reuse.
 
 Start with these integrated targets.
 
