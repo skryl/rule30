@@ -156,6 +156,14 @@ python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade
   tests.python.coupler.test_coupler_stripe_select_mailbox_send
 ```
 
+The [simultaneous copies lab](https://rule30.computer/#proof?lab=fanout)
+compares a single input with 44 receivers and a two-input gate
+with 13 receivers. The proof index now has 2,275 distinct links.
+The 60 additions cover results through `4a73b919c`. Independent
+forward evolution checked 3,788 receiver updates. Chromium passed
+at six screen widths. The rebuilt ZIP ran with and without
+WebAssembly and made no network requests.
+
 The [conditional memory lab](https://rule30.computer/#proof?lab=bank),
 the proof index with 37 more verified results and the
 [300-page book](https://rule30.computer/rule30-computer.pdf)

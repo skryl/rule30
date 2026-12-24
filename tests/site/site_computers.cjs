@@ -227,7 +227,7 @@ module.exports=async function checkComputers(page,base){
   await page.waitForSelector(".proof-route");
   assert.equal(await page.locator(".lab-top,.lab-nav").count(),0);
   assert.deepEqual(await page.locator("[data-lab]").evaluateAll(items=>items.map(d=>[d.closest(".proof-route").dataset.route,d.dataset.lab])),
-    [["tags","alarm"],["tags","five"],["counters","timing"],["words","bank"],["words","strip"],["memory","strike"],["memory","storage"],["memory","return"],["simulation","logic"]]);
+    [["tags","alarm"],["tags","five"],["counters","timing"],["words","fanout"],["words","bank"],["words","strip"],["memory","strike"],["memory","storage"],["memory","return"],["simulation","logic"]]);
   await page.click('[data-lab="alarm"]');
   // The details element renders its trials on the asynchronous toggle event.
   await page.waitForSelector('.lab-grid [data-trial-id]');
@@ -244,6 +244,30 @@ module.exports=async function checkComputers(page,base){
     const readout=await page.textContent(stripPanel+" .lab-metrics");
     assert.ok(readout.includes("Tick "+tick)&&readout.includes(change),readout);
   }
+  await page.goto(base+"#proof?lab=fanout");
+  const fanCard='[data-lab="fanout"] + .lab-content';
+  await page.waitForSelector(fanCard+' .fan-map');
+  const fanCount=()=>page.textContent(fanCard+' .fan-ones');
+  assert.equal(await fanCount(),"44 of 44 high");
+  await page.click('[data-fan-bit="b"]');
+  assert.equal(await fanCount(),"0 of 44 high");
+  await page.click('[data-fan-step="1"]');
+  assert.equal(await fanCount(),"25 of 44 high");
+  await page.click('[data-fan-jump="16"]');
+  assert.equal(await page.textContent(fanCard+' .fan-tick'),"Tick 2722 → 2723");
+  assert.equal(await fanCount(),"0 of 44 high");
+  await page.click('[data-fan-mode="1"]');
+  assert.equal(await fanCount(),"13 of 13 high");
+  await page.click('[data-fan-bit="a"]');
+  assert.equal(await fanCount(),"0 of 13 high");
+  await page.selectOption('[data-fan-receiver]',"12");
+  assert.match(await page.textContent(fanCard+" .fan-site"),/^Site -3015/);
+  await page.locator(fanCard+" .fan-pick").click();
+  assert.equal(await page.inputValue("[data-fan-receiver]"),"6");
+  assert.equal(await page.textContent(fanCard+" .fan-tick"),"Tick 3392 → 3393");
+  await page.click('[data-fan-jump="16"]');
+  assert.equal(await page.isDisabled('[data-fan-step="1"]'),true);
+  assert.equal(await fanCount(),"0 of 13 high");
   await page.goto(base+"#proof?lab=bank");
   const bankCard='[data-lab="bank"] + .lab-content';
   await page.waitForSelector(bankCard+' .bank-tick');
