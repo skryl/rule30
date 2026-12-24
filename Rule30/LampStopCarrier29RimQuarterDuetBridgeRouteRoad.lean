@@ -1,4 +1,5 @@
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteStart
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteClock
 
 /-! A straight sequence of 481-ray conditional charges,
 a 199-ray release and at most 28 passive pads. The pads restore
@@ -25,9 +26,6 @@ namespace Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route
 open Rearm (West)
 open Tile (Cells Fresh)
 
-def compensate (r : Nat) := (6*(52-(17+4*r)%29))%29
-def width (r : Nat) := 3037+481*r+715*compensate r
-def boot (r : Nat) := 2181+344*r+488*compensate r
 def path (r : Nat) := List.replicate r Pair.Op.use ++ [.release]
 def space (r : Nat) := List.replicate (compensate r) false
 
