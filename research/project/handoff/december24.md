@@ -125,8 +125,11 @@ checkout. Work in this order.
    19. [A growing chain on each eastern input](../../coupler/stripe_select/BANK_VOTE_EAST_BRIDGE.md)
    uses two previously delivered answers to select each new scan.
    Its gate output starts the next chain. The observer compares
-   a growing interval. Try to preserve the whole selection history
-   while varying a later answer. The present eastern clock compares the full input.
+   a growing interval. [A restricted family of launch times](../../coupler/stripe_select/BANK_VOTE_EAST_ROUTE.md)
+   preserves the entire earlier selection history under all eight
+   variations of a later decision. The proof of indefinite selection
+   applies to the original western background. Extend it through
+   repeated changes. The eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
