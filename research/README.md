@@ -112,7 +112,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | --- | ---: | ---: |
 | [Encoding four-letter tag tables in eight phases](tag/README.md) | 1 | 1 |
 | [Stationary reads of generated queues](cyclic/README.md) | 27 | 27 |
-| [Feedback and delayed decisions in a five-rule queue](bobbin/README.md) | 43 | 367 |
+| [Feedback and delayed decisions in a five-rule queue](bobbin/README.md) | 43 | 368 |
 | [Circuits and return times in the five-rule queue](forward_loom_bobbin/README.md) | 41 | 40 |
 | [Encoding two counters with five binary appendants](penta/README.md) | 65 | 63 |
 | [How a generated bit selects the next append](tag_relay/README.md) | 14 | 16 |
