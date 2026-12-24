@@ -1,0 +1,31 @@
+\study{clockword}{ROUTE E \quad / \quad GROWING WORDS}{Load a word into a growing clock}
+Take a row with period 28 through site zero and zeros to the east. Let $J_i$ be the first ray whose bit flips after $P_i=4\cdot 2^i$ ticks while the entire prefix to its west repeats. These are settled properties. We can encode an arbitrary word so that \emph{all} later addresses and setup bounds agree across the inputs.
+
+\sectiontitle{An encoder that preserves earlier decisions}
+To load $n+1$ bits, start at reference time $S=J_n P_n+4$. Visit the taps $J_0,\ldots,J_n$ in order. Whenever the current bit differs from the required value, advance $P_i$ ticks. This changes the desired bit and leaves all earlier ones alone. The final date $D$ satisfies
+\[
+ S\le D<S+2P_n .
+\]
+Use that row in moving coordinates as the actual initial state. The western background has returned and nothing beyond ray $2D$ can have changed from zero. Thus one finite patch length works for the whole word size.
+
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Values at rays 30 and 118 & 00 & 01 & 10 & 11\\
+\midrule
+Reference date $D$ & 956 & 948 & 960 & 952\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Two bits need at most 1,928 prepared cells here. Each $D$ specifies the whole patch. Changing one input can also change the cells between the taps.}
+
+\sectiontitle{Compare the writes}
+Take two different words and any rank $m\ge n$. Once settled, every interval of $2P_m$ ticks contains a moment when the target at $J_m+8$ agrees in the two runs. One tick later it differs. At $J_m+9$ one run preserves dependence on the old bit and the other overwrites it. The moment can depend on the pair of inputs.
+
+\aside{All the loaded rows are time shifts of one orbit in moving coordinates. This is an unbounded family of distinguishable inputs. The clock still lacks an instruction compiler that would let a program prescribe successive operations.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeBankClockLoad.lean}{Loading}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeBankClockGate.lean}{Shared gates}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeBankClockCount.lean}{Counting}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeBankClockSignal.lean}{Writes}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/coupler/stripe_bank/CLOCK.md}{Replay}}

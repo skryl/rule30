@@ -1,0 +1,33 @@
+\study{priorityrace}{ROUTE D \quad / \quad MEMORY}{Four senders share one station}
+Four senders each choose a nonnegative count $a_i$ and a bit $q_i$. The lowest count wins. The winner's command acts on the winner's own bit. How could one station know when to read it without knowing any of the counts?
+
+\sectiontitle{Let distance decide}
+Give sender $i$ slot $n=4a_i+i$. This breaks ties by sender number. In a background of spatial period 980, replace 249 cells starting at $980n+140+D$. Each sender has a choice of just two fixed packets. Its bit selects the packet and its alignment $D$, either 0 or 280.
+
+\sectiontitle{Read the first matching word}
+Watch sites $-324$ through $-312$ at every tick. The first of the following eight words gives both the winning command and the operand. Read each row left to right.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rllcc@{}}
+\toprule
+Sender & Bits & Operation & $q=0$ & $q=1$\\
+\midrule
+0 & \code{00} & Hold & \code{0000000000110} & \code{1001011000110}\\
+1 & \code{01} & Set & \code{1010000000101} & \code{0011000110110}\\
+2 & \code{10} & Invert & \code{0100001001010} & \code{0101011001000}\\
+3 & \code{11} & Clear & \code{1110001000011} & \code{1111000011000}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+If slot $n$ wins, this happens at tick $980n+604+D$. The word itself announces the event. Its second, third and fourth cells are the command $u,v$ and the operand $q$. They form an ordinary Rule 30 neighborhood. One tick later site $-322$ holds
+\[
+ u\oplus(v\lor q).
+\]
+On the next tick the first command bit $u$ appears at the old operand site $-321$.
+
+\aside{With no packet, none of the eight words appears anywhere. With packets, the first hit at this station is reliable. Later hits need not announce later commands. A reusable receiver would have to distinguish the next arrival from such repeats.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeSwitchArrivalBook.lean}{Packets}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeSwitchArrivalRace.lean}{First hit}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeSwitchArrivalApply.lean}{Register}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeSwitchArrivalCarry.lean}{Higher ranks}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/coupler/stripe_switch/ARRIVAL.md}{Replay}}

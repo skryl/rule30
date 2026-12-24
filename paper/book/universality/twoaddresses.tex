@@ -1,0 +1,41 @@
+\study{twoaddresses}{ROUTE D \quad / \quad MEMORY}{Where does an erased bit go?}
+Give the machine a switch $Q$ at site 30 and a bit $R$ at site 118. Follow both at speed one to the west. Write $j$ for the ray that visits site $j-t$ at tick $t$. Two runs with opposite $R$ differ on ray 118 for the first 45 rows. Then $Q$ takes effect.
+
+\sectiontitle{The local operation}
+If the preceding ray 117 is high, it forces the OR in the next update. All dependence on the old target disappears from that cell.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}cccl@{}}
+\toprule
+$Q$ & Ray 117 at 44 & Ray 118 at 45 & Western prefix through 118\\
+\midrule
+0 & 1 & 0 & Identical forever\\
+1 & 0 & $\neg R$ & Distinct forever\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At tick 45 the target is site 73. It holds $Q\land\neg R$. In this frame every ray takes its inputs from its own position and the two rays to its west. Once two western prefixes agree, they stay equal.
+
+\sectiontitle{A second address}
+Set site 122 high at the start. This leaves the preceding calculation intact. Now compare the two histories again from the west, stopping at the first difference. At every tick from 310,000 on, that difference is on a single ray determined by $Q$.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}crrc@{}}
+\toprule
+$Q$ & Ray & Site at 310,016 & At $310{,}016+32k$\\
+\midrule
+0 & 214,124 & $-95{,}892$ & $R$\\
+1 & 118 & $-309{,}898$ & $R$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The recovery times are the same in both cases. The two possible locations are 214,006 cells apart.
+
+\sectiontitle{Use the surviving bit}
+Give site 122 its own input $S$. At the same reading times ray 214,124 now holds $R\land(Q\oplus S)$. Sixteen ticks earlier it holds the complement. In particular, when $Q=0$ the locally erased bit takes part in a recurring NAND and AND with $S$.
+
+\aside{The first 45 ticks can be inspected in the \href{https://rule30.computer/\#proof?lab=bank}{conditional memory experiment}. The long calculation uses the additional site at 122.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeBankWindowErase.lean}{Local loss}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeBankWindowKeep.lean}{Retention}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeBankForkResult.lean}{Recovery}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CouplerStripeBankGateResult.lean}{Third input}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/coupler/stripe_bank/GATE.md}{Replay}}

@@ -10,6 +10,10 @@
 \liststudy{blindline}{Can a wider view select the right visits?}
 \liststudy{pairedscans}{Two readers can dispense with the line}
 \liststudy{onevisit}{One meeting starts the next instruction}
+\liststudy{jointread}{One cell chooses an entire route}
+\liststudy{gatecontact}{Two cells split at the threshold}
+\liststudy{frontcard}{Read an instruction in 54 pairs}
+\liststudy{frontreturn}{Where does the reader turn?}
 \liststudy{proofmodel}{One table runs every program}
 \liststudy{proofstep}{How an observer follows the queue}
 \liststudy{proofschedule}{Select a test from the width}
@@ -90,6 +94,14 @@ The halt equivalence survives this replacement. The distance between the probes 
 \input{universality/paired-scans.tex}
 
 \input{universality/one-meeting.tex}
+
+\input{universality/jointread.tex}
+
+\input{universality/gatecontact.tex}
+
+\input{universality/frontcard.tex}
+
+\input{universality/frontreturn.tex}
 
 \study{proofmodel}{EXTERNAL READER \quad / \quad THE SOURCE}{One table runs every program}
 We compile the program and its initial state in two stages. First we encode both in the counters of a fixed interpreter. Then we encode its starting state as a binary queue. Only the initial queue depends on the instance.
