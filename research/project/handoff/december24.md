@@ -30,9 +30,9 @@ lack imports, fail a check, or have a stronger replacement on main.
    [the retest proof](../../bobbin/relay/TWIN_GATED_BUNDLE_RETEST.md).
 2. In `BobbinLogicTailPrimeEpochSwitchScan*`, find a moving control
    boundary that accepts feedback from the growing end. The fixed
-   prefix only sends information outward. For the independent
-   `SwitchFlightResult` proof, the actual `CascadeBoard` dependency
-   now builds. Check each downstream module against it.
+   prefix only sends information outward. The [flight proof](../../bobbin/logic_return/PrimeSwitchFlight.md)
+   now builds against the full `CascadeBoard` dependencies. It proves
+   a remote choice with a finite preloaded strip.
 3. Compare the queue alarms from `QueueDialFresh*` and
    `QueueDialTint*`. Record how the observer chooses the command
    instants. A clock stream common to every input of a given length
@@ -70,6 +70,12 @@ bit. With a high control it decrements a two-bit count modulo four
 and computes a NAND from its current bits at every visit. Both layouts
 have exact moving visit signals. The data farther west is arbitrary. The [write-chain lemma](../../bobbin/logic_return/PrimeSwitchLink.md)
 traces an observed disagreement back to a single differing pin.
+A [remote controller](../../bobbin/logic_return/PrimeSwitchFlight.md)
+uses one varying input cell to affect writes arbitrarily far away.
+At a first crossing, it can execute any prescribed finite sequence
+of conditional writes, one per tick, with two prepared cells per
+instruction. The path and sequence recur. The strip is preloaded.
+
 A [four-cell travelling word](../../bobbin/logic_return/PrimeSwitchMarker.md)
 now passes a computed bit from one conditional write to the next at
 ticks 4 and 10. Its correction bits depend on the prepared operand
