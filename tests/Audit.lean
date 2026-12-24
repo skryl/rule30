@@ -164479,3 +164479,36 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.passAt
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.State.length
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.State.frozen
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.State.running
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.State.holdPin
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.rewrites
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.reads
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.physical
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.reload
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.repeated
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.compare
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.delayed
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.emit
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.controls
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.contact
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.loaded
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.writes
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.retainedWrite
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.feedback
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.cycle
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.initial
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.controller
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.interval
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.storage
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.retained
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.session
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.interface
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.programRay
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.flagRay
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.live
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.alternating
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.bounded
+}
