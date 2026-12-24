@@ -123,3 +123,7 @@ give a universal halt signal.
 [Successive literal writes](PIN.md) now use the new target to start
 the next operation across a blank interval. The proof covers every
 prefix of a finite list with its unread suffix fully restored.
+
+The [growing clock](LINK.md) accepts the last instruction's output on
+the same row. Two live registers can then jointly control a later
+write. The initial preparation uses the expected arrival time.

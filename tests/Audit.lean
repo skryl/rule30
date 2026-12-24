@@ -166812,3 +166812,43 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Wake.Dial.Signal.periodicOnly
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Wake.Dial.Signal.falsePositives
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Bank.Link.leads
+#print axioms Rule30.WriteChain.Bank.Link.prior
+#print axioms Rule30.WriteChain.Bank.Link.source
+#print axioms Rule30.WriteChain.Bank.Link.finished
+#print axioms Rule30.WriteChain.Bank.Link.reference
+#print axioms Rule30.WriteChain.Bank.Link.launch
+#print axioms Rule30.WriteChain.Bank.Link.full
+#print axioms Rule30.WriteChain.Bank.Link.idleEq
+#print axioms Rule30.WriteChain.Bank.Link.start
+#print axioms Rule30.WriteChain.Bank.Link.timing
+#print axioms Rule30.WriteChain.Bank.Link.load
+#print axioms Rule30.WriteChain.Bank.Link.identical
+#print axioms Rule30.WriteChain.Bank.Link.east
+#print axioms Rule30.WriteChain.Bank.Link.finite
+#print axioms Rule30.WriteChain.Bank.Link.live
+#print axioms Rule30.WriteChain.Bank.Link.patch
+#print axioms Rule30.WriteChain.Bank.Link.sameTime
+#print axioms Rule30.WriteChain.Bank.Link.common
+#print axioms Rule30.WriteChain.Bank.Link.width
+#print axioms Rule30.WriteChain.Bank.Link.length
+#print axioms Rule30.WriteChain.Bank.Link.viewAt
+#print axioms Rule30.WriteChain.Bank.Link.saved
+#print axioms Rule30.WriteChain.Bank.Link.first
+#print axioms Rule30.WriteChain.Bank.Link.restored
+#print axioms Rule30.WriteChain.Bank.Link.ready
+#print axioms Rule30.WriteChain.Bank.Link.boundary
+#print axioms Rule30.WriteChain.Bank.Link.position
+#print axioms Rule30.WriteChain.Bank.Link.crossing
+#print axioms Rule30.WriteChain.Bank.Link.recovered
+#print axioms Rule30.WriteChain.Bank.Link.persistent
+#print axioms Rule30.WriteChain.Bank.Link.firstClock
+#print axioms Rule30.WriteChain.Bank.Link.invert
+#print axioms Rule30.WriteChain.Bank.Link.opposite
+#print axioms Rule30.WriteChain.Bank.Link.pattern
+#print axioms Rule30.WriteChain.Bank.Link.compact
+#print axioms Rule30.WriteChain.Bank.Link.negate
+#print axioms Rule30.WriteChain.Bank.Link.installedBoth
+#print axioms Rule30.WriteChain.Bank.Link.allPairs
+}

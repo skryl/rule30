@@ -56,14 +56,17 @@ west in this frame or leave this family of rows.
 The [two-tick processor](../../coupler/stripe_weft/README.md) and
 [literal instructions](../../coupler/stripe_bank/PIN.md) both use
 this result as a physical operand. The latter restore the entire
-unread word at every boundary, with large gaps. Connect the final
-result to the [rank loader](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBank.md).
+unread word at every boundary, with large gaps. A [single orbit](../../coupler/stripe_bank/LINK.md)
+now delivers the last answer to the [rank loader](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBank.md).
 A [common target](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankShield.md)
 now uses the loaded bit on the same schedule for both outcomes.
 [Two live registers](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankRelay.md)
 survive that update and jointly control one subsequent write on a
-shared recurring schedule. Prove that such promotions can continue
-without limit, preserving the rest of the record.
+shared recurring schedule. Swapping the two remote counts leaves
+the entire western preparation unchanged, but it still needs their
+minimum. Try an arrival whose date can vary without preparing a new
+receiver. Prove that promotions can continue without limit, preserving
+the rest of the record.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -190,6 +193,7 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.CouplerStripeBankLinkCascade Rule30.CouplerStripeBankLinkExample
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeDialSignalCorrect
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankRelayChain
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeDialPair
