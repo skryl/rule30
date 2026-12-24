@@ -46,6 +46,10 @@ checkout. Work in this order.
    every enabled write reuses its predecessor's value. Four nearby
    cells give the old bit and the operation at any settled rank,
    using a one-bit phase. Every lower bit can change a higher toggle.
+   A separate [32-cell circuit](../../coupler/stripe_select/BANK_VOTE.md)
+   now returns both a new operand and a new enable unmasked
+   for the next round, using the same local decoder every 2,048
+   ticks. Its third bit remains fixed.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that

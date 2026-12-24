@@ -171146,3 +171146,44 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.result
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.unbounded
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.transition
+#print axioms Rule30.WriteChain.Select.Bank.Vote.addition
+#print axioms Rule30.WriteChain.Select.Bank.Vote.launch
+#print axioms Rule30.WriteChain.Select.Bank.Vote.safe
+#print axioms Rule30.WriteChain.Select.Bank.Vote.width
+#print axioms Rule30.WriteChain.Select.Bank.Vote.layout
+#print axioms Rule30.WriteChain.Select.Bank.Vote.literal
+#print axioms Rule30.WriteChain.Select.Bank.Vote.handoff
+#print axioms Rule30.WriteChain.Select.Bank.Vote.read
+#print axioms Rule30.WriteChain.Select.Bank.Vote.returnAt
+#print axioms Rule30.WriteChain.Select.Bank.Vote.verified
+#print axioms Rule30.WriteChain.Select.Bank.Vote.cell
+#print axioms Rule30.WriteChain.Select.Bank.Vote.eventEq
+#print axioms Rule30.WriteChain.Select.Bank.Vote.pointEq
+#print axioms Rule30.WriteChain.Select.Bank.Vote.track
+#print axioms Rule30.WriteChain.Select.Bank.Vote.fire
+#print axioms Rule30.WriteChain.Select.Bank.Vote.real
+#print axioms Rule30.WriteChain.Select.Bank.Vote.polarity
+#print axioms Rule30.WriteChain.Select.Bank.Vote.pins
+#print axioms Rule30.WriteChain.Select.Bank.Vote.fixed
+#print axioms Rule30.WriteChain.Select.Bank.Vote.active
+#print axioms Rule30.WriteChain.Select.Bank.Vote.nextStage
+#print axioms Rule30.WriteChain.Select.Bank.Vote.next
+#print axioms Rule30.WriteChain.Select.Bank.Vote.visits
+#print axioms Rule30.WriteChain.Select.Bank.Vote.bits
+#print axioms Rule30.WriteChain.Select.Bank.Vote.sent
+#print axioms Rule30.WriteChain.Select.Bank.Vote.leading
+#print axioms Rule30.WriteChain.Select.Bank.Vote.received
+#print axioms Rule30.WriteChain.Select.Bank.Vote.ports
+#print axioms Rule30.WriteChain.Select.Bank.Vote.common
+#print axioms Rule30.WriteChain.Select.Bank.Vote.feedback
+#print axioms Rule30.WriteChain.Select.Bank.Vote.values
+#print axioms Rule30.WriteChain.Select.Bank.Vote.controls
+#print axioms Rule30.WriteChain.Select.Bank.Vote.path
+#print axioms Rule30.WriteChain.Select.Bank.Vote.linked
+#print axioms Rule30.WriteChain.Select.Bank.Vote.two
+#print axioms Rule30.WriteChain.Select.Bank.Vote.round
+#print axioms Rule30.WriteChain.Select.Bank.Vote.physical
+#print axioms Rule30.WriteChain.Select.Bank.Vote.forever
+}
