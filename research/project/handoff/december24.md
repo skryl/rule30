@@ -20,8 +20,8 @@ with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements. This snapshot
 includes `GatedParityWaveWakeWrite`, `WaitSlotSerialPortSend` and
-the first seven `CouplerStripeFlowMerge` modules. See the [plan
-for the remaining inverse step](https://github.com/skryl/rule30/blob/051843a56200e190b7f6d305861374e35d1b8f28/research/coupler/stripe_select/BANK_VOTE_FLOW_MERGE.md).
+the first seven `CouplerStripeFlowMerge` modules. The inverse
+step and finite merger have since been completed on main.
 
 ```sh
 git fetch origin main wip/dec24-research
@@ -60,7 +60,12 @@ checkout. Work in this order.
    [starts an infinite CNOT chain](../../coupler/stripe_select/BANK_VOTE_FLOW.md).
    Each new answer feeds the next gate. The previous source can
    reverse the next wait decision, and n initial bits can specify n
-   timing choices. [Two handoffs](../../coupler/stripe_select/BANK_VOTE_TRIPLE.md)
+   timing choices. [Any finite group of visits](../../coupler/stripe_select/BANK_VOTE_FLOW_MERGE.md)
+   can now join one physical chain forever. The merger can follow
+   and precede arbitrary finite timing words. The same row repeats
+   the experiment indefinitely. It does not yet join branches on
+   distinct input rows. Native replay merged three visits 16,384
+   ticks apart after 57,624 transfers each. [Two handoffs](../../coupler/stripe_select/BANK_VOTE_TRIPLE.md)
    now give a Toffoli target from three adjacent cells at the open
    tick. A recurring short scan restores both controls. The next
    depth launch reads the target directly when both are high and

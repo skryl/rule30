@@ -90,6 +90,9 @@ seed. The last output controls a write at the address just read.
 [A chain of CNOT gates](BANK_VOTE_FLOW.md) starts from every
 such answer. The new target becomes the next source. A single
 neighbor decides whether the transfer can happen immediately.
+[One finite patch](BANK_VOTE_FLOW_MERGE.md) can bring any finite
+group of visits together onto one common path forever. A first
+timing word precedes the meeting and another follows it.
 [Every adjacent pair](BANK_VOTE_TRIPLE.md) computes a Toffoli
 output from its three current inputs. On a recurring short scan
 both control cells return unchanged. [The selector](BANK_VOTE_FORK.md)
