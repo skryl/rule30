@@ -167794,3 +167794,56 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.GuardRun.samePath
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.GuardRun.contrast
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.literal
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.finite
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.shared
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.move
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.restart
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.early
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.near
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.erased
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.preciseSmall
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.far
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.exactDelay
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.controlled
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.located
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.bit
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.read
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.route
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.merge
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.restore
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.dispatch
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.literal
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.finite
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.fixed
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.gate
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.joined
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.route
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.location
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.clock
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.upper
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.earliest
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.read
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.target
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.signals
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.update
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.results
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.align
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.splitPair
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.operands
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.sent
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.flight
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.choices
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.initialized
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.command
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.execution
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.right
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.left
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.issued
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.programmed
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.all
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.outputs
+}

@@ -74,7 +74,14 @@ high at 122, [the erased bit survives at 214,124](../../coupler/stripe_bank/FORK
 From tick 310,000 the first differing ray is 118 or 214,124 according
 to the first input. Both return the raw second input on a common
 32-tick schedule. Try making site 122 independent, then ask whether
-the stored decision can select the next write. An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
+the stored decision can select the next write. A different
+[17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
+already routes R, rewrites an independent S and feeds three results
+to the same latch. All eight clear/invert programs occur, with the
+initial latch determined by the program. The 16-tick return repeats
+the same three instructions. Seek a way to extend the instruction
+stream by using the new result.
+An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
 now links consecutive triples on a single orbit. Each link compares
 two stretches of that orbit, with a potentially different shift per
 link. Prove that operations and logical data can be selected together
