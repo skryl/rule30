@@ -172595,3 +172595,61 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Write.Face.agreement
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Write.Face.early
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.exactClock
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.factor
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.pulseEq
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.positive
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.atTime
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.classify
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.first
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.issue
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.monotone
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.odd
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.lower
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.bounded
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.tick
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.pair
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.fromFlag
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.toFlag
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.source
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.collision
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.begin
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.alive
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.passes
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.endUnique
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.unique
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.finish
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.ride
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.determined
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.begins
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.later
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.contactAt
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.move
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.extend
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.follow
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.exactVisit
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.order
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.direction
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.classifies
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.actual
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.fixed
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.launch
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.movingGuard
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.capture
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.separated
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.quiet
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.within
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.output
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.exactReport
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.shift
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.copy
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.west
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.more
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.unbounded
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.passage
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.path
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Track.trials
+}

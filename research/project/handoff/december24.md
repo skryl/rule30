@@ -88,8 +88,11 @@ checkout. Work in this order.
    decreases and advances at least every second visit. On an
    advancing step, the last two results, up to polarity, decide
    between the next slot and more distant ones. Tests of three inputs
-   at one level leave later unbounded growth open. Seek a uniform
-   recognition rule and a program that survives these steps.
+   at one level leave later unbounded growth open. [One moving point](../../coupler/stripe_select/BANK_VOTE_TRACK.md)
+   and flags from the clock now recognize the selected visits by
+   local contact. The number of simultaneously active flags is
+   unbounded. Seek a bounded observer and a program that survives
+   these steps.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that

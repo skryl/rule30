@@ -104,6 +104,9 @@ in turn. At the next update the same register still holds the
 previously written value. At selected far reads, [the last two
 outputs](BANK_VOTE_RISE.md) now jointly choose a still deeper write.
 The selected addresses never retreat and have no upper bound.
+[Local contacts](BANK_VOTE_TRACK.md) identify these visits without
+a list of dates. The number of simultaneous observer flags has no
+fixed bound.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
