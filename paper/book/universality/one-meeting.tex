@@ -1,0 +1,49 @@
+\study{onevisit}{THE OBSERVATION MODEL \quad / \quad INDEPENDENT READERS}{One meeting starts the next instruction}
+Two probes start together, travel independently and meet at a single cell to begin again. Neither one needs a message from the other until that meeting. What makes the location unique?
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,53);
+\draw[teal,very thick,->] (13,24) -- (43,39);
+\draw[teal,very thick,->] (43,39) -- (140,18);
+\draw[navy,very thick,->] (13,24) -- (83,7);
+\draw[navy,very thick,->] (83,7) -- (140,18);
+\foreach \x/\y in {13/24,43/39,83/7,140/18}{\fill[navy] (\x,\y) circle(1);}
+\foreach \j in {1,...,4}{\fill[teal] ({43+19.4*\j},{39-4.2*\j}) circle(.8);}
+\foreach \j in {1,...,6}{\fill[navy] ({83+57/7*\j},{7+11/7*\j}) circle(.7);}
+\node[font=\scriptsize,text=teal] at (43,46) {Data reads the instruction};
+\node[font=\scriptsize,text=navy] at (65,3) {Clock turns at its own low};
+\node[font=\scriptsize,text=navy] at (13,17) {Start};
+\node[font=\scriptsize,text=navy] at (139,28) {Meet};
+\node[font=\scriptsize,text=graytext] at (121,46) {Schematic paths};
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{Two turns on the same front}
+The input argument $i$ gives $di$ pulses. Use frame $r$ and delay $v$ to denote tick $123360Gr+15v$ and site $408+\mathrm{tick}-181116Gr$ in coordinates with the entry at site 408. Write $E=5G-1$. The front runs out when $v=Er+di$.
+
+On attempt $k$, data checks frame $k$ and clock checks frame $2dk$. Both set $v=Er+dk$. Each sees its first low on attempt $i$. Only data checks the stop bit. If execution continues, the fields set $a$ and $c$ with $ai+c=dn$, where $n$ is the next argument.
+
+\sectiontitle{Why the probes meet exactly once}
+On the return paths, the probes mark their stride endpoints. Put $S=2d-1+a$.
+\begin{center}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Return & Frame $r$ & Delay $v$\\
+\midrule
+Data after $t$ strides & $i+c+St$ & $Er+di-c-at$\\
+Clock after $m$ strides & $2di+m$ & $Er+di-m$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Equal delays at the same frame require $m=c+at$. Equal frames then give $(2d-1)t=(2d-1)i$. Thus $t=i$ and $m=dn$. The translated row again has the initial form, with $dn$ pulses. Each probe needs only its own cell readings, finite control and this local encounter.
+
+\aside{The two probes are still external. Every $d$th clock mark alone has a valid starting configuration. The meeting selects which one continues the program. No corresponding pair of travelling signals has been found inside Rule 30.}
+
+\evidence{\href{\repo/blob/c58adc4ab38d8c7def04fc4e9b8636f7d732a514/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortTrail.lean}{Paths}\quad
+\href{\repo/blob/c58adc4ab38d8c7def04fc4e9b8636f7d732a514/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortLocal.lean}{Independent turns}\quad
+\href{\repo/blob/c58adc4ab38d8c7def04fc4e9b8636f7d732a514/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortContact.lean}{Meeting}\quad
+\href{\repo/blob/c58adc4ab38d8c7def04fc4e9b8636f7d732a514/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortHistory.lean}{Repetition}\quad
+\href{\repo/blob/c58adc4ab38d8c7def04fc4e9b8636f7d732a514/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFixed.lean}{Exact test}\quad
+\href{\repo/blob/c58adc4ab38d8c7def04fc4e9b8636f7d732a514/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT.md}{Replay}}

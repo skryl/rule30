@@ -1,0 +1,38 @@
+\study{arraygates}{ROUTE D \quad / \quad RECURRENT MEMORY}{Three moving bits run 128 gates}
+One bit per 372-cell tile gives a reversible view of a memory array. A single change of clock reaches the tiles in order. A passive observer can recover every original digit during that first pass. What can the very same sites do as the run continues?
+
+\sectiontitle{Read the current bits}
+On row $t$, take $X,Y,Z$ at sites $t-5$, $t-377$ and $t-749$. Follow each site one place east on the next tick. Every update of these three bits has the form
+\[
+ X'=X\mathbin{\oplus}p,\quad
+ Y'=Y\mathbin{\oplus}q(X),\quad
+ Z'=Z\mathbin{\oplus}r(X,Y).
+\]
+Choose one bit for $p$, two for $q$ and four for $r$. The seven choices specify one of $2^7=128$ gates. The order of dependence makes the map reversible. Recover $X$ first, then $Y$, then $Z$.
+
+\sectiontitle{A Toffoli gate in the actual cells}
+The replay first finds Toffoli at tick 1,579. It flips $Z$ only if both controls are high. With initial data \code{110}, the three local updates are as follows.
+
+\begin{center}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Bit & Site & Three cells now & Flip? & Next value\\
+\midrule
+$X$ & 1,574 & \code{100} & No & 1\\
+$Y$ & 1,202 & \code{100} & No & 1\\
+$Z$ & 830 & \code{001} & Yes & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Each row of the table starts with the current bit. Rule 30 flips that bit if either of the other two cells is high. Changing the initial data changes the values while preserving the gate at that tick.
+
+\trial{All gates recur}Lean checks that every gate occurs by tick 7,992 and that the first three sites have a common return period. An input farther west never changes this result. The \readat{wordtriples}{more distant sites} can carry additional words.
+
+\aside{\textbf{Who chooses a gate?} The replay lets a reader jump to a chosen gate. The cells go through the intervening operations in a fixed order. A program still needs a way to route its own results into later choices.}
+
+\evidence{\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwentyThreeStrikeRead.lean}{First pass}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwentyThreeStrikeInverse.lean}{Inverse}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwentyThreeStrikeInstruction.lean}{128 gates}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/research/bobbin/relay/TWENTY_THREE_STRIKE_THREE.md}{Finite replay}\quad
+\href{\site\#proof?lab=strike}{Try all gates}}

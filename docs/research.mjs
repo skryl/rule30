@@ -109,13 +109,13 @@ function lab(mode,t,label,index=0,description) {
 export const approaches=[
   {
     id:"tags", name:"Cyclic tag systems", short:"Cyclic tag systems",
-    gap:"Carry out the second append",
-    summary:"Universality is open. One circuit produces a complete step of the universal eight-rule source. Another reads the resulting head, decides whether to append again and tests four cells for an empty queue through two steps. The next write still needs a physical return path.",
+    gap:"Repeat the append as the queue grows",
+    summary:"Universality is open. One Rule 30 run now carries out two full steps of the universal eight-rule program. The result of the first step decides what to write next. Two external meetings locate a fresh register after the second write.",
     needs:[
-      ["Write the selected word", "Append the chosen bits to the remaining queue, in order, on the same row. Preserve the phase even when two phases have the same appendant."],
-      ["Use the new length", "Produce the position of the next write from the changed queue. The first circuit uses the starting length to prepare all shifts."],
-      ["Repeat without a deadline", "Prove that every nonempty result is again a valid input to the next operation. Keep the unread data as the queue grows."],
-      ["Identify a halt at any step", "Extend the two-step emptiness test to the whole computation and rule out a false signal between commands or during startup."],
+      ["Recover the length", "Use the updated queue to place each later write. The first two shifts use a finite set of positions prepared from the input."],
+      ["Start the next operation", "Make the cells themselves select the return point. The two probes can store an unbounded distance between them."],
+      ["Repeat without a deadline", "Prove that each nonempty output is a valid input to the next step. Preserve the unread data and phase as the queue grows."],
+      ["Identify a halt at any step", "Extend the short emptiness test to the whole computation. Exclude false signals between operations and during startup."],
     ],
     groups:[
       ...currentProofs.tags,
@@ -181,12 +181,12 @@ export const approaches=[
 
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
-    gap:"Reuse the quotient as data",
-    summary:"A moving zero test divides any natural input by a fixed positive divisor. The finite patch carries the input and the repeating background carries the divisor. A later bit gives divisibility. Counting whole periods before the trigger gives the quotient.",
+    gap:"Locate the next instruction on the row",
+    summary:"Three cell readings and one external meeting per arithmetic step now suffice to follow a fixed universal interpreter. Its alarm is exact under that reading procedure. The moving probes still store information in their separation and steer the search.",
     needs:[
-      ["Store the result", "Recover the quotient inside Rule 30 so a later operation can use it. At present an observer counts periods."],
-      ["Let a result choose the operation", "Use the changed count to select a register, a branch and a reload. The repeating program already specifies the rear signs."],
-      ["Run a universal program", "Prove a reusable encoding of both counters and the instruction address. Detect missing instructions exactly with a fixed signal."],
+      ["Replace the meeting", "Make a Rule 30 signal locate the next instruction. One isolated starting command already appears on six fixed tracks."],
+      ["Preserve the registers", "Prove that the same signal returns on every step with both counters and the program intact. The current invariant uses a translated view selected by the probes."],
+      ["Identify a halt directly", "Emit a distinctive pattern exactly on reaching a missing instruction. Exclude imitations at other positions, during startup and between commands."],
     ],
     groups:[
       ...currentProofs.counters,
@@ -264,10 +264,10 @@ export const approaches=[
   {
     id:"words", name:"Growing word machines", short:"Growing words",
     gap:"Keep a program through each rewrite",
-    summary:"A controller returns in two to four ticks and chooses one of seven updates to a growing word. A bit it writes can decide whether the next update grows, holds or shrinks the word. This handoff repeats at unbounded widths.",
+    summary:"A controller chooses one of seven updates to a growing word. Its last write can decide whether the next update grows, holds or shrinks the word. Another layout feeds one comparison into the next write and preserves the rest of a finite program.",
     needs:[
-      ["Encode programs and data", "Map a known universal machine into these seven updates. Show how to read, change and revisit independently chosen operands."],
-      ["Keep the encoding intact", "Preserve the remaining data and the meaning of the instruction address. Recovering past words offline does not yet provide a new operand."],
+      ["Encode programs and data", "Map a known universal machine into the available updates. Show how to read, change and revisit independently chosen operands."],
+      ["Reuse a command", "Recover the next instruction from the changed data. Preserve the remaining operands as the program runs beyond the initial list of commands."],
       ["Connect the detector", "Produce an exact halt signal on this same row. A different growing word already reports a turn at a fixed site."],
     ],
     groups:[
@@ -311,11 +311,11 @@ export const approaches=[
   {
     id:"memory", name:"Recurrent memory and control", short:"Recurrent memory",
     gap:"Choose and reuse any record",
-    summary:"A physical loop can rewrite a stored bit and read it again. Another loop counts down modulo four and computes a NAND from the two current bits. Arbitrarily far records are available in other layouts. The challenge is to put them under one controller.",
+    summary:"One moving reader recovers every initial bit in a single pass. The first three bits of the same array run 128 reversible gates in a fixed order. A separate loop rewrites and rereads a stored bit. The challenge is to control a growing store with the results of earlier writes.",
     needs:[
-      ["Choose an address", "Use a computed result to reach any earlier record or allocate a new one as storage grows."],
+      ["Choose an address", "Use a computed result to reach an earlier record or allocate a new one as storage grows."],
       ["Preserve the other records", "Change the addressed value and recover it after the next operation. Keep every other record accessible."],
-      ["Run a universal machine", "Compile its instructions into the same loop. Show that each instruction finishes and that one local signal identifies exactly the halting runs."],
+      ["Run a universal machine", "Compile its instructions into the same loop. Show that each instruction finishes and that a fixed signal identifies exactly the halting runs."],
     ],
     groups:[
       ...currentProofs.memory,
@@ -551,12 +551,12 @@ export const approaches=[
 
   {
     id:"arithmetic", name:"Arithmetic search", short:"Arithmetic search",
-    gap:"Generate candidates on the row",
-    summary:"Rule 30 can evaluate a polynomial on a proposed tuple and signal a zero. In the current-row experiment an external calculation enumerates candidate deletion histories, and physical cells test the candidate against the input. The polynomial route still needs successive guesses on a single orbit.",
+    gap:"Bring each candidate to the equation test",
+    summary:"Every triple of finite binary words of equal length appears on a single run at widely separated moving sites. A different circuit evaluates a polynomial on one proposed tuple. The two constructions still need a way to pass values between them.",
     needs:[
-      ["Generate every candidate", "Encode the input once. Enumerate all tuples of natural numbers on the same run, with enough storage for arbitrarily large values."],
-      ["Repeat the equation test", "Evaluate the same polynomial on each tuple. After a failed test, keep the input, advance the search and reset the evaluator."],
-      ["Prove exact detection", "Trigger a local signal precisely on a zero. Use a polynomial representing a universal halting set to prove both directions."],
+      ["Collect the digits", "Provide a physical way to group the sparse bits into complete tuples, including their lengths, without external choices of time or address."],
+      ["Repeat the equation test", "Keep the input and evaluate the same polynomial on successive tuples. After a failed test, reset the evaluator on the same run."],
+      ["Prove exact detection", "Trigger a fixed signal precisely on a zero. Use a polynomial representing a universal halting set to prove both directions."],
     ],
     groups:[
       ...currentProofs.arithmetic,

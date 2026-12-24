@@ -5,6 +5,11 @@
 \liststudy{goal}{A halting test with an external reader}
 \liststudy{xor-control}{Could an XOR rule pass the same kind of test?}
 \liststudy{probewall}{What if only one boundary moves?}
+\liststudy{oneline}{One reader returns to a straight line}
+\liststudy{otherstarts}{A real stop at the wrong starting point}
+\liststudy{blindline}{Can a wider view select the right visits?}
+\liststudy{pairedscans}{Two readers can dispense with the line}
+\liststudy{onevisit}{One meeting starts the next instruction}
 \liststudy{proofmodel}{One table runs every program}
 \liststudy{proofstep}{How an observer follows the queue}
 \liststudy{proofschedule}{Select a test from the width}
@@ -79,6 +84,12 @@ The halt equivalence survives this replacement. The distance between the probes 
 \href{\repo/blob/b6acf33f6c7658ef2c9f040c227422e9fc102c3b/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowEdgeWall.lean}{Motion}\quad
 \href{\repo/blob/b6acf33f6c7658ef2c9f040c227422e9fc102c3b/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowEdgeBoundary.lean}{Equivalence}\quad
 \href{\repo/blob/b6acf33f6c7658ef2c9f040c227422e9fc102c3b/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_EDGE.md}{Independent replay}}
+
+\input{universality/fixed-line.tex}
+
+\input{universality/paired-scans.tex}
+
+\input{universality/one-meeting.tex}
 
 \study{proofmodel}{EXTERNAL READER \quad / \quad THE SOURCE}{One table runs every program}
 We compile the program and its initial state in two stages. First we encode both in the counters of a fixed interpreter. Then we encode its starting state as a binary queue. Only the initial queue depends on the instance.
