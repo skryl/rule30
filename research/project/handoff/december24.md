@@ -378,7 +378,10 @@ on any chosen visit. Try to feed the new target back into future
 selection. [Two ticks per packet](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortPipe.md)
 now suffice to consume four encoded bits and preserve the entire
 unread suffix. All four outputs feed both the next position and
-the next sweep. Results cannot yet return to earlier addresses.
+the next sweep. [An alternating XOR](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSpanSweep.md)
+now selects the inlet to that sweep and the address on each
+visit. The entire packet stream has an exact inverse between
+visits. Results cannot yet return to earlier addresses.
 Two consecutive single-cell advances are excluded by the column
 identity. Seek a way past gaps without losing the next command.
 
