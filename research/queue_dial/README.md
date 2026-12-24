@@ -77,4 +77,5 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [Transport of the three generated symbols](tri_transport/README.md) | — | [1 of 2](../../Rule30/QueueDialTriSlots.lean "Rule30.QueueDialTriSlots") |
 | [One receiver and one launch date for both live queues](unison/README.md) | [queue_dial_unison.py](unison/queue_dial_unison.py) | [1 of 4](../../Rule30/QueueDialUnisonResult.lean "Rule30.QueueDialUnisonResult") |
 | [A generated queue head supplies a three-cell vote](vote/README.md) | [queue_dial_vote.py](vote/queue_dial_vote.py) | [1 of 7](../../Rule30/QueueDialVote.lean "Rule30.QueueDialVote") |
+| [A single growing rear gauge and a distributed comparison](wake/README.md) | [queue_dial_wake.py](wake/queue_dial_wake.py) | [1 of 10](../../Rule30/QueueDialWakeResult.lean "Rule30.QueueDialWakeResult") |
 | [Detecting the fourth-turn five-rule marker at site 2](weft/README.md) | [queue_dial_weft.py](weft/queue_dial_weft.py) | [1 of 9](../../Rule30/QueueDialWeftLayout.lean "Rule30.QueueDialWeftLayout") |
