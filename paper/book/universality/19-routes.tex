@@ -60,12 +60,16 @@ Input & Padded output & Next phase & Fired this pass?\\
 \end{center}
 The middle two inputs leave identical queues and phases, yet only one fires. A test of the final queue alone loses the distinction. Lean verifies the pass specification and preservation of eventual firing for every program. The reduction from Turing machines is an external theorem.
 
+\sectiontitle{A halt word in the five-rule queue}
+In one family, each count selects a new count from a supplied pair. Residues 0 and 3 modulo five choose the left and right operands. For two fixed endings, watch the bits removed from the head, starting at the first command. The word $(\mathtt{10000})^{21}(\mathtt{01000})^{21}$ occurs exactly if this queue eventually empties. No sweep counter is needed. A Rule 30 circuit would still have to supply the stream.
+
 \sectiontitle{What still depends on the observer?}
 The \readat{tagqueue}{blank-tail} encoding supports a complete trace. A \readat{proofschedule}{second test} works on one current row and handles universal inputs. A local alarm must also exclude false signals between commands. The \readat{portclock}{period-13 receiver} can wait forever. The \readat{needleclock}{direct sender} recovers from a miss. Combining these capabilities for unrestricted computations remains open.
 
 \evidence{\href{https://arxiv.org/pdf/2611.29559v2\#page=3}{Vesa Halava, \emph{A detailed verification of Neary's PCP(5) construction}, §2.1, Lemma 1}\\
 \href{https://doi.org/10.5281/zenodo.24778217}{External formalization}\quad
-\source{Plan/Pass}{Pass}\quad\source{Plan/Pass}{Reachability}\quad\source{Plan/Growth}{Memory}}
+\source{Plan/Pass}{Pass}\quad\source{Plan/Pass}{Reachability}\quad\source{Plan/Growth}{Memory}\quad
+\href{\repo/blob/e9c46393a0f3327abc2fcfb8f92289ea46ca5cf3/Rule30/BobbinLogicReturnCyclerTwinPulseAlarm.lean}{Five-rule halt word}}
 
 \study{livealarms}{ROUTE A \quad / \quad CYCLIC TAGS}{How much can a fixed clock tell us?}
 A moving reader can identify the empty queue. Can a listener at one cell do the same without knowing the queue's length or position? The answer depends on the program and the preparation of the row.
@@ -152,10 +156,12 @@ Take $(X,Y)=(2,1)$. The number 12 has base-six digits \code{02} in this order. T
 \sectiontitle{One physical instruction}
 For any finite table with $M$ labels and $n$ input digits, a layout of $1+M+3(n+1)$ slots supplies the next label and updated digits. Read slot $i$ at site $17i+8$ on tick 8. Slot zero reports whether the destination halts. Both exits of the branch use the same read positions. To repeat the instruction we still have to copy the outputs into a new layout externally.
 
-\trial{Already available}A \readat{equity}{recurring comparison} chooses which number to increase and rereads both values. A \readat{walk24}{walk} visits every pair of amounts infinitely often in a prescribed order.
-\trial{Next experiment}Extend the \readat{proofnext}{measured transfer} to arbitrary decrements and zero tests on either counter. Prove that each return preserves the unread digits.
+\sectiontitle{A conditional subtraction that stays readable}
+A different circuit starts with a positive front count $I$ and a rear count $J$. Site 377 already carries $b=[J>0]$. One command spends $b$ pulses. A repeating tail presents $I-b$ every 1,365 ticks, however long we wait. With a countdown tail the first failed debit occurs at command $I+1-b$, counting from zero. Sample site $-253-593r$ at tick $1704+1365r$ for command $r$.
+\trial{Next experiment}Preserve $J$ through the subtraction. Use the changed counts to compute the next zero test and select the next command.
 \evidence{\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Dudenhefner, CM2, Definition 2 and Theorem 6}\quad\source{TwoCM}{Instruction convention}\\
-\notes{TWO_SIX}{Base-six register}\quad\notes{TWO_SIX_CELL}{Eight-tick experiment}\quad\source{TwoSixCell}{Physical outputs}\quad\notes{PENTA_TOLL_SWIFT_RIPPLE}{Transfer}}
+\notes{TWO_SIX}{Base-six register}\quad\notes{TWO_SIX_CELL}{Eight-tick experiment}\quad\source{TwoSixCell}{Physical outputs}\quad\notes{PENTA_TOLL_SWIFT_RIPPLE}{Transfer}\quad
+\href{\repo/blob/e9c46393a0f3327abc2fcfb8f92289ea46ca5cf3/Rule30/BobbinRelayRailTwinStageTurnGatedRearGrid.lean}{Subtraction}}
 
 \study{return-route}{ROUTE D \quad / \quad RECURRENT MEMORY}{Can a program reuse a record?}
 A machine with a bank of records needs a way to ask for a particular one. After changing it, the machine has to be ready to ask again. Two constructions separate the choice of record from the ability to repeat a read.
