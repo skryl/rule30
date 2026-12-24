@@ -104,6 +104,13 @@ The [42-cell version](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBrid
 returns every 4,096 ticks. Its C and D outputs control F on the
 following pass. Extend this dependence beyond its four recurring
 data cells. The western extension can be arbitrary.
+A [39-cell start](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepth.md)
+makes records at strictly increasing depths. Two moving cells
+detect the first marker and the next tick compares a generated
+bit with an old value. The observer still selects the starting
+epochs. Have the evolving controller respond to that comparison
+and choose its next record without a new observation schedule.
+
 Start with these integrated targets.
 
 ```sh
