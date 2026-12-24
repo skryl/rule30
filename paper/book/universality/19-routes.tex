@@ -2,7 +2,7 @@
 \input{universality/openings/routes.tex}
 
 \beginlist
-\setlength{\parskip}{1.4pt}
+\setlength{\parskip}{1.3pt}
 \liststudy{comparison}{Which work happens in the cells?}
 \liststudy{limits}{Which shortcuts are ruled out?}
 \liststudy{tags}{Turn one pass into the next}
@@ -14,6 +14,7 @@
 \liststudy{changedcount}{Find the first set bit after a debit}
 \liststudy{meetingzero}{A second meeting means zero}
 \liststudy{zeroprogram}{Zero selects a list of gates}
+\liststudy{putback}{Storing a computed answer for good}
 \liststudy{return-route}{Can a program reuse a record?}
 \liststudy{arraygates}{Three moving bits run 128 gates}
 \liststudy{priorityrace}{Four senders share one station}
@@ -22,6 +23,7 @@
 \liststudy{readreset}{One answer selects the next record}
 \liststudy{crossedwrite}{A crossing predicts the next write}
 \liststudy{sameevents}{Which input did a long read come from?}
+\liststudy{packettest}{A distant test changes every later write}
 \liststudy{growing-route}{Let a growing word choose the next step}
 \liststudy{striphead}{Seven ways for a head to return}
 \liststudy{comparewrite}{An answer controls the next write}
@@ -35,8 +37,15 @@
 \liststudy{returnpair}{Both outputs come back as inputs}
 \liststudy{guardsteps}{An infinite chain of controlled XORs}
 \liststudy{twohandoffs}{Two transfers compute a Toffoli target}
+\liststudy{joinpaths}{Joining eight paths forever}
+\liststudy{faranswers}{Two answers choose a deeper record}
+\liststudy{wordagain}{Reading the same word again}
+\liststudy{ordertwo}{A bit chooses the order of two writes}
+\liststudy{nandpins}{Two pins choose NAND and OR}
+\liststudy{westgate}{A gate that moves one site in eight ticks}
 \liststudy{search-route}{Search for a solution to an equation}
 \liststudy{wordtriples}{Every word, followed by any two others}
+\liststudy{everyanswer}{One orbit produces every answer word}
 \finishlist
 
 \input{universality/comparison.tex}
@@ -266,6 +275,7 @@ For input 3 and divisor 2 the front reads 1 at tick 257,055, then 0 at tick 411,
 \input{universality/meetingzero.tex}
 
 \input{universality/zeroprogram.tex}
+\input{universality/putback.tex}
 
 \study{return-route}{ROUTE D \quad / \quad RECURRENT MEMORY}{Can a program reuse a record?}
 A machine with a bank of records needs a way to ask for a particular one. After changing it, the machine has to be ready to ask again. Two constructions separate the choice of record from the ability to repeat a read.
@@ -305,6 +315,7 @@ The addressable lookup gives a single read. The repeating device restores a limi
 \input{universality/crossedwrite.tex}
 
 \input{universality/sameevents.tex}
+\input{universality/packettest.tex}
 
 \study{growing-route}{ROUTE E \quad / \quad GROWING WORDS}{Let a growing word choose the next step}
 A row can encode an integer in the finite string of cells just beyond a moving head. The head rewrites that string, advances one place and tests again. A decision to turn back sends a physical message toward a fixed site.
@@ -389,6 +400,12 @@ One family first counts down to zero. On this same orbit, the two-step handoff r
 \input{universality/guardsteps.tex}
 
 \input{universality/twohandoffs.tex}
+\input{universality/joinpaths.tex}
+\input{universality/faranswers.tex}
+\input{universality/wordagain.tex}
+\input{universality/ordertwo.tex}
+\input{universality/nandpins.tex}
+\input{universality/westgate.tex}
 
 \study{search-route}{ROUTE F \quad / \quad ARITHMETIC SEARCH}{Search for a solution to an equation}
 A program can also be represented by an equation. The Davis--Putnam--Robinson--Matiyasevich theorem gives a fixed integer polynomial $P$ for a universal machine $U$ such that
@@ -426,3 +443,4 @@ A physical implementation must preserve $x$, present each tuple to the verifier 
 \source{Diophantine}{Integer reduction}\quad\source{PolynomialLatch}{Clock reduction}\quad\notes{POLYNOMIALS}{Quantifiers}}
 
 \input{universality/candidate-words.tex}
+\input{universality/everyanswer.tex}

@@ -1,0 +1,25 @@
+\study{serialmark}{THE OBSERVATION MODEL}{One probe at a time}
+A second observer recognizes the very same \readat{recordties}{bounded depths}. It compares two scans and keeps the class of the deeper one. The first tie is final. The comparison may use later dates than the observer with many flags.
+
+\sectiontitle{Two trips to one mark}
+The first probe travels west to the first miss. After $k$ steps leave a mark at moving depth $2k$ with one bit $a$ for the side. The marker depth was $2k-a$. An acknowledgment moving east at speed two reaches the moving origin $3k$ ticks after launch.
+
+The second probe goes to the mark even if it encounters an earlier miss. An earlier miss means the first marker was deeper. Otherwise use the \readat{recordties}{contact table} there. Following a flag means that the second marker is deeper, ignoring it means that the first was deeper. A tie triggers the alarm.
+
+\sectiontitle{How to select the next pair}
+At round $m$ one beat lasts $2^m T$ ticks. Start at tick $T$ with $m=0$. Use these rules after the corresponding acknowledgment arrives.
+\begin{enumerate}
+\item Launch the second probe an odd number of beats after the first.
+\item Count from the second launch. Wait an odd number of beats if the first went deeper, an even number otherwise.
+\item Double the beat in two more old beats. Launch the next pair.
+\end{enumerate}
+This keeps the new launch an even number of old beats from the deeper one. A reflector and a shuttle measure the beat. They need a fixed number of heads moving at speeds up to two cells per tick, with no bound on the distances between them.
+
+\sectiontitle{Which round reports?}
+For a deepest marker $d$, the first rank with $D_m>d$ gives the exact reporting round. Earlier ties would force a smaller maximum. A difference in that round would require depth $D_m$, already too large. On unbounded inputs the procedure keeps running. It does no writing to the automaton.
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRisePairVerdict.lean}{Two cells}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRisePairMotion.lean}{Timer}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRisePairExact.lean}{Exact round}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRisePairResult.lean}{Theorem}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_PAIR.md}{Replay}}

@@ -1,0 +1,152 @@
+\study{joinpaths}{ROUTE E \quad / \quad GROWING WORDS}{Joining eight paths forever}
+Launch a \readat{guardsteps}{transfer chain} at each of ticks 20 through 27. Start each at site $t-7$ on its launch tick $t$. The eight starting points differ. At tick 60 all eight paths meet. At tick 61 they complete the same transfer at site 26. They will use the same cells, operands and waiting times from then on.
+
+\sectiontitle{Try the two initial rows}
+Start with the 32 bits of \code{0xde2d3d3b} in increasing order of significance at sites 0 through 31, with zeros elsewhere. Fill sites $-8,-9,\ldots$ from the appropriate string below. In the \href{\site\#proof?lab=join}{interactive experiment}, switch this string off and watch the last two paths.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Launches & Initial bits going west & Meeting tick\\
+\midrule
+12 through 15 & \code{11001111} & 26\\
+20 through 27 & \code{11101110011111010110110000} & 60\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% Native figure
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small\sffamily]
+\draw[rule] (0,0)--(132,0);
+\foreach \t in {20,30,40,50,60}{
+    \draw[rule,dotted] ({3.17*(\t-20)},0)--++(0,29);
+    \node[below,text=graytext] at ({3.17*(\t-20)},0) {\t};}
+\node[below=1mm,text=graytext] at (143,0) {tick};
+\foreach \x in {13,20,26}{
+    \node[left,text=graytext] at (-2,{1+1.95*(\x-13)}) {\x};}
+\node[left,text=graytext] at (-2,31) {site};
+\draw[teal,line width=0.76pt,line cap=round] (0.00,1.00)--(3.17,1.00);
+\draw[teal,line width=0.76pt,line cap=round] (3.17,1.00)--(6.34,1.00);
+\draw[teal,line width=0.76pt,line cap=round] (6.34,1.00)--(9.51,1.00);
+\draw[teal,line width=0.76pt,line cap=round] (9.51,1.00)--(12.68,1.00);
+\draw[teal,line width=0.76pt,line cap=round] (12.68,1.00)--(15.85,2.95);
+\draw[teal,line width=0.76pt,line cap=round] (15.85,2.95)--(19.02,2.95);
+\draw[teal,line width=0.76pt,line cap=round] (19.02,2.95)--(22.19,4.90);
+\draw[teal,line width=0.76pt,line cap=round] (22.19,4.90)--(25.36,4.90);
+\draw[teal,line width=0.76pt,line cap=round] (25.36,4.90)--(28.53,6.85);
+\draw[navy,line width=1.08pt,line cap=round] (28.53,6.85)--(31.70,6.85);
+\draw[navy,line width=1.08pt,line cap=round] (31.70,6.85)--(34.87,6.85);
+\draw[navy,line width=1.08pt,line cap=round] (34.87,6.85)--(38.04,6.85);
+\draw[navy,line width=1.08pt,line cap=round] (38.04,6.85)--(41.21,6.85);
+\draw[navy,line width=1.08pt,line cap=round] (41.21,6.85)--(44.38,8.80);
+\draw[navy,line width=1.08pt,line cap=round] (44.38,8.80)--(47.55,8.80);
+\draw[navy,line width=1.08pt,line cap=round] (47.55,8.80)--(50.72,10.75);
+\draw[navy,line width=1.08pt,line cap=round] (50.72,10.75)--(53.89,10.75);
+\draw[navy,line width=1.08pt,line cap=round] (53.89,10.75)--(57.06,10.75);
+\draw[navy,line width=1.08pt,line cap=round] (57.06,10.75)--(60.23,12.70);
+\draw[navy,line width=1.08pt,line cap=round] (60.23,12.70)--(63.40,12.70);
+\draw[navy,line width=1.08pt,line cap=round] (63.40,12.70)--(66.57,12.70);
+\draw[navy,line width=1.08pt,line cap=round] (66.57,12.70)--(69.74,12.70);
+\draw[navy,line width=1.08pt,line cap=round] (69.74,12.70)--(72.91,12.70);
+\draw[navy,line width=1.08pt,line cap=round] (72.91,12.70)--(76.08,14.65);
+\draw[navy,line width=1.08pt,line cap=round] (76.08,14.65)--(79.25,14.65);
+\draw[navy,line width=1.08pt,line cap=round] (79.25,14.65)--(82.42,16.60);
+\draw[navy,line width=1.08pt,line cap=round] (82.42,16.60)--(85.59,16.60);
+\draw[navy,line width=1.08pt,line cap=round] (85.59,16.60)--(88.76,18.55);
+\draw[navy,line width=1.08pt,line cap=round] (88.76,18.55)--(91.93,18.55);
+\draw[navy,line width=1.08pt,line cap=round] (91.93,18.55)--(95.10,18.55);
+\draw[navy,line width=1.08pt,line cap=round] (95.10,18.55)--(98.27,20.50);
+\draw[navy,line width=1.08pt,line cap=round] (98.27,20.50)--(101.44,20.50);
+\draw[navy,line width=1.08pt,line cap=round] (101.44,20.50)--(104.61,20.50);
+\draw[navy,line width=1.08pt,line cap=round] (104.61,20.50)--(107.78,20.50);
+\draw[navy,line width=1.08pt,line cap=round] (107.78,20.50)--(110.95,20.50);
+\draw[navy,line width=1.08pt,line cap=round] (110.95,20.50)--(114.12,22.45);
+\draw[navy,line width=1.08pt,line cap=round] (114.12,22.45)--(117.29,22.45);
+\draw[navy,line width=1.08pt,line cap=round] (117.29,22.45)--(120.46,24.40);
+\draw[navy,line width=1.08pt,line cap=round] (120.46,24.40)--(123.63,24.40);
+\draw[navy,line width=1.08pt,line cap=round] (123.63,24.40)--(126.80,26.35);
+\draw[navy,line width=1.88pt,line cap=round] (126.80,26.35)--(129.97,26.35);
+\draw[teal,line width=0.76pt,line cap=round] (3.17,2.95)--(6.34,4.90);
+\draw[navy,line width=0.92pt,line cap=round] (6.34,4.90)--(9.51,4.90);
+\draw[navy,line width=0.92pt,line cap=round] (9.51,4.90)--(12.68,4.90);
+\draw[navy,line width=0.92pt,line cap=round] (12.68,4.90)--(15.85,4.90);
+\draw[navy,line width=0.92pt,line cap=round] (15.85,4.90)--(19.02,4.90);
+\draw[navy,line width=0.92pt,line cap=round] (19.02,4.90)--(22.19,6.85);
+\draw[navy,line width=0.92pt,line cap=round] (22.19,6.85)--(25.36,6.85);
+\draw[navy,line width=0.92pt,line cap=round] (25.36,6.85)--(28.53,6.85);
+\draw[teal,line width=0.76pt,line cap=round] (9.51,6.85)--(12.68,8.80);
+\draw[navy,line width=0.92pt,line cap=round] (12.68,8.80)--(15.85,10.75);
+\draw[navy,line width=1.08pt,line cap=round] (15.85,10.75)--(19.02,12.70);
+\draw[navy,line width=1.24pt,line cap=round] (19.02,12.70)--(22.19,12.70);
+\draw[navy,line width=1.24pt,line cap=round] (22.19,12.70)--(25.36,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (25.36,14.65)--(28.53,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (28.53,14.65)--(31.70,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (31.70,14.65)--(34.87,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (34.87,14.65)--(38.04,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (38.04,14.65)--(41.21,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (41.21,14.65)--(44.38,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (44.38,14.65)--(47.55,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (47.55,14.65)--(50.72,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (50.72,14.65)--(53.89,14.65);
+\draw[navy,line width=1.24pt,line cap=round] (53.89,14.65)--(57.06,16.60);
+\draw[navy,line width=1.24pt,line cap=round] (57.06,16.60)--(60.23,16.60);
+\draw[navy,line width=1.24pt,line cap=round] (60.23,16.60)--(63.40,18.55);
+\draw[navy,line width=1.24pt,line cap=round] (63.40,18.55)--(66.57,18.55);
+\draw[navy,line width=1.24pt,line cap=round] (66.57,18.55)--(69.74,20.50);
+\draw[navy,line width=1.40pt,line cap=round] (69.74,20.50)--(72.91,20.50);
+\draw[navy,line width=1.40pt,line cap=round] (72.91,20.50)--(76.08,20.50);
+\draw[navy,line width=1.40pt,line cap=round] (76.08,20.50)--(79.25,20.50);
+\draw[navy,line width=1.40pt,line cap=round] (79.25,20.50)--(82.42,20.50);
+\draw[navy,line width=1.40pt,line cap=round] (82.42,20.50)--(85.59,20.50);
+\draw[navy,line width=1.40pt,line cap=round] (85.59,20.50)--(88.76,22.45);
+\draw[navy,line width=1.40pt,line cap=round] (88.76,22.45)--(91.93,22.45);
+\draw[navy,line width=1.40pt,line cap=round] (91.93,22.45)--(95.10,24.40);
+\draw[navy,line width=1.40pt,line cap=round] (95.10,24.40)--(98.27,24.40);
+\draw[navy,line width=1.40pt,line cap=round] (98.27,24.40)--(101.44,24.40);
+\draw[navy,line width=1.40pt,line cap=round] (101.44,24.40)--(104.61,24.40);
+\draw[navy,line width=1.40pt,line cap=round] (104.61,24.40)--(107.78,24.40);
+\draw[navy,line width=1.40pt,line cap=round] (107.78,24.40)--(110.95,24.40);
+\draw[navy,line width=1.40pt,line cap=round] (110.95,24.40)--(114.12,24.40);
+\draw[navy,line width=1.40pt,line cap=round] (114.12,24.40)--(117.29,24.40);
+\draw[navy,line width=1.40pt,line cap=round] (117.29,24.40)--(120.46,26.35);
+\draw[navy,line width=1.40pt,line cap=round] (120.46,26.35)--(123.63,26.35);
+\draw[navy,line width=1.40pt,line cap=round] (123.63,26.35)--(126.80,26.35);
+\draw[teal,line width=0.76pt,line cap=round] (22.19,14.65)--(25.36,16.60);
+\draw[teal,line width=0.76pt,line cap=round] (25.36,16.60)--(28.53,16.60);
+\draw[teal,line width=0.76pt,line cap=round] (28.53,16.60)--(31.70,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (31.70,18.55)--(34.87,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (34.87,18.55)--(38.04,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (38.04,18.55)--(41.21,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (41.21,18.55)--(44.38,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (44.38,18.55)--(47.55,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (47.55,18.55)--(50.72,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (50.72,18.55)--(53.89,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (53.89,18.55)--(57.06,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (57.06,18.55)--(60.23,18.55);
+\draw[teal,line width=0.76pt,line cap=round] (60.23,18.55)--(63.40,20.50);
+\draw[teal,line width=0.76pt,line cap=round] (63.40,20.50)--(66.57,20.50);
+\draw[teal,line width=0.76pt,line cap=round] (66.57,20.50)--(69.74,20.50);
+\fill[teal] (0.00,1.00) circle (.86mm);
+\fill[teal] (3.17,2.95) circle (.86mm);
+\fill[teal] (6.34,4.90) circle (.86mm);
+\fill[teal] (9.51,6.85) circle (.86mm);
+\fill[teal] (12.68,8.80) circle (.86mm);
+\fill[teal] (15.85,10.75) circle (.86mm);
+\fill[teal] (19.02,12.70) circle (.86mm);
+\fill[teal] (22.19,14.65) circle (.86mm);
+\fill[rust] (126.8,26.35) circle (1.22mm);
+\node[above left,text=rust] at (126,27) {all eight};
+\end{tikzpicture}
+\end{center}
+\captext{Eight launches. Horizontal steps transfer in place. A darker line carries paths that have already met.}
+% End native
+\sectiontitle{Why any finite interval works}
+The next transfer completes one tick after the first low guard. Arriving later at a layer cannot give an earlier exit. Consequently the first and last arrivals bound every intermediate date. Bringing the two extremes together suffices.
+
+A fresh bit can set the next guard without disturbing previous entrance dates. If no finite extension could shorten a positive time gap, setting every later guard for immediate transfer would force the earlier path to do the same. The resulting alternating region imposes a parity condition. Changing one guard and resuming immediate transfer contradicts that condition. Induction on the gap now gives a finite patch.
+
+\aside{This joins paths on a single orbit. The patch depends on the chosen interval. Joining two different programs to the same continuation while preserving different memory contents is a separate problem.}
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeFlowMergeShorten.lean}{Shortening}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeFlowMergeSeries.lean}{Repeated meetings}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_FLOW_MERGE.md}{Examples}}

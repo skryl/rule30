@@ -1,0 +1,29 @@
+\study{signedprobe}{THE OBSERVATION MODEL}{A flip at an unknown depth}
+Take the \readat{nandpins}{two-pin gate}. Can an observer recognize the input $u=1,z=0$ without knowing which rank or address was used? This assignment makes the first pin low on an odd pulse and flips the neighboring target. On the other three inputs these two events never coincide at that pulse.
+
+\sectiontitle{Listen on a fixed schedule}
+Use initial target zero and a blank western region. To carry extra data, place a high in a later gap in the seed's marker depths and allow any finite payload beyond it. This guard stays the same for all four inputs.
+
+Read $e$ as the complement of site zero at initialization. For rounds $n=0,1,\ldots$ set $L=131{,}072\cdot 2^n$. Send the \readat{serialmark}{two probes} at ticks $41L-e$ and $60L-e$. Report if the second marker is exactly one cell shallower than the first.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+First orientation & Expected second depth & Where to test for a tie\\
+\midrule
+0 & $2k-1$ & Current pair, side 1\\
+1 & $2(k-1)$ & Preceding pair, side 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Just one saved verdict suffices. One can end after a tie or a deeper first marker. Even if every round is tested independently, the set of reports is identical. Every successful first probe returns before the second launch.
+
+\sectiontitle{What makes the match unique?}
+Compare with the seed at the same initial phase. Earlier ranks put the second marker deeper. A first difference in a gap can only end the search in a tie. A first difference at a rank can reverse the order at that rank alone. The second input now decides whether the reversal is by exactly one cell. The guard handles the all-low case.
+
+With pins starting at depth 19, the markers lie at 20 and 19. They give a contact at tick 31,457,289. Starting at depth 23 gives one at tick 125,829,132. The observation recognizes a prepared conjunction, leaving the task of recognizing a program's own stop decision.
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseSeekCut.lean}{Cases}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseSeekResult.lean}{Guard}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseSeekSingle.lean}{Single round}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseSeekPhysical.lean}{Toggle}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_SEEK.md}{Replay}}

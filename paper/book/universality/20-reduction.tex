@@ -15,6 +15,10 @@
 \liststudy{frontcard}{Read an instruction in 54 pairs}
 \liststudy{frontreturn}{Where does the reader turn?}
 \liststudy{stopcopy}{A nonhalting run copies the stop}
+\liststudy{recordties}{A tie means the scan has reached its limit}
+\liststudy{serialmark}{One probe at a time}
+\liststudy{onehigh}{One extra high sets the first alarm}
+\liststudy{signedprobe}{A flip at an unknown depth}
 \liststudy{proofmodel}{One table runs every program}
 \liststudy{proofstep}{How an observer follows the queue}
 \liststudy{proofschedule}{Select a test from the width}
@@ -105,6 +109,10 @@ The halt equivalence survives this replacement. The distance between the probes 
 \input{universality/frontreturn.tex}
 
 \input{universality/stopcopy.tex}
+\input{universality/recordties.tex}
+\input{universality/serialmark.tex}
+\input{universality/onehigh.tex}
+\input{universality/signedprobe.tex}
 
 \study{proofmodel}{EXTERNAL READER \quad / \quad THE SOURCE}{One table runs every program}
 We compile the program and its initial state in two stages. First we encode both in the counters of a fixed interpreter. Then we encode its starting state as a binary queue. Only the initial queue depends on the instance.

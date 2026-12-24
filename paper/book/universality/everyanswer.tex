@@ -1,0 +1,43 @@
+\study{everyanswer}{ROUTE F \quad / \quad ARITHMETIC SEARCH}{One orbit produces every answer word}
+The \readat{wordagain}{repeated scanner} can recover a word chosen at initialization. On another schedule a single unedited history gives \emph{all} $n$-bit words, once each in every $2^n$ consecutive rounds. The same is true if we record just the immediate or delayed transfers.
+
+\sectiontitle{Where to read}
+On any finite eastern input choose a clock $Q$ where the scan at $2Q$ reaches a deeper record than at $Q$. Take a sufficiently large odd multiple $H$ of $Q$. It may depend on $n$. For $i=0,\ldots,n-1$, let $M_i$ be the marker depth at tick $2^{i+1}H$. The positions stay the same as the odd multiplier varies.
+
+Round $m$ starts at $(2m+1)H$. Follow its transfer chain, taking one answer at each $M_i$. For the timing word read whether the transfer after its next handoff is immediate. The chain runs through the intervening sites too. All these choices are ready before the receiving scan at $(2m+2)H$.
+
+% Native figure
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small\sffamily]
+\foreach \t/\d/\v in {0/18/111,1/20/001,2/18/101,3/23/010,4/18/110,5/20/000,6/18/100,7/24/011}{
+  \pgfmathsetmacro{\x}{\t*14}
+  \pgfmathsetmacro{\y}{3*(\d-17)}
+  \fill[paper] (\x-5,0) rectangle ++(10,\y);
+  \draw[teal,thick] (\x-4.8,\y)--++(9.6,0);
+  \node[above,text=teal] at (\x,\y) {\d};
+  \node[below,text=navy] at (\x,-1) {\ttfamily\v};
+  \node[below,text=graytext] at (\x,-6) {\t};}
+\node[left,text=graytext] at (-9,12) {Depth};
+\node[left,text=graytext] at (-9,-3) {Answers};
+\node[left,text=graytext] at (-9,-8) {Round};
+\end{tikzpicture}
+\end{center}
+\captext{First three answer bits with $H=16{,}384$. The receiver reaches depth 24 in round seven, when all three bits agree with the reference \code{011}. The seed has \code{011111100010111} appended on the east.}
+% End native
+\sectiontitle{The half-period test}
+For either code write $F(m,i)$ for bit $i$. The whole strip east of $M_i$ repeats and the bit at $M_i$ reverses under the shift between rounds $m$ and $m+2^i$. Hence
+\[
+ F(m+2^i,i)=\neg F(m,i).
+\]
+The first $i$ bits repeat while this one reverses. Induction gives every word exactly once per period.
+
+\sectiontitle{What the receiver does}
+Set $R_i=\neg F(2^i-1,i)$. If the first mismatch with $R$ is at $k$, the new marker is $M_k$. Through that position the receiver's physical control bits are $F(m,i)\oplus R_i$. Full agreement takes the scan deeper, to arbitrarily large depths across rounds.
+
+\aside{The first mismatch in the infinite list is the exponent of two in $m+1$. A counter fixes the address order. A universal search would still need the orbit to recognize a solution.}
+
+\evidence{\href{\repo/blob/268ac89fa8ec39dd2e9d9b0b6d3ad2b582006729/Rule30/CouplerStripeSelectBankVoteEastRulerToggle.lean}{Half-period}\quad
+\href{\repo/blob/268ac89fa8ec39dd2e9d9b0b6d3ad2b582006729/Rule30/CouplerStripeSelectBankVoteEastRulerGate.lean}{Control}\quad
+\href{\repo/blob/268ac89fa8ec39dd2e9d9b0b6d3ad2b582006729/Rule30/CouplerStripeSelectBankVoteEastRulerTrace.lean}{Timing}\quad
+\href{\repo/blob/268ac89fa8ec39dd2e9d9b0b6d3ad2b582006729/Rule30/CouplerStripeSelectBankVoteEastRulerResult.lean}{All words}\quad
+\href{\repo/blob/268ac89fa8ec39dd2e9d9b0b6d3ad2b582006729/research/coupler/stripe_select/BANK_VOTE_EAST_RULER.md}{Replay}}

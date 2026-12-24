@@ -1,0 +1,262 @@
+\study{westgate}{ROUTE E \quad / \quad GROWING WORDS}{A gate that moves one site in eight ticks}
+Set the five cells at sites $-1$ through $-5$, in that order, to \code{00110}. Continue westward with this repeating block of 65 bits.
+\begin{center}
+{\small\code{10000000110000010110001100110101110101000101011011010010010111111}}
+\end{center}
+Choose everything from site zero eastward freely. After eight ticks the entire western pattern has moved one cell west. It will repeat this motion forever.
+
+% Native figure
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small\sffamily]
+\node[left,text=graytext] at (-1,0) {0};
+\fill[teal] (0.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (4.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (8.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (12.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (16.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (20.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (24.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (28.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal] (32.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (36.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal] (40.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal] (44.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (48.0,-1.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (52.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy] (56.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (60.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (64.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (68.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (72.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy] (76.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (80.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (84.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (88.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (92.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (96.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (100.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (104.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (108.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (112.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (116.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (120.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (124.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (128.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (132.0,-1.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (136.0,-1.9) rectangle ++(3.7,3.7);
+\draw[rust,thick] (56.0,-2.0) rectangle ++(23.8,4.1);
+\node[left,text=graytext] at (-1,-5) {8};
+\fill[teal!11] (0.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (4.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (8.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (12.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (16.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (20.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (24.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal] (28.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (32.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal] (36.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal] (40.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (44.0,-6.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (48.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy] (52.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (56.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy] (60.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy] (64.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (68.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy] (72.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (76.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (80.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy] (84.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy] (88.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (92.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (96.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (100.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (104.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy] (108.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (112.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (116.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (120.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (124.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (128.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (132.0,-6.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (136.0,-6.8) rectangle ++(3.7,3.7);
+\draw[rust,thick] (52.0,-7.0) rectangle ++(23.8,4.1);
+\node[left,text=graytext] at (-1,-10) {16};
+\fill[teal!11] (0.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (4.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (8.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (12.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (16.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (20.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal] (24.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (28.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal] (32.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal] (36.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (40.0,-11.8) rectangle ++(3.7,3.7);
+\fill[teal!11] (44.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (48.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (52.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (56.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (60.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (64.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (68.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (72.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (76.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (80.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (84.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (88.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (92.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (96.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (100.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (104.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (108.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (112.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (116.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy] (120.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (124.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (128.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (132.0,-11.8) rectangle ++(3.7,3.7);
+\fill[navy!11] (136.0,-11.8) rectangle ++(3.7,3.7);
+\draw[rust,thick] (48.0,-12.1) rectangle ++(23.8,4.1);
+\node[left,text=graytext] at (-1,-15) {24};
+\fill[teal!11] (0.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (4.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (8.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (12.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (16.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal] (20.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (24.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal] (28.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal] (32.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (36.0,-16.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (40.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy] (44.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (48.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (52.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (56.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (60.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (64.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (68.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (72.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (76.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (80.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (84.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy] (88.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy] (92.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (96.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (100.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy] (104.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy] (108.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (112.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy] (116.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy] (120.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (124.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy] (128.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (132.0,-16.9) rectangle ++(3.7,3.7);
+\fill[navy] (136.0,-16.9) rectangle ++(3.7,3.7);
+\draw[rust,thick] (44.0,-17.1) rectangle ++(23.8,4.1);
+\node[left,text=graytext] at (-1,-20) {32};
+\fill[teal!11] (0.0,-21.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (4.0,-21.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (8.0,-21.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (12.0,-21.9) rectangle ++(3.7,3.7);
+\fill[teal] (16.0,-21.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (20.0,-21.9) rectangle ++(3.7,3.7);
+\fill[teal] (24.0,-21.9) rectangle ++(3.7,3.7);
+\fill[teal] (28.0,-21.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (32.0,-21.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (36.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy] (40.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (44.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (48.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (52.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (56.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (60.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (64.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (68.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy] (72.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy] (76.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (80.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (84.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (88.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy] (92.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (96.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (100.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy] (104.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (108.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy] (112.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (116.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (120.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy] (124.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (128.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy] (132.0,-21.9) rectangle ++(3.7,3.7);
+\fill[navy] (136.0,-21.9) rectangle ++(3.7,3.7);
+\draw[rust,thick] (40.0,-22.1) rectangle ++(23.8,4.1);
+\node[left,text=graytext] at (-1,-25) {40};
+\fill[teal!11] (0.0,-26.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (4.0,-26.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (8.0,-26.9) rectangle ++(3.7,3.7);
+\fill[teal] (12.0,-26.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (16.0,-26.9) rectangle ++(3.7,3.7);
+\fill[teal] (20.0,-26.9) rectangle ++(3.7,3.7);
+\fill[teal] (24.0,-26.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (28.0,-26.9) rectangle ++(3.7,3.7);
+\fill[teal!11] (32.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (36.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (40.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (44.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (48.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (52.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (56.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (60.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (64.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (68.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (72.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (76.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (80.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (84.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (88.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (92.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (96.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (100.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (104.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (108.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (112.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (116.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (120.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy!11] (124.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (128.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (132.0,-26.9) rectangle ++(3.7,3.7);
+\fill[navy] (136.0,-26.9) rectangle ++(3.7,3.7);
+\draw[rust,thick] (36.0,-27.1) rectangle ++(23.8,4.1);
+\node[left,text=graytext] at (-1,5) {tick};
+\end{tikzpicture}
+\end{center}
+\captext{Sites $-14$ to 20. The box marks the six inputs. The eastern word starts at 33. Dark cells are high.}
+% End native
+\sectiontitle{The first input is the previous answer}
+At tick $8j$ take the six bits starting at site $-j$, least significant first. Call the number $w$. At tick $8j+8$, site $-j-1$ holds bit $w$ of \code{0x2138213a2138313a}, counting from zero. The gate has degree six. Its table has 23 highs, while any monomial missing a variable has even weight.
+
+In every six visits there is one where changing the first input alone would reverse the output. In every twelve, the other five inputs force a high at least once.
+
+\sectiontitle{Where is the memory?}
+With finite nonzero eastern data, the word from the gate through the last high grows by nine cells per turn. Its update is injective. The last difference between two words moves east eight physical sites while the gate moves one west.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Initial change & Gate differs & Isolated input & Different outputs\\
+\midrule
+Site 1,024 & 5,632 & 5,640 & 5,648\\
+Site 65,536 & 351,368 & 353,552 & 353,560\\
+\bottomrule
+\end{tabular}
+\end{center}
+Compare with a blank east. The dates are ticks. At the isolated visit the other five inputs agree. Lean verifies these three ticks in the first example. The second is a numerical replay. Unbounded influence through this particular input remains open.
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedWestEightGate.lean}{Gate}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedWestEightGrowth.lean}{Growth}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedWestEightForever.lean}{Recurrence}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedWestEightPins.lean}{Witness}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/bobbin/relay/TWIN_GATED_WEST_EIGHT.md}{Replay}}

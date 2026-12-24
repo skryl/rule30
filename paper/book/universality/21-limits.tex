@@ -3,6 +3,7 @@
 
 \beginlist
 \liststudy{proofsignals}{Why a short halt word fails}
+\liststudy{sameviews}{What if both readers keep advancing?}
 \liststudy{proofbounded}{Why the tested span must grow}
 \liststudy{proofalternatives}{Other ways to recognize a halt}
 \liststudy{proofnext}{Five rules and direct transfers}
@@ -37,6 +38,8 @@ Down a column & 15 & 739 & 32,768\\
 Lean verifies witnesses for all these words. On each seed one common shift in space and time repeats them arbitrarily late. A freely located halt word would need at least 15 cells across or 16 ticks down. These lengths are only lower bounds. A detector tied to one site faces a different question.
 
 \evidence{\href{https://arxiv.org/pdf/0906.3248\#page=1}{Cook's compiler}\quad\source{TrackPairReadSnapshotOrbit}{Scenes}\quad\source{TrackSnapshotCookAll}{All words}\quad\source{TrackSnapshotCookAllCM}{Lower bound}\quad\notes{TRACK_SNAPSHOT_COOK}{Replay}}
+
+\input{universality/sameviews.tex}
 
 \study{proofbounded}{OBSERVATION LIMITS \quad / \quad LOWER BOUNDS}{Why the tested span must grow}
 Can a stateless reader recognize universal halting from the width and the rightmost 100 cells? No fixed span from the right edge suffices, even with unrestricted computation on the width.

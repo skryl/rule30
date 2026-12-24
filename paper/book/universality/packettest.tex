@@ -1,0 +1,32 @@
+\study{packettest}{ROUTE D \quad / \quad RECURRENT MEMORY}{A distant test changes every later write}
+A single computed bit $E$ chooses a shallow or a deep read. Can the same bit also change an entire sequence of subsequent writes? This example lets a comparison at the far end decide whether the effect will pass.
+
+\sectiontitle{A test at the first possible arrival}
+In the moving frame of the selector count depths westward from its high cell $B$. Leave depths 1 through 7 blank. Put $E$ at depth 8. At depth $d=1024(h+1)-2$ begin the following record, with the intervening gap blank.
+\[
+   1\quad X\quad Y\quad 0\quad C\quad 1\quad 0\quad 0\quad 0\quad 1\quad A
+\]
+All five variables $E,X,Y,C,A$ are independent. On later prepared returns $E$ is an earlier physical XOR. High $E$ selects depth 8 and low $E$ selects $d$. Both choices give the following values after $T=512(h+1)$ ticks.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Depth & Value\\
+\midrule
+$d+2$ & $Y\oplus X$\\
+$d+3$ & $E\land X$\\
+$d+4$ & $C$\\
+$d+10$ & $A\oplus(E\land X\land [Y=C])$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last cell is precisely $2T$ positions beyond $E$. No effect of changing $E$ can have reached the next cell yet.
+
+\sectiontitle{Keep the remaining program intact}
+To process $m$ packets of four cells each, make $h+1$ divisible by $16^m$. The entire following code then has its initial value at time $T$. Each packet takes two ticks. A packet with logical fields $(0,V,V,W)$ changes its last bit to $W$ XOR the incoming answer. The unread part stays in the required code.
+
+Changing $E$ alone therefore changes every answer exactly when $X=1$ and $Y=C$. This spacing grows exponentially. A return restores the original program, leaving cumulative rewriting open.
+
+\evidence{\href{\repo/blob/9ce28761e7392efe6177543709efafbdcb2f4e1d/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSeekWireRelayEdge.lean}{First arrival}\quad
+\href{\repo/blob/9ce28761e7392efe6177543709efafbdcb2f4e1d/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSeekWireRelayStream.lean}{Stream}\quad
+\href{\repo/blob/9ce28761e7392efe6177543709efafbdcb2f4e1d/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSeekWireRelayCompare.lean}{Comparison}\quad
+\href{\repo/blob/9ce28761e7392efe6177543709efafbdcb2f4e1d/research/bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineSeekWireRelay.md}{Replay}}

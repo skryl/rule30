@@ -1,0 +1,33 @@
+\study{ordertwo}{ROUTE E \quad / \quad GROWING WORDS}{A bit chooses the order of two writes}
+A finite word can choose which of two records a scan visits first. Both receive a physical write. The same procedure then continues at unbounded depths, unless an optional change in the input makes it report at a later comparison.
+
+\sectiontitle{An expensive but effective encoding}
+For bits $b_0,b_1,\ldots,b_{n-1}$ in execution order, let
+\[
+ E=\sum_{j=0}^{n-1}3b_j8^j,\qquad a=40+E .
+\]
+Use the \readat{faranswers}{seed} after $aT$ ticks, with $T=131{,}072$, relative to its moving origin. This still has finite support.
+
+\sectiontitle{Read the low digit}
+Use the \readat{serialmark}{serial comparison} with fixed waits. Number clocks in units of $T$. Begin at clock $s=1$ with a beat of $L=1$ clock. Compare $s$ with $s+19L$. The invariant $a+s=L(41+N)$ starts with $N=E$. At the start of an instruction, $L=2^m$ and the two shifted clocks divided by $L$ have the following residues.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Bit & First mod 8 & Second mod 8 & Marker order\\
+\midrule
+0 & 1 & 4 & $D_m$ then $D_{m+2}$\\
+1 & 4 & 7 & $D_{m+2}$ then $D_m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These depths give distinct records. At depth $D_m+1$ the very first tick flips the target on the shallower launch alone.
+
+Advance $s$ by $40L$ if the first marker is deeper, by $41L$ otherwise. Double $L$. This replaces $N$ by $\lfloor N/2\rfloor$. Three rounds remove one octal digit.
+
+\aside{A single edit in a later gap preserves every earlier launch and gives a tie after the list. Both the order and any cutoff are prearranged. The observer chooses which clocks to compare, while Rule 30 performs the writes.}
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseScriptCode.lean}{Digits}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseScriptSwap.lean}{Writes}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseScriptTiming.lean}{Timing}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseScriptResult.lean}{Proof}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_SCRIPT.md}{Replay}}

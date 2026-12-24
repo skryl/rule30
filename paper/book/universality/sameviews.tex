@@ -1,0 +1,22 @@
+\study{sameviews}{THE OBSERVATION MODEL}{What if both readers keep advancing?}
+The \readat{recordties}{record observer} distinguishes bounded from unbounded access. Could a short word appearing somewhere in the field distinguish two programs whose scans both reach arbitrarily deep markers?
+
+\sectiontitle{One clock sequence is rigid}
+Start with the 32-bit seed and make finite changes west of depth 14. Along the \readat{faranswers}{doubling dates} any actual change eventually fixes the marker. The nearest changed bit stays different from the original at the same moving position. Once the original marker is deeper, this difference is the new marker.
+
+\sectiontitle{All clocks allow more inputs}
+Allow every positive multiple of $T=131{,}072$. Call a row wide if for each depth some scan reaches farther. The following criterion is both necessary and sufficient.
+
+\aside{For each position $i$ in the moving frame, the input from $i$ eastward coincides with some forward clock phase of the seed. Different positions may use different phases.}
+
+Indeed a scan beyond the chosen depth leaves the whole intervening interval clear. The eastern head has returned already. The resulting suffix has a period, since a return extends one cell west in at most twice the time. Another part of this cycle matches the original input suffix. Conversely such a phase can return to the clear suffix.
+
+\sectiontitle{A limit on an alarm that can appear anywhere}
+Take any finite set of cells at any finite list of times. One sufficiently long suffix contains their dependence cones in the moving frame. Between two wide inputs we can match that suffix at different times. Periodicity allows an arbitrarily late joint displacement in space and time, preserving every relative position and every observed value.
+
+Consequently both histories contain exactly the same finite scenes. This rules out an alarm based on an occurrence anywhere if both classes of inputs must remain wide. It leaves open a distinguished path, a different controller or an encoding that makes precisely the terminating runs lose access.
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseOffsetResult.lean}{Fixed schedule}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseOffsetReach.lean}{Criterion}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseOffsetBarrier.lean}{Alarm limit}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_OFFSET.md}{Replay}}

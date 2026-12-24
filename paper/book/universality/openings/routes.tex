@@ -1,22 +1,18 @@
-\lead{Start with the missing operation. Do we need a way to run the next instruction, a way to retain data while the machine works, or a way to tell that it has stopped?}
+\lead{What keeps running on one row? What must the observer supply?}
 
-\sectiontitle{Six ways to organize a computation}
 \begingroup\small
 \begin{center}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l>{\RaggedRight\arraybackslash}p{50mm}>{\RaggedRight\arraybackslash}p{55mm}@{}}
 \toprule
 Approach & Demonstrated here & What a general machine still needs\\
 \midrule
-\hyperref[sec-tags]{A\enspace Cyclic tags} & Two complete steps on one orbit. & Reuse one background as the tape changes length.\\[3pt]
+\hyperref[sec-tags]{A\enspace Cyclic tags} & Two steps on one row. & Reuse one background as the tape changes length.\\[3pt]
 \hyperref[sec-rule110]{B\enspace Simulation} & A four-cell Rule 110 ring can run indefinitely. & Supply the neighbors of a growing computation.\\[3pt]
 \hyperref[sec-counters]{C\enspace Two counters} & One probe follows all steps of a fixed interpreter. & Select the next instruction without tracking a probe.\\[3pt]
-\hyperref[sec-return-route]{D\enspace Memory} & A new answer can select a deeper record. & Change that record and preserve all the others across visits.\\[3pt]
-\hyperref[sec-growing-route]{E\enspace Growing words} & Each gate feeds another transfer indefinitely. & Keep a program and its data meaningful through every rewrite.\\[3pt]
+\hyperref[sec-return-route]{D\enspace Memory} & A comparison can control a stream of writes. & Rewrite a record while preserving access to the others.\\[3pt]
+\hyperref[sec-growing-route]{E\enspace Growing words} & One word controls many readings. & Keep the program and data usable after each rewrite.\\[3pt]
 \hyperref[sec-search-route]{F\enspace Arithmetic} & Every finite word occurs at widely spaced sites. & Collect the digits for a repeated equation test.\\
 \bottomrule
 \end{tabular*}
 \end{center}
 \endgroup
-
-\sectiontitle{Compare the quantifiers}
-A simulation needs one initialization per input, valid through every step. Its detector must work on the very same runs that the compiler produces.

@@ -1,0 +1,22 @@
+\study{onehigh}{THE OBSERVATION MODEL}{One extra high sets the first alarm}
+Observe the \readat{recordties}{sequence of records}. On the original seed the marker keeps advancing. Let $D_m$ be the depth at clock $2^m$. Place a single high at any depth $d$ satisfying $D_m<d<D_{m+1}$. Farther west, put any finite additional data.
+
+\sectiontitle{Which visits change?}
+Write $T=131{,}072$ and $L=2^{m+1}$. Clocks divisible by $L$ now visit exactly $d$. All other clocks retain their shallower markers. The first visit sets the record. The second raises the alarm after the flag travels to the record. The first report tick and the interval between successive reports are
+\[
+ 2LT+\lceil d/2\rceil \qquad\text{and}\qquad LT .
+\]
+The observer receives neither number. These gaps occur arbitrarily far out. No fixed bound on the first report time works across all inputs. Even for general finite western changes, the reports form a single arithmetic progression or never occur.
+
+\sectiontitle{Can a write become the marker?}
+At arbitrarily many ranks the data slot of the scan at $P=2^mT$ itself lies in a gap. Use that slot for $d$. The scan writes an answer $A$ there. At $2P$ the same cell in the moving frame carries $A\oplus A_0$, where $A_0$ is the original seed's answer. If high, it selects a fresh write and the later tie reports at that position.
+
+Here the signal also recovers exactly the initial bit at $d$. The physical transfer explains how a result becomes a marker. The choice between advancing and stopping at this depth was already present in the preparation.
+
+\aside{An exact alarm for bounded access would give a halting reduction if a single simulation made access bounded precisely on terminating computations. Such a simulation is still missing.}
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseLimitResult.lean}{Timing}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseLimitTrain.lean}{Progression}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRisePayloadSlots.lean}{Gaps}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRisePayloadResult.lean}{Written result}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_PAYLOAD.md}{Replay}}

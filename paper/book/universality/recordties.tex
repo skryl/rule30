@@ -1,0 +1,29 @@
+\study{recordties}{THE OBSERVATION MODEL}{A tie means the scan has reached its limit}
+Keep the \readat{faranswers}{32-bit seed} through site $-14$. Allow any finite changes farther west. At every positive multiple of $T=131{,}072$ a scan finds a marker. How can a finite observation tell us that the sequence of marker depths will stay bounded forever?
+
+\sectiontitle{Keep the deepest marker seen so far}
+A local clock at site $t$ sends a flag west. At each step the flag reads its cell and the one immediately east. It moves one cell west on \code{11} and expires on any other pair. Start a record token at depth 14 with orientation $a=0$. A waiting token moves east at unit speed, keeping its depth. When a flag reaches site $i-a$ for a token at site $i$, use the flag's pair.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$a$ & Follow flag & Signal a tie & Ignore\\
+\midrule
+0 & \code{11} & \code{01} & \code{00}, \code{10}\\
+1 & \code{11}, \code{01} & \code{00}, \code{10} & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+When following, ride to the first miss, possibly at this very contact. If the eastern cell there is low take $a=1$, otherwise $a=0$. Resume waiting at the flag site plus $a$. The orientation distinguishes markers that share a record.
+
+\sectiontitle{Why there are no false alarms}
+Let $D_m$ be the original seed's depth at clock $2^m$. Two clocks an odd multiple of $2^m$ apart either differ in depth, with shallower depth $D_m$, or agree at a depth strictly less than $D_m$.
+
+Suppose a record repeats while the token waits, yet some scan goes deeper. Comparing with that scan makes the record $D_n$ for $n<m$. There must then be a deeper visit just $2^n$ clocks after the first visit, contradicting the wait. Conversely, a bounded sequence reaches a deepest marker. It returns and triggers a tie.
+
+\aside{The token, clock and possibly many simultaneous flags belong to the observer. A \readat{serialmark}{serial alternative} uses only one probe in flight.}
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeSelectBankVoteTrackResult.lean}{Flags}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseStopGap.lean}{Comparison}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseStopRepeat.lean}{Intervening visit}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseStopResult.lean}{Alarm}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_STOP.md}{Replay}}

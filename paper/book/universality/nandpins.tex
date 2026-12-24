@@ -1,0 +1,29 @@
+\study{nandpins}{ROUTE E \quad / \quad GROWING WORDS}{Two pins choose NAND and OR}
+Use the \readat{faranswers}{seed and dates}. Select a positive rank $m$ where the marker at $2P_m$ skips the position immediately west of the marker at $P_m$. At least one of any two successive ranks works. Write $P=P_m$ and let $i$ be the negative position of the first marker relative to the moving origin.
+
+\sectiontitle{Three cells to set}
+At tick $P$, is position $i-1$ high? If so set $e=0$. Otherwise use $e=1$, since the high at $i$ forces that neighbor to flip. Start the new row with the original seed after $e$ ticks in the moving frame. Put arbitrary literal inputs $u,z$ at $i,i-1$, and a target $y$ at $i-2$. Leave any finite data farther west.
+
+\sectiontitle{Watch at dates $qP-e$}
+For positive $q$ the first pin holds $u\oplus(q\bmod 2)$. Whenever it is low, the second holds $z\oplus u$. The next tick flips the target exactly when at least one pin is high. Thus successive pulses give alternating controls.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$u$ & $z$ & Odd pulse & Even pulse & Second marker reports\\
+\midrule
+0 & 0 & Flip & Hold & No\\
+0 & 1 & Flip & Flip & Yes\\
+1 & 0 & Flip & Flip & Yes\\
+1 & 1 & Hold & Flip & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+The target can also change between pulses. Changing its initial bit reverses its value at every tick. The whole strip from the target eastward returns after $4P$ ticks.
+
+\aside{The last column uses the \readat{recordties}{record observer} at position $i-1$ after $131{,}072-e$ ticks of warmup. A \readat{signedprobe}{second detector} can recognize the third row alone without knowing the position.}
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseRelaySetup.lean}{Rank}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseRelayGates.lean}{Gates}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseRelayMarker.lean}{Report}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeRiseRelayResult.lean}{Return}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_RELAY.md}{Replay}}

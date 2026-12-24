@@ -1,0 +1,29 @@
+\study{putback}{ROUTE C \quad / \quad TWO COUNTERS}{Storing a computed answer for good}
+A growing register supplies a lower bit at any chosen positive width. An independent debit supplies another bit. Their AND appears five ticks after the mixing point. Apply any finite list of three-tick commands to keep, invert, clear or set this answer. Can the resulting bit $b$ become part of the growing register again?
+
+\sectiontitle{A coincidence of three cells}
+The program finishes with the cells \code{110} just west of its answer. At an active tap on a reference register the preceding cell is always low. The two cells before it must agree for the next low to occur. In each half-period they must both be high at least once, since the tap complements. The reference therefore offers the same \code{110}.
+
+At most three extra keep commands align the return. The preparation fixes a western patch by solving the local rule for its left input. This patch is the same for either debit at a given lower word. All of the original operand and command samples survive. The fixed tails are a period-28 band to the west and zeros to the east.
+
+\sectiontitle{Two ways to read the answer}
+Let $T$ be the return tick and $P$ the tap's half-period. In the original moving frame the three reset cells start at lane $D$. For every positive $k$, put $S=T+2Pk$.
+\begin{center}
+\begin{tabular*}{.73\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Tick & Lane & Literal bit\\
+\midrule
+$S$ & $D+3$ & $b$\\
+$S+3$ & $D+6$ & $\neg b$\\
+$S+P$ & $D+3$ & $\neg b$\\
+$S+P+3$ & $D+6$ & $b$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The second lane is a feedback NOR. Two successive writes eliminate the previous resident value. The remaining challenge is to use a stored answer to select fresh operations on independently writable higher taps.
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnFamily.lean}{Program}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnPatch.lean}{Preparation}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnStore.lean}{Storage}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnRead.lean}{Readout}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_PORT_MIX_CHAIN_RETURN.md}{Replay}}
