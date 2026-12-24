@@ -160995,3 +160995,40 @@ audit_batch {
 #print axioms Rule30.Complexity.Gap.Pair.Two.empty
 #print axioms Rule30.Complexity.Gap.Pair.obstruction
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.wireJoin
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.tickMap
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.count
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.issue
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.opens
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.headRun
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.first
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.second
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.step
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.quiet
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.through
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.readCount
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.install
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.sourceStep
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.installed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.bump
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.advanceBlock
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.advanceBit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.advanceWord
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.renew
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.updates
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.orbit
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.delayUnique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.endCount
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.endQueue
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.top
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.full
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.queueUnique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.flip
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.reverseUnique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.codeUnique
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.sizeMark
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.tally
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.elapsed
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Pulse.Scan.retains
+}

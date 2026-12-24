@@ -9575,3 +9575,7 @@ import Rule30.TrackSpoolSpindlePortalShadeLatchRotorMemoryGate
 
 import Rule30.ComplexityGapPair
 import Rule30.ComplexityGapBlank
+
+import Rule30.BobbinLogicReturnCyclerTwinPulseScan
+import Rule30.BobbinLogicReturnCyclerTwinPulseRepeat
+import Rule30.BobbinLogicReturnCyclerTwinPulseMemory

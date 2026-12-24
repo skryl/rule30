@@ -2,6 +2,8 @@
 
 [A running five-way test that writes the next operand](Cycler.md)
 
+[Scan successive counts and preserve the unused suffix in two permanent modes](CyclerTwinPulseScan.md)
+
 [P-complete command prediction on an explicit five-rule queue](Processor.md)
 
 [PSPACE-complete binary prediction on a compressed five-rule queue](Complexity.md)
