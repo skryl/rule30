@@ -102,6 +102,12 @@ between distinct reversible updates of the entire remaining word.
 Every tick extends the occupied word by one pair. A fixed control
 prefix remains independent of every deeper pair.
 
+[A bound for both light fronts](../../bobbin/logic_return/PrimeSwitchScanEdges.md)
+rules out every deterministic finite-state halt monitor restricted
+to fixed-depth exterior regions at both extremes. Its computable
+deadline can depend on the patch. A head falling farther behind a
+front or a stationary detector in the interior is outside this bound.
+
 **Next test.** Move the controller far enough along the growing
 word that a previously generated pair can select the next update.
 Check whether unread data and the changing read position survive

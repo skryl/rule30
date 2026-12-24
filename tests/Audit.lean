@@ -162245,3 +162245,31 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Memory.Nand.Count.Flow.Alarm.hit
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Portal.Shade.Latch.Rotor.Memory.Nand.Count.Flow.Alarm.alarm
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Scan.West.Flips.variable
+#print axioms Rule30.WriteChain.Scan.West.alternatives
+#print axioms Rule30.WriteChain.Scan.West.Jump.before
+#print axioms Rule30.WriteChain.Scan.West.Jump.latch
+#print axioms Rule30.WriteChain.Scan.West.Jump.echo
+#print axioms Rule30.WriteChain.Scan.West.Jump.again
+#print axioms Rule30.WriteChain.Scan.West.Jump.pair
+#print axioms Rule30.WriteChain.Scan.West.Jump.third
+#print axioms Rule30.WriteChain.Scan.West.Jump.active
+#print axioms Rule30.WriteChain.Scan.West.Jump.fourth
+#print axioms Rule30.WriteChain.Scan.West.five
+#print axioms Rule30.WriteChain.Scan.West.blocks
+#print axioms Rule30.WriteChain.Scan.West.separated
+#print axioms Rule30.WriteChain.Scan.West.base
+#print axioms Rule30.WriteChain.Scan.West.full
+#print axioms Rule30.WriteChain.Scan.West.six
+#print axioms Rule30.WriteChain.Scan.West.Exterior.after
+#print axioms Rule30.WriteChain.Scan.West.Exterior.start
+#print axioms Rule30.WriteChain.Scan.West.Exterior.repeat
+#print axioms Rule30.WriteChain.Scan.West.limited
+#print axioms Rule30.WriteChain.Scan.West.Exterior.detect
+#print axioms Rule30.WriteChain.Scan.West.multiples
+#print axioms Rule30.WriteChain.Scan.West.together
+#print axioms Rule30.WriteChain.Scan.West.Monitor.bound
+#print axioms Rule30.WriteChain.Scan.West.Monitor.cutoff
+#print axioms Rule30.WriteChain.Scan.West.readEnds
+}
