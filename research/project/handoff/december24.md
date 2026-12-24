@@ -13,15 +13,15 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [19:17 UTC draft](https://github.com/skryl/rule30/commit/c535f46f946a1fe0f667e9cb3fa99c63fb28975f)
+Use `main` for integrated results. The [19:42 UTC draft](https://github.com/skryl/rule30/commit/051843a56200e190b7f6d305861374e35d1b8f28)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 30 changed files against `bd463ff92`. Compare each draft
+preserves 19 changed files against `b87eebf50`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements. This snapshot
-includes `SelectBankVoteFork`, `GatedParityWave`,
-`PriorityLinkReturnDepthTraceLaunchInputWaitSlotSerial` and
-eleven draft studies for the book.
+includes `GatedParityWaveWakeWrite`, `WaitSlotSerialPortSend` and
+the first seven `CouplerStripeFlowMerge` modules. See the [plan
+for the remaining inverse step](https://github.com/skryl/rule30/blob/051843a56200e190b7f6d305861374e35d1b8f28/research/coupler/stripe_select/BANK_VOTE_FLOW_MERGE.md).
 
 ```sh
 git fetch origin main wip/dec24-research
