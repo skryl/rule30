@@ -99,7 +99,11 @@ checkout. Work in this order.
    now reaches one of two lists of literal OR or NOR instructions
    precisely on zero. On a positive result changing the lists never
    changes the selected responses. Coincidental matches are possible.
-   Each slot still has separate operands. Feed a reply to a later slot.
+   Each slot still has separate operands. A [different layout](../../bobbin/relay/TWIN_GATED_PARITY_WAVE.md)
+   now feeds the actual nonzero bit into any finite list of OR or
+   NOR gates. Each result supplies the next input one tick later.
+   The final answer repeats every four ticks. The input bound and
+   gate count are fixed at launch. Seek a return to fresh data.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
@@ -219,7 +223,7 @@ lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.BobbinLogicDepthCarryLocal \
   Rule30.CouplerStripeSelectBankLatchResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
-  Rule30.BobbinRelayRailTwinStageTurnGatedParitySweepJoinMachine \
+  Rule30.BobbinRelayRailTwinStageTurnGatedParityWaveResult \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse
 make orbit_fast
 python3 -m unittest tests.python.coupler.test_coupler_stripe_select_bank_cascade \
