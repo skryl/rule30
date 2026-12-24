@@ -164830,3 +164830,35 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Balanced.steered
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Balanced.loadedRow
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.start
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.increment
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.installed
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.quiet
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.westEdge
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.blank
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.unique
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.locate
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.approach
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.arrival
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.timely
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.hit_iff
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.eastReturn
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.grid
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.whole
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.localDepth
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.later
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.delayed
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.paired
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.odd
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.twice
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.quadruple
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.literalAligned
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.literalRank
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.sensors
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.wire
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.write
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.before
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.act
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Timer.Launch.Age.alignedAction
+}
