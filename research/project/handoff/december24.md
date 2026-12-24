@@ -77,8 +77,14 @@ checkout. Work in this order.
    delay, controls the next scan and is reused directly at the
    next update. Over seventeen ticks the three literal inputs also
    implement a controlled two-bit increment. The long return still
-   forces the alternation. Seek a new selector that depends on the
-   far result.
+   forces the alternation. [Two far results](../../coupler/stripe_select/BANK_VOTE_RISE.md)
+   now choose another read on the same seed. At ticks 131,072,
+   262,144, 524,288 and each subsequent doubling, the depth never
+   decreases and advances at least every second visit. On an
+   advancing step, the last two results, up to polarity, decide
+   between the next slot and more distant ones. Tests of three inputs
+   at one level leave later unbounded growth open. Seek a uniform
+   recognition rule and a program that survives these steps.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that

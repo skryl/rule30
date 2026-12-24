@@ -98,7 +98,9 @@ away. The same initial cell selects the branch on every visit.
 On [one other layout](BANK_VOTE_PIVOT.md), the written bit
 alternates. It selects depth 15 and records of unbounded depth
 in turn. At the next update the same register still holds the
-previously written value.
+previously written value. At selected far reads, [the last two
+outputs](BANK_VOTE_RISE.md) now jointly choose a still deeper write.
+The selected addresses never retreat and have no upper bound.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
