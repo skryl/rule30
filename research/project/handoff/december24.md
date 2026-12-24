@@ -261,7 +261,12 @@ checkout. Work in this order.
    Command polarity changes the output contact alone. The
    entire instruction history of a known length stays recoverable
    from the growing eastern word, along with every launch bit.
-   Make the stored history available to a later physical gate.
+   [A stored polarity](../../bobbin/relay/TWIN_GATED_WEST_EIGHT_COMMAND_RETURN.md)
+   now joins a second input initially 1,024 sites east. A half
+   adder produces both sum and carry at tick 5,715. A third
+   command can complement the carry. The ordinary gate at tick
+   5,728 uses the modified carry and the second input together.
+   Have the same controller recover another pair and repeat.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
    are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
