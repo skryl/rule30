@@ -19,6 +19,10 @@ can change a selector, use the current address for a gate and leave the
 final result in a protected digit. The gate consuming the independent data
 bit does not yet feed the selector.
 
+The [counter replays](../../bobbin/logic_return/PrimeSwitchReplay.md)
+show a generated zero test changing a work bit. A separate dyadic
+register lemma describes how two writes can become the next inputs.
+
 **Next test.** Vary one data bit while holding the control cells fixed.
 Prove that the computed value changes the next protected write and that
 the remaining higher digits still decode correctly. Seek a return to the
@@ -33,9 +37,11 @@ The first of two fixed local words reports the selected bit `p`.
 On the same orbit the [next gate](../../general/lamp_stop/CARRIER29_RIM_DUET_FAN.md)
 gives `(!p) AND q` for the selected operand `q`.
 
-**Next test.** Have that first result act on an arbitrary sequence of
-later operands, with a timing invariant that survives every intervening
-record. Then use a new result to choose another address. A scan that
+A [balanced word replay](../../general/lamp_stop/CARRIER29_RIM_DUET_BUS.md)
+tests one header against several independent operands at a fixed stride.
+
+**Next test.** Prove the timing invariant over arbitrary word lengths
+and use a new result to choose another address. A scan that
 eventually visits every record still needs a proof of which result is
 used and how the controller restarts. Keep single-site edits separate
 as causal tests.
@@ -48,8 +54,12 @@ rewrite and can report this bit at a stationary receiver. The proof for
 successive operations reloads the board. Separately, [four 96-tick commands](../../../Rule30/TrackSpoolSpindlePortalShadeLatchRotorMemoryGate.lean)
 preserve a common 35-ray representation of two live bits.
 
-**Next test.** Derive the next command from the evolving data while
-retaining the other live bit. To close the gap, each rewritten word must
+A [returning NAND replay](../../track/spool/spindle_portal_shade_latch_rotor_nand.md)
+makes one result select a counter load. This branch discards the
+old magnitude.
+
+**Next test.** Retain the magnitude through a conditional operation
+and derive the next command from the evolving data. To close the gap, each rewritten word must
 supply the next strip and alarm input on the original Rule 30 orbit.
 Prove silence between valid reports as well as correctness on a rewrite.
 
@@ -60,11 +70,16 @@ can use a generated length to select a continuation. A [second count](../../../R
 can now use the bank left after the emitter is consumed. For a positive
 multiple of five, the second test uses the quotient modulo five.
 
-**Next test.** Obtain a repeatable relation between successive banks,
-including the remainder and termination cases. Check whether a single
-initial queue can issue commands from arbitrarily many digits. These are
-source-model questions. A physical simulation would still need a
-preserved encoding and an exact halt event.
+The [scan](../../bobbin/logic_return/CyclerTwinPulseScan.md) can consume
+arbitrarily many zero residues, then enter a permanent mode with the
+unused suffix intact. A [five-sweep reload](../../bobbin/logic_return/CyclerTwinPulseReload.md)
+lets the last result select the next count. It consumes a prepared
+pair of operands per instruction.
+
+**Next test.** Regenerate the operands as well as the controller.
+Distinguish an autonomous sequence of unbounded duration from arbitrarily
+long lists compiled in advance. A physical simulation would still need
+a preserved encoding and an exact halt event.
 
 ## What counts as a proof?
 

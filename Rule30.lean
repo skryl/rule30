@@ -9582,3 +9582,5 @@ import Rule30.BobbinLogicReturnCyclerTwinPulseMemory
 
 import Rule30.BobbinLogicReturnCyclerTwinPulseReload
 import Rule30.BobbinLogicReturnCyclerTwinPulseRelay
+
+import Rule30.BobbinLogicTailPrimeEpochSwitchChain

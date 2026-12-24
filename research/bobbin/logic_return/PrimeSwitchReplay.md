@@ -1,6 +1,6 @@
 # Two counter programs and a generated zero test
 
-This page reports finite replay results for the
+The experiments below are finite replays of the
 [Epoch counter switch](bobbin_logic_return_tail_prime_epoch_switch.py).
 Every sample comes from an ordinary Rule 30 light cone. The simulator
 does not reset cells or supply commands after initialization.
@@ -62,3 +62,18 @@ The long tests use 32 commands per row. The two counter programs still
 follow fixed selector schedules. These runs do not establish a branch
 that chooses the next instruction from the zero test, independently
 controlled unbounded counters, or universality.
+
+## A general lemma for higher data
+
+The [dyadic register lemma](../../../Rule30/BobbinLogicTailPrimeEpochSwitchChain.lean)
+takes an explicit hypothesis. At level `i` a bit has to complement
+itself every `2^i` visits. Observe level `i` at visit
+`t + 2^i − 1`. Over the next `2^i` visits the first higher digit
+receives a signed XOR, and the second receives a toggle controlled
+by a signed AND. They then serve as the next control and operand.
+
+The signs are fixed for a given earlier history of holds and flips.
+For every such history of length `i` and any `m` further operand bits,
+exactly one starting residue modulo `2^(i+m)` realizes that combination.
+The lemma permits choosing the starting visit. A physical application
+must prove the complement law and account for how the launch is chosen.
