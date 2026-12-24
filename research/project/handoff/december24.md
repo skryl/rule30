@@ -329,6 +329,12 @@ now uses exactly that returned bit. Equality to the selected
 operand stops the read at the first position. A 61-cell initial
 patch gives recurring XOR writes at unbounded depths. Seek a
 new command selected by one of these writes.
+[Two physical results](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLine.md)
+now feed the following candidates. Where two marker depths are
+adjacent the XOR output can serve both a second write and a third
+address choice. Eight finite inputs show this at level one.
+Two consecutive single-cell advances are excluded by the column
+identity. Seek a way past gaps without losing the next command.
 
 Start with these integrated targets.
 
