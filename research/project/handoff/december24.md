@@ -56,9 +56,12 @@ gives `(!p) AND q` for the selected operand `q`.
 
 A [balanced word replay](../../general/lamp_stop/CARRIER29_RIM_DUET_BUS.md)
 tests one header against several independent operands at a fixed stride.
+The [tree layout](../../general/lamp_stop/CARRIER29_RIM_DUET_TREE.md)
+proves the price of arbitrary nested choices. Independent physical
+replays reach all four leaves at depth two.
 
 **Next test.** Prove the timing invariant over arbitrary word lengths
-and use a new result to choose another address. A scan that
+and the first response on the nested layout at all depths. A scan that
 eventually visits every record still needs a proof of which result is
 used and how the controller restarts. Keep single-site edits separate
 as causal tests.

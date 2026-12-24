@@ -105,6 +105,8 @@ counter, unbounded conditional jumps or a universal halting criterion.
 
 The [word replay](CARRIER29_RIM_DUET_BUS.md) tests how far the selected
 bit can travel while acting on further independent operands.
+A [tree of selectors](CARRIER29_RIM_DUET_TREE.md) tests whether a
+selected branch can set the next address of a fixed receiver.
 
 ## Replay
 
