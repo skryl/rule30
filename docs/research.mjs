@@ -233,12 +233,12 @@ export const approaches=[
 
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
-    gap:"Repeat physical transfers",
-    summary:"Five input cells can start an infinite train of alarms. A separate 25-cell detector catches a break in a clock. We still need to connect a universal program to a detector on the same orbit.",
+    gap:"Keep both counts through a branch",
+    summary:"One count can control subtraction from another. Rule 30 keeps the result readable indefinitely. The setup already exposes the first zero test. We need both updated counts to drive new tests on the same run.",
     needs:[
-      ["Reuse both writes", "Feed the zero tests into a physical controller that can still use both unbounded counts after the branch."],
+      ["Repeat the zero test", "Preserve the rear magnitude as well as the front result. Compute the next branch bit from the changed counts."],
       ["Let the program choose", "Allow arbitrary successive choices of register and operation without assuming a repeating schedule or a fixed time limit."],
-      ["Keep one halt detector", "For a universal program, construct the finite input effectively and prove that the same stationary detector reports exactly its halts."],
+      ["Identify halts", "Compile arbitrary programs and inputs. Prove that a fixed finite signal occurs exactly on halting runs."],
     ],
     groups:[
       ...currentProofs.counters,
