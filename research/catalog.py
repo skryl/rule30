@@ -187,7 +187,10 @@ def find(name):
         else:
             found = (study.key.casefold() == key
                      or folder == f"{study.topic}/{study.folder}"
-                     or any(key in {s.casefold(), Path(s).stem.casefold()} for s in study.scripts))
+                     or any(key in {s.casefold(), Path(s).stem.casefold(),
+                                    f"{study.folder}.{s}".casefold(),
+                                    f"{study.folder}.{Path(s).stem}".casefold()}
+                            for s in study.scripts))
         if found:
             matches.append(study)
     if not matches:

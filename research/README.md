@@ -16,6 +16,12 @@ The first queue empties at tick 12. The second grows because every one
 it reads adds two ones. The last column shows the queue tracked by a
 separate interpreter. The observed bit or halt comes from Rule 30.
 
+If a script name is shared, include its study folder. For example,
+`python3 -m research complexity.switch --help` and
+`python3 -m research spool.switch --help` run different studies.
+A bare `switch` lists the available choices. The same names work with
+`python3 -m research.catalog --find`.
+
 ## Follow a result
 
 | Question | Read the study | Check the mathematics |
