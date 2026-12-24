@@ -103,6 +103,9 @@ The current construction establishes selection at the physical receiver
 and a subsequent conditional action. It does not give a reusable program
 counter, unbounded conditional jumps or a universal halting criterion.
 
+The [word replay](CARRIER29_RIM_DUET_BUS.md) tests how far the selected
+bit can travel while acting on further independent operands.
+
 ## Replay
 
 Build the [accelerated runner](../orbits/README.md) and use these commands
