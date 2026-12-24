@@ -142,7 +142,11 @@ checkout. Work in this order.
    changed initial cell reverses the source and the new target
    while retaining the old target and its guard. Distinct paths
    can share that initial cell. Seek independent simultaneous
-   inputs and a second gate that uses the first output.
+   inputs. [Two neighboring lines](../../bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_WIRE_BUS.md)
+   now carry outputs to later controls with an intervening XOR
+   correction. Any finite group of settled taps works. A larger
+   group can require a later start. Look for a single continuing
+   line with new operations and accessible operands.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
