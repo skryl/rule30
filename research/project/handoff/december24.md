@@ -27,8 +27,8 @@ lack imports, fail a check, or have a stronger replacement on main.
 2. In `BobbinLogicTailPrimeEpochSwitchScan*`, find a moving control
    boundary that accepts feedback from the growing end. The fixed
    prefix only sends information outward. For the independent
-   `SwitchFlightResult` proof, rebuild the actual `CascadeBoard`
-   dependency before trusting any earlier calculations.
+   `SwitchFlightResult` proof, the actual `CascadeBoard` dependency
+   now builds. Check each downstream module against it.
 3. Compare the queue alarms from `QueueDialFresh*` and
    `QueueDialTint*`. Record how the observer chooses the command
    instants. A clock stream common to every input of a given length
@@ -232,10 +232,13 @@ absolute dates still encode the queue.
 
 [Wake](../../queue_dial/wake/README.md) replaces the front width
 with a distributed read-only pulse relay. One rear width still
-controls appends and the timeout. The Fresh draft gives a positive
-external alarm without this timeout. It tests a first return at one
-side, followed by a second return after a small number of pulses.
-A second design counts pulses at the existing marker.
+controls appends and the timeout. [Fresh](../../queue_dial/fresh/README.md)
+removes the timeout. With 13 states on each comparison side, the
+current marker reports low, high or empty immediately. The first
+disagreement becomes the next marker and times its own deletion
+with one or three pulses. A separate one-bit history test shows that
+an exact positive report can coexist with speculative continuation.
+Appends and loading still use a rear width.
 
 [The stationary receiver](../../queue_dial/tint/README.md) delivers the
 scheduled head or stop to sites −1 and 0 through an external relay.

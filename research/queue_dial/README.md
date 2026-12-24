@@ -38,6 +38,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [One physical contact time across all labels](factor/README.md) | [queue_dial_factor.py](factor/queue_dial_factor.py) | [1 of 11](../../Rule30/QueueDialFactorResult.lean "Rule30.QueueDialFactorResult") |
 | [The moving sender drives a different cell](flint/README.md) | [queue_dial_flint.py](flint/queue_dial_flint.py) | [1 of 8](../../Rule30/QueueDialFlintResult.lean "Rule30.QueueDialFlintResult") |
 | [Repeated whole-tape regeneration and one stationary alarm](fold/README.md) | [queue_dial_fold.py](fold/queue_dial_fold.py) | [1 of 10](../../Rule30/QueueDialFold.lean "Rule30.QueueDialFold") |
+| [Head and halt at the current queue marker](fresh/README.md) | [queue_dial_fresh.py](fresh/queue_dial_fresh.py) | [1 of 13](../../Rule30/QueueDialFreshResult.lean "Rule30.QueueDialFreshResult") |
 | [Two widths and a fixed western comparison](gauge/README.md) | [queue_dial_gauge.py](gauge/queue_dial_gauge.py) | [1 of 7](../../Rule30/QueueDialGaugeResult.lean "Rule30.QueueDialGaugeResult") |
 | [One predetermined path for every report](glide/README.md) | [queue_dial_glide.py](glide/queue_dial_glide.py) | [1 of 8](../../Rule30/QueueDialGlideResult.lean "Rule30.QueueDialGlideResult") |
 | [A continuous reader for first returns](gong/README.md) | [queue_dial_gong.py](gong/queue_dial_gong.py) | [1 of 6](../../Rule30/QueueDialGongResult.lean "Rule30.QueueDialGongResult") |

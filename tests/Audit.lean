@@ -162124,3 +162124,57 @@ audit_batch {
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Tint.mismatch
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Tint.impossible
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.difference
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.limit
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.calibration
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.standard
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.gap
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.answer
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.prior
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.unique
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.after
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.identify
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.fresh
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.receive
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.test
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.early
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.live
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.together
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.route
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.first
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.exactStop
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.fixed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.beforeScan
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.later
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.earliest
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.bounded
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.began
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.tick
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.value
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.exactEntry
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.progress
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.finite
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.display
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.logic
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.interval
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.forward
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.pin
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.units
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.result
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.place
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.odd
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.mismatch
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.target
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.atHalf
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.pop
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.advance
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.route
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.output
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.detects
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.single
+}
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.empties
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Fresh.Entry.fixed
+}

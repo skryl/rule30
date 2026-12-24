@@ -181,6 +181,16 @@ halts. The observer schedules each read, updates the widths, and
 checks equality. Replacing those operations with a signal generated
 by the cells remains open.
 
+A [different observer](../research/queue_dial/fresh/README.md)
+uses a growing line of comparison sites. Each has 13 possible pulse
+counts. At command entry the current site reports zero, one or empty.
+It then passes the reader to the first disagreement, where one or
+three pulses suffice to finish the deletion. A rear width still times
+loading and appending. The [fixed receiver](../research/queue_dial/tint/README.md)
+offers a useful caution. Its entire relay stream is identical for
+two raw inputs to the same five-rule program, one halting and one
+nonhalting. The selected observation times carry essential information.
+
 A [separate reader](../Rule30/TrackPairReadSnapshotTheorem.lean#L69)
 checks a proposed history using the width of one row. A
 [control using Rule 60](../research/general/rule60_control/README.md)
