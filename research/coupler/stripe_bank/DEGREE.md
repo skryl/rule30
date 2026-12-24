@@ -83,6 +83,53 @@ starts its operation at phase one and uses NAND instead of AND.
 The numerical taps and the literal three-bit tables are finite
 observations. Binary order at every width is not assumed.
 
+## One fixed row, every width
+
+Start with just the period-28 background through zero, and zeros
+to its east. This is the same start for all widths. The
+[unbounded clock](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBank.md)
+generates its own sequence of strictly increasing tap addresses.
+On this row and every row with the same background and defect at
+site one, the following stronger results hold.
+
+1. At each rank n, once the settling bound for rank n+1 is past,
+   every block of 2^(n+1) consecutive samples four ticks apart
+   visits each word **exactly once**. The start phase is arbitrary.
+2. Over 4k ticks, at any settled phase, the change at tap n is
+   determined by the current lower bits. Its truth table has odd
+   parity exactly when k is odd. Thus **all** settled ranks perform
+   full-degree four-tick operations together. Even k can still give
+   a nonconstant operation of smaller degree.
+3. Within four ticks each rank has a one-tick operation of full
+   degree. At least one common phase serves arbitrarily high ranks,
+   by the pigeonhole principle. Once two such ranks have settled,
+   their operations at that phase remain simultaneous. This is an
+   existence statement about an unbounded set of ranks. It does
+   not specify the phase or include every rank in that set.
+4. For each selected gate, consider any one control. In every
+   complete block there are two samples differing only there among
+   the current register bits, with equal old targets and unequal
+   answers. The same control comparison works for both old values.
+
+All of this also holds on the continuation of a loaded machine.
+Addresses beyond the initialized part can depend on the row. The
+observation after aligning the carrier is an exact sample of
+the original Rule 30 run.
+
+On the bare start, the native spatial replay at ticks 434000
+through 434063 recovered the tables above. Reading every fourth
+tick produced 5, 6, 7, 0, 1, 2, 3, 4 and repeated. The replay
+checked every stride from four through 32 ticks in steps of four,
+at every phase. The numerical start tick is a finite check.
+
+[Temporal parity](../../../Rule30/CouplerStripeBankDegreeWords.lean) ·
+[Physical phases](../../../Rule30/CouplerStripeBankDegreePhase.lean) ·
+[Unique sweeps](../../../Rule30/CouplerStripeBankDegreeSweep.lean) ·
+[Paired visits](../../../Rule30/CouplerStripeBankDegreePair.lean) ·
+[Shared phases](../../../Rule30/CouplerStripeBankDegreeCommon.lean) ·
+[All strides](../../../Rule30/CouplerStripeBankDegreeNet.lean) ·
+[One orbit](../../../Rule30/CouplerStripeBankDegreeTower.lean)
+
 ## Verification
 
 [Truth tables](../../../Rule30/CouplerStripeBankDegreeFold.lean) ·
@@ -107,7 +154,7 @@ python3 -m unittest tests.python.coupler.test_coupler_stripe_bank_degree
 The [replay](coupler_stripe_bank_degree.py) checks the control,
 guard and target cells on all eight rows. The
 [tests](../../../tests/python/coupler/test_coupler_stripe_bank_degree.py)
-also shrink separate scalar light cones for the three counters.
+also shrink separate scalar light cones for the three register bits.
 
 The selected functions and their order come from the clock.
 Arbitrary control values and arbitrarily high degree do not give a

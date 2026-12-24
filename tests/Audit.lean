@@ -167372,3 +167372,37 @@ audit_batch {
 #print axioms Rule30.WriteChain.Quartet.Signal.onePin
 #print axioms Rule30.WriteChain.Quartet.Signal.decisions
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Bank.Degree.offset
+#print axioms Rule30.WriteChain.Bank.Degree.high
+#print axioms Rule30.WriteChain.Bank.Degree.localWrite
+#print axioms Rule30.WriteChain.Bank.Degree.one
+#print axioms Rule30.WriteChain.Bank.Degree.found
+#print axioms Rule30.WriteChain.Bank.Degree.countTicks
+#print axioms Rule30.WriteChain.Bank.Degree.identical
+#print axioms Rule30.WriteChain.Bank.Degree.reads
+#print axioms Rule30.WriteChain.Bank.Degree.driven
+#print axioms Rule30.WriteChain.Bank.Degree.close
+#print axioms Rule30.WriteChain.Bank.Degree.distinct
+#print axioms Rule30.WriteChain.Bank.Degree.once
+#print axioms Rule30.WriteChain.Bank.Degree.physical
+#print axioms Rule30.WriteChain.Bank.Degree.everyRank
+#print axioms Rule30.WriteChain.Bank.Degree.Cycle.inBlock
+#print axioms Rule30.WriteChain.Bank.Degree.Cycle.sensitive
+#print axioms Rule30.WriteChain.Bank.Degree.pigeon
+#print axioms Rule30.WriteChain.Bank.Degree.unbounded
+#print axioms Rule30.WriteChain.Bank.Degree.remainder
+#print axioms Rule30.WriteChain.Bank.Degree.atPhase.fires
+#print axioms Rule30.WriteChain.Bank.Degree.shared
+#print axioms Rule30.WriteChain.Bank.Degree.subset
+#print axioms Rule30.WriteChain.Bank.Degree.sameChange
+#print axioms Rule30.WriteChain.Bank.Degree.evolution
+#print axioms Rule30.WriteChain.Bank.Degree.jump
+#print axioms Rule30.WriteChain.Bank.Degree.coefficient
+#print axioms Rule30.WriteChain.Bank.Degree.bank
+#print axioms Rule30.WriteChain.Bank.Degree.tower
+#print axioms Rule30.WriteChain.Bank.Degree.fixed
+#print axioms Rule30.WriteChain.Bank.Degree.loadedTower
+#print axioms Rule30.WriteChain.Bank.Degree.original
+#print axioms Rule30.WriteChain.Bank.Degree.physicalTower
+}

@@ -10980,3 +10980,11 @@ import Rule30.CouplerStripeQuartetSignalAddress
 import Rule30.CouplerStripeQuartetSignalTrace
 import Rule30.CouplerStripeQuartetSignalLift
 import Rule30.CouplerStripeQuartetSignalResult
+
+import Rule30.CouplerStripeBankDegreeWords
+import Rule30.CouplerStripeBankDegreePhase
+import Rule30.CouplerStripeBankDegreeSweep
+import Rule30.CouplerStripeBankDegreePair
+import Rule30.CouplerStripeBankDegreeCommon
+import Rule30.CouplerStripeBankDegreeNet
+import Rule30.CouplerStripeBankDegreeTower

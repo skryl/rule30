@@ -32,19 +32,24 @@ def load(a, b, e):
     return Row(prefixes()[a, b]+str(e)+"1", 1, left=bank.WEST)
 
 
-def frames(bits, ticks, backend="auto"):
+def extract(row, start, ticks, backend="auto"):
     """Read control, guard and current value at all taps."""
-    windows = [(t, j-t-2, 3) for t in range(ticks+1) for j in TAPS]
-    engine, data = sample(load(*bits), windows, backend)
+    windows = [(t, j-t-2, 3) for t in range(start, start+ticks+1) for j in TAPS]
+    engine, data = sample(row, windows, backend)
     states, controls = [], []
     for t in range(ticks+1):
         triple = data[3*t:3*t+3]
         if any(block[1] != "0" for block in triple):
-            raise AssertionError(("guard", bits, t))
+            raise AssertionError(("guard", start+t))
         states.append(tuple(int(block[2]) for block in triple))
         controls.append(tuple(int(block[0]) for block in triple))
         if t and states[-1] != tuple(x ^ y for x, y in zip(states[-2], controls[-2])):
-            raise AssertionError(("write", bits, t))
+            raise AssertionError(("write", start+t))
+    return engine, states, controls
+
+
+def frames(bits, ticks, backend="auto"):
+    engine, states, controls = extract(load(*bits), 0, ticks, backend)
     if states[0] != bits:
         raise AssertionError(("load", bits, states[0]))
     return engine, states, controls
@@ -87,9 +92,40 @@ def replay(ticks=36, backend="auto"):
     return traces[0][0], tables
 
 
+def tower(row, start, backend="auto"):
+    """Read 64 ticks on a single orbit and compare all eight stride parities."""
+    engine, states, controls = extract(row, start, 63, backend)
+    data = {}
+    for d in range(4):
+        series = states[d::4]
+        if set(series[:8]) != set(TRIPLES) or series[:8] != series[8:]:
+            raise AssertionError(("sweep", start+d))
+        for n in range(3):
+            for k in range(9):
+                answers = {}
+                for j, state in enumerate(series[:8]):
+                    change = (controls[d+4*j][n] if k == 0 else
+                              state[n] ^ series[j+k][n])
+                    if change != answers.setdefault(state[:n], change):
+                        raise AssertionError(("upper dependence", d, n, k))
+                table = "".join(str(answers[w]) for w in product(range(2), repeat=n))
+                if k and table.count("1") % 2 != k % 2:
+                    raise AssertionError(("coefficient", d, n, k))
+                data[n, d, 4*k if k else 1] = table
+    for n in range(3):
+        if sum(data[n, d, 1].count("1") for d in range(4)) % 2 != 1:
+            raise AssertionError(("missing phase", n))
+    return engine, states[:32:4], data
+
+
 if __name__ == "__main__":
     name, report = replay()
     print(name, "all eight rows, ticks 0 through 36")
     for n, tap in enumerate(TAPS):
         for delay in (1, 4):
             print(tap, delay, *(report[n, d, delay] for d in range(4)))
+    name, sweep, data = tower(Row("", 1, left=bank.WEST), 434000)
+    if any(data[key] != value for key, value in report.items()):
+        raise AssertionError("different controls on the original orbit")
+    print(name, "unprepared clock, ticks 434000 through 434063")
+    print("Every four ticks", *(sum(b << i for i, b in enumerate(w)) for w in sweep))

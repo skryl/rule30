@@ -27,6 +27,15 @@ class DegreeTest(unittest.TestCase):
         _, python = degree.replay(32, "python")
         self.assertEqual(python, degree.replay(32)[1])
 
+    def test_one_row(self):
+        row = degree.load(0, 0, 0)
+        _, states, tables = degree.tower(row, 0, "python")
+        self.assertEqual([a+2*b+4*e for a, b, e in states], list(range(8)))
+        self.assertEqual(tables[2, 3, 1], "0010")
+        self.assertEqual(tables[2, 0, 4], "0001")
+        self.assertEqual(tables[2, 0, 16], "1111")
+        self.assertEqual(tables[2, 0, 32], "0000")
+
     def test_invalid(self):
         with self.assertRaises(ValueError):
             degree.load(0, 2, 1)
