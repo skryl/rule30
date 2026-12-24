@@ -163637,3 +163637,56 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Tag.Return.prepare
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Tag.Return.compact
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.encoded
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.length
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.west
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.east
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.distinct
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.aligned
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.raw
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.seen
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.frontier
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.whereAt
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.upper
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.ordered
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.timing
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.cone
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.reading
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.first
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.caught
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.bounced
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.marked
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.eastbound
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.westbound
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.baseline
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.changed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.earlier
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.quiet
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.emits
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.dark
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.stored
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.stable
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.positions
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.lit
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.numbered
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.carried
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.geometry
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.crosses
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.sent
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.ready
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.contact
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.only
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.moved
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.arrives
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.delivered
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.route
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.shared
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.located
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.exact
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.unique
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.agrees
+}
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Anchor.fixed
+}
