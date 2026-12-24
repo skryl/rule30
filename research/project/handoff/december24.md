@@ -30,10 +30,10 @@ git log --oneline 17caa07df..origin/main
 Check the histories before bringing individual files into a clean
 checkout. The draft is a snapshot of several concurrent lines of work.
 
-1. Prioritize the **two-counter stream**. The [finite chain](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN.md)
-   retains both counts across a second debit. Formalize the
-   hold and return, check the remaining pulse references and
-   find a way to keep the command source going on a fixed patch.
+1. Prioritize the **two-counter stream**. The [finite chain](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_PROOF.md)
+   retains both counts through any prepared number of tests.
+   Align the first debit of every chain at one time and place,
+   then check for a common periodic continuation.
 2. In `BobbinLogicTailPrimeEpochSwitchScan*`, find a moving control
    boundary that accepts feedback from the growing end. The fixed
    prefix only sends information outward. The [flight proof](../../bobbin/logic_return/PrimeSwitchFlight.md)
@@ -218,10 +218,15 @@ three stages. Every reported bit is sampled in forward time. The
 encoder uses a fixed inverse calculation to add 21,796 cells per
 extra stage.
 
-**Next test.** Prove the shared return for arbitrary finite depth,
-then account for the reverse order of the early contacts. An
-unbounded continuation needs a new source of commands after the
-finite patch ends.
+The [chain proof](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_PROOF.md)
+now handles arbitrary chosen depth. The first refused debit occurs
+at r = i < j if included. A different reference gives nonnegative
+counts even after the refusal. Both conventions use the same row.
+
+**Next test.** Align the chain of depth k at tick 28+2715k in a
+frame moving east. Check whether the resulting infinite row has
+fixed periodic exteriors, then prove the forward reports without
+any depth parameter.
 
 ## 3. Reuse a routed instruction after the alarm
 
