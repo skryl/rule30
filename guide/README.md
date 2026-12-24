@@ -8,6 +8,8 @@ explains how to run them locally.
 
 ## Machines
 
+[Run a program](examples.md) for five interactive examples and a guide to the repository.
+
 Start with [Programs and finite control](programs.md). Follow the 56
 instructions that spell `RULE 30` and see how the browser assembles seven
 characters from a register that holds just two bits.
@@ -17,6 +19,8 @@ Compare the five-rule and eight-rule programs, then trace how two counters
 become a sequence of queue operations.
 
 ## Circuits
+
+[Results on one board](one-board.md) groups working circuits by the operation they perform.
 
 The [circuit directory](circuits.md) links to runnable examples. Pick a
 question to follow one operation in detail.
@@ -38,6 +42,8 @@ To see how researchers check candidate patterns for false alarms, follow
 the [circuit searches](search.md).
 
 ## Universality approaches
+
+[Queues and halting](simulation-status.md) separates the work of the automaton from that of a reader. [Prediction and block codes](prediction.md) covers finite computation and restrictions on simulating another rule.
 
 [Paths to universality](universality.md) compares six approaches. The
 halting proof uses an external reader. The width of the current row
