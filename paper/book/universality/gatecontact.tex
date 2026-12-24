@@ -1,0 +1,33 @@
+\study{gatecontact}{THE OBSERVATION MODEL}{Two cells split at the threshold}
+Can a collision announce the stop before a return trip? Alternate instruction frames with frames carrying the stop flag. A single observer reads two adjacent cells on a straight outward path. Put the eastern cell first.
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+Pair & What is happening & What the observer does\\
+\midrule
+\code{11} & Extra front pulses remain & Take another stride\\
+\code{10} & The next instruction is live & Start the return\\
+\code{01} & The next instruction is terminal & Halt immediately\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The distinction is physical. Increase the initial argument from $i$ to $i+d$, where $d$ is the program radix. The two runs have identical western stock and identical command samples. At the same two sites and date where the smaller input first splits, the larger input gives \code{11}.
+
+\sectiontitle{What makes the pair split?}
+The first two records in a status frame have presets \code{10} for live and \code{01} for terminal. Either order inserts the same extra length. It leaves the rear register low for live and high for terminal. At precisely zero surplus that bit chooses which of the two guard cells falls.
+
+\sectiontitle{Why take the first split?}
+Let $i=r+dq$ and let the instruction map this to $b+a q$. At the $k$th sample, starting with zero, put
+\[
+ t=r+dk,\qquad z=b+ak,\qquad L=2d^2+2+2d .
+\]
+The surplus is $L(i-t)$. For every $k<q$ this is positive. At $k=q$ the surplus vanishes and the status frame is the one for $z=b+a q$. The first split therefore reports the correct next state. The observer needs no copy of $q$.
+
+\aside{The stop decision is local at the selected collision. The return after \code{10} still uses an external straight line. An unrelated occurrence of \code{01} in the diagram has no such meaning.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortGuardRunImpact.lean}{Guard}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortGuardRunScan.lean}{Scan}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortGuardRunContrast.lean}{Two loads}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortGuardRunReturn.lean}{Return}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortGuardRunFixed.lean}{Correctness}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_GUARD_RUN.md}{Replay}}

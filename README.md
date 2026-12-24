@@ -59,11 +59,11 @@ every legal step and the first attempted subtraction at zero.
 
 ## Is Rule 30 universal?
 
-**Open.** [Two independent readers](research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT.md)
-follow any two-counter program on one Rule 30 orbit. Each turns on
-a cell reading. One meeting selects the next instruction. The readers
-detect halting exactly, but their motion and meeting are external.
-Can the cells carry those signals themselves?
+**Open.** [Two independent readers](research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_TRIGGER.md)
+follow any two-counter program on one Rule 30 orbit. At their meeting,
+a high bit means halt. A live command selects a new path with one pulse.
+The readers still find the meeting externally. Can the cells carry
+those signals themselves?
 
 The [eight-rule queue](research/track/spool/forecast.md) has a physical
 alarm for one rewrite. Repeating it still takes an external reload.

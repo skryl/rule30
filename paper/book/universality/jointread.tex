@@ -1,0 +1,26 @@
+\study{jointread}{THE OBSERVATION MODEL}{One cell chooses an entire route}
+In the \readat{onevisit}{two-probe construction} the observer has to distinguish two events. Has the computation stopped? If it continues, where should the data probe go? Three refinements change what it has to read.
+
+\sectiontitle{Use the meeting bit}
+The first refinement brings both probes to a program cell. A high there stops the run. A low starts the next instruction at exactly the same site. This removes the need to look for a separate stop marker. In this version the source uses extra labels to put genuine instructions on even arguments. The clock path alone also visits odd candidates. They all give a misleading high.
+
+\sectiontitle{Wait at that site}
+A second layout dispenses with the extra labels. While the clock probe searches for its turn, the data probe stays at the meeting site. It samples a fixed set of delays and obtains the residue, multiplier and constant for the next instruction. All samples also occur within a fixed spatial window of the starting row. Only one straight progression remains for the data probe.
+
+\sectiontitle{Give each instruction its own sample}
+Write the current argument as $i=r+dq$ and the next as $a q+b$. In the third layout use $d=4326$ and set
+\[
+ h=1+r+d(a+64d\,b).
+\]
+Give stop the address $h=0$. Read the meeting cell at delays $326{,}940h$. Exactly one of the prescribed samples is high. It selects one entire trajectory. At delay zero a high ends the run immediately.
+
+There is a price for eliminating the field decoder. This bank reserves more than $3\cdot10^{14}$ live slots. The greatest delay exceeds $10^{20}$ ticks. Both costs are fixed independently of the input and running time.
+
+\aside{The two external paths still select the meeting cell. A high on the clock's path alone cannot identify the next stop. A physical signal that distinguishes the selected meeting from other candidates would close this particular gap.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortCatchFixed.lean}{Stop cell}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortLaunchFixed.lean}{Timing}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortTriggerLamp.lean}{Pulse}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortTriggerMeeting.lean}{Meeting}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortTriggerFixed.lean}{Detector}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_TRIGGER.md}{Replay}}

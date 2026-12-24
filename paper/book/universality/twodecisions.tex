@@ -1,0 +1,40 @@
+\study{twodecisions}{ROUTE D \quad / \quad MEMORY}{Two decisions feed one common gate}
+Put $Q,R,S$ at sites $-1,0,5$ of a 142-cell program. A fixed background of period 498 extends west. Again ray $j$ means site $j-t$. At tick 2 ray 1 holds $H=Q\land R$. That single bit decides where the first clock digit forms. If $H=1$, a second decision uses the stored value of $S$.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,box/.style={draw=teal,rounded corners=2pt,fill=paper,minimum width=19mm,minimum height=7mm,font=\small\sffamily},every path/.style={thick,draw=teal}]
+\node[box] (start) at (0,0) {$Q\land R$};
+\node[box] (a) at (36,11) {110};
+\node[box] (b) at (36,-6) {17};
+\node[box] (u) at (76,11) {22,501};
+\node[box] (v) at (76,-1) {7,727};
+\node[box] (w) at (76,-13) {7,677};
+\node[box,fill=navy,text=white] (out) at (115,-1) {22,506};
+\draw[->] (start.east) -- node[above,sloped] {\small 0} (a.west);
+\draw[->] (start.east) -- node[below,sloped] {\small 1} (b.west);
+\draw[->] (a) -- (u);
+\draw[->] (b.east) -- node[above,sloped] {\small $S=0$} (v.west);
+\draw[->] (b.east) -- node[below,sloped] {\small $S=1$} (w.west);
+\foreach \z in {u,v,w}{\draw[->] (\z.east) -- (out.west);}
+\foreach \xx/\name in {0/Input,36/First digit,76/Second digit,115/Common site}{\node[font=\small\sffamily\bfseries,text=navy] at (\xx,22) {\name};}
+\end{tikzpicture}
+\end{center}
+\captext{Numbers inside boxes are ray addresses. The arrows group the eight histories by their choices. The path lengths in the drawing have no physical scale.}
+
+\sectiontitle{What forces the choice?}
+The first digit flips every six ticks, the second every twelve. At tick 46,230 in the lower branch, ray 1,577 holds $S$. The two possible rows agree everywhere to its west. The choice between 7,727 and 7,677 already follows from this prefix, whatever lies farther east. The same independence holds at the first decision.
+
+\sectiontitle{Read one place}
+At $T=46{,}224+24k$ the selected second digit holds $F$, equal to $Q$ for $S=0$ and $R$ for $S=1$. All three layouts also present the same gate at rays 22,505 through 22,507,
+\[
+ (1,F,B),\qquad B=\begin{cases}Q\lor R&S=0,\\ Q\land R&S=1.\end{cases}
+\]
+All four pairs $(F,B)$ occur. Ray 22,507 becomes $\neg(F\lor B)$ one tick later. Even if the suffix after 22,501 is arbitrary at $T$, the gate recovers within 168 ticks.
+
+\aside{Different distances between the digits force different writes at every higher rank, even with independent clock phases. Making the gate choose another address on the same run remains open.}
+
+\evidence{\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CounterBranchRelayDecisions.lean}{Decisions}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CounterBranchRelayContact.lean}{Gate}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CounterBranchRelayReceiver.lean}{Recovery}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/Rule30/CounterBranchRelayImpact.lean}{Spacing}\quad
+\href{\repo/blob/c9f306ff198e6a23f6c4966cd809d92bd6066cef/research/general/counter_branch/RELAY.md}{Replay}}
