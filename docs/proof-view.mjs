@@ -128,7 +128,7 @@ export function roadmap(){
       <details class="proof-standard"><summary>What would a proof require?</summary>
         <p>Choose a known universal source. Encode its program and input in a finite patch between fixed periodic backgrounds. Let Rule 30 run alone.</p>
         <p>Prove in Lean that each simulated step finishes, preserves all required data and can use unbounded memory. A fixed local signal must occur if and only if the source halts, with no deadline.</p>
-        <p>The stationary target checks fixed sites at every tick. A second target follows a simple path determined by time alone. Both require the same local test for every input. A reader that stores the queue or steers by its contents supplies additional computation.</p>
+        <p>A distinctive word that occurs anywhere exactly on halting runs would suffice. Other candidates watch fixed sites or follow a path set by time alone. A reader that stores a queue or uses its contents to choose the next search supplies additional computation.</p>
       </details>
     </aside>
     <div id="proof-sections">

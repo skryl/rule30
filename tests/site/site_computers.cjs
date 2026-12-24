@@ -227,13 +227,23 @@ module.exports=async function checkComputers(page,base){
   await page.waitForSelector(".proof-route");
   assert.equal(await page.locator(".lab-top,.lab-nav").count(),0);
   assert.deepEqual(await page.locator("[data-lab]").evaluateAll(items=>items.map(d=>[d.closest(".proof-route").dataset.route,d.dataset.lab])),
-    [["tags","alarm"],["tags","five"],["simulation","logic"],["counters","timing"],["memory","storage"],["memory","return"]]);
+    [["tags","alarm"],["tags","five"],["counters","timing"],["words","strip"],["memory","storage"],["memory","return"],["simulation","logic"]]);
   await page.click('[data-lab="alarm"]');
   // The details element renders its trials on the asynchronous toggle event.
   await page.waitForSelector('.lab-grid [data-trial-id]');
   assert.equal(await page.locator(".lab-grid .miss").count(),3);
   await page.click('[data-trial-id="10"]');
   assert.match(await page.textContent(".lab-metrics"),/Miss/);
+  await page.click('[data-lab="strip"]');
+  const stripPanel='[data-lab="strip"] + .lab-content';
+  await page.waitForSelector(stripPanel+" .strip-trace");
+  for(const [operand,tick,change] of [["001",6,"Shrinks by 2"],["010",4,"Unchanged"],["100",5,"Grows by 1"]]){
+    await page.click('[data-strip-input="'+operand+'"]');
+    assert.equal(await page.locator(stripPanel+" .strip-trace>div").count(),tick+1);
+    assert.equal(await page.locator(stripPanel+" .marked").count(),4);
+    const readout=await page.textContent(stripPanel+" .lab-metrics");
+    assert.ok(readout.includes("Tick "+tick)&&readout.includes(change),readout);
+  }
   await page.click('[data-lab="logic"]');
   await page.waitForSelector("[data-function]");
   assert.equal(await page.locator("[data-function]").count(),16);

@@ -4,6 +4,7 @@
 \beginlist
 \liststudy{goal}{A halting test with an external reader}
 \liststudy{xor-control}{Could an XOR rule pass the same kind of test?}
+\liststudy{probewall}{What if only one boundary moves?}
 \liststudy{proofmodel}{One table runs every program}
 \liststudy{proofstep}{How an observer follows the queue}
 \liststudy{proofschedule}{Select a test from the width}
@@ -43,6 +44,41 @@ A halting input passes arbitrarily late. A divergent one never passes. No comput
 \evidence{\source{TrackPairReadSnapshotTheorem}{Halting equivalence}\quad\source{TrackPairReadSnapshotOrbit}{Both readings}}
 
 \input{universality/xor-control.tex}
+
+\study{probewall}{THE OBSERVATION MODEL \quad / \quad TWO PROBES}{What if only one boundary moves?}
+The \readat{counterclock}{periodic divider} gives a second way to test for a halt. A probe scans until its first low. Look 780 ticks later and 340 sites west. At the start of each simulated instruction this one cell is high exactly when the two-counter interpreter has stopped.
+
+\sectiontitle{Who finds the next instruction?}
+The program and input fit in the initial patch. A fixed table of motions works for every instance. One probe follows a reference path. The other probe changes course at the first low and again at the first high in a short scan. A meeting at the right phase tells both where to begin the next read. The probes can separate without bound.
+
+For divisor $d$ and current number $i$, the first trip recovers $i\bmod d$ and locates another copy of $i$. The second trip uses the chosen pair $a,b$ to locate $a\lfloor i/d\rfloor+b$. The table implements one instruction of a fixed interpreter. Only the observation points change. The probes never write to the cells.
+
+\sectiontitle{Replace the entire field}
+Run the same reader on a half-line of ones followed by zeros. Each tick the boundary waits or moves west one site. Its moves repeat periodically. The input sets only its initial position and phase. The two probes receive exactly the same answers on every instruction.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,30);
+\foreach \height/\rightedge in {23/86,18/86,13/81,8/76,3/76}{
+  \fill[teal] (30,\height) rectangle (\rightedge,\height+3.5);
+  \fill[navy!12] (\rightedge,\height) rectangle (128,\height+3.5);
+}
+\draw[->,graytext] (22,26) -- (22,3);
+\node[font=\scriptsize,text=graytext] at (13,15) {Time};
+\node[font=\small,text=teal] at (139,22) {Ones};
+\node[font=\small,text=navy] at (139,8) {Zeros};
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{Why every visit matches}
+In ray coordinates $w=t+408-x$, the probes use only two remainders of $w$ modulo the record width, 0 and 1,120. The moving boundary crosses both at the required times. Every return preserves this alignment. In a small replay all 20 sampled bits matched through tick 873,885.
+
+The halt equivalence survives this replacement. The distance between the probes supplies storage. An autonomous simulation still needs the cells to select the next operation.
+
+\evidence{\href{\repo/blob/b2b90c01df96438ca86db36dabf5c3614f531108/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowFixed.lean}{Fixed reader}\quad
+\href{\repo/blob/b6acf33f6c7658ef2c9f040c227422e9fc102c3b/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowEdgeWall.lean}{Motion}\quad
+\href{\repo/blob/b6acf33f6c7658ef2c9f040c227422e9fc102c3b/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowEdgeBoundary.lean}{Equivalence}\quad
+\href{\repo/blob/b6acf33f6c7658ef2c9f040c227422e9fc102c3b/research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_EDGE.md}{Independent replay}}
 
 \study{proofmodel}{EXTERNAL READER \quad / \quad THE SOURCE}{One table runs every program}
 We compile the program and its initial state in two stages. First we encode both in the counters of a fixed interpreter. Then we encode its starting state as a binary queue. Only the initial queue depends on the instance.

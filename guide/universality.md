@@ -631,7 +631,7 @@ a four-rule queue empties or grows forever.
 
 The [reader construction](https://rule30.computer/rule30-computer.pdf#page=264) follows the
 [comparison of approaches](https://rule30.computer/rule30-computer.pdf#page=254).
-The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=276)
+The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=277)
 describe the stronger goal. The first column links to the Lean results for each approach.
 
 | Approach | What works | Next step toward local detection |

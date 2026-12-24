@@ -1240,7 +1240,7 @@ async function run() {
     await at('nav a[href="#proof"]',"Universality");
     await click('nav a[href="#proof"]');
     await page.waitForSelector(".proof-route");
-    const routesInOrder=["tags","complexity","simulation","counters","memory","words","arithmetic","misc"];
+    const routesInOrder=["tags","counters","words","memory","complexity","simulation","arithmetic","misc"];
     const routesShown=()=>page.locator(".proof-route:visible").evaluateAll(nodes=>nodes.map(el=>el.dataset.route));
     assert.deepEqual(await routesShown(),routesInOrder);
     assert.deepEqual(await page.locator(".proof-route").evaluateAll(cards=>cards.map(card=>card.querySelectorAll(".proof-gaps li").length)),[4,3,3,3,3,3,3,0]);
