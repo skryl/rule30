@@ -68,6 +68,13 @@ minimum. Try an arrival whose date can vary without preparing a new
 receiver. Prove that promotions can continue without limit, preserving
 the rest of the record.
 
+The [ten-cell controllers](../../coupler/stripe_quartet/README.md)
+execute all four unary instructions at every generated clock rank.
+Each instruction acts on the previous result, and their periods grow
+without bound across ranks. Each fixed rank is ultimately periodic.
+Work out whether an update at one rank can select subsequent
+operations across an unbounded succession of controllers.
+
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
    [Two six-cell records](../../bobbin/logic_return/PrimeSwitchStripCompareDualPair.md)
@@ -193,6 +200,7 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.CouplerStripeQuartetResult
 lake build Rule30.CouplerStripeBankLinkCascade Rule30.CouplerStripeBankLinkExample
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeDialSignalCorrect
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankRelayChain

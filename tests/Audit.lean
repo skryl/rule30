@@ -166852,3 +166852,64 @@ audit_batch {
 #print axioms Rule30.WriteChain.Bank.Link.installedBoth
 #print axioms Rule30.WriteChain.Bank.Link.allPairs
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Quartet.valid0
+#print axioms Rule30.WriteChain.Quartet.valid1
+#print axioms Rule30.WriteChain.Quartet.valid2
+#print axioms Rule30.WriteChain.Quartet.valid3
+#print axioms Rule30.WriteChain.Quartet.Table.Valid.edge
+#print axioms Rule30.WriteChain.Quartet.Table.Valid.left
+#print axioms Rule30.WriteChain.Quartet.Table.Valid.right
+#print axioms Rule30.WriteChain.Quartet.Table.Valid.walk
+#print axioms Rule30.WriteChain.Quartet.verified
+#print axioms Rule30.WriteChain.Quartet.hit
+#print axioms Rule30.WriteChain.Quartet.cover
+#print axioms Rule30.WriteChain.Quartet.last
+#print axioms Rule30.WriteChain.Quartet.exactDigit
+#print axioms Rule30.WriteChain.Quartet.combine
+#print axioms Rule30.WriteChain.Quartet.Source.stays
+#print axioms Rule30.WriteChain.Quartet.Source.read
+#print axioms Rule30.WriteChain.Quartet.Source.moves
+#print axioms Rule30.WriteChain.Quartet.power
+#print axioms Rule30.WriteChain.Quartet.Source.complete
+#print axioms Rule30.WriteChain.Quartet.raw
+#print axioms Rule30.WriteChain.Quartet.applyWord
+#print axioms Rule30.WriteChain.Quartet.nextCell
+#print axioms Rule30.WriteChain.Quartet.functions
+#print axioms Rule30.WriteChain.Quartet.dispatch
+#print axioms Rule30.WriteChain.Quartet.Writes.issue
+#print axioms Rule30.WriteChain.Quartet.Writes.branches
+#print axioms Rule30.WriteChain.Quartet.Often.ofLow
+#print axioms Rule30.WriteChain.Quartet.Source.bit
+#print axioms Rule30.WriteChain.Quartet.Source.second
+#print axioms Rule30.WriteChain.Quartet.Source.third
+#print axioms Rule30.WriteChain.Quartet.beforeLow
+#print axioms Rule30.WriteChain.Quartet.Source.matching
+#print axioms Rule30.WriteChain.Quartet.Source.fourth
+#print axioms Rule30.WriteChain.Quartet.Source.fifth
+#print axioms Rule30.WriteChain.Quartet.Source.lit
+#print axioms Rule30.WriteChain.Quartet.Linked.after
+#print axioms Rule30.WriteChain.Quartet.Source.sync
+#print axioms Rule30.WriteChain.Quartet.recover
+#print axioms Rule30.WriteChain.Quartet.Source.later
+#print axioms Rule30.WriteChain.Quartet.Source.period
+#print axioms Rule30.WriteChain.Quartet.Source.alternate
+#print axioms Rule30.WriteChain.Quartet.multiple
+#print axioms Rule30.WriteChain.Quartet.Source.least
+#print axioms Rule30.WriteChain.Quartet.Source.spacing
+#print axioms Rule30.WriteChain.Quartet.start
+#print axioms Rule30.WriteChain.Quartet.Source.engine
+#print axioms Rule30.WriteChain.Quartet.Engine.separate
+#print axioms Rule30.WriteChain.Quartet.Engine.sensitive
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Quartet.Engine.controls
+#print axioms Rule30.WriteChain.Quartet.ofTap
+#print axioms Rule30.WriteChain.Quartet.infinite
+#print axioms Rule30.WriteChain.Quartet.scale
+#print axioms Rule30.WriteChain.Quartet.installedEngine
+#print axioms Rule30.WriteChain.Quartet.newEngine
+#print axioms Rule30.WriteChain.Quartet.spaced
+#print axioms Rule30.WriteChain.Quartet.distinct
+#print axioms Rule30.WriteChain.Quartet.laterRanks
+}
