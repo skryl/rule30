@@ -134,8 +134,13 @@ the instant of this write. At [every generated depth](../../bobbin/logic_return/
 one site performs two consecutive writes. The second uses the
 first answer and a simultaneous comparison. The eight input
 triples are proved over eight initial preparations at each
-chosen marker. Show that the result survives the next return
-at arbitrary depths, and find an internal start for each scan.
+chosen marker. [The first answer now returns](../../bobbin/logic_return/DepthCarry.md)
+at every sufficiently deep marker, with one common delay and
+polarity at each depth. It controls a two-tick comparison and
+toggle. The target feeds the next such operation, and the number
+of repetitions is unbounded. The complete truth tables vary four
+initial cells. Seek a way of using the changed target to decide
+which record to read next.
 [Two adjacent receivers](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTrace.md)
 already see every finite word of hold or flip decisions on one
 orbit, at selected offsets. These words run in counter order
