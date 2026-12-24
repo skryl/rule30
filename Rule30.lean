@@ -9890,3 +9890,11 @@ import Rule30.QueueDialCodaBlock
 import Rule30.QueueDialCodaBound
 import Rule30.QueueDialCodaDecision
 import Rule30.QueueDialCodaResult
+
+import Rule30.QueueDialPinClock
+import Rule30.QueueDialPinGate
+import Rule30.QueueDialPinLeap
+import Rule30.QueueDialPinPath
+import Rule30.QueueDialPinResult
+import Rule30.QueueDialPinSize
+import Rule30.QueueDialPinLimit

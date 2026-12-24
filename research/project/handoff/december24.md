@@ -33,10 +33,10 @@ lack imports, fail a check, or have a stronger replacement on main.
    prefix only sends information outward. The [flight proof](../../bobbin/logic_return/PrimeSwitchFlight.md)
    now builds against the full `CascadeBoard` dependencies. It proves
    a remote choice with a finite preloaded strip.
-3. Compare the queue alarms from `QueueDialFresh*` and
-   `QueueDialTint*`. Record how the observer chooses the command
-   instants. A clock stream common to every input of a given length
-   cannot select the program on its own.
+3. [Pin](../../queue_dial/pin/README.md) gives two raw bits per
+   command starting at tick four. Replace the external schedule
+   with a physical gate. Check the seed obstruction before testing
+   patterns on the same orbit.
 4. Recheck `RotorMemoryNandAlarm`, `RouteVectorPatch` and
    `RouteTreeAnswer` against their complete dependencies. Check
    the simulator proof links, browser tests and offline archive before
@@ -300,10 +300,19 @@ eventual alarm would therefore decide CM2 halting, contradicting
 The reduction uses that external theorem. It leaves active probes or
 unbounded timing mechanisms open.
 
-**Next test.** Make the observed row carry a difference between equal-length
-inputs before scheduling, and generate the waiting intervals on the
-Rule 30 row. Truncating the old front comparison to any fixed width
-permits arbitrarily many premature matches.
+[Pin](../../queue_dial/pin/README.md) puts input-dependent raw bits
+on one row at each scheduled command. Sites 1 and 0 suffice for the
+first report at tick 4. Both offsets on later commands are functions
+of the command number alone. The initial width is visible on the
+finite patch. No copy of the input survives in the observer. Lean
+proves a unique scheduled alarm exactly for source termination.
+Every seed starts on the same comoving orbit, so even a test of
+the entire future comoving row at every tick cannot give the correct
+answer on all raw inputs.
+
+**Next test.** Generate the waiting intervals on the Rule 30 row.
+An unbounded scheduler can make a simple periodic stream appear
+to compute. Check where each decision is made and stored.
 
 ## What counts as a proof?
 

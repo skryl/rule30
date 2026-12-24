@@ -53,6 +53,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [A generated head at an identical date and site](mirror/README.md) | [queue_dial_mirror.py](mirror/queue_dial_mirror.py) | [1 of 10](../../Rule30/QueueDialMirrorResult.lean "Rule30.QueueDialMirrorResult") |
 | [Reading a generated queue head at one fixed site](overview/README.md) | [queue_dial.py](overview/queue_dial.py) | [1 of 3](../../Rule30/QueueDial.lean "Rule30.QueueDial") |
 | [A generated parity decision with a stationary receiver](parity/README.md) | [queue_dial_parity.py](parity/queue_dial_parity.py) | [1 of 11](../../Rule30/QueueDialParityVote.lean "Rule30.QueueDialParityVote") |
+| [Two raw cells at each queue command](pin/README.md) | [queue_dial_pin.py](pin/queue_dial_pin.py) | [1 of 7](../../Rule30/QueueDialPinResult.lean "Rule30.QueueDialPinResult") |
 | [A generated branch before an arbitrary compiled continuation](portal/README.md) | [queue_dial_portal.py](portal/queue_dial_portal.py) | [1 of 12](../../Rule30/QueueDialPortalResult.lean "Rule30.QueueDialPortalResult") |
 | [An unscheduled return after every queue opening](portico/README.md) | [queue_dial_portico.py](portico/queue_dial_portico.py) | [1 of 6](../../Rule30/QueueDialPorticoResult.lean "Rule30.QueueDialPorticoResult") |
 | [Timing queue commands with travelling markers](prism/README.md) | [queue_dial_prism.py](prism/queue_dial_prism.py) | [1 of 10](../../Rule30/QueueDialPrismResult.lean "Rule30.QueueDialPrismResult") |

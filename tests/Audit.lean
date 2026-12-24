@@ -162666,3 +162666,44 @@ audit_batch {
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.reduction
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Coda.fixedReduction
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.west
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.east
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.stored
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.base
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.visible
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.first
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.empty
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.low
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.decode
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.physical
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.pop
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.shifted
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.push
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.sufficient
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.advance
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.initial
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.input
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.step
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.sound
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.reaches
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.paired
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.exactReport
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.unique
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.byEmpty
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.empties
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.fixed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.bounds
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.uniqueEdge
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.injective
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.width
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.known
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.actual
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.compiled
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.shiftedSeed
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.suffix
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.order
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.apart
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.ungated
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Pin.anywhere
+}
