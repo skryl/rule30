@@ -28,6 +28,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [An early 0110 signal dies and a regenerated one gets through](collision/README.md) | [queue_dial_collision.py](collision/queue_dial_collision.py) | [1 of 12](../../Rule30/QueueDialCollisionResult.lean "Rule30.QueueDialCollisionResult") |
 | [One moving tap crosses many working vetoes](corridor/README.md) | [queue_dial_corridor.py](corridor/queue_dial_corridor.py) | [1 of 7](../../Rule30/WatchHeadCanalSafe.lean "Rule30.WatchHeadCanalSafe") |
 | [Two moving cursors for the same queue](cursor/README.md) | [queue_dial_cursor.py](cursor/queue_dial_cursor.py) | [1 of 8](../../Rule30/QueueDialCursorResult.lean "Rule30.QueueDialCursorResult") |
+| [Exact appointment selection needs unbounded memory](cut/README.md) | — | [1 of 5](../../Rule30/QueueDialCutGap.lean "Rule30.QueueDialCutGap") |
 | [A seven-cell marker in every compiled reporting window](dawn/README.md) | [queue_dial_dawn.py](dawn/queue_dial_dawn.py) | [1 of 9](../../Rule30/QueueDialDawnResult.lean "Rule30.QueueDialDawnResult") |
 | [A stationary five-rule comparison during a generated write](depth/README.md) | [queue_dial_depth.py](depth/queue_dial_depth.py) | [1 of 9](../../Rule30/CopperLoomDecision.lean "Rule30.CopperLoomDecision") |
 | [A moving head and a stationary alarm on one Rule 30 orbit](dock/README.md) | [queue_dial_dock.py](dock/queue_dial_dock.py) | [1 of 9](../../Rule30/WatchHeadCanalFit.lean "Rule30.WatchHeadCanalFit") |

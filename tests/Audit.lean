@@ -162344,3 +162344,26 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.shared
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.pair
 }
+audit_batch {
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.divides
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.shifted
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.shadow
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.grows
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.multiple
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.marked
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.margin
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.before
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.ordered
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.inside
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.middle
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.agreement
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.split
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.causal
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.growsPast
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.separate
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.origin
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.repeats
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.low
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.bound
+#print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Cut.impossible
+}

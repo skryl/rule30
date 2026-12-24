@@ -276,7 +276,11 @@ rules out every detector using only that stream on raw table inputs.
 operations by external moving signals and a finite table. It avoids
 numeric width registers. The separations between signals still
 provide unbounded memory. The initial input is supplied to the
-scheduler in one pass.
+scheduler in one pass. [Cut](../../queue_dial/cut/README.md)
+proves that no finite-state reader of the stationary packets can
+identify exactly the command dates. This holds even for the recurring
+raw input `10000`, with arbitrary fixed lag and warmup. An alarm that
+skips ordinary commands is outside this bound.
 
 **Next test.** Make the observed row carry a difference between equal-length
 inputs before scheduling, and generate the waiting intervals on the
