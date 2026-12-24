@@ -6,8 +6,9 @@ selectors can put a second such decision between the first selector
 and the [two-word receiver](CARRIER29_RIM_DUET_FAN.md).
 
 The [layout proof](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteTreeProgram.lean)
-covers arbitrary finite depths. The end-to-end physical tests below
-cover depths one and two. The physical induction remains in progress.
+covers arbitrary finite depths. The [physical proof](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteTreeAnswer.lean)
+now covers every such tree, with the same stationary detector. The
+independent replays below cover depths one and two.
 
 ## Read the answer
 
@@ -67,6 +68,29 @@ aligns the reply at the same sites for every depth.
 aligns the last panel so the 3,741-site western background and
 35-site eastern background have fixed absolute phases.
 
+## Why this is the first answer
+
+The incoming pulse actually traverses the earlier instructions. A
+later arrival at a different instruction could be at the same
+physical site. The proof must rule out both reply patterns at every
+earlier tick.
+
+The [token sequence](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteTreeTape.lean)
+passes the pulse from one token to the next. The [speed bound](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteTreeSlope.lean)
+tells how far ahead a receiver aligned with the selected leaf must
+be while an earlier token is active. In this region, [the active
+and disabled runs agree](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteTreeCover.lean)
+wherever the comparison still lies inside a selector. A separate
+timing bound covers each earlier literal. The [disabled run](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteTreeBlank.lean)
+excludes both words. [Induction](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteTreeRead.lean)
+then excludes every earlier test on the enabled board.
+
+[The two installations](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteTreeRow.lean)
+differ at just one trigger cell. With it enabled, the predicted
+pattern appears at the selected date and site −469 contains the answer.
+With it disabled, the detector remains silent forever. The receiver
+need only wait for the first matching word.
+
 ## Check the role of the intermediate cells
 
 A separate experiment keeps the fourth board unchanged at initialization.
@@ -96,5 +120,5 @@ make orbit_fast
 python3 -m research.general.lamp_stop.carrier29_rim_duet_tree 0110 01 01 01
 python3 -m research.general.lamp_stop.carrier29_rim_duet_tree 0110 01 01 01 --edit 0
 RULE30_TREE_WIDE=1 python3 -m unittest tests.python.general.test_lamp_stop_carrier29_rim_duet_tree
-lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteTreeExterior
+lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteTreeAnswer
 ~~~

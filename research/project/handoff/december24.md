@@ -50,15 +50,14 @@ checkout. The draft is a snapshot of several concurrent lines of work.
    guarantee. Test whether an actual Rule 30 signal can act on a
    later register. The [spacing marks](../../queue_dial/marks/README.md)
    also carry external memory. Look for an interior physical replacement.
-4. Recheck `RouteVectorPatch` and `RouteTreeAnswer` against
-   the full LampStop dependencies. The NAND alarm has passed.
-   Keep the moving bus and addressed tree in the drafts until
-   their builds and audits finish.
+4. The [word bus](../../general/lamp_stop/CARRIER29_RIM_DUET_BUS.md)
+   and [decision tree](../../general/lamp_stop/CARRIER29_RIM_DUET_TREE.md)
+   now have Lean proofs for all finite sizes. Test whether the
+   stationary reply can redirect a later instruction on the same orbit.
 
 ### Verification and entry points
 
-The first six build targets are on main. The last two depend on
-draft work in the checkpoint.
+These targets are all on main.
 
 ```sh
 cat lean-toolchain
@@ -358,17 +357,17 @@ The first of two fixed local words reports the selected bit `p`.
 On the same orbit the [next gate](../../general/lamp_stop/CARRIER29_RIM_DUET_FAN.md)
 gives `(!p) AND q` for the selected operand `q`.
 
-A [balanced word replay](../../general/lamp_stop/CARRIER29_RIM_DUET_BUS.md)
-tests one header against several independent operands at a fixed stride.
-The [tree layout](../../general/lamp_stop/CARRIER29_RIM_DUET_TREE.md)
-proves the price of arbitrary nested choices. Independent physical
-replays reach all four leaves at depth two.
+The [balanced word](../../general/lamp_stop/CARRIER29_RIM_DUET_BUS.md)
+uses the chosen bit in all 16 Boolean functions with each operand
+of the selected word. A complement after each operand keeps the
+header delay intact. The [decision tree](../../general/lamp_stop/CARRIER29_RIM_DUET_TREE.md)
+routes the first arrival through an arbitrary finite depth of
+selectors with both backgrounds fixed. The stationary words never
+appear early. Turning off one trigger cell keeps both absent forever.
 
-**Next test.** Prove the timing invariant over arbitrary word lengths
-and the first response on the nested layout at all depths. A scan that
-eventually visits every record still needs a proof of which result is
-used and how the controller restarts. Keep single-site edits separate
-as causal tests.
+**Next test.** Make a result replace the header or select another
+address on reusable storage. The tree supplies both branches in
+advance and the signal passes through unused branches as well.
 
 ## 4. Remove the reload from the eight-rule simulation
 

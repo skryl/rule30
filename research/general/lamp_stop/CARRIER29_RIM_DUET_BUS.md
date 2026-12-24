@@ -1,10 +1,11 @@
 # A selected bit controls a whole word
 
-**Replay results.** After the first stationary [Route](CARRIER29_RIM_DUET_ROUTE.md)
+After the first stationary [Route](CARRIER29_RIM_DUET_ROUTE.md)
 reply, a row can expose all 16 two-input truth tables of the selected
 header and each successive operand. The probes have a fixed spacing,
-independent of the values. These experiments check finite runs. An
-all-length Lean verification is in progress.
+independent of the values. Lean verifies this for every finite word
+length and every selected command in the bank. The finite replays
+check the layout and the first several physical operations.
 
 ## A concrete run
 
@@ -49,6 +50,25 @@ counts the preceding data bits. For a family of increasing word sizes,
 choose `n = 2 + 203k` and pad unused operands with zero. Both exterior
 phases then agree with the original two-bit Route layout.
 
+## Why every operand works
+
+The [command format](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteBlock.lean)
+pairs each operand with its complement. The header and its own
+complement surround all these pairs. The delay through a complete
+command is independent of the stored data. The [selector](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteVector.lean)
+chooses command `2h+F`, where h counts the high input bits and F is
+the two-pin result. The padded layout guarantees room for every
+possible selection with at least `2m+2` commands for m input bits.
+
+The [physical gate](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteBus.lean)
+uses the residual delay when the pulse reaches the next slot. Compare
+that delay to the smaller possible arrival time. Equality encodes
+the complement of the header. The pulse and operand determine the
+result at a fixed cell for each truth table. The same induction covers
+a diagnostic change of the header in a separate run. The [patch proof](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteVectorPatch.lean)
+aligns both backgrounds for the padded sizes above. With the trigger
+disabled the stationary receiver never answers.
+
 ## What remains
 
 Each pair preserves the incoming header delay. The final complement
@@ -58,6 +78,7 @@ yet to replace the header or choose the next record. The wave consumes
 fresh space and eventually traverses the unselected records too.
 
 ~~~sh
+lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteVectorPatch
 make orbit_fast
 python3 -m research.general.lamp_stop.carrier29_rim_duet_bus '' 0 1 0101 1100
 python3 -m research.general.lamp_stop.carrier29_rim_duet_bus '' 0 1 0101 1100 --edit
