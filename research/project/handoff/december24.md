@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [15:41 UTC draft](https://github.com/skryl/rule30/commit/2a83320fd8aa82d4d765205fb58aa9efeac3424f)
+Use `main` for integrated results. The [16:11 UTC draft](https://github.com/skryl/rule30/commit/5bd0829b719f09e061c54185f3659efe6bf77b44)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 66 changed files against `b09b9400d`. Compare each draft
+preserves 67 changed files against `ab3f4c018`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -31,11 +31,15 @@ Check the histories before bringing individual files into a clean
 checkout. The chain of addressed writes, the five-direction reader
 and its finite-state return obstruction are on main.
 
-* `EscortPrism` is now integrated. A second sensor replaces the
-  external window. Read the two-sensor limitation below before
-  using the termination theorem.
-* `ForkTerminalTwin` now has a verified version on main. Use its
-  local address decision as the starting point for reloading.
+* `EscortMate` explores independent sensors that interact only
+  when co-located. Check their meeting and restart conditions.
+* `TwoProbeWall` tests a shared controller against a single
+  translating marker. The draft covers its geometry, projection
+  and one transfer. Complete both transfers and prove the exact
+  source equivalence before drawing conclusions.
+* `ForkTerminalTwinRepeatLive` explores the data that survive
+  reloading two different addresses. The growing register
+  receiver in `CouplerStripeSelectBank` is already on main.
 * The conditional memory lab, revised proof page and 300-page
   book are in the draft. The PDF passed the full archive and link
   checks. Finish Chromium verification and remap the guide's page
