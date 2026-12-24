@@ -22,6 +22,10 @@ and evolves without intervention. The proof gives no local Rule 30
 pattern identifying genuine visits without the probes. It does not
 establish intrinsic universality.
 
+A [passive comparison field](TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md)
+now reproduces all observations, paths and visits with the very same
+probes. Its periodic stripe and moving boundary evolve independently.
+
 ## What a probe does
 
 Write a displacement as a pair (ticks, rays), with physical shift
