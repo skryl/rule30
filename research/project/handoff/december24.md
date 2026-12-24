@@ -239,6 +239,14 @@ keeps its bit for an alarm and flips it for a new record. A nearby
 conditional write completes in two ticks. The observer still has
 to follow the record point. No reduction from a universal program to this boundedness property is known.
 
+[A computed comparison](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSend.md)
+can also choose between a near read and a farther scan while
+writing to a common far site on both branches. Arbitrarily many
+following bits survive the transfer in their literal form. The
+new target controls a second gate and then a third. Each reset
+of the protected prefix recovers the old data. Seek a return
+that retains the updated logical word.
+
 Start with these integrated targets.
 
 ```sh
