@@ -31,10 +31,9 @@ Check the histories before bringing individual files into a clean
 checkout. The chain of addressed writes, the five-direction reader
 and its finite-state return obstruction are on main.
 
-* `EscortPrism` replaces the external window with a second sensor.
-  Check its finite control and termination theorem. The physical
-  sensor separation can grow without bound. Distinguish this
-  readout from a local halting proof.
+* `EscortPrism` is now integrated. A second sensor replaces the
+  external window. Read the two-sensor limitation below before
+  using the termination theorem.
 * `ForkTerminalTwin` now has a verified version on main. Use its
   local address decision as the starting point for reloading.
 * The conditional memory lab, revised proof page and 300-page
@@ -313,6 +312,15 @@ as the operation. Make a later packet act on the changed word.
    Its location still depends on an external comparison at
    unbounded distances. Look outside the periodic region for a
    signal or change the physical trajectory.
+   [Two sensors](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_PRISM.md)
+   now recognize termination of every encoded two-counter program
+   using one shared finite control. No time, position, separation
+   or meeting test is needed. The turn is a single raw low at the
+   second sensor. The sensors can be arbitrarily far apart, and
+   the table changes the other path immediately. Find a physical
+   route for this decision or a local detector without this
+   communication. A useful check is to ask whether a translating
+   boundary and periodic texture already reproduce the readings.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
