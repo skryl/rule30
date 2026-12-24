@@ -16,6 +16,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [Opposite pulse trains at the same clock phase](aftertone/README.md) | [queue_dial_aftertone.py](aftertone/queue_dial_aftertone.py) | [1 of 3](../../Rule30/QueueDialAftertoneResult.lean "Rule30.QueueDialAftertoneResult") |
 | [An eight-rule head and its western copy can each block a report](aria/README.md) | [queue_dial_aria.py](aria/queue_dial_aria.py) | [1 of 7](../../Rule30/QueueDialAriaResult.lean "Rule30.QueueDialAriaResult") |
 | [Generated data reaches two exact register inputs](baton/README.md) | [queue_dial_baton.py](baton/queue_dial_baton.py) | [1 of 9](../../Rule30/QueueDialBatonResult.lean "Rule30.QueueDialBatonResult") |
+| [Starting the queue reader with one ordinary Rule 30 cell](beacon/README.md) | [queue_dial_beacon.py](beacon/queue_dial_beacon.py) | [1 of 6](../../Rule30/QueueDialBeaconResult.lean "Rule30.QueueDialBeaconResult") |
 | [One approach angle for all queue reports on a single row](bearing/README.md) | [queue_dial_bearing.py](bearing/queue_dial_bearing.py) | [1 of 6](../../Rule30/QueueDialBearingResult.lean "Rule30.QueueDialBearingResult") |
 | [Repeated generations with two input cells and a moving stop signal](braid/README.md) | [queue_dial_braid.py](braid/queue_dial_braid.py) | [1 of 9](../../Rule30/QueueDialBraid.lean "Rule30.QueueDialBraid") |
 | [Reading the first generated one](branch/README.md) | [queue_dial_branch.py](branch/queue_dial_branch.py) | [1 of 5](../../Rule30/QueueDialBranchFilm.lean "Rule30.QueueDialBranchFilm") |

@@ -9906,3 +9906,10 @@ import Rule30.QueueDialPinToneCycle
 import Rule30.QueueDialPinToneRay
 import Rule30.QueueDialPinToneStep
 import Rule30.QueueDialPinToneResult
+
+import Rule30.QueueDialBeaconSignal
+import Rule30.QueueDialBeaconSeed
+import Rule30.QueueDialBeaconWall
+import Rule30.QueueDialBeaconRear
+import Rule30.QueueDialBeaconPath
+import Rule30.QueueDialBeaconResult

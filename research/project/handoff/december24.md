@@ -322,6 +322,12 @@ visit uses one moving line with a rank-dependent phase and offset.
 The data read strictly precedes the next visit even for an empty
 appendant. The schedule is external.
 
+[Beacon](../../queue_dial/beacon/README.md) removes the initial length
+input. The first high at site zero opens the exact Pin row and sets
+the scale of an external rear reflector. Its absolute position is
+part of the initial encoding. Timing and access to the moving lines
+remain external.
+
 **Next test.** Generate the waiting intervals on the Rule 30 row.
 An unbounded scheduler can make a simple periodic stream appear
 to compute. Check where each decision is made and stored.
