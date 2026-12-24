@@ -36,8 +36,6 @@ and its finite-state return obstruction are on main.
   b on rays 7, 8, 9, where P is the first record after the
   preceding write and b is the incoming address. Prove this through
   the gap, then apply the gate to the newly written Q.
-* `ForkTerminal` tests a pair of computed decisions on four literal
-  pins. The 16 native replays are finite checks.
 * The conditional memory lab, revised proof page and 300-page
   book are in the draft. The PDF passed the full archive and link
   checks. Finish Chromium verification and remap the guide's page
@@ -108,6 +106,13 @@ performs a NOR write and recovers within 168 ticks under any
 eastern continuation after the last candidate address. Every higher
 rank retains evidence of the spacing. Seek a way to reuse the NOR
 result for another address decision on the same run.
+[Four independent inputs](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminal.md)
+now select three physical register addresses in one layout.
+A NOR at tick 3 selects a short path or lets an AND at tick 8
+select between the longer paths. Those two raw results control
+repeated operations at the registers. Both gates compute
+independently. Make the first answer modify the second gate's
+own operands, then recover a common continuation.
 A different
 [17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
 already routes R, rewrites an independent S and feeds three results
