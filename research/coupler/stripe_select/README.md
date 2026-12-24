@@ -58,6 +58,10 @@ also affects how long the next operation takes. [The same rule](BANK_CASCADE.md)
 for taking first returns now applies at every rank. The later
 transfers can invert a signal in flight. Several launches can also
 share an emission, so the resulting stream needs further analysis.
+[Loading a word of first returns](BANK_DISPATCH.md) lets the first
+launch carry any chosen lower bits followed by the answer of a
+finite program. The initialized word subsequently follows a fixed
+triangular update on every launch.
 
 ## A single transfer
 

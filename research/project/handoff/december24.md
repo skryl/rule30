@@ -34,7 +34,9 @@ checkout. Work in this order.
    now extend through unboundedly many ranks on one finite-patch
    orbit. The first two [live transfers](../../coupler/stripe_select/BANK_RELAY.md)
    have explicit Boolean formulas. Farther along, the signals can
-   invert in flight and launches can merge. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
+   invert in flight and launches can merge. The [command loader](../../coupler/stripe_select/BANK_DISPATCH.md)
+   now sets any finite list of initial emissions and adds an unknown
+   program result. The subsequent update remains fixed. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
    a later command can use the stored answer without precomputing
    a new installation for it.
