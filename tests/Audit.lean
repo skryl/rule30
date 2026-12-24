@@ -164190,3 +164190,33 @@ audit_batch {
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Marks.passive
 #print axioms Rule30.Rotor.Front.Pair.Compass.Queue.Dial.Marks.anywhere
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.independentWest
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.independentEast
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.layout
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.aligned
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.approaching
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.units
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.corridor
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.previewAt
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.measured
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.waiting
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.arrived
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.fresh
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.waitingLatch
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.done
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.exactLatch
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.destination
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.even
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.heldData
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.together
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.route
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.kept
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.routeNext
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.conditional
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.timed
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.outputs
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.cone
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.cancel
+#print axioms Rule30.WriteChain.Strip.Head.Train.Compare.residual
+}
