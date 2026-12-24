@@ -1,0 +1,26 @@
+\study{joinpaths}{ROUTE E \quad / \quad GROWING WORDS}{Joining eight paths forever}
+Launch a \readat{guardsteps}{transfer chain} at each of ticks 20 through 27. Start each at site $t-7$ on its launch tick $t$. The eight starting points differ. At tick 60 all eight paths meet. At tick 61 they complete the same transfer at site 26. They will use the same cells, operands and waiting times from then on.
+
+\sectiontitle{Try the two initial rows}
+Start with the 32 bits of \code{0xde2d3d3b} in increasing order of significance at sites 0 through 31, with zeros elsewhere. Fill sites $-8,-9,\ldots$ from the appropriate string below. In the \href{\site\#proof?lab=join}{interactive experiment}, switch this string off and watch the last two paths.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Launches & Initial bits going west & Meeting tick\\
+\midrule
+12 through 15 & \code{11001111} & 26\\
+20 through 27 & \code{11101110011111010110110000} & 60\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sectiontitle{Why any finite interval works}
+The next transfer completes one tick after the first low guard. Arriving later at a layer cannot give an earlier exit. Consequently the first and last arrivals bound every intermediate date. Bringing the two extremes together suffices.
+
+A fresh bit can set the next guard without disturbing previous entrance dates. If no finite extension could shorten a positive time gap, setting every later guard for immediate transfer would force the earlier path to do the same. The resulting alternating region imposes a parity condition. Changing one guard and resuming immediate transfer contradicts that condition. Induction on the gap now gives a finite patch.
+
+\aside{This joins paths on a single orbit. The patch depends on the chosen interval. Joining two different programs to the same continuation while preserving different memory contents is a separate problem.}
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeFlowMergeShorten.lean}{Shortening}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeFlowMergeSeries.lean}{Repeated meetings}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_FLOW_MERGE.md}{Examples}}

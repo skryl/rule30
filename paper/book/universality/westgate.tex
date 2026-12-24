@@ -1,0 +1,32 @@
+\study{westgate}{ROUTE E \quad / \quad GROWING WORDS}{A gate that moves one site in eight ticks}
+Set the five cells at sites $-1$ through $-5$, in that order, to \code{00110}. Continue westward with this repeating block of 65 bits.
+\begin{center}
+{\small\code{10000000110000010110001100110101110101000101011011010010010111111}}
+\end{center}
+Choose everything from site zero eastward freely. After eight ticks the entire western pattern has moved one cell west. It will repeat this motion forever.
+
+\sectiontitle{The first input is the previous answer}
+At tick $8j$ take the six bits starting at site $-j$, least significant first. Call the number $w$. The answer at tick $8j+8$ and site $-j-1$ is bit $w$ of \code{0x2138213a2138313a}, counting from bit zero. This is a six-input Boolean gate of degree six. Its truth table has 23 high entries, while each monomial missing a variable has even weight.
+
+Keep the five other inputs fixed at their observed values. Every six consecutive visits include one where changing the first input would change the output. Every twelve include a visit where the five force a high for either value of the first bit.
+
+\sectiontitle{Where is the memory?}
+With finite nonzero eastern data, the word from the gate through the last high grows by nine cells per turn. Its update is injective. The last difference between two words moves east eight physical sites while the gate moves one west.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Initial change & Gate differs & Isolated input & Different outputs\\
+\midrule
+Site 1,024 & 5,632 & 5,640 & 5,648\\
+Site 65,536 & 351,368 & 353,552 & 353,560\\
+\bottomrule
+\end{tabular}
+\end{center}
+Compare with a blank east. The dates are ticks. At the isolated visit the other five inputs agree. Lean verifies these three ticks in the first example. The second is a numerical replay. Unbounded influence through this particular input remains open.
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedWestEightGate.lean}{Gate}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedWestEightGrowth.lean}{Growth}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedWestEightForever.lean}{Recurrence}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/BobbinRelayRailTwinStageTurnGatedWestEightPins.lean}{Witness}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/bobbin/relay/TWIN_GATED_WEST_EIGHT.md}{Replay}}

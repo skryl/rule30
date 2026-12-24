@@ -1,0 +1,24 @@
+\study{wordagain}{ROUTE E \quad / \quad GROWING WORDS}{Reading the same word again}
+The next test asks whether a later operation can still distinguish every bit in a word of arbitrary length. The values may change during the computation. To count as a second reading, the later answers must determine the earlier ones.
+
+\sectiontitle{Twenty times the previous date}
+Start with any finite eastern input for the advancing scanner. Let $P$ be its first clock and use $T_i=P\,20^i$. Fix $n$. At any sufficiently late starting index $r$, use $n+1$ consecutive dates, from $T_r$ through $T_{r+n}$. Let $D$ be the last selected record depth.
+
+Load the initial cells from depth $D$ through $D+2n+2$ freely. All the selected addresses through $T_{r+n}$ stay fixed. Each chain processes the whole interval before three times its own launch date. The odd factor five lets a scan keep the marker of a much earlier clock while giving its transfers time to finish.
+
+\sectiontitle{A test on pairs of inputs}
+Two loads agreeing for exactly $k$ initial bits agree for exactly $k$ answers on \emph{each} reading. Even the immediate versus delayed transfers distinguish the same prefixes. With the eastern context fixed, an explicit reversible change of code takes the answers on one reading to those on any other.
+
+\sectiontitle{The next launch uses the word}
+Program the final $2n$ answers as $W$. One reference word $R$ depends on the fixed context. If the first mismatch is at index $k$, the next scan uses a marker at $D+k$ and a payload at
+\[
+ D+2+2\lfloor k/2\rfloor.
+\]
+Use $k=2n$ on a match. Full agreement alone reaches the last payload and complements its independently selectable bit.
+
+\aside{The preparation fixes the word length and the number of readings. A general storage operation would also replace the word and retain access on subsequent visits.}
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeSelectBankVoteEastCadenceWord.lean}{Conversion}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeSelectBankVoteEastCadenceRepeat.lean}{Repeated use}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeSelectBankVoteEastCadenceResult.lean}{Theorem}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_EAST_CADENCE.md}{Examples}}

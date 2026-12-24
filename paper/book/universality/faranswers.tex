@@ -1,0 +1,27 @@
+\study{faranswers}{ROUTE E \quad / \quad GROWING WORDS}{Two answers choose a deeper record}
+Use the 32-bit \readat{joinpaths}{seed} with zeros on both sides. At tick $t$, call the site $t-d$ depth $d$. At each of the dates
+\[
+  P_m=131{,}072\cdot 2^m,\qquad m=0,1,2,\ldots,
+\]
+a scan finds the nearest high west of the moving origin. A miss after $k$ steps identifies a marker at depth $2k$ or $2k-1$. Either way, the scan writes the record at $D=2k+1$. Let $A$ be the answer and $B$ the first controlled XOR result at $D+1$.
+
+\sectiontitle{A read that can move forward}
+Both answers are ready before the next date $2P_m$. At that date the marker is strictly deeper. Two adjacent marker positions can select the same record, so the scanner sometimes revisits $D$. It cannot do so twice in succession. Thus it reaches arbitrarily deep records.
+
+Whenever it advances, depths 1 through $D-1$ are low. Call the three bits at $D,D+1,D+2$ on this launch $X,Y,Z$. On the very next tick, the cell at moving depth $D+2$ holds
+\[
+ Z\oplus (X\lor Y).
+\]
+If enabled, this is the new scan answer. If both controls are low, the scan reaches farther. A high $Z$, for instance, selects the record at $D+4$.
+
+\sectiontitle{What remains of the first two answers?}
+The first differing bit in two loads survives their transport. Hence the four pairs $(A,B)$ give four distinct pairs $(X,Y)$ with the eastern context fixed. The unique pair $(p,q)$ producing $(0,0)$ fixes the control as
+\[
+ X\lor Y=(A\oplus p)\lor(B\oplus q).
+\]
+The signs can vary with the rank. The two cells implement the decision directly. The challenge is to keep reaching deeper records after changing the data.
+
+\evidence{\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeSelectBankVoteRisePath.lean}{Path}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeSelectBankVoteRiseBranch.lean}{Decision}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/Rule30/CouplerStripeSelectBankVoteRiseTransport.lean}{Transport}\quad
+\href{\repo/blob/38348dcc96ce534894be92a8236ac98ab67e09f5/research/coupler/stripe_select/BANK_VOTE_RISE.md}{Replay}}
