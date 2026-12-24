@@ -60,8 +60,13 @@ checkout. Work in this order.
    [starts an infinite CNOT chain](../../coupler/stripe_select/BANK_VOTE_FLOW.md).
    Each new answer feeds the next gate. The previous source can
    reverse the next wait decision, and n initial bits can specify n
-   timing choices. Look for nonlinear logic that reuses those
-   decisions or links two chains together.
+   timing choices. [Two handoffs](../../coupler/stripe_select/BANK_VOTE_TRIPLE.md)
+   now give a Toffoli target from three adjacent cells at the open
+   tick. A recurring short scan restores both controls. The next
+   depth launch reads the target directly when both are high and
+   flips it back. On the first scan the target reduces to XOR of
+   two initial bits. Seek nonlinear dependence end to end and link
+   the new answer to a later independent operation.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
@@ -192,7 +197,7 @@ Start with these integrated targets.
 ```sh
 lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.CouplerStripeSelectMailboxSendResult \
-  Rule30.CouplerStripeSelectBankVoteFlowResult \
+  Rule30.CouplerStripeSelectBankVoteTripleResult \
   Rule30.BobbinLogicDepthCarryLocal \
   Rule30.CouplerStripeSelectBankLatchResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \

@@ -171955,3 +171955,63 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Sweep.Mark.Join.Gate.sensitive
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Sweep.Mark.Join.Gate.stop
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.initial
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.read
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.reply
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.forwardTable
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.forward
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.backTable
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.back
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.head
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.east
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.move
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.enter
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.leave
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.restart
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.repeatAt
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.row
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.included
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.finite
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.launch
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.once
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.exactMark
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.written
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.short
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.calculate
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.every
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.control
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.feeds
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.trial
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.raw
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.widen
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.pins
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.table
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.restored
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.guard
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.second
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.checked
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.precursor
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.opened
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.entry
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.first
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.next
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.operation
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.delivered
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.receive
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.through
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.launchAgain
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.depth
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.clear
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.route
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.active
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.linked
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.retained
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.reused
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.recurring
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.original
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.unmasked
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Triple.deep
+}

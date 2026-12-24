@@ -90,6 +90,9 @@ seed. The last output controls a write at the address just read.
 [A chain of CNOT gates](BANK_VOTE_FLOW.md) starts from every
 such answer. The new target becomes the next source. A single
 neighbor decides whether the transfer can happen immediately.
+[Every adjacent pair](BANK_VOTE_TRIPLE.md) computes a Toffoli
+output from its three current inputs. On a recurring short scan
+both control cells return unchanged.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
