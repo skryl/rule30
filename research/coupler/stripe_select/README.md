@@ -150,6 +150,8 @@ each launch. Two of them influence the next two delays.
 [The same variable word](BANK_VOTE_EAST_CADENCE.md) can survive
 arbitrarily many readings, control timing on each, and then
 select another marker.
+[One orbit generates every word](BANK_VOTE_EAST_RULER.md) and
+acts on the first mismatch. A counter still fixes the order.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first

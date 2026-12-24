@@ -158,6 +158,12 @@ checkout. Work in this order.
    payload by first difference. The word and number of readings
    are fixed at preparation. Try to write into the same store
    while keeping the earlier answers independently readable.
+   [A single unedited orbit](../../coupler/stripe_select/BANK_VOTE_EAST_RULER.md)
+   now generates every n-bit answer word and every n-bit timing
+   word exactly once in every 2ⁿ rounds. Each word controls the
+   next marker through a comparison with constant signs. The
+   first mismatch is still fixed by the round number. Seek a
+   way for stored program data to alter the order of addresses.
    The eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)

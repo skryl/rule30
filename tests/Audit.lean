@@ -174652,3 +174652,60 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Trace.Launch.Input.Wait.Slot.Serial.Port.Send.Swing.Tap.Line.Seek.Wire.Relay.carried
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Trace.Launch.Input.Wait.Slot.Serial.Port.Send.Swing.Tap.Line.Seek.Wire.Relay.compare
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Changes.fixed
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Changes.many
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Changes.odd
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Changes.supply
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Changes.distinct
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Changes.once
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.divided
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Changes.common
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Changes.compare
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Disagrees.priority
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.source
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.sent
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.arrival_time
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.shifted
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.scaled
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.next
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.far
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.below
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.place
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.ordered
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.width
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.scaled_cost
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.covers
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.widen
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Window.ready
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.search
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.date
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.output
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.pause
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.guard
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.first
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.bit_shift
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.delay_shift
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.date_shift
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.toggle
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.toggles
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.counter
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.digits
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.read
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.round
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Levels.again
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Reads.active
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Disagrees.test
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Disagrees.copy
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Reads.raw
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Reads.gate
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.instant
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Reads.write
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.complete
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.farther
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.machine
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.allWidths
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.binary
+}
