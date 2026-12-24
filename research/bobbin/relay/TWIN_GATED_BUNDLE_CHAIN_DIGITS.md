@@ -10,9 +10,9 @@ to give zero. With d = 1 the original number persists.
 
 The register is a unary sequence in the space-time diagram. The
 reader finds each new origin from the preceding report. It never
-loads a number into the automaton. **Timing remains external.** The
-proof does not give a local return flag, a halt signal or a way for a
-digit to control an arbitrary next instruction.
+loads a number into the automaton. **Timing remains external.** The [two-probe extension](TWIN_GATED_BUNDLE_CHAIN_PROBES.md) lets a
+digit choose the next operation under an external schedule. A local
+return flag inside the automaton remains open.
 
 ## What is present at a return?
 
