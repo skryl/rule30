@@ -49,7 +49,9 @@ checkout. Work in this order.
    A separate [32-cell circuit](../../coupler/stripe_select/BANK_VOTE.md)
    now returns both a new operand and a new enable unmasked
    for the next round, using the same local decoder every 2,048
-   ticks. Its third bit remains fixed.
+   ticks. Its third bit remains fixed. A [38-cell test](../../coupler/stripe_select/BANK_VOTE_CLOCK.md)
+   recognizes exactly those turns on all eight inputs. Start a read
+   at a detected turn and test whether it uses the previous output.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that

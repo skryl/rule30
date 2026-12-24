@@ -171272,3 +171272,28 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Use.stagger
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Use.generated
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.init
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.separate
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.swap
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.returns
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.before
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.again
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.whenTail
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.highBound
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.watch
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.suffix
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.after
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.even
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.odd
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.classify
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.seedReady
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.initial
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.window
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.twoWays
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.exactMark
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.adjacent
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.start
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.reuse
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Clock.every
+}

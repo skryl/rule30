@@ -83,6 +83,8 @@ comes from the register dynamics.
 [A 32-cell controller](BANK_VOTE.md) now reuses both the enable
 and the operand computed in the previous round. One setting of
 a third bit cycles through all four states every 8,192 ticks.
+[A spatial test](BANK_VOTE_CLOCK.md) recognizes every round
+on all eight inputs from a single row.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first
