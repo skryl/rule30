@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [16:11 UTC draft](https://github.com/skryl/rule30/commit/5bd0829b719f09e061c54185f3659efe6bf77b44)
+Use `main` for integrated results. The [16:41 UTC draft](https://github.com/skryl/rule30/commit/7596fa78ea40598592829f6b54a0f8a6b2af698d)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 67 changed files against `ab3f4c018`. Compare each draft
+preserves 33 changed files against `6c394d778`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -31,14 +31,17 @@ Check the histories before bringing individual files into a clean
 checkout. The chain of addressed writes, the five-direction reader
 and its finite-state return obstruction are on main.
 
-* `EscortMate` is on main. Two independent sensors interact only
-  when co-located. Check which aspects of the Rule 30 field their
-  observations require.
-* `TwoProbeWall` is complete on main. It is a control experiment
-  for shared readers. Check the actual observations of the
-  independent reader separately.
-* `ForkTerminalTwinRepeatLive` and the growing register receiver
-  in `CouplerStripeSelectBank` are now on main.
+* `TowerWords` studies simultaneous loading and update of the
+  active registers on a computed switching orbit.
+* `GatedParity` studies a physical terminal gate that combines
+  the parity of an incoming count with a moving marker.
+* `EscortMateField` is now integrated. It reproduces all the
+  observations of the independent probes in a simpler medium.
+  Look outside the two passive signals for an intrinsic event.
+* For the next memory experiment, start with the two actual
+  [first returns](../../coupler/stripe_select/BANK_RELAY.md).
+  Try to make a result choose a later operation without losing
+  the next independent command.
 
 The [conditional memory lab](https://rule30.computer/#proof?lab=bank),
 the proof index with 37 more verified results and the
@@ -46,7 +49,8 @@ the proof index with 37 more verified results and the
 are now on main. The book includes ten new studies. The replay,
 Chromium checks at six widths, offline ZIP with and without
 WebAssembly, PDF and source archive checks passed. The guide's
-links now follow the new page numbering.
+links now follow the new page numbering. The deployed simulator,
+index, ZIP, PDF and book source matched the local files.
 
 **First priority.** A [chain of addressed writes](../../coupler/stripe_select/README.md)
 now chooses P or Q, toggles both copies of the selected bit and
@@ -378,10 +382,15 @@ as the operation. Make a later packet act on the changed word.
    receives a direction and delay locally. Their return pulses
    meet exactly once. Only at that common site and date do they
    use a high bit to stop or a low bit to start the next visit.
-   The two external paths still locate every visit. Test whether
-   the observed bits require more than a rigidly shifting pattern
-   and a moving boundary. Seek a raw Rule 30 signature certifying
-   a meeting without the two probes.
+   The two external paths still locate every visit.
+   [The very same probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md)
+   now provably take identical paths, make identical readings
+   and meet at identical sites and dates on a medium with two
+   independent motions. One periodic pattern slides east and
+   one straight edge slides west. This rules out inferring the
+   computational power of the underlying dynamics from these
+   observations alone. Find a local signature of a genuine visit
+   or move a decision into a part of the row outside this model.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
