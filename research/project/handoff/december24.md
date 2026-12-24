@@ -175,6 +175,13 @@ an adjacent record and a zero answer exactly. All 16 local inputs
 are attainable by varying four initial cells. The crossing detector
 uses a separate survival flag for every active scan. Try to make
 the new answer start a further operation on an unbounded run.
+[An important restriction](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitOrbit.md)
+applies to halt signals tested in the same way at every launch.
+All inputs with unbounded read delays share the same positive
+events with finite witnesses. When delays are bounded, tests that
+use a fixed number of bits past the marker become periodic. This
+leaves an unknown bound on some inputs. Seek a way to retain the
+history of a specific chain or to change the controller.
 
 Start with these integrated targets.
 
