@@ -133,6 +133,9 @@ result into the next chain. The selection interval can grow.
 previous selected address, date and consumed result intact.
 [The first n transfers](BANK_VOTE_EAST_STRIP.md) have a common
 finite time bound on every sufficiently deep scan.
+[Arbitrarily many earlier answers](BANK_VOTE_EAST_INDEX.md)
+select the next address at a common launch. The address still
+encodes the first initial mismatch.
 
 [An incoming three-bit record](MAILBOX.md) can arrive after an
 arbitrary number of rounds of a seven-cell gate. At the first

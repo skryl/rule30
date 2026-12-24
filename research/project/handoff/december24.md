@@ -131,7 +131,11 @@ checkout. Work in this order.
    applies to the original western background. Extend it through
    repeated changes. [The first n handoffs](../../coupler/stripe_select/BANK_VOTE_EAST_STRIP.md)
    now have a common time bound at all sufficiently deep slots.
-   Try to make variable answers choose each new launch before 4S.
+   [An arbitrary word of delivered answers](../../coupler/stripe_select/BANK_VOTE_EAST_INDEX.md)
+   now selects the next address at 4S while preserving all prior
+   choices. The first differing answer still identifies the first
+   differing input bit. Seek a decision with genuine dependence
+   on earlier generated data.
    The eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
