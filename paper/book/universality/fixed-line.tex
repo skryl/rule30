@@ -1,0 +1,117 @@
+\study{oneline}{THE OBSERVATION MODEL \quad / \quad ONE READER}{One reader returns to a straight line}
+A single probe can follow every operation of the fixed 719-label counter interpreter. It reads ordinary Rule 30 cells and compares its own position with a fixed line. This last comparison supplies an unbounded register.
+
+\sectiontitle{How the reader moves}
+Write the current argument as $i=dq+r$. One entry of the repeated table changes it to $n=aq+b$. A harmless factor of seven in the encoding grows at every step. It changes neither divisibility test for the two counters. The resulting argument always increases on an active step.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,47);
+\draw[graytext,->] (8,11) -- (151,11);
+\node[font=\scriptsize,text=graytext,anchor=east] at (151,5) {Time along the line};
+\draw[teal,very thick,->] (14,11) -- (47,34);
+\draw[teal,very thick] (47,34) -- (68,34);
+\draw[teal,very thick,->] (68,34) -- (113,11);
+\draw[teal,very thick,->] (113,11) -- (145,32);
+\foreach \x in {14,113}{\fill[teal] (\x,11) circle(1.4);}
+\foreach \x in {47,57,68}{\fill[navy] (\x,34) circle(1.4);}
+\draw[graytext,dashed] (68,11) -- (68,34);
+\node[font=\scriptsize,text=navy] at (57,41) {Three fields};
+\node[font=\scriptsize,text=navy] at (22,26) {Scan};
+\node[font=\scriptsize,text=navy] at (105,27) {Return strides};
+\node[font=\scriptsize,text=graytext] at (29,5) {Initial visit};
+\node[font=\scriptsize,text=graytext] at (90,5) {Later visit};
+\node[font=\scriptsize,text=graytext,anchor=west] at (71,18) {Gap};
+\end{tikzpicture}
+\end{center}
+
+\trial{Scan}At the first low, test the stop lane. Otherwise read a multiplier $a$, adjustment $z=1+ar$ and payment $w=1+d(b-1)$ on the same orbit. The probe finds each by testing a finite list of cells in time order.
+
+\trial{Return}Set $c=w+d-z$, so $dn=ai+c$. With the stride selected by $a$, the gap above the line after $t$ return strides is $(d+1)(i-t)$ in pulse units. The first meeting therefore takes exactly $i$ strides. At that point the front holds $dn$, the rear is zero and the same periodic table is ready.
+
+\trial{Read a halt}This particular sequence of visits reports a stop exactly when the supplied program halts. The cells never receive a message from the probe. The difficulty is \readat{otherstarts}{choosing the right visits} without tracking the gap.
+
+\evidence{\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainJunctionFixed.lean}{Three fields}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAction.lean}{Counter step}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineGait.lean}{Motion}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineFixed.lean}{Exact external test}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineHistory.lean}{Visits}}
+
+\study{otherstarts}{THE OBSERVATION MODEL \quad / \quad FALSE POSITIVES}{A real stop at the wrong starting point}
+The \readat{oneline}{one-reader test} starts at the origin. What if we simply wait for the stop cell to go low? Consider a table with two entries. An even argument $2q$ changes to $4q+2$. An odd argument stops.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,47);
+\foreach \n in {0,...,7}{
+  \pgfmathsetmacro{\xx}{12+19*\n}
+  \draw[graytext!35] (\xx,15) -- (\xx,25);
+  \node[font=\small,text=navy] at (\xx,20) {\n};
+}
+\foreach \n in {1,3,5,7}{
+  \pgfmathsetmacro{\xx}{12+19*\n}
+  \node[font=\scriptsize,text=graytext] at (\xx,8) {Stop};
+  \fill[graytext] (\xx,13) circle(1.1);
+}
+\foreach \n in {0,2,6}{
+  \pgfmathsetmacro{\xx}{12+19*\n}
+  \fill[teal] (\xx,26) circle(1.45);
+}
+\draw[teal,very thick,->] (12,28) to[bend left=29] (50,28);
+\draw[teal,very thick,->] (50,28) to[bend left=24] (126,28);
+\draw[teal,very thick,->] (126,28) to[bend left=20] (149,35);
+\node[text=teal,font=\scriptsize,anchor=west] at (6,42) {Visits from zero};
+\end{tikzpicture}
+\end{center}
+
+\trial{Start at zero}The actual arguments are $0,2,6,14,30,\ldots$ and stay even forever. On the small Rule 30 installation, the stop sample for 0 is high at tick 111,615. The next genuine visit starts at tick 2,962,320.
+
+\trial{Look at the skipped 1}The stop cell is low at tick 2,333,400 and site $-1{,}090{,}109$. Both samples come from one native replay. The second answers the question that would have been asked starting from 1.
+
+\sectiontitle{Why this happens for every installed input}
+Each full program period along the reference line credits one more unit than it spends, in scaled units. From initial argument $i$, the $k$th candidate therefore represents $i+k$. The reader walks a path through this entire table of possible starts. Its path skips more and more of them.
+
+The fixed interpreter admits every two-counter program and input at arbitrarily late alternative starts. To move a chosen start further along the line, increase the inert factor by a multiple of six. This preserves both counter tests. Even the diverging input of Dudenhefner's Example 3 has infinitely many low stop cells at other starts.
+
+\evidence{\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlas.lean}{All starts}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasLane.lean}{Stop track}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasFixed.lean}{Every program}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasFalse.lean}{False hits}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/research/bobbin/relay/bobbin_relay_rail_twin_gated_bundle_chain_spine_atlas.py}{Replay}}
+
+\study{blindline}{THE OBSERVATION MODEL \quad / \quad FINITE MEMORY}{Can a wider view select the right visits?}
+Give a watcher any fixed number of cells to the east of the reference line and \emph{every site to its west}. Let it read at every tick and keep any fixed number of internal states. It still cannot select the \readat{otherstarts}{genuine visits} on a single specified infinite run.
+
+\sectiontitle{A repeated view}
+For frame width $G$ and divisor $d$, put
+\[
+ C=8229G-2,\qquad T=15Cd,\qquad W=181116Gd.
+\]
+Each stride takes $T$ ticks and moves $W-T$ cells west. In block $k$, read all sites up to $408+(T-W)k+r$, inclusive, for $T$ ticks. Here $r$ is any chosen margin. This includes the moving window at every intermediate date.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[paper,rounded corners=2pt] (0,0) rectangle (157,41);
+\foreach \x in {6,43,80,117}{
+  \fill[teal!13] (\x,9) rectangle +(32,22);
+  \foreach \j in {0,...,5}{
+    \pgfmathsetmacro{\yy}{29-3.5*\j}
+    \pgfmathsetmacro{\xx}{\x+26-3.5*\j}
+    \draw[teal,line width=1.2mm] (\x+1,\yy) -- (\xx,\yy);
+    \fill[navy] (\xx,\yy) circle(.9);
+  }
+}
+\node[font=\scriptsize,text=graytext] at (78,36) {Successive blocks in the same relative coordinates};
+\node[font=\scriptsize,text=navy] at (78,4) {Within each block, time increases downwards and the line moves west.};
+\end{tikzpicture}
+\end{center}
+
+Set $m=2+\lfloor r/W\rfloor$ and $K=(C+1)m$. At block $k\ge K$, look back $m$ strides. The earlier front has $d(i+k-m)$ pulses. It can pay the $Cdm$ pulses needed to keep the western program intact through this wait. Since $r+T<Wm$, the intact part covers the full light cone of the next block. All blocks from $K$ onward agree for all inputs.
+
+\sectiontitle{A finite watcher must repeat}
+A watcher with $n$ states repeats a state by block $K+n$. A report after that must recur within $n$ blocks. Yet successive genuine arguments satisfy $d\,\mathrm{next}(j)>dj+j$, so the gaps grow beyond every bound. A successful reader must reach outside this region or use additional memory.
+
+\evidence{\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasStripe.lean}{Pulse budget}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasCone.lean}{Light cones}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasDeadline.lean}{First report}\quad
+\href{\repo/blob/b3d07ef2271ab1a080f58331966d323bf29de654/Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainSpineAtlasReject.lean}{No selector}}

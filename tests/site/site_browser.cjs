@@ -1436,7 +1436,7 @@ async function run() {
       "circuits?demo=storage&mode=bank&word=10&flip=1&t=32",
       "circuits?demo=storage&mode=seven&word=01&t=6720",
       "circuits?demo=storage&mode=signed&word=-3&t=1152",
-      "circuits?demo=storage&mode=actions&t=271666","simulator?t=316","simulator?op=B&t=3","simulator?computer=trits","simulator?computer=bobbin","simulator?computer=eight","simulator?computer=eight&run=latch","simulator?computer=universal","proof?lab=logic","proof?lab=alarm","circuits?demo=nand&t=8","circuits?demo=copies&t=215",
+      "circuits?demo=storage&mode=actions&t=271666","simulator?t=316","simulator?op=B&t=3","simulator?computer=trits","simulator?computer=bobbin","simulator?computer=eight","simulator?computer=eight&run=latch","simulator?computer=universal","proof?lab=logic","proof?lab=alarm","proof?lab=strike","circuits?demo=nand&t=8","circuits?demo=copies&t=215",
       "circuits?n=4&flip=3&t=230&strip=1","circuits?demo=loop&flip=1&t=10",
       "circuits?demo=moving&rounds=256&edit=Z255&t=1024","circuits?demo=moving&mode=program&code=00101101&t=8",
       "circuits?demo=packets&machine=trit&state=2&ops="+Array(12).fill("swap12").join(",")+"&t=2592",

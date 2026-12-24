@@ -23,6 +23,45 @@ import { GATES, INPUTS, PRINT, program, experiment, evolve } from "../../docs/en
 import {approaches,proof,proofRevision} from "../../docs/research.mjs";
 import {roadmap} from "../../docs/proof-view.mjs";
 import {stripReturns} from "../../docs/research-lab.mjs";
+import {strikeStep,strikeTick,strikeLast} from "../../docs/strike-lab.mjs";
+
+// Full Rule 30 light cones on all eight initial inputs. Compare every
+// transition with the seven control bits indexed by the current input.
+{
+  assert.equal(strikeTick(64),1579);
+  assert.deepEqual(strikeStep("110",1579),
+    {code:64,before:"110",after:"111",windows:["100","100","001"]});
+  const first=new Map();
+  let transitions=0;
+  for(let t=0;t<=strikeLast;t++){
+    const current=new Set(),next=new Set();
+    for(let s=0;s<8;s++){
+      const word=s.toString(2).padStart(3,"0");
+      const {before,after,code,windows}=strikeStep(word,t);
+      current.add(before);
+      next.add(after);
+      if(!first.has(code))first.set(code,t);
+      const [x,y]=[...before].map(Number);
+      for(const [i,j] of [0,1+x,3+2*x+y].entries()){
+        assert.equal(+before[i]^(code>>j&1),+after[i]);
+        assert.equal(before[i],windows[i][0]);
+        assert.equal(30>>parseInt(windows[i],2)&1,+after[i]);
+      }
+      if(t===0)assert.equal(before,word);
+      if(t===964)assert.equal(before,word.slice(0,2)+(+word[2]^(s>=6)));
+      transitions++;
+    }
+    assert.equal(current.size,8);
+    assert.equal(next.size,8);
+  }
+  assert.equal(first.size,128);
+  assert.equal(Math.max(...first.values()),7992);
+  for(const [code,t] of first)assert.equal(strikeTick(code),t);
+  assert.throws(()=>strikeStep("1x0",1),RangeError);
+  assert.throws(()=>strikeStep("000",strikeLast+1),RangeError);
+  assert.throws(()=>strikeTick(-1),RangeError);
+  console.log("Strike verified",transitions,"physical transitions and",first.size,"gates.");
+}
 
 // Cross-check the live light-cone display against the independently
 // replayed strip examples. Each run starts at the same physical site.
@@ -65,7 +104,7 @@ import {stripReturns} from "../../docs/research-lab.mjs";
       }
     }
   }
-  assert.equal(titles.size,2142);
+  assert.equal(titles.size,2178);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 

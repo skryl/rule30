@@ -58,11 +58,21 @@ the site sources. Check site replay and Chromium before publication.
    has repeated transfers at unbounded depths, measured across dates.
    A [comparison-loaded latch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderLatch.md)
    counts modulo four every five ticks. The deep transfers differ
-   even at equal latch phase. Find an operation that reads them.
+   even at equal latch phase. A [third digit](../../bobbin/logic_return/PrimeSwitchStripCompareOrderHigh.md)
+   counts with the first two and can receive a bit from two positions
+   farther east. A [one-bit transfer](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridge.md)
+   delivers an answer through arbitrary distances to a new
+   comparison station. Every station uses fresh prepared space.
+   Send the high digit into a reusable receiver or make a distant
+   write return to the low pair.
    The [two-lane relay](../../coupler/stripe_relay/README.md) sends both
    literal writes to the next slot through any number of empty
    receivers. A loaded slot uses the incoming comparison and masks
-   the fastest path onward. Try a later path through a loaded slot.
+   the fastest path onward. With [different western preparation](../../coupler/stripe_splice/README.md)
+   the loaded slot now sends a computed bit into a second countdown.
+   Only one remote cell has to change to choose either exit.
+   The encoder still needs the date of the first contact. Remove that
+   requirement and let a later write start another countdown.
 2. The [second cyclic tag write](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN.md)
    [reopens the same program](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_TAG_RETURN_PORT.md).
    Recover a new length shift for arbitrary later appends. The
@@ -91,9 +101,13 @@ the site sources. Check site replay and Chromium before publication.
    A shared finite controller still reacts instantaneously to either
    reader. At later visits their separation is exactly
    181116 G d floor(i/(8229 G−1)), unbounded on every infinite run.
-   Find a physical return signal or separate their control until
-   they can communicate locally. Check the same schedule against
-   simple moving boundaries before treating the observer as weak.
+   The [independent pair](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT.md)
+   now uses no shared control in flight. Each path turns at its own
+   first low. Exactly one meeting of the return signals launches the
+   next instruction. These signals are external. Check whether cells
+   can carry a physical mark beyond the first low, or select the
+   same encounters by a different mechanism. The independent pair
+   is the strongest result here for local communication.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
@@ -126,6 +140,10 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortFixed
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeUse
+lake build Rule30.CouplerStripeSpliceObserve
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderHighBeyond
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTandemFixed
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderLatchWake
 lake build Rule30.CouplerStripeRelayResult

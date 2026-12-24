@@ -187,3 +187,39 @@
 .strip-trace .active.on{background:#163c3a;color:var(--aqua)}
 .strip-trace .active.marked{background:#574224;color:#ffdf96;box-shadow:inset 0 0 0 1px #b68335}
 @container (max-width:465px){.strip-trace>div{gap:1px}}
+
+/* Live three-bit gate. The seven switches are the complete toggle table. */
+.strike-switches{display:grid;grid-template-columns:1.35fr repeat(2,1fr) repeat(4,1.2fr);gap:4px;margin:16px 0}
+.strike-switches>span{color:var(--muted);font-size:12px;text-align:center;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.strike-switches>span:nth-child(2){grid-column:span 2}
+.strike-switches>span:nth-child(3){grid-column:span 4}
+.lab .strike-switches button{min-width:0;padding:9px 0 7px;font:11px/1.3 var(--mono)}
+.strike-switches b{display:block;font-size:16px;margin-top:4px}
+.strike-step{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 0 15px}
+.strike-step strong{font:14px var(--mono);color:var(--aqua)}
+.lab .strike-step button{padding:8px 10px;font-size:13px}
+.strike-line{display:grid;grid-template-columns:2em 4.5em repeat(3,minmax(1em,1fr)) 1.3em minmax(2em,1fr);align-items:center;gap:5px;text-align:center;font:15px var(--mono);color:var(--muted);margin-top:5px}
+.strike-line strong{color:var(--text)}
+.strike-line code{font:13px var(--mono)}
+.strike-line.strike-legend{font:15px var(--mono)}
+.strike-legend span{font-size:12px}
+.strike-legend span:nth-child(3){grid-column:3/6}
+.strike-legend span:last-child{grid-column:7}
+.strike-cell{padding:9px 0;border-radius:5px;background:var(--raised)}
+.strike-cell.on{color:var(--aqua);background:#163c3a}
+.strike-cell.operand{box-shadow:inset 0 0 0 1px #508484}
+.strike-cell.out{color:#d3e7f5}
+.strike-cell.changed{background:#574224;color:#ffdf96;box-shadow:inset 0 0 0 1px #b68335}
+.strike-summary{padding-top:16px;margin-top:17px;border-top:1px solid var(--line)}
+@container (max-width:930px){
+  .lab .strike-switches button{font-size:10px}
+}
+@container (max-width:465px){
+  .strike-line,.strike-line.strike-legend{font-size:12px;grid-template-columns:2em 3.7em repeat(3,minmax(1em,1fr)) 1.05em minmax(2.3em,1fr);gap:3px}
+  .strike-step strong,.strike-line code{font-size:12px}
+  .strike-switches{grid-template-columns:repeat(4,1fr);gap:4px}
+  .strike-switches>span:first-child,.strike-switches>button:first-of-type{grid-column:span 2}
+  .strike-switches>span:nth-child(3){grid-row:3;padding-top:5px}
+  .lab .strike-step button{padding:8px 6px}
+  .lab .strike-switches button{font-size:11px}
+}
