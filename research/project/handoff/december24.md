@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [11:52 UTC draft](https://github.com/skryl/rule30/commit/27314e5ddcd740c567aafc04d270adb59695e2af)
+Use `main` for integrated results. The [12:20 UTC draft](https://github.com/skryl/rule30/commit/5362bcd2ff8ee05e28a892f7ee6f730c3d0a63d1)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 61 changed files against `ab9a27517`. Compare each draft
+preserves 37 changed files against `eb5dc2df9`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,11 +28,12 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. The three research drafts are `StripeWeft` (the value just
-written becomes the next instruction's operand), `EscortWakeEast`
-(identifying the age of a clock turn) and `OrderBridgeBank` (a clock
-from a single discrepancy). Start at the corresponding imports and
-read the latest results on main before reviving any draft.
+checkout. Look for `StripeBankLink` (literal instructions feed the
+growing clock), `StripeQuartet` (a four-cell controller), `EscortCatch`
+(a rendezvous on the actual output bit), `EscortWakeDialSignal`
+and `OrderBridgeBankTrio` (the next clock rank). Start at the
+corresponding imports and read the latest results on main before
+reviving any draft.
 
 The [three-bit lab](https://rule30.computer/#proof?lab=strike),
 proof index and [290-page book](https://rule30.computer/rule30-computer.pdf)
@@ -59,6 +60,10 @@ unread word at every boundary, with large gaps. Connect the final
 result to the [rank loader](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBank.md).
 A [common target](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankShield.md)
 now uses the loaded bit on the same schedule for both outcomes.
+[Two live registers](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankRelay.md)
+survive that update and jointly control one subsequent write on a
+shared recurring schedule. Prove that such promotions can continue
+without limit, preserving the rest of the record.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -143,8 +148,12 @@ now uses the loaded bit on the same schedule for both outcomes.
    growing work. A [finite eastern test](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE_EAST.md)
    can recognize each proposed value separately. [One moving
    cell](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE_DIAL.md)
-   can test the parity directly at two successive turns. Neither
-   selects the genuine turns, which remains the priority.
+   can test the parity directly at two successive turns. A [padded
+   interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE_DIAL_SIGNAL.md)
+   shows a halt bit on the same ray for every input at each genuine
+   turn. Its unguarded sequence is always 10010110 repeated. The
+   external encounter times still provide the information. Target a
+   rendezvous at the actual decision site and then a physical trigger.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
@@ -181,6 +190,8 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeDialSignalCorrect
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankRelayChain
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeDialPair
 lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankShieldRepeat
 lake build Rule30.CouplerStripeBankPinExample
