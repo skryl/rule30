@@ -12,6 +12,11 @@ the two probes can separate without bound. Their meeting chooses the point from
 which a new count is read. This proves an equivalence for that observation
 procedure. It leaves autonomous Rule 30 universality open.
 
+[The moving boundary test](TWIN_GATED_BUNDLE_CHAIN_EDGE.md) now
+shows that this very reader gives the same answers, even with the
+fixed interpreter, on a plain half-line of ones whose endpoint
+waits or moves west according to a periodic clock.
+
 ## What the proof gives
 
 * [Relay.trace](../../../Rule30/BobbinRelayRailTwinStageTurnGatedBundleChoiceChainFlowResult.lean)
