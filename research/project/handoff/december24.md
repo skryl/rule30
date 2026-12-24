@@ -34,10 +34,12 @@ written becomes the next instruction's operand), `EscortWakeEast`
 from a single discrepancy). Start at the corresponding imports and
 read the latest results on main before reviving any draft.
 
-This checkpoint also contains the three-bit lab, proof index and
-eleven new studies in the book. The 290-page PDF and source archive
-passed `make book-check`. The lab passed native comparisons and the
-offline ZIP test. Check the full Chromium run before publishing.
+The [three-bit lab](https://rule30.computer/#proof?lab=strike),
+proof index and [290-page book](https://rule30.computer/rule30-computer.pdf)
+are now on main, including eleven new studies. The site replay,
+Chromium at six widths, offline ZIP with both engines and book checks
+passed. The public lab, index, ZIP, PDF and source archive matched
+the local build.
 
 **First priority.** The [word register](../../coupler/stripe_bank/README.md)
 takes two independent remote packets on zeros. The first high on
@@ -49,6 +51,14 @@ second decision, ideally one whose outcome or operation depends on
 the first. Every fixed eastern suffix has a finite period here.
 A computation with growing memory needs to keep reaching farther
 west in this frame or leave this family of rows.
+
+The [two-tick processor](../../coupler/stripe_weft/README.md) and
+[literal instructions](../../coupler/stripe_bank/PIN.md) both use
+this result as a physical operand. The latter restore the entire
+unread word at every boundary, with large gaps. Connect the final
+result to the [rank loader](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBank.md).
+A [common target](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankShield.md)
+now uses the loaded bit on the same schedule for both outcomes.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.
@@ -130,7 +140,11 @@ west in this frame or leave this family of rows.
    sites](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE.md)
    suffice to reconstruct the entire register at known clock turns.
    They also decode spurious candidates, and reconstruction takes
-   growing work. Find a way to select the genuine turns.
+   growing work. A [finite eastern test](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE_EAST.md)
+   can recognize each proposed value separately. [One moving
+   cell](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_WAKE_DIAL.md)
+   can test the parity directly at two successive turns. Neither
+   selects the genuine turns, which remains the priority.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
@@ -167,6 +181,12 @@ These targets are all on main.
 
 ```sh
 cat lean-toolchain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeDialPair
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankShieldRepeat
+lake build Rule30.CouplerStripeBankPinExample
+lake build Rule30.CouplerStripeWeftResult
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeEastOnce
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankSource
 lake build Rule30.CouplerStripeBankReuse
 lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortWakeFixed
 lake build Rule30.CouplerStripeDockResult
