@@ -1,8 +1,13 @@
 # Rule 30 universality research handoff
 
 **[24 December priorities](december24.md)** · Universality remains open.
-The 199-ray transfer from the [21 December handoff](december21.md)
-is proved. Start with feedback from a stored result into a later write.
+The [counter interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE.md)
+now needs one external reader and one straight line. Distinguish its
+genuine returns from other possible starting points. The
+[comparison program](../../bobbin/logic_return/PrimeSwitchStripCompareOrder.md)
+feeds each result into another physical operation. It still consumes a
+finite list. The 199-ray transfer from the [21 December handoff](december21.md)
+is proved.
 The [archive](../../../wip/finish-dec21/README.md) preserves the earlier
 experiments.
 
