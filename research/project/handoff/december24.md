@@ -59,7 +59,12 @@ A [four-tick return](../../coupler/stripe_select/RETURN.md) now
 turns this bit into a physical address for a third write after
 two constant commands. This works repeatedly in arbitrary finite
 programs. It recovers a fixed-age record. Vary the age or find a
-way to decide locally when to release it. [Two further schedules](../../coupler/stripe_select/CODE.md)
+way to decide locally when to release it.
+A [programmable receiver](../../coupler/stripe_select/GATES.md)
+uses both signals to implement all sixteen two-input Boolean
+functions on the same schedule. The answer now selects the next
+destination. Preserve an independent live value alongside the
+answer over repeated calls. [Two further schedules](../../coupler/stripe_select/CODE.md)
 use a passive inverse on future tape. One gives one operation per
 64 ticks. A longer schedule restores all previously changed
 records and all generated addresses at every later boundary.

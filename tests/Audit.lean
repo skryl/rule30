@@ -169102,3 +169102,44 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Rearm.loop
 #print axioms Rule30.WriteChain.Select.Rearm.oscillates
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Gate.represent
+#print axioms Rule30.WriteChain.Select.Gate.short
+#print axioms Rule30.WriteChain.Select.Gate.lookup
+#print axioms Rule30.WriteChain.Select.Gate.common
+#print axioms Rule30.WriteChain.Select.Gate.points
+#print axioms Rule30.WriteChain.Select.Gate.wall
+#print axioms Rule30.WriteChain.Select.Gate.answer
+#print axioms Rule30.WriteChain.Select.Gate.bound
+#print axioms Rule30.WriteChain.Select.Gate.high
+#print axioms Rule30.WriteChain.Select.Gate.low
+#print axioms Rule30.WriteChain.Select.Gate.cells
+#print axioms Rule30.WriteChain.Select.Gate.blank
+#print axioms Rule30.WriteChain.Select.Gate.shortBase
+#print axioms Rule30.WriteChain.Select.Gate.fourReady
+#print axioms Rule30.WriteChain.Select.Gate.above
+#print axioms Rule30.WriteChain.Select.Gate.spare
+#print axioms Rule30.WriteChain.Select.Gate.restored
+#print axioms Rule30.WriteChain.Select.Gate.ready
+#print axioms Rule30.WriteChain.Select.Gate.future
+#print axioms Rule30.WriteChain.Select.Gate.idle
+#print axioms Rule30.WriteChain.Select.Gate.transport
+#print axioms Rule30.WriteChain.Select.Gate.shiftTwo
+#print axioms Rule30.WriteChain.Select.Gate.identify
+#print axioms Rule30.WriteChain.Select.Gate.join
+#print axioms Rule30.WriteChain.Select.Gate.packet
+#print axioms Rule30.WriteChain.Select.Gate.shield
+#print axioms Rule30.WriteChain.Select.Gate.operate
+#print axioms Rule30.WriteChain.Select.Gate.positive
+#print axioms Rule30.WriteChain.Select.Gate.space
+#print axioms Rule30.WriteChain.Select.Gate.loaded
+#print axioms Rule30.WriteChain.Select.Gate.finite
+#print axioms Rule30.WriteChain.Select.Gate.step
+#print axioms Rule30.WriteChain.Select.Gate.route
+#print axioms Rule30.WriteChain.Select.Gate.run
+#print axioms Rule30.WriteChain.Select.Gate.wire
+#print axioms Rule30.WriteChain.Select.Gate.decideNext
+#print axioms Rule30.WriteChain.Select.Gate.commonTape
+#print axioms Rule30.WriteChain.Select.Gate.independent
+#print axioms Rule30.WriteChain.Select.Gate.actual
+}

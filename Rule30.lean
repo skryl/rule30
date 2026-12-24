@@ -11380,3 +11380,13 @@ import Rule30.CouplerStripeSelectRearmFirst
 import Rule30.CouplerStripeSelectRearmSeed
 import Rule30.CouplerStripeSelectRearmStation
 import Rule30.CouplerStripeSelectRearmResult
+
+import Rule30.CouplerStripeSelectGateLogic
+import Rule30.CouplerStripeSelectGateWall
+import Rule30.CouplerStripeSelectGateRestore
+import Rule30.CouplerStripeSelectGatePad
+import Rule30.CouplerStripeSelectGateApproach
+import Rule30.CouplerStripeSelectGateMeet
+import Rule30.CouplerStripeSelectGateProgram
+import Rule30.CouplerStripeSelectGateWire
+import Rule30.CouplerStripeSelectGatePins
