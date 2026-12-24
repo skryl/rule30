@@ -114,7 +114,12 @@ checkout. Work in this order.
    produces registers of every width. Once the selected lanes
    settle, sampling every fourth tick visits all n-bit states
    exactly once per cycle. The order need not be ordinary binary
-   order. Seek an instruction that depends on the resulting word.
+   order. [A controlled write](../../bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_WRITE.md)
+   on every higher bit depends on all lower bits at one common
+   phase for that target. The third target in the compact replay
+   uses first AND NOT second. That table was observed at tick
+   3,438,567. The all-ranks dependence is proved in Lean. Seek
+   a way to set future instructions and reach their operands.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
