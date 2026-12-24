@@ -13,15 +13,22 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [research drafts](https://github.com/skryl/rule30/tree/wip/dec24-research)
-are separate. The [first checkpoint](https://github.com/skryl/rule30/commit/27b8fa13ab56030a33eff680c23f09db8ddda32a)
-records 111 changed files against `8db595c8a`. The
-[06:00 checkpoint](https://github.com/skryl/rule30/commit/c66809310efa8d7dfa9f030a70706d20dd4b3c2b)
-adds the two-cell queue reader, a draft test of a changed rear count,
-and the latest switch proofs. Its 116 changed files are relative to
-`e318981c9`. Compare each checkpoint to its first parent. Use the current
-main branch for files that have since been integrated. A draft may
-lack imports, fail a check, or have a stronger replacement on main.
+Use `main` for integrated results. The [06:29 UTC draft](https://github.com/skryl/rule30/commit/3bbdb36558ec16bd1ffa001f07b929f28a573788)
+on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
+preserves 53 changed files against `17caa07df`. Compare each draft
+with its first parent. Its second parent keeps older checkpoints
+available. Use main for anything since integrated. Drafts may lack
+dependencies, fail checks or have stronger replacements.
+
+```sh
+git fetch origin main wip/dec24-research
+draft=origin/wip/dec24-research
+git diff --stat "$draft^1" "$draft"
+git log --oneline 17caa07df..origin/main
+```
+
+Check the histories before bringing individual files into a clean
+checkout. The draft is a snapshot of several concurrent lines of work.
 
 1. Prioritize the **two-counter stream**. The [finite chain](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN.md)
    retains both counts across a second debit. Formalize the
@@ -41,13 +48,29 @@ lack imports, fail a check, or have a stronger replacement on main.
    Keep the moving bus and addressed tree in the drafts until
    their builds and audits finish.
 
-Build individual modules with the version in `lean-toolchain` and
-audit all public results. The full root build and Python discovery
-remain in progress. The simulator replay checked all 280 readback
-circuits on 4,668 rows. Chromium passed the interactive tests at six
-viewport widths. The offline archive passed with and without WebAssembly.
-The book and PDF checks passed earlier. Repeat the full checks after
-integrating new work.
+### Verification and entry points
+
+At the checkpoint, the active proof families outside the main
+import list included these build targets. Some may still be drafts.
+
+```sh
+cat lean-toolchain
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainShared
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedBundleStreamShared
+lake build Rule30.BobbinLogicTailPrimeEpochSwitchStripRecur
+lake build Rule30.QueueDialKiteResult
+lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteVectorPatch
+lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteTreeAnswer
+```
+
+Audit all new public results in `tests/Audit.lean` and add each
+verified module to `Rule30.lean`. Use the [build guide](../../../guide/build.md).
+The full root build and Python discovery remain in progress.
+The simulator replay checked all 280 readback circuits on 4,668
+rows. Chromium passed the interactive tests at six viewport widths.
+The offline archive passed with and without WebAssembly. The book
+and PDF checks passed earlier. Repeat the full checks after integrating
+new work.
 
 ## 1. Make a stored result control a later write
 
