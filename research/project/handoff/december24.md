@@ -187,7 +187,12 @@ arbitrarily late chains of consecutive updates. Each receiver
 serves as the next sender. These compare phases of one orbit and
 intermediate cells may already differ. Find a common launch for
 all lengths, then select an operation with stored data and use
-its result again.
+its result again. [A complete sweep](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWords.md)
+now contains each finite register word exactly once. The lowest
+bit can distinguish hold from invert in one tick at unboundedly
+high ranks, with all other sampled registers held fixed. The
+cells between registers can already differ. Test an isolated
+pin change with the whole intervening suffix identical.
 A different
 [17-cell switch](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankFork.md)
 already routes R, rewrites an independent S and feeds three results
