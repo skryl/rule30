@@ -246,7 +246,13 @@ as the operation. Make a later packet act on the changed word.
    [Every instruction can now be read at impact](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_FLASH.md).
    The first pair carries the decision. The next 53 pairs provide
    the complete instruction. This also works for the initial visit.
-   The reader still uses the reference line to start the next trip.
+   A [five-direction variant](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_DWELL.md)
+   now needs just one delayed pulse on a choice of five lanes.
+   Its position supplies the offset and its lane determines the
+   next direction. It needs a reference line on the return. The
+   same nonhalting orbit gives a false terminal pair if the reader
+   misses that line. Find a way to turn using only the actual
+   signal history or change the layout to make the turn physical.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
