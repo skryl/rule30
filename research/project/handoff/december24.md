@@ -456,8 +456,13 @@ The remote comparison uses the low branch of that operand.
 now keeps both operands and the equality bit intact on one finite
 row. A third input can change every later answer. Arbitrarily
 late launches from a live XOR support arbitrarily long prefixes
-of the same operation. The stream alone is finite state. Send
-the answer back to an earlier address.
+of the same operation. The stream alone is finite state.
+[Independent four-bit records](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineDualSegment.md)
+now take sixteen ticks each. Equality and a lock bit decide
+whether to XOR the incoming answer into a target. The answer
+then controls the next record. All unread data survive. An
+arbitrary finite chain repeats with a large return delay.
+Send the answer back to an earlier address.
 Two consecutive single-cell advances are excluded by the column
 identity. Seek a way past gaps without losing the next command.
 
