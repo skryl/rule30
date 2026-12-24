@@ -10758,3 +10758,14 @@ import Rule30.CouplerStripeWeftLatch
 import Rule30.CouplerStripeWeftRoute
 import Rule30.CouplerStripeWeftExample
 import Rule30.CouplerStripeWeftResult
+
+import Rule30.CouplerStripeBankPin
+import Rule30.CouplerStripeBankPinWrite
+import Rule30.CouplerStripeBankPinPhase
+import Rule30.CouplerStripeBankPinSix
+import Rule30.CouplerStripeBankPinLink
+import Rule30.CouplerStripeBankPinProgram
+import Rule30.CouplerStripeBankPinAdvance
+import Rule30.CouplerStripeBankPinRoute
+import Rule30.CouplerStripeBankPinLaunch
+import Rule30.CouplerStripeBankPinExample

@@ -119,3 +119,7 @@ same comparison program and initial data. The next challenge is to
 retain a changed word through another decision and to have earlier
 results control the subsequent memory operation. This gate does not
 give a universal halt signal.
+
+[Successive literal writes](PIN.md) now use the new target to start
+the next operation across a blank interval. The proof covers every
+prefix of a finite list with its unread suffix fully restored.
