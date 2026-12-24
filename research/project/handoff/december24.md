@@ -126,8 +126,12 @@ A [fixed comparison station](../../coupler/stripe_switch/README.md)
 takes two sparse changes to a 980-cell periodic background. The
 first `001000010` at sites −1910 through −1902 announces the result
 of comparing the two unbounded addresses. One tick later site
-−1902 itself gives the answer. Test whether this signal can load
-a fresh operand or selectively launch a new count.
+−1902 itself gives the answer. [One changed cell](../../coupler/stripe_switch/TOWER.md)
+also activates infinitely many disjoint controllers. The comparison
+answer can be distinguished at any higher rank from one settled
+period of target changes at any phase. A split at equal old
+targets affects the next operation. Test whether this can start
+a new count while retaining the earlier answer.
 
 1. [Two short records](../../bobbin/logic_return/PrimeSwitchStripCompareDual.md)
    encode two arbitrary counts and select one of two payloads.

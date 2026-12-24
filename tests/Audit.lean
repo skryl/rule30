@@ -167847,3 +167847,68 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Triple.outputs
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Switch.Tower.active
+#print axioms Rule30.WriteChain.Switch.Tower.Mark.twice
+#print axioms Rule30.WriteChain.Switch.Tower.Mark.guard
+#print axioms Rule30.WriteChain.Switch.Tower.Mark.disagree
+#print axioms Rule30.WriteChain.Switch.Tower.Mark.boundary
+#print axioms Rule30.WriteChain.Switch.Tower.promote
+#print axioms Rule30.WriteChain.Switch.Tower.checked
+#print axioms Rule30.WriteChain.Switch.Tower.Mark.next
+#print axioms Rule30.WriteChain.Switch.Tower.grows
+#print axioms Rule30.WriteChain.Switch.Tower.positive
+#print axioms Rule30.WriteChain.Switch.Tower.monotone
+#print axioms Rule30.WriteChain.Switch.Tower.Root.atRank
+#print axioms Rule30.WriteChain.Switch.Tower.position
+#print axioms Rule30.WriteChain.Switch.Tower.times
+#print axioms Rule30.WriteChain.Switch.Tower.comparison
+#print axioms Rule30.WriteChain.Switch.Tower.near
+#print axioms Rule30.WriteChain.Switch.Tower.far
+#print axioms Rule30.WriteChain.Switch.Tower.twelve
+#print axioms Rule30.WriteChain.Switch.Tower.seven
+#print axioms Rule30.WriteChain.Switch.Tower.factor
+#print axioms Rule30.WriteChain.Switch.Tower.sourceLeast
+#print axioms Rule30.WriteChain.Switch.Tower.least
+#print axioms Rule30.WriteChain.Switch.Tower.inputs
+#print axioms Rule30.WriteChain.Switch.Tower.occupied
+#print axioms Rule30.WriteChain.Switch.Tower.left
+#print axioms Rule30.WriteChain.Switch.Tower.right
+#print axioms Rule30.WriteChain.Switch.Tower.remainder
+#print axioms Rule30.WriteChain.Switch.Tower.Live.engine
+#print axioms Rule30.WriteChain.Switch.Tower.Live.wider
+#print axioms Rule30.WriteChain.Switch.Tower.Live.large
+#print axioms Rule30.WriteChain.Switch.Tower.Root.order
+#print axioms Rule30.WriteChain.Switch.Tower.Root.distance
+#print axioms Rule30.WriteChain.Switch.Tower.phase
+#print axioms Rule30.WriteChain.Switch.Tower.mismatch
+#print axioms Rule30.WriteChain.Switch.Tower.home
+#print axioms Rule30.WriteChain.Switch.Tower.displace
+#print axioms Rule30.WriteChain.Switch.Tower.Live.reaches
+#print axioms Rule30.WriteChain.Switch.Tower.Live.exact
+#print axioms Rule30.WriteChain.Switch.Tower.Live.changes
+#print axioms Rule30.WriteChain.Switch.Tower.changes
+#print axioms Rule30.WriteChain.Switch.Tower.crossed
+#print axioms Rule30.WriteChain.Switch.Tower.pair
+#print axioms Rule30.WriteChain.Switch.Tower.quiet
+#print axioms Rule30.WriteChain.Switch.Tower.repeats
+#print axioms Rule30.WriteChain.Switch.Tower.varies
+#print axioms Rule30.WriteChain.Switch.Tower.fixed
+#print axioms Rule30.WriteChain.Switch.Tower.awake
+#print axioms Rule30.WriteChain.Switch.Tower.pinOnly
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Switch.Tower.launched
+#print axioms Rule30.WriteChain.Switch.Tower.one
+#print axioms Rule30.WriteChain.Switch.Tower.Mark.first
+#print axioms Rule30.WriteChain.Switch.Tower.sameTap
+#print axioms Rule30.WriteChain.Switch.Tower.activate
+#print axioms Rule30.WriteChain.Switch.Tower.ordered
+#print axioms Rule30.WriteChain.Switch.Tower.all
+#print axioms Rule30.WriteChain.Switch.Tower.Result.differ
+#print axioms Rule30.WriteChain.Switch.Tower.Result.infer
+#print axioms Rule30.WriteChain.Switch.Tower.lane
+#print axioms Rule30.WriteChain.Switch.Tower.answer
+#print axioms Rule30.WriteChain.Switch.Tower.many
+#print axioms Rule30.WriteChain.Switch.Tower.identify
+}
