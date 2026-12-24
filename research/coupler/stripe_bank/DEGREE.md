@@ -80,8 +80,17 @@ zero to the next phase zero the three changes are 1, A and A AND B.
 That is ordinary binary increment modulo eight. The
 [other loading](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankCross.md)
 starts its operation at phase one and uses NAND instead of AND.
-The numerical taps and the literal three-bit tables are finite
-observations. Binary order at every width is not assumed.
+These three tap positions and tables are now also checked in Lean.
+The [original profile](../../../Rule30/GridRevisitMajorityHigherShiftStoreChart.lean)
+gives 32 clock rows. The [address proof](../../../Rule30/CouplerStripeBankClockChart.lean)
+identifies their registers in this construction. The
+[enumeration](../../../Rule30/CouplerStripeBankClockDigits.lean)
+checks the one-tick and four-tick equations on every profile row.
+The [transfer proof](../../../Rule30/CouplerStripeBankClockTransition.lean)
+extends them beyond the transient. The [loading invariant](../../../Rule30/CouplerStripeBankClockLaw.lean)
+also gives the same equations from the instant of a valid load of
+at least three bits. There is no assumption of ordinary binary
+order at greater widths.
 
 ## One fixed row, every width
 

@@ -84,8 +84,13 @@ at both the local target and the one beyond the next generated tap.
 The [native replay](coupler_stripe_bank_clock.py) samples four raw
 cells from each independently evolved patch. Each reported date
 gives the equal old targets. The split is visible one tick later.
-The table, the third numerical address and the shorter observed
-settling times are finite checks.
+The split dates and the shorter observed settling times are finite
+checks. The [third address](../../../Rule30/CouplerStripeBankClockChart.lean)
+is now formally linked to the clock. With at least three bits loaded,
+[ordinary binary increment](../../../Rule30/CouplerStripeBankClockCount.lean)
+on the first three bits holds every four ticks from time zero, for
+every choice of all the higher bits. The [intervening updates](../../../Rule30/CouplerStripeBankClockLaw.lean)
+are included in the four-phase table in [the single-tick study](DEGREE.md).
 
 [Row shift](../../../Rule30/CouplerStripeBankClockRow.lean) ·
 [Finite loading](../../../Rule30/CouplerStripeBankClockLoad.lean) ·

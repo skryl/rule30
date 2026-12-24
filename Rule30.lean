@@ -11038,3 +11038,9 @@ import Rule30.CouplerStripeSwitchWord
 import Rule30.CouplerStripeSwitchSignal
 import Rule30.CouplerStripeSwitchResult
 import Rule30.CouplerStripeSwitchDistance
+
+import Rule30.CouplerStripeBankClockChart
+import Rule30.CouplerStripeBankClockCount
+import Rule30.CouplerStripeBankClockDigits
+import Rule30.CouplerStripeBankClockTransition
+import Rule30.CouplerStripeBankClockLaw

@@ -90,6 +90,9 @@ generated rank of one fixed orbit. All settled ranks perform
 full-degree four-tick operations together. One phase of the
 single-tick gates works at arbitrarily high ranks. Look for a
 physical way to choose which operation the machine executes next.
+The [literal three-bit table](../../../Rule30/CouplerStripeBankClockLaw.lean)
+now applies from the moment of installation, including binary
+increment every four ticks when the first tick is phase zero.
 
 The [ten-cell controllers](../../coupler/stripe_quartet/README.md)
 execute all four unary instructions at every generated clock rank.
