@@ -55,6 +55,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [A stationary receiver with no requested tap addresses](kite/README.md) | [queue_dial_kite.py](kite/queue_dial_kite.py) | [1 of 10](../../Rule30/QueueDialKiteResult.lean "Rule30.QueueDialKiteResult") |
 | [Repeated full generations before a live or terminal read](ladder/README.md) | [queue_dial_ladder.py](ladder/queue_dial_ladder.py) | [1 of 5](../../Rule30/QueueDialLadder.lean "Rule30.QueueDialLadder") |
 | [Five ticks from an input bit to a clock signal](lead/README.md) | [queue_dial_lead.py](lead/queue_dial_lead.py) | [1 of 7](../../Rule30/QueueDialLeadPort.lean "Rule30.QueueDialLeadPort") |
+| [Two external counters from the two rightmost high cells](marks/README.md) | [queue_dial_marks.py](marks/queue_dial_marks.py) | [1 of 8](../../Rule30/QueueDialMarksSeed.lean "Rule30.QueueDialMarksSeed") |
 | [A generated head at an identical date and site](mirror/README.md) | [queue_dial_mirror.py](mirror/queue_dial_mirror.py) | [1 of 10](../../Rule30/QueueDialMirrorResult.lean "Rule30.QueueDialMirrorResult") |
 | [One translated cell and a rear timer that resets after each write](orbit/README.md) | [queue_dial_orbit.py](orbit/queue_dial_orbit.py) | [1 of 11](../../Rule30/QueueDialOrbitResult.lean "Rule30.QueueDialOrbitResult") |
 | [Reading a generated queue head at one fixed site](overview/README.md) | [queue_dial.py](overview/queue_dial.py) | [1 of 3](../../Rule30/QueueDial.lean "Rule30.QueueDial") |
