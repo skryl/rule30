@@ -227,7 +227,7 @@ module.exports=async function checkComputers(page,base){
   await page.waitForSelector(".proof-route");
   assert.equal(await page.locator(".lab-top,.lab-nav").count(),0);
   assert.deepEqual(await page.locator("[data-lab]").evaluateAll(items=>items.map(d=>[d.closest(".proof-route").dataset.route,d.dataset.lab])),
-    [["tags","alarm"],["tags","five"],["counters","timing"],["words","strip"],["memory","strike"],["memory","storage"],["memory","return"],["simulation","logic"]]);
+    [["tags","alarm"],["tags","five"],["counters","timing"],["words","bank"],["words","strip"],["memory","strike"],["memory","storage"],["memory","return"],["simulation","logic"]]);
   await page.click('[data-lab="alarm"]');
   // The details element renders its trials on the asynchronous toggle event.
   await page.waitForSelector('.lab-grid [data-trial-id]');
@@ -244,6 +244,23 @@ module.exports=async function checkComputers(page,base){
     const readout=await page.textContent(stripPanel+" .lab-metrics");
     assert.ok(readout.includes("Tick "+tick)&&readout.includes(change),readout);
   }
+  await page.goto(base+"#proof?lab=bank");
+  const bankCard='[data-lab="bank"] + .lab-content';
+  await page.waitForSelector(bankCard+' .bank-tick');
+  const westEast=()=>page.locator(bankCard+' .bank-results b').allTextContents();
+  assert.equal(await page.textContent(bankCard+' .bank-tick'),"Tick 44 → 45");
+  assert.deepEqual(await westEast(),["Same","Different"]);
+  await page.click('[data-bank-q="1"]');
+  assert.deepEqual(await westEast(),["Different","Different"]);
+  await page.click('[data-bank-jump="95"]');
+  assert.equal(await page.textContent(bankCard+' .bank-tick'),"Tick 95 → 96");
+  assert.equal(await page.isDisabled('[data-bank-step="1"]'),true);
+  await page.click('[data-bank-q="0"]');
+  assert.deepEqual(await westEast(),["Same","Different"]);
+  await page.click('[data-bank-jump="43"]');
+  assert.deepEqual(await westEast(),["Different","Different"]);
+  await page.click('[data-bank-step="1"]');
+  assert.deepEqual(await westEast(),["Same","Different"]);
   await page.goto(base+"#proof?lab=strike");
   const gateCard='[data-lab="strike"] + .lab-content';
   await page.waitForSelector(gateCard+' .strike-summary');
