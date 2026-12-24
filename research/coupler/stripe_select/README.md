@@ -27,7 +27,10 @@ precomputed encoding of future blocks.
 [A second signal](TRAIL.md) carries the first record after the
 preceding write. Even when the next address is a constant and the
 next seven outputs agree, the following tick can recover the
-original decision in a single site.
+original decision in a single site. A [four-tick return](RETURN.md)
+makes that decision control a subsequent write after two constant
+commands. Such returns can be repeated and mixed with ordinary
+writes.
 
 ## A single transfer
 

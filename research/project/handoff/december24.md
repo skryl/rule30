@@ -31,10 +31,8 @@ Check the histories before bringing individual files into a clean
 checkout. The chain of addressed writes, the five-direction reader
 and its finite-state return obstruction are on main.
 
-* `CouplerStripeSelectTrail` has since been proved and integrated.
-  At the next stage, look for a two-cell command at offsets 1, 2
-  four ticks after a second write of 00 in old mode. The inlet
-  should be high, with the previous first bit behind it.
+* The delayed write behind two constant commands is now integrated.
+  Use the new program theorem on main in place of the early drafts.
 * The conditional memory lab, revised proof page and 300-page
   book are in the draft. The PDF passed the full archive and link
   checks. Finish Chromium verification and remap the guide's page
@@ -57,8 +55,11 @@ a later choice, or generate a new pair without using an initially
 reserved block. A [second signal](../../coupler/stripe_select/TRAIL.md)
 now reaches the following pair even if the address is constant.
 The previous first bit acts on a new Q one tick after its write.
-Use the recovered bit as a fresh command while protecting all
-later blocks. [Two further schedules](../../coupler/stripe_select/CODE.md)
+A [four-tick return](../../coupler/stripe_select/RETURN.md) now
+turns this bit into a physical address for a third write after
+two constant commands. This works repeatedly in arbitrary finite
+programs. It recovers a fixed-age record. Vary the age or find a
+way to decide locally when to release it. [Two further schedules](../../coupler/stripe_select/CODE.md)
 use a passive inverse on future tape. One gives one operation per
 64 ticks. A longer schedule restores all previously changed
 records and all generated addresses at every later boundary.

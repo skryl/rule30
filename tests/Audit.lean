@@ -168951,3 +168951,36 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Trail.compact
 #print axioms Rule30.WriteChain.Select.Trail.reset
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Return.pack
+#print axioms Rule30.WriteChain.Select.Return.turn
+#print axioms Rule30.WriteChain.Select.Return.test
+#print axioms Rule30.WriteChain.Select.Return.blank
+#print axioms Rule30.WriteChain.Select.Return.pad
+#print axioms Rule30.WriteChain.Select.Return.rebuilt
+#print axioms Rule30.WriteChain.Select.Return.known
+#print axioms Rule30.WriteChain.Select.Return.shield
+#print axioms Rule30.WriteChain.Select.Return.keep
+#print axioms Rule30.WriteChain.Select.Return.Dock.ready
+#print axioms Rule30.WriteChain.Select.Return.Dock.next
+#print axioms Rule30.WriteChain.Select.Return.Exit.restart
+#print axioms Rule30.WriteChain.Select.Return.resume
+#print axioms Rule30.WriteChain.Select.Return.forced
+#print axioms Rule30.WriteChain.Select.Return.send
+#print axioms Rule30.WriteChain.Select.Return.shielded
+#print axioms Rule30.WriteChain.Select.Return.positive
+#print axioms Rule30.WriteChain.Select.Return.space
+#print axioms Rule30.WriteChain.Select.Return.loaded
+#print axioms Rule30.WriteChain.Select.Return.finite
+#print axioms Rule30.WriteChain.Select.Return.only
+#print axioms Rule30.WriteChain.Select.Return.step
+#print axioms Rule30.WriteChain.Select.Return.route
+#print axioms Rule30.WriteChain.Select.Return.outputAt
+#print axioms Rule30.WriteChain.Select.Return.recall
+#print axioms Rule30.WriteChain.Select.Return.useAgain
+#print axioms Rule30.WriteChain.Select.Return.passes
+#print axioms Rule30.WriteChain.Select.Return.width
+#print axioms Rule30.WriteChain.Select.Return.dates
+#print axioms Rule30.WriteChain.Select.Return.relay
+#print axioms Rule30.WriteChain.Select.Return.distinguish
+}

@@ -11350,3 +11350,11 @@ import Rule30.CouplerStripeSelectTrailChain
 import Rule30.CouplerStripeSelectTrailRecall
 import Rule30.CouplerStripeSelectTrailCode
 import Rule30.CouplerStripeSelectTrailReset
+
+import Rule30.CouplerStripeSelectReturnTurn
+import Rule30.CouplerStripeSelectReturnWall
+import Rule30.CouplerStripeSelectReturnDock
+import Rule30.CouplerStripeSelectReturnSkip
+import Rule30.CouplerStripeSelectReturnTape
+import Rule30.CouplerStripeSelectReturnProgram
+import Rule30.CouplerStripeSelectReturnRepeat
