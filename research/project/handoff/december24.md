@@ -187,6 +187,11 @@ through unbounded ranks on two different physical inputs.
    probes meet. A low starts the next trip there and a high stops it.
    The clock probe alone encounters false highs. Look for an
    intrinsic marker of the meeting that excludes those rivals.
+   The [command window at launch](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_LAUNCH.md)
+   now places the current instruction and stop bit at one physical
+   site per visit. Only one path still changes course, at its first
+   low. The other follows a straight progression after reading the
+   window. Each sufficiently large rival has a valid command too.
 3. The [moving reader](../../bobbin/relay/TWENTY_THREE_STRIKE.md)
    visits every operand once. [One site per tile](../../bobbin/relay/TWENTY_THREE_STRIKE_PINS.md)
    determines all input data at any known tick. All [128 triangular
