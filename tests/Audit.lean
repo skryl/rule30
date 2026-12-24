@@ -166514,3 +166514,66 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Escort.Wake.East.once
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Weft.answer
+#print axioms Rule30.WriteChain.Weft.update
+#print axioms Rule30.WriteChain.Weft.realize
+#print axioms Rule30.WriteChain.Weft.serial
+#print axioms Rule30.WriteChain.Weft.edge
+#print axioms Rule30.WriteChain.Weft.Fits.operands
+#print axioms Rule30.WriteChain.Weft.Fits.next
+#print axioms Rule30.WriteChain.Weft.Fits.operate
+#print axioms Rule30.WriteChain.Weft.Fits.unique
+#print axioms Rule30.WriteChain.Weft.Fits.prefix
+#print axioms Rule30.WriteChain.Weft.Fits.tail
+#print axioms Rule30.WriteChain.Weft.Fits.literal
+#print axioms Rule30.WriteChain.Weft.start
+#print axioms Rule30.WriteChain.Weft.length
+#print axioms Rule30.WriteChain.Weft.append
+#print axioms Rule30.WriteChain.Weft.total
+#print axioms Rule30.WriteChain.Weft.Clean.formed
+#print axioms Rule30.WriteChain.Weft.Clean.written
+#print axioms Rule30.WriteChain.Weft.Clean.pass
+#print axioms Rule30.WriteChain.Weft.Loaded.status
+#print axioms Rule30.WriteChain.Weft.Loaded.stage
+#print axioms Rule30.WriteChain.Weft.guard
+#print axioms Rule30.WriteChain.Weft.Loaded.commit
+#print axioms Rule30.WriteChain.Weft.Loaded.serial
+#print axioms Rule30.WriteChain.Weft.physical
+#print axioms Rule30.WriteChain.Weft.enough
+#print axioms Rule30.WriteChain.Weft.stored
+#print axioms Rule30.WriteChain.Weft.enter
+#print axioms Rule30.WriteChain.Weft.uniform
+#print axioms Rule30.WriteChain.Weft.Cycle.visits
+#print axioms Rule30.WriteChain.Weft.Cycle.cell
+#print axioms Rule30.WriteChain.Weft.literal_rep
+#print axioms Rule30.WriteChain.Weft.compact
+#print axioms Rule30.WriteChain.Weft.Cycle.pulse
+#print axioms Rule30.WriteChain.Weft.Cycle.date
+#print axioms Rule30.WriteChain.Weft.same
+#print axioms Rule30.WriteChain.Weft.Cycle.hold
+#print axioms Rule30.WriteChain.Weft.Cycle.changed
+#print axioms Rule30.WriteChain.Weft.absent
+#print axioms Rule30.WriteChain.Weft.waiting
+#print axioms Rule30.WriteChain.Weft.launch
+#print axioms Rule30.WriteChain.Weft.signaled
+#print axioms Rule30.WriteChain.Weft.guard3
+#print axioms Rule30.WriteChain.Weft.Loaded.latch
+#print axioms Rule30.WriteChain.Weft.retain
+#print axioms Rule30.WriteChain.Weft.routed
+#print axioms Rule30.WriteChain.Weft.condition
+#print axioms Rule30.WriteChain.Weft.routed_time
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Weft.Loaded.control
+#print axioms Rule30.WriteChain.Weft.drive_latch
+#print axioms Rule30.WriteChain.Weft.word_three
+#print axioms Rule30.WriteChain.Weft.cycle_three
+#print axioms Rule30.WriteChain.Weft.word_latch
+#print axioms Rule30.WriteChain.Weft.cycle_latch
+#print axioms Rule30.WriteChain.Weft.Loaded.execute
+#print axioms Rule30.WriteChain.Weft.finite
+#print axioms Rule30.WriteChain.Weft.regular
+#print axioms Rule30.WriteChain.Weft.result
+#print axioms Rule30.WriteChain.Weft.repeatPass
+}
