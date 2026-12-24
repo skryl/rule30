@@ -165615,3 +165615,49 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Bundle.Choice.Chain.Spine.continuation
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Ignition.exterior
+#print axioms Rule30.WriteChain.Ignition.near
+#print axioms Rule30.WriteChain.Ignition.signal
+#print axioms Rule30.WriteChain.Ignition.size
+#print axioms Rule30.WriteChain.Ignition.valid
+#print axioms Rule30.WriteChain.Ignition.prepare
+#print axioms Rule30.WriteChain.Ignition.bits
+#print axioms Rule30.WriteChain.Ignition.freeOfGate
+#print axioms Rule30.WriteChain.Ignition.Free.later
+#print axioms Rule30.WriteChain.Ignition.ancestor
+#print axioms Rule30.WriteChain.Ignition.active
+#print axioms Rule30.WriteChain.Ignition.Free.growing
+#print axioms Rule30.WriteChain.Ignition.Free.recurs
+#print axioms Rule30.WriteChain.Ignition.boundsAt
+#print axioms Rule30.WriteChain.Ignition.picture
+#print axioms Rule30.WriteChain.Ignition.Frame.unique
+#print axioms Rule30.WriteChain.Ignition.response
+#print axioms Rule30.WriteChain.Ignition.trigger
+#print axioms Rule30.WriteChain.Ignition.quiet
+#print axioms Rule30.WriteChain.Ignition.Frame.silent
+#print axioms Rule30.WriteChain.Ignition.silent
+#print axioms Rule30.WriteChain.Ignition.growing
+#print axioms Rule30.WriteChain.Ignition.recurring
+#print axioms Rule30.WriteChain.Ignition.decided
+#print axioms Rule30.WriteChain.Ignition.scanExact
+#print axioms Rule30.WriteChain.Ignition.recover
+#print axioms Rule30.WriteChain.Ignition.decoded
+#print axioms Rule30.WriteChain.Ignition.retained
+#print axioms Rule30.WriteChain.Ignition.act
+#print axioms Rule30.WriteChain.Ignition.Frame.command
+#print axioms Rule30.WriteChain.Ignition.dispatch
+#print axioms Rule30.WriteChain.Ignition.distinct
+#print axioms Rule30.WriteChain.Ignition.fuel
+#print axioms Rule30.WriteChain.Ignition.same
+#print axioms Rule30.WriteChain.Ignition.command
+#print axioms Rule30.WriteChain.Ignition.permitted
+#print axioms Rule30.WriteChain.Ignition.received
+#print axioms Rule30.WriteChain.Ignition.witness
+#print axioms Rule30.WriteChain.Ignition.common
+#print axioms Rule30.WriteChain.Ignition.batches
+#print axioms Rule30.WriteChain.Ignition.switched
+#print axioms Rule30.WriteChain.Ignition.together
+#print axioms Rule30.WriteChain.Ignition.ongoing
+#print axioms Rule30.WriteChain.Ignition.idle
+}
