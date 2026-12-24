@@ -9596,3 +9596,7 @@ import Rule30.LampStopCarrier29RailLockWave
 import Rule30.LampStopCarrier29RailLockWitness
 
 import Rule30.BobbinRelayRailTwinStageTurnGated
+
+import Rule30.BobbinLogicReturnCyclerTwinPulseBell
+import Rule30.BobbinLogicReturnCyclerTwinPulseShield
+import Rule30.BobbinLogicReturnCyclerTwinPulseAlarm
