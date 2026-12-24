@@ -228,6 +228,16 @@ checkout. Work in this order.
    its tap and a separate NOR reproduce it every period. Use
    that value to control further independent storage.
    The cursor observes Rule 30 without changing it.
+
+   **Pursue the [west-moving six-input gate](../../bobbin/relay/TWIN_GATED_WEST_EIGHT.md).**
+   It fires every eight ticks on unrestricted eastern data.
+   It directly reuses its previous output and the entire growing
+   eastern word is injective. Each six successive visits include
+   one sensitive to the returned bit. A single change 1,024 cells
+   away later reaches that input with the other five unchanged.
+   The analogous example at 65,536 cells is numerical. Seek
+   rigorous unbounded influence, then independent control of a
+   later operation while preserving access to the remaining word.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
    are [reproducible by two rigid motions](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md).
