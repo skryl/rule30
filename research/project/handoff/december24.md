@@ -32,6 +32,10 @@ A second layout repeatedly toggles a target conditional on a stored
 bit. Both have exact moving visit signals. The data west of the target
 is arbitrary. The [write-chain lemma](../../bobbin/logic_return/PrimeSwitchLink.md)
 traces an observed disagreement back to a single differing pin.
+A [four-cell travelling word](../../bobbin/logic_return/PrimeSwitchMarker.md)
+now passes a computed bit from one conditional write to the next at
+ticks 4 and 10. Its correction bits depend on the prepared operand
+pairs, independently of the incoming control.
 
 **Next test.** Vary one data bit while holding the control cells fixed.
 Prove that the computed value changes the next protected write and that

@@ -9684,3 +9684,6 @@ import Rule30.Period20MemoryTable
 import Rule30.Period20MemoryReturn
 import Rule30.Period20MemoryMark
 import Rule30.Period20MemoryBeacon
+
+import Rule30.BobbinLogicTailPrimeEpochSwitchMarker
+import Rule30.BobbinLogicTailPrimeEpochSwitchMarkerPair

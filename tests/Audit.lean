@@ -161634,3 +161634,20 @@ audit_batch {
 #print axioms Rule30.Period20.Memory.Loaded.emits
 #print axioms Rule30.Period20.Memory.Loaded.signalledRead
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Marker.recur
+#print axioms Rule30.WriteChain.Marker.physical
+#print axioms Rule30.WriteChain.Marker.plus
+#print axioms Rule30.WriteChain.Marker.outside
+#print axioms Rule30.WriteChain.Marker.loaded
+#print axioms Rule30.WriteChain.Marker.packed
+#print axioms Rule30.WriteChain.Marker.cone
+#print axioms Rule30.WriteChain.Marker.replay
+#print axioms Rule30.WriteChain.Marker.advances
+#print axioms Rule30.WriteChain.Marker.forever
+#print axioms Rule30.WriteChain.Marker.chain
+#print axioms Rule30.WriteChain.Marker.operands
+#print axioms Rule30.WriteChain.Marker.independent
+#print axioms Rule30.WriteChain.Marker.restored
+#print axioms Rule30.WriteChain.Marker.twoWrites
+}
