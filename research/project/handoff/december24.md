@@ -321,6 +321,11 @@ now toggles according to one of two independent cells, selected
 by the first. All four updated values return for the next pair
 of operations. The selector alternates. Seek a link from the
 newly written fourth bit to a continuing memory operation.
+[The first depth test](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTap.md)
+now uses exactly that returned bit. Equality to the selected
+operand stops the read at the first position. A 61-cell initial
+patch gives recurring XOR writes at unbounded depths. Seek a
+new command selected by one of these writes.
 
 Start with these integrated targets.
 
