@@ -129,8 +129,12 @@ checkout. Work in this order.
    on every higher bit depends on all lower bits at one common
    phase for that target. The third target in the compact replay
    uses first AND NOT second. That table was observed at tick
-   3,438,567. The all-ranks dependence is proved in Lean. Seek
-   a way to set future instructions and reach their operands.
+   3,438,567. The all-ranks dependence is proved in Lean.
+   [Every pair of lower bits](../../bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_WRITE_FACE.md)
+   yields a Toffoli table with this target at eight visits. Their
+   positions and polarities are fixed across the visits. Other
+   cells can vary. Prove a causal path from inputs to outputs or
+   connect the output of one such gate to the next.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
