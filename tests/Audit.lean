@@ -172065,3 +172065,38 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Trace.Launch.Input.Wait.Slot.windows
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.Priority.Link.Return.Depth.Trace.Launch.Input.Wait.Slot.inputs
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.layout
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.left
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.original
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.fixed
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.ready
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.finite
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.unaffected
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.init
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.atTurn
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.pass
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.atAsk
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.cells
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.history
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.near
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.flip
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.selected
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.beyond
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.live
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.path
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.nearData
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.farData
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.command
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.nearUnchanged
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.nearSame
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.farDiff
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.farReply
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.period
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.day
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.increasing
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.large
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.decideAt
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.unbounded
+#print axioms Rule30.WriteChain.Select.Bank.Vote.Fork.twoRows
+}

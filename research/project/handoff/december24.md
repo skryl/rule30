@@ -13,15 +13,15 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [18:53 UTC draft](https://github.com/skryl/rule30/commit/c75e3acef159378ab87f98a32b1e588b9428572c)
+Use `main` for integrated results. The [19:17 UTC draft](https://github.com/skryl/rule30/commit/c535f46f946a1fe0f667e9cb3fa99c63fb28975f)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 45 changed files against `4586e23e8`. Compare each draft
+preserves 30 changed files against `bd463ff92`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements. This snapshot
-includes `SelectBankVoteFlow`, `GatedParitySweepJoin`,
-`GatedParitySweepGate`, `PriorityLinkReturnDepthTraceLaunchInput`
-and `DepthCarryPass`.
+includes `SelectBankVoteFork`, `GatedParityWave`,
+`PriorityLinkReturnDepthTraceLaunchInputWaitSlotSerial` and
+eleven draft studies for the book.
 
 ```sh
 git fetch origin main wip/dec24-research
@@ -67,6 +67,12 @@ checkout. Work in this order.
    flips it back. On the first scan the target reduces to XOR of
    two initial bits. Seek nonlinear dependence end to end and link
    the new answer to a later independent operation.
+   [A one-cell selector](../../coupler/stripe_select/BANK_VOTE_FORK.md)
+   now chooses a depth-nine write or writes at unbounded depths
+   at common launch times. A second bit can change the far answer
+   and the next timing decision, leaving the near case unchanged.
+   Each row keeps choosing the same branch. Try to vary that
+   choice within the same orbit.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
    reach arbitrarily high registers at first contact. Check that
@@ -203,7 +209,7 @@ Start with these integrated targets.
 ```sh
 lake build Rule30.CouplerStripeSelectFilterCopy \
   Rule30.CouplerStripeSelectMailboxSendResult \
-  Rule30.CouplerStripeSelectBankVoteTripleResult \
+  Rule30.CouplerStripeSelectBankVoteForkResult \
   Rule30.BobbinLogicDepthCarryLocal \
   Rule30.CouplerStripeSelectBankLatchResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowLogicRead \
