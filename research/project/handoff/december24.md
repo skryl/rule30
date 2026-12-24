@@ -446,7 +446,12 @@ exponentially far away. [Two independent operands](../../bobbin/logic_return/Pri
 now generate the depth-six XOR at a common packet inlet.
 When the first operand is high, the read goes to depth seven.
 The remote comparison uses the low branch of that operand.
-Results cannot yet return to earlier addresses.
+[An endless packet stream](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputWaitSlotSerialPortSendSwingTapLineDualFeed.md)
+now keeps both operands and the equality bit intact on one finite
+row. A third input can change every later answer. Arbitrarily
+late launches from a live XOR support arbitrarily long prefixes
+of the same operation. The stream alone is finite state. Send
+the answer back to an earlier address.
 Two consecutive single-cell advances are excluded by the column
 identity. Seek a way past gaps without losing the next command.
 
