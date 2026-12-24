@@ -60,10 +60,23 @@ covers every two-counter program. To run on Rule 30 alone the cells
 must produce the signals and their interaction, or otherwise select
 the same visits.
 
+The [meeting cell](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_CATCH.md)
+now carries the stop bit itself. At a live visit, the
+[current instruction](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_LAUNCH.md)
+can be read at this very site over a fixed time. A
+[separate version](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_TRIGGER.md)
+uses one possible pulse time per command. Exactly one pulse appears.
+It selects a straight data path. The clock observer still turns on
+the first low and the two paths must meet. If the data path is
+ignored, the clock passes other complete instructions, including
+false stops. Both observers are read-only.
+
 ### What the cells do on their own
 
 | Result | What still needs to happen |
 | --- | --- |
+| [One fixed orbit](../research/coupler/stripe_bank/DEGREE.md) generates registers of every width. At each rank a single tick can use all lower bits. [The same addresses](../research/coupler/stripe_bank/CLOCK.md) work for all finite inputs. | Move beyond different phases of the same clock and let the current result choose the next instruction. |
+| [A literal control](../research/coupler/stripe_bank/WINDOW.md) decides whether the western copy of a bit survives from tick 45 onward. [Try both values](https://rule30.computer/#proof?lab=bank). | Use the eastern copy in a new decision without resetting the board. |
 | [Three moving bits](https://rule30.computer/rule30-computer.pdf#page=261) perform all 128 triangular gates repeatedly. [Try a gate](https://rule30.computer/#proof?lab=strike). | Let the computed bits choose a later gate. |
 | [Two comparisons](https://rule30.computer/rule30-computer.pdf#page=264) feed a write. Its answer [controls a third digit](https://rule30.computer/rule30-computer.pdf#page=266) repeatedly. | Regenerate the comparison inputs and repeat the program. |
 | [Two cells](https://rule30.computer/rule30-computer.pdf#page=265) decide whether a word stays bounded or grows indefinitely. [Two writes](https://rule30.computer/rule30-computer.pdf#page=267) can cross any number of empty slots. A [new preparation](../research/coupler/stripe_splice/README.md) sends a write from an occupied slot into another countdown. | Renew this connection without prearranging the next arrival time. |
