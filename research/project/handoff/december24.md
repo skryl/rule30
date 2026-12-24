@@ -223,6 +223,13 @@ now handles arbitrary chosen depth. The first refused debit occurs
 at r = i < j if included. A different reference gives nonnegative
 counts even after the refusal. Both conventions use the same row.
 
+[Unary division](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_DIVIDE.md)
+uses a variant with a reload. A zero increments the accumulator and
+reloads the divisor minus one. A positive rear decreases by one.
+At a chosen depth the quotient, complemented remainder and direct
+remainder indicator cells are all proved. The finite encoder never
+computes a quotient.
+
 **Next test.** Align the chain of depth k at tick 28+2715k in a
 frame moving east. Check whether the resulting infinite row has
 fixed periodic exteriors, then prove the forward reports without
