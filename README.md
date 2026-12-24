@@ -59,11 +59,14 @@ every legal step and the first attempted subtraction at zero.
 
 ## Is Rule 30 universal?
 
-**Open.** [Two independent readers](research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_TRIGGER.md)
-follow any two-counter program on one Rule 30 orbit. At their meeting,
-a high bit means halt. A live command selects a new path with one pulse.
-The readers still find the meeting externally. Can the cells carry
-those signals themselves?
+**Open.** [Two independent readers](research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
+can recognize when any two-counter program halts. They never change
+the row. They decide *where* to read the stop bit by meeting. A
+[nonhalting run](research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_COPY.md)
+copies any fixed neighborhood of that meeting.
+
+The cells themselves can [write and relay three live bits](research/coupler/stripe_select/BANK_RELAY.md)
+repeatedly. Can the result choose the next instruction on a growing store?
 
 The [eight-rule queue](research/track/spool/forecast.md) has a physical
 alarm for one rewrite. Repeating it still takes an external reload.

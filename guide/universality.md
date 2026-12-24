@@ -11,7 +11,8 @@ physical implementation performs.
 
 | Construction | Universal source | Input and feedback in Rule 30 | Reusable memory | Fixed physical alarm |
 | --- | --- | --- | --- | --- |
-| [Two independent readers](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT.md) | Every two-counter program and input through a fixed 719-label interpreter. | A stop bit and three data fields come from a single orbit. Both readers change course on actual cell values. | The probes retain an unbounded distance between them. One encounter selects each next instruction. | Exact at selected visits. Skipped visits can have stop bits on nonhalting inputs. |
+| [Two independent readers](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md) | Every two-counter program and input through a fixed 719-label interpreter. | Each probe reacts only to the cells it reads. They synchronize on coincident pulses. | The distance between probes can grow without bound. They choose each next visit. | Exact at their meetings. A [nonhalting run](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_COPY.md) copies every fixed neighborhood of a terminal meeting. |
+| [Three live bits](../research/coupler/stripe_select/BANK_RELAY.md) | One recurring nonlinear operation. | A physical pulse launches two transfers. The first inputs control the delays. | Three taps of a growing register repeatedly produce all eight inputs. Later triples follow a fixed cycle. | Two launches can share a final emission. No general stop test. |
 | [Five-rule compiler](../Rule30/BobbinLogicReturnCallsTag.lean) | Arbitrary cyclic-tag programs through a chosen number of instructions. | This proof is about Bobbin itself. The full physical simulation is open. | Twelve sweeps per instruction. Controls for later instructions are prepared in advance. | Queue exhaustion is exact for the chosen bound in Bobbin. |
 | [Bit-controlled count](../research/bobbin/relay/GROWTH.md) | One unbounded count and one control bit. | The current bit chooses a signed update and the next bit. A zero comparison can restart with a fresh count. | All 36 tables, with a guard on decrement. The reset loses the previous magnitude. | External moving observations. |
 | [Meter](../Rule30/LampStopOctaveMeterSelect.lean) | Finite signed comparison. | The first request and its stored bit choose the input. A control bit contributes signed changes. | The number can go below zero and return before the final comparison. | A 536-cell word fires exactly for a positive final count. No request gives permanent silence. |
@@ -54,11 +55,20 @@ In this version their shared controller reacts to either reader
 immediately, even when they are arbitrarily far apart.
 
 [Independent readers](https://rule30.computer/rule30-computer.pdf#page=284)
-can now turn on separate first lows and meet at a single cell on a
-single tick. That meeting starts the next instruction. The [proof](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT.md)
-covers every two-counter program. To run on Rule 30 alone the cells
-must produce the signals and their interaction, or otherwise select
-the same visits.
+can turn separately and meet at one cell on a single tick. In the
+[latest version](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md),
+the two readers send pulses along their return paths. At their unique
+coincidence they read a stop bit or start the next instruction.
+Neither touches the automaton. Their paths still do essential work.
+
+* [Two rigid motions](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_FIELD.md)
+  reproduce all the cells they sample. This simpler field gives the
+  same visits, instructions and halting answers with the same readers.
+* On [actual Rule 30 rows](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_COPY.md)
+  a nonhalting run copies any fixed window around a halt, even with a
+  fixed grid alignment. The test can look arbitrarily far west. The
+  copy rules out an alarm required to occur within a bounded distance
+  and time of this meeting. It leaves signals elsewhere open.
 
 The [meeting cell](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_CATCH.md)
 now carries the stop bit itself. At a live visit, the
@@ -89,7 +99,10 @@ signals and an unbounded decoding procedure.
 
 | Result | What still needs to happen |
 | --- | --- |
-| [One fixed orbit](../research/coupler/stripe_bank/DEGREE.md) generates registers of every width. At each rank a single tick can use all lower bits. [The same addresses](../research/coupler/stripe_bank/CLOCK.md) work for all finite inputs. | Move beyond different phases of the same clock and let the current result choose the next instruction. |
+| [Two live transfers](../research/coupler/stripe_select/BANK_RELAY.md) repeatedly compute c XOR (a OR b). Each later transfer starts at a physical event whose timing depends on the data. | Use the answer as a choice of operation while retaining the other data through the next round. |
+| [One fixed orbit](../research/coupler/stripe_bank/DEGREE.md) generates registers of every width. [A recurring selector](../research/bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWords.md) occupies the lowest register on a second orbit with this property. | Move beyond different phases of the same clock and let the current result choose the next instruction. |
+| [A count and a marker](../research/bobbin/relay/TWIN_GATED_PARITY.md) control whether a checkerboard boundary is restored. | Forward the answer to another operation and retain the count. |
+| [Two literal command bits](../research/bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md) can set, clear, keep or invert a distant loaded register when their signals arrive. | Revisit a written register or use its readback for another command. |
 | [A literal control](../research/coupler/stripe_bank/WINDOW.md) decides whether the western copy of a bit survives from tick 45 onward. [Try both values](https://rule30.computer/#proof?lab=bank). | Use the eastern copy in a new decision without resetting the board. |
 | [Four independent arrivals](https://rule30.computer/rule30-computer.pdf#page=262) select a command. [Two linked writes](../research/coupler/stripe_switch/REGISTER.md) act on a separate register. | Feed the changed word to a later instruction before reset. |
 | [A locally erased bit](https://rule30.computer/rule30-computer.pdf#page=263) survives at another address. [Two address decisions](https://rule30.computer/rule30-computer.pdf#page=264) drive one common gate. | Make the gate choose another address on the same run. |

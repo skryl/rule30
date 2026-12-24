@@ -1,13 +1,18 @@
 # Rule 30 universality research handoff
 
 **[24 December priorities](december24.md)** · Universality remains open.
-The [counter interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE.md)
-now needs one external reader and one straight line. Distinguish its
-genuine returns from other possible starting points. The
-[comparison program](../../bobbin/logic_return/PrimeSwitchStripCompareOrder.md)
-feeds each result into another physical operation. It still consumes a
-finite list. The 199-ray transfer from the [21 December handoff](december21.md)
-is proved.
+Start with the [two transfers](../../coupler/stripe_select/BANK_RELAY.md)
+on a growing register. The next target is to use their result as
+a new instruction without losing the other data. A second route
+combines a [count with a computed bit](../../bobbin/relay/TWIN_GATED_PARITY.md)
+at a moving boundary.
+
+[Two independent readers](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
+can recognize halting for every two-counter program. The cells still
+need to signal a genuine visit. [A nonhalting input](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE_COPY.md)
+copies any fixed neighborhood of a terminal meeting, so look away
+from the meeting or change the encoding.
+
 The [archive](../../../wip/finish-dec21/README.md) preserves the earlier
 experiments.
 
