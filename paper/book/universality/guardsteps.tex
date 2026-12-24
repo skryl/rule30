@@ -1,0 +1,27 @@
+\study{guardsteps}{ROUTE E \quad / \quad GROWING WORDS}{An infinite chain of controlled XORs}
+Take the all-high \readat{returnpair}{circuit}. A 29-cell pattern appears at $S+3$ through $S+31$ exactly at multiples of 4,096. After initialization each match sends a scan west. Its first falling pair selects a record. A returned operand from the controller decides whether to keep or flip the selected bit. The answer occupies the same address in the frame moving east at one site per tick.
+
+\sectiontitle{One bit controls the motion}
+Start a cursor at the completed write. Call the current bit $B$, its western neighbor $A$, and the next two eastern neighbors $C,D$. The next tick acts as follows in the moving frame.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Guard $C$ & New $A$ & New $B$ & Physical cursor\\
+\midrule
+1 & $\neg A$ & $\neg B$ & One step east\\
+0 & $A\oplus B$ & $B\oplus D$ & Stay put\\
+\bottomrule
+\end{tabular*}
+\end{center}
+When the guard is high, both operands invert together. Their XOR survives any wait. When the guard is low, the target receives exactly the XOR of the original pair. The stationary cursor now sees the new target, which becomes the source for the following transfer.
+
+\sectiontitle{Why progress continues}
+A permanently high guard would force a pair of zeros immediately east of it. That would force zeros all the way to a permanently high cell on the right. Every transfer must therefore finish. Each one consumes another position in the moving frame. The cursor also travels arbitrarily far east in physical space.
+
+\aside{Changing the source alone can reverse the next wait decision. For any finite sequence of $n$ immediate or delayed choices, $n$ initial bits suffice at one selected visit. This programs a finite sequence of timing choices. The sequence need not repeat when the same controller returns.}
+
+\evidence{\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/CouplerStripeSelectBankVoteDepthResult.lean}{Launch}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/CouplerStripeSelectBankVoteFlowBound.lean}{Termination}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/CouplerStripeSelectBankVoteFlowMotion.lean}{Motion}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/CouplerStripeSelectBankVoteFlowResult.lean}{Steering}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/coupler/stripe_select/BANK_VOTE_FLOW.md}{Replay}}

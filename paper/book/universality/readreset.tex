@@ -1,0 +1,33 @@
+\study{readreset}{ROUTE D \quad / \quad RECURRENT MEMORY}{One answer selects the next record}
+Start with this word at sites $-26$ through 12, with zeros on both sides. Remove the spaces. At tick $s$ the rightmost high is at $s+12$.
+\begin{center}
+\code{11 000000 01 000000 01 000000 11 0010110011111}
+\end{center}
+
+\sectiontitle{Launch on thirteen cells}
+At positive ticks look for \code{1100000001000} at $s-26$ through $s-14$. It appears there exactly every 8,192 ticks. Follow the western pair one site west per tick. Wait until either bit first falls. Take the eastern low if both are low.
+
+Let $t$ be the wait. At launch, depth $i$ denotes site $s-26-i$. The first high at positive depth is at $d=2t-1$ for an eastern fall and $d=2t$ otherwise. The test finds it without looking up $d$. Let $U$ and $X$ be the following two bits at launch.
+
+\sectiontitle{Two writes at one physical site}
+If the falling cell is at $J$, site $J-1$ receives $X\oplus U$ on the following tick. At the same time $J$ holds a comparison bit $C$. On the next tick the same site $J-1$ receives $Y\oplus((X\oplus U)\lor C)$, where $Y$ was at $J-2$ on the preceding tick.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Launch & Depth & $C$ & Next launch & Next depth\\
+\midrule
+8,192 & 7 & 1 & 16,384 & 8\\
+24,576 & 7 & 0 & 32,768 & 10\\
+40,960 & 7 & 1 & 49,152 & 8\\
+57,344 & 7 & 0 & 65,536 & 12\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\aside{Every odd launch reads depth seven. When $C=1$, the next launch sees the previous answer as its new payload at the record of depth eight. When $C=0$, it skips depths eight and nine. The longer branch reaches unbounded depths. These branches alternate on this seed.}
+
+\evidence{\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchDetector.lean}{Pattern}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchSelect.lean}{First fall}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchWrite.lean}{Writes}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInputDynamic.lean}{Next address}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunchInput.md}{Replay}}

@@ -1,0 +1,30 @@
+\study{zeroprogram}{ROUTE C \quad / \quad TWO COUNTERS}{Zero selects a list of gates}
+Set aside two finite lists of OR or NOR instructions. Each entry carries two bits of its own. The two lists can be prepared independently of the counts. After the debit, the \readat{meetingzero}{main reader} reaches one of the lists exactly when the result is zero.
+
+\sectiontitle{Separate the choices by distance}
+For $L$ slots on each list use a bank with $n+10L+2$ bits of capacity. Put the width mark on ray $F=J_{n+10L+1}$. Let $q$ be the first ray that differs from the reference. The program occupies the next $10L$ rays after $F$.
+
+\trial{On zero}The scanner selects $q=F$. With no debit it reads the first five rays of each group of ten. With a debit it reads the last five.
+\trial{On a positive result}The selected ray satisfies $q+10L<F$. Changes in either program cannot reach any of the sites sampled on that path at those times.
+
+\sectiontitle{Two ticks per instruction}
+At activation the reader moves west four sites per tick. Every two ticks it advances ten rays. The five cells of the selected slot appear in increasing ray order as $a,b,0,0,z$.
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Time & Observed cells & Meaning\\
+\midrule
+Entry & $a,b,0,0,z$ & Two operands and a choice\\
+One tick & $a\lor b,\ b,\ z$ & Intermediate OR\\
+Two ticks & $z\oplus(a\lor b)$ & OR for $z=0$, NOR for $z=1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\aside{At fixed counts and guard, changing a list changes a sampled reply exactly on zero with different selected answers. A miss can still resemble a reply. The independent guide certifies admission. The slots have separate operands and cannot yet pass a new result to the next slot.}
+
+\evidence{\href{\repo/blob/4647d6cdc05a0888080cb6765496ac20c9caa971/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepGatePin.lean}{Preparation}\quad
+\href{\repo/blob/4647d6cdc05a0888080cb6765496ac20c9caa971/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepGateCircuit.lean}{Gate}\quad
+\href{\repo/blob/4647d6cdc05a0888080cb6765496ac20c9caa971/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepGateMachine.lean}{Operation}\quad
+\href{\repo/blob/4647d6cdc05a0888080cb6765496ac20c9caa971/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepGateRoute.lean}{Sensitivity}\quad
+\href{\repo/blob/4647d6cdc05a0888080cb6765496ac20c9caa971/research/bobbin/relay/TWIN_GATED_PARITY_SWEEP_GATE.md}{Replay}}

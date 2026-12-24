@@ -745,8 +745,9 @@ verified module to `Rule30.lean`. Use the [build guide](../../../guide/build.md)
 The full root build and Python discovery remain in progress.
 The last published simulator replay checked all 280 readback circuits on 4,668
 rows. Chromium passed the interactive tests at six viewport widths.
-The offline archive passed with and without WebAssembly. The book
-and PDF checks passed earlier. Repeat the full checks after integrating
+The offline archive passed with and without WebAssembly. The 311-page book and PDF archive checks passed. See the new
+counter tests on pages 260–262, the 39-cell reads on pages 268–270,
+the infinite chain on pages 280–283 and the alarm limit on page 299. Repeat the full checks after integrating
 new work.
 
 ## 1. Make a stored result control a later write

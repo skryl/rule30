@@ -1,0 +1,27 @@
+\study{meetingzero}{ROUTE C \quad / \quad TWO COUNTERS}{A second meeting means zero}
+Two independent readers start at site $-951$. They separate and meet again at a positive tick exactly when the \readat{changedcount}{modified count} is zero. Neither sees the other, even on contact. Each follows a fixed finite set of instructions using small moving windows.
+
+\sectiontitle{Mark the end of the count}
+Use $n+2$ bits of capacity. Change one initial cell on the ray $F=J_{n+1}$. Ray $q$ here is the physical site $t-908-q$ at tick $t$. A guide finds the mark by scanning the launch. It then follows that ray east forever. The main reader waits for the local alert and takes the first difference as before.
+
+\trial{Zero}When $k=0$, the pulse count agrees with the low-bit reference through the spare digit. Without the mark, all the cells through $F$ would match. The first difference is the mark itself. The two paths coincide from the meeting onward.
+\trial{Positive}For $k>0$ the lowest set bit has index $m<n$. The first difference lies on $J_{m+1}<F$. The added mark cannot affect it. The guide stays strictly west of the other reader after departure, including during the initial walk.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$i$ & $j$ & $k$ & First difference & Next meeting\\
+\midrule
+4 & 0 & 4 & 20,837 & Never\\
+1 & 6 & 0 & 20,732 & 20,733\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Ticks on two three-bit starts. A direct replay tested 88 preparations. The proof covers all widths and all positive times.}
+
+\aside{Adding $2^{n+1}-u$ to $i$ before doubling, with one more bit of capacity, tests $k=u$. The walkers identify a result. A counter machine also needs to use it to select the next instruction inside the evolving row.}
+
+\evidence{\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepJoinMachine.lean}{Two paths}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepJoinSplit.lean}{First difference}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/Rule30/BobbinRelayRailTwinStageTurnGatedParitySweepJoinContact.lean}{Contact}\quad
+\href{\repo/blob/2fb11932306a73a2cf8fc0b120fe3c7486241da4/research/bobbin/relay/TWIN_GATED_PARITY_SWEEP_JOIN.md}{Replay}}
