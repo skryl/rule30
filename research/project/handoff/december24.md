@@ -13,15 +13,15 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [21:21 UTC draft](https://github.com/skryl/rule30/commit/79eb4bde8c2405f2e282ed4b04cb8c3bceba8bd3)
+Use `main` for integrated results. The [21:46 UTC draft](https://github.com/skryl/rule30/commit/2905fac3d34e9c55fc425544728d29c4322206b0)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 42 changed files against `88041683d`. Compare each draft
+preserves 20 changed files against `348da5ed1`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements. This snapshot
-includes the clock code in `RiseScript`, `VoteEastStrip` on scan
-support, `SwingTapLineSpan` on register distances, `MixChain` on
-arithmetic reuse, and the path simulator with its proof index.
+includes `RiseRelay` on alternating NAND and OR gates and the
+XOR report, `SwingTapLineSpanSweep` on reversible packet updates,
+and `GatedWestEight` on a slower moving gate.
 
 ```sh
 git fetch origin main wip/dec24-research
