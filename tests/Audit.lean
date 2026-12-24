@@ -174236,3 +174236,63 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.Mix.Chain.Return.fixed
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.Mix.Chain.Return.direct
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.linked
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.sameSite
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.atEdge
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.forward
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.deeper
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.least
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.next
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.sameNext
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.ready
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.depth
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.every
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.same
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.slot
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.sender
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.strict
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.unchanged
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.stableNext
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.stable
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.segment
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.overlap
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.gapFirst
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.letter
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.force
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.following
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.second
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.first
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.through
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.time
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.limit
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.more
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.order
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.trigger
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.triggerNext
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.earlier
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.position
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.fill
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.outside
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.patch
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.pair
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.past
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.save
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.data
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.sets
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.control
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.actual
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.restoreCorrect
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.convertCorrect
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.receiveRestore
+}
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.restoreReceive
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.packEqual
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.restoreOnly
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.convertOnly
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.inverse
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.link
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.live
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Relay.binary
+}

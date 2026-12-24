@@ -141,7 +141,10 @@ checkout. Work in this order.
    now selects the next address at 4S while preserving all prior
    choices. The first differing answer still identifies the first
    differing input bit. Seek a decision with genuine dependence
-   on earlier generated data.
+   on earlier generated data. [An increasing block of answers](../../coupler/stripe_select/BANK_VOTE_EAST_RELAY.md)
+   now crosses each handoff by a reversible change of code. Two
+   answers control the next two delays. Seek a single variable
+   block preserved across an arbitrary number of launches.
    The eastern clock compares the full input.
    Find a way to use the value computed at the higher rank in the
    next lower operation, or move the whole controller forward. [Literal commands](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPin.md)
