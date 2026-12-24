@@ -13,9 +13,9 @@ is a research target.
 
 ## Where to resume
 
-Use `main` for integrated results. The [13:44 UTC draft](https://github.com/skryl/rule30/commit/90e4245e0fb48f7034f33f4dbe66f4ba45a1a8ef)
+Use `main` for integrated results. The [14:12 UTC draft](https://github.com/skryl/rule30/commit/ab0eedf4a757bd8744ebb6d04ff02c2089d28ea8)
 on [the work branch](https://github.com/skryl/rule30/tree/wip/dec24-research)
-preserves 70 changed files against `2a88237b5`. Compare each draft
+preserves 40 changed files against `9860700ec`. Compare each draft
 with its first parent. Its second parent keeps older checkpoints
 available. Use main for anything since integrated. Drafts may lack
 dependencies, fail checks or have stronger replacements.
@@ -28,13 +28,18 @@ git log --oneline "$draft^1"..origin/main
 ```
 
 Check the histories before bringing individual files into a clean
-checkout. Look for `OrderBridgeBankForkTriple` (write an independent
-third input), `StripeBankFork` (where the second input survives
-after a local erasure), `EscortGuardRun` (joint visits and guard
-values) and `StripeSwitchTower` (chaining controller locations).
-The two long packed orbits in `ForkCompute` compiled at this point.
-The final connection in `ForkResult` was still being checked. Read
-the latest results on main before reviving any draft.
+checkout. The `CounterBranchRelay` draft has a verified finite
+calculation for three pins selecting two successive clock addresses.
+The second address returns Q when S is low and R when S is high.
+The connection to infinite physical rows was still in progress.
+The `CouplerStripeBankGate` draft adds a third pin to the long
+two-address computation. Run the checkpoint modules before trying
+to use those results. Both drafts passed eight native replays.
+
+Other work in progress includes the `ForkTripleFan` orbit check,
+`StripeSwitchArrival` and the conditional memory simulator on
+the proof page. Read the latest results on main before reviving
+any draft.
 
 The [three-bit lab](https://rule30.computer/#proof?lab=strike),
 proof index and [290-page book](https://rule30.computer/rule30-computer.pdf)
