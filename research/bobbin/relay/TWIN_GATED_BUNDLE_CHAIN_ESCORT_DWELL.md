@@ -20,6 +20,9 @@ A specific nonhalting input below gives a spurious first-split 01 if
 the probe passes that line. The delayed pulse is part of the periodic
 western stock. The front selects where to start looking. No signal
 inside Rule 30 has been shown to make the return decision.
+[The finite-state lower bound](TWIN_GATED_BUNDLE_CHAIN_ESCORT_DWELL_FENCE.md)
+now rules out selecting that turn by inspecting a bounded
+neighborhood all the way along this return.
 
 ## Why five directions suffice
 

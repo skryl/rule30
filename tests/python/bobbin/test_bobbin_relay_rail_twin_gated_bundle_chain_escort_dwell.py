@@ -65,6 +65,28 @@ class TestEscortDwell(TestCase):
         self.assertEqual(p.time, 361471521196831665)
         self.assertEqual(408+p.time-p.rays, -168929252303630340)
 
+    def test_return_view(self):
+        # Arithmetic check of the stock budget and light cone. The
+        # corresponding physical equalities are proved in Dwell.Fence.
+        t, _, _ = check(24, 576, 576, 84, 121)
+        for d in (6, 24, 4314):
+            beta, period, stride = rates(d)
+            for j in (1, 576, 2**127):
+                end = beta*j+(stride-40)*1452
+                for margin in (0, 346175, 346176, 40_000_000*d*j):
+                    layers = (margin+2*BACK.time)//BACK.rays+1
+                    start = 12343*layers
+                    self.assertGreater(layers*BACK.rays, margin+2*BACK.time)
+                    self.assertEqual(2*start, (14+24672)*layers)
+                    self.assertLessEqual(start+j*period, end)
+                    for m in (start, end):
+                        a = wall(m, -2*m)
+                        b = wall(m-layers, -2*m+370290//15*layers)
+                        self.assertEqual(a.time, b.time)
+                        self.assertEqual(a.rays-b.rays, layers*BACK.rays)
+        period = rates(24)[1]
+        self.assertEqual((t-24686)//period+1, 637)
+
     def test_invalid(self):
         with self.assertRaises(ValueError):
             marker(6, 1, 13, 14)

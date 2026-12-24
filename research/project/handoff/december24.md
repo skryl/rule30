@@ -255,8 +255,13 @@ as the operation. Make a later packet act on the changed word.
    Its position supplies the offset and its lane determines the
    next direction. It needs a reference line on the return. The
    same nonhalting orbit gives a false terminal pair if the reader
-   misses that line. Find a way to turn using only the actual
-   signal history or change the layout to make the turn physical.
+   misses that line. [The entire approach](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_DWELL_FENCE.md)
+   is now ruled out for a finite-state turn detector with bounded
+   view. Even granting the whole western half-line plus a margin of
+   40,000,000 d j cells, a detector needs more than j states on the
+   return from argument j. A periodic beacon can help only if
+   something else first enables it near the crossing. Look outside
+   that region or change the physical trajectory.
    [All other starts](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS.md)
    are also available, including infinitely many low stop cells
    on an actual nonhalting input. A [finite-state watcher](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_SPINE_ATLAS_WATCH.md)
