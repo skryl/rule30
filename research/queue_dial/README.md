@@ -45,6 +45,7 @@ python3 -m research.catalog --find QUEUE_DIAL
 | [Head and halt at the current queue marker](fresh/README.md) | [queue_dial_fresh.py](fresh/queue_dial_fresh.py) | [1 of 13](../../Rule30/QueueDialFreshResult.lean "Rule30.QueueDialFreshResult") |
 | [Two widths and a fixed western comparison](gauge/README.md) | [queue_dial_gauge.py](gauge/queue_dial_gauge.py) | [1 of 7](../../Rule30/QueueDialGaugeResult.lean "Rule30.QueueDialGaugeResult") |
 | [One predetermined path for every report](glide/README.md) | [queue_dial_glide.py](glide/queue_dial_glide.py) | [1 of 8](../../Rule30/QueueDialGlideResult.lean "Rule30.QueueDialGlideResult") |
+| [Clocking a cyclic tag queue by sparse Rule 30 returns](glint/README.md) | [queue_dial_glint.py](glint/queue_dial_glint.py) | [1 of 6](../../Rule30/QueueDialGlintResult.lean "Rule30.QueueDialGlintResult") |
 | [A continuous reader for first returns](gong/README.md) | [queue_dial_gong.py](gong/queue_dial_gong.py) | [1 of 6](../../Rule30/QueueDialGongResult.lean "Rule30.QueueDialGongResult") |
 | [Two positive affine copies feed a recurring physical AND gate](harp/README.md) | [queue_dial_harp.py](harp/queue_dial_harp.py) | [1 of 8](../../Rule30/QueueDialHarpResult.lean "Rule30.QueueDialHarpResult") |
 | [Variable launch dates at a fixed clock rate](herald/README.md) | [queue_dial_herald.py](herald/queue_dial_herald.py) | [1 of 10](../../Rule30/QueueDialHeraldEscort.lean "Rule30.QueueDialHeraldEscort") |
