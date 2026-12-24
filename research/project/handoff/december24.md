@@ -115,8 +115,11 @@ A [39-cell start](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBa
 makes records at strictly increasing depths. Two moving cells
 detect the first marker and the next tick compares a generated
 bit with an old value. The observer still selects the starting
-epochs. Have the evolving controller respond to that comparison
-and choose its next record without a new observation schedule.
+epochs. At [the first depth](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthUse.md)
+the generated payload already chooses a hold or toggle on X.
+That answer enters the next write on Y. The payload also chooses
+the instant of this write. Look for the same sequence at
+unbounded depths and for an internal way to start each scan.
 
 Start with these integrated targets.
 
