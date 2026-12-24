@@ -1,5 +1,7 @@
 # A two-phase program store with one release command
 
+[Replay two counter programs and a generated zero test on Rule 30](PrimeSwitchReplay.md)
+
 [A running five-way test that writes the next operand](Cycler.md)
 
 [Scan successive counts and preserve the unused suffix in two permanent modes](CyclerTwinPulseScan.md)
