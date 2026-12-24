@@ -99,8 +99,14 @@ initial latch determined by the program. The 16-tick return repeats
 the same three instructions. A [two-input extension](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTripleFan.md)
 now physically transmits nonlinear gate results to every higher
 rank on four fixed rows. The rows are time shifts of one seed.
-Loading a third independent bit still requires choosing a rank.
-Seek a way to extend the instruction stream by using the new result.
+The [gate at 87,867](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTripleFanDirect.md)
+uses eight fixed rows, one per assignment of three input phases,
+to implement X = Z XOR (A AND B). The [subsequent writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTripleFanRelay.md)
+on those same eight rows acquire dependence of degree three at
+every higher register. The action there depends on X for a subset
+of A,B chosen by a nonlinear test. The update times can be ordered.
+Find a representation in which the next address or command can
+be selected dynamically, preserving a still usable operand.
 An [unbounded sequence of nonlinear writes](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankTrio.md)
 now links consecutive triples on a single orbit. Each link compares
 two stretches of that orbit, with a potentially different shift per
