@@ -131,7 +131,7 @@ data cells. The western extension can be arbitrary.
 A [39-cell start](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepth.md)
 makes records at strictly increasing depths. Two moving cells
 detect the first marker and the next tick compares a generated
-bit with an old value. The observer still selects the starting
+bit with an old value. This result began at preselected
 epochs. At [the first depth](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthUse.md)
 the generated payload already chooses a hold or toggle on X.
 That answer enters the next write on Y. The payload also chooses
@@ -151,6 +151,11 @@ already see every finite word of hold or flip decisions on one
 orbit, at selected offsets. These words run in counter order
 under a reversible relabeling. A prescribed instruction still needs
 a physical way to select and reuse the intended measurements.
+[A 13-cell marker](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlowPriorityLinkReturnDepthTraceLaunch.md)
+now starts a scan on each positive occurrence at the moving edge.
+A pair of cells locates the first record and both writes. Arbitrarily
+many scans can be pending together. Try to recognize when the
+answer will be used again without an external schedule.
 
 Start with these integrated targets.
 
