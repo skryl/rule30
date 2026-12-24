@@ -212,8 +212,10 @@ checkout. Work in this order.
    any chosen lower bit and the live debit can produce a literal
    AND. Three neighboring lanes reset while the answer runs a
    finite list of unary operations at three ticks per command.
-   The choices are preloaded. Try reconnecting the accumulator
-   to another growing register.
+   The choices are preloaded. [A return to the growing register](../../bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_PORT_MIX_CHAIN_RETURN.md)
+   now preserves the computed accumulator indefinitely. Both
+   its tap and a separate NOR reproduce it every period. Use
+   that value to control further independent storage.
    The cursor observes Rule 30 without changing it.
 3. **Move the alarm away from the terminal meeting.** [Two probes](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md)
    recognize two-counter termination exactly. Their observations
