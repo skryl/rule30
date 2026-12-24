@@ -49,13 +49,17 @@ checkout. Work in this order.
    copies any fixed neighborhood of the final pin. Look beyond
    the periodic region or change the physical encoding.
 
-In this draft, `CouplerStripeBankQuery*` compares three pins with a
-growing register, `TowerWordsPinFlow*` follows a single changed pin,
-and `GatedParityReturn*` follows both registers after the rear command.
-The Cascade files are now on main. Start with these integrated targets.
+The [three-pin query](../../coupler/stripe_bank/QUERY.md) now compares
+a request with a physical signal, keeps or clears the stored bit and
+restores every lower tap. On a match, one pin changes later writes in
+[every five-ray band](../../bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinFlow.md).
+Next supply the request and stored bit directly from an earlier program.
+`GatedParityReturn*` in the draft follows both registers after the rear
+command. Start with these integrated targets.
 
 ```sh
-lake build Rule30.CouplerStripeSelectBankCascadeResult \
+lake build Rule30.CouplerStripeBankQueryWrites \
+  Rule30.CouplerStripeSelectBankCascadeResult \
   Rule30.BobbinLogicTailPrimeEpochSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWordsPinEcho \
   Rule30.BobbinRelayRailTwinStageTurnGatedParityPaired \
   Rule30.BobbinRelayRailTwinStageTurnGatedBundleChoiceChainEscortMateFieldFalse

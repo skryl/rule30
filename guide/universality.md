@@ -99,6 +99,7 @@ signals and an unbounded decoding procedure.
 
 | Result | What still needs to happen |
 | --- | --- |
+| [A live comparison](../research/coupler/stripe_bank/QUERY.md) keeps or clears a stored bit. All lower registers return on the same cycle. A retained bit changes later writes in every five-ray band. | Get the next request from one of those later writes. |
 | [Two live transfers](../research/coupler/stripe_select/BANK_RELAY.md) repeatedly compute c XOR (a OR b). Each later transfer starts at a physical event whose timing depends on the data. | Use the answer as a choice of operation while retaining the other data through the next round. |
 | [One fixed orbit](../research/coupler/stripe_bank/DEGREE.md) generates registers of every width. [A recurring selector](../research/bobbin/logic_return/PrimeSwitchStripCompareOrderBridgeBankForkTerminalTwinRepeatLiveMergeTowerWords.md) occupies the lowest register on a second orbit with this property. | Move beyond different phases of the same clock and let the current result choose the next instruction. |
 | [A count and a marker](../research/bobbin/relay/TWIN_GATED_PARITY.md) control whether a checkerboard boundary is restored. | Forward the answer to another operation and retain the count. |

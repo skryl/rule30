@@ -170306,3 +170306,41 @@ audit_batch {
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.controller
 #print axioms Rule30.WriteChain.Strip.Head.Train.Compare.Order.Bridge.Bank.Fork.Terminal.Twin.Repeat.Live.Merge.Tower.Words.Pin.Flow.register
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Bank.Query.beginStep
+#print axioms Rule30.WriteChain.Bank.Query.nextStep
+#print axioms Rule30.WriteChain.Bank.Query.adjacent
+#print axioms Rule30.WriteChain.Bank.Query.reference
+#print axioms Rule30.WriteChain.Bank.Query.actual
+#print axioms Rule30.WriteChain.Bank.Query.first
+#print axioms Rule30.WriteChain.Bank.Query.later
+#print axioms Rule30.WriteChain.Bank.Query.locked
+#print axioms Rule30.WriteChain.Bank.Query.track
+#print axioms Rule30.WriteChain.Bank.Query.repaired
+#print axioms Rule30.WriteChain.Bank.Query.pulseSeen
+#print axioms Rule30.WriteChain.Bank.Query.samePrefix
+#print axioms Rule30.WriteChain.Bank.Query.light
+#print axioms Rule30.WriteChain.Bank.Query.room
+#print axioms Rule30.WriteChain.Bank.Query.gap
+#print axioms Rule30.WriteChain.Bank.Query.At.lower
+#print axioms Rule30.WriteChain.Bank.Query.bind
+#print axioms Rule30.WriteChain.Bank.Query.complement
+#print axioms Rule30.WriteChain.Bank.Query.minSpan
+#print axioms Rule30.WriteChain.Bank.Query.steady
+#print axioms Rule30.WriteChain.Bank.Query.lap
+#print axioms Rule30.WriteChain.Bank.Query.expose
+#print axioms Rule30.WriteChain.Bank.Query.install
+#print axioms Rule30.WriteChain.Bank.Query.even
+#print axioms Rule30.WriteChain.Bank.Query.finite
+#print axioms Rule30.WriteChain.Bank.Query.apart
+#print axioms Rule30.WriteChain.Bank.Query.literal
+#print axioms Rule30.WriteChain.Bank.Query.sameRow
+#print axioms Rule30.WriteChain.Bank.Query.flag
+#print axioms Rule30.WriteChain.Bank.Query.combine
+#print axioms Rule30.WriteChain.Bank.Query.output
+#print axioms Rule30.WriteChain.Bank.Query.difference
+#print axioms Rule30.WriteChain.Bank.Query.retain
+#print axioms Rule30.WriteChain.Bank.Query.broadcast
+#print axioms Rule30.WriteChain.Bank.Query.reach
+#print axioms Rule30.WriteChain.Bank.Query.literalWrite
+}
