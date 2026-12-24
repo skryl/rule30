@@ -182,11 +182,11 @@ export const approaches=[
   {
     id:"counters", name:"Two-counter machines", short:"Two-counter machines",
     gap:"Locate the next instruction on the row",
-    summary:"A single high cell identifies the entire next instruction at each genuine visit. A high at the meeting itself means stop. Two external probes still select the visits, and the clock path alone encounters false alarms.",
+    summary:"Two independent probes recognize termination for encoded programs by testing one bit when they meet. A sliding stripe and a moving boundary reproduce their observations. A separate layout lets a 14-cell reader find a physical calculation without a timer.",
     needs:[
       ["Replace the meeting", "Carry the selected instruction to a physical encounter with the return signal. Both paths are currently followed by an observer."],
       ["Preserve the registers", "Prove that the same signal returns on every step with both counters and the program intact. The current invariant uses a translated view selected by the probes."],
-      ["Identify a halt directly", "Emit a distinctive pattern exactly on reaching a missing instruction. Exclude imitations at other positions, during startup and between commands."],
+      ["Identify a halt directly", "Carry the result out of the meeting region or change the encoding. A nonhalting run can copy any fixed window at the final meeting, even on the same periodic sampling grid."],
     ],
     groups:[
       ...currentProofs.counters,
@@ -264,10 +264,10 @@ export const approaches=[
   {
     id:"words", name:"Growing word machines", short:"Growing words",
     gap:"Keep a program through each rewrite",
-    summary:"A stored bit can choose whether a distant copy survives. A separate layout compares two counts, passes the result through a finite program and loads a growing register. Each rewrite restores the unread part of the program.",
+    summary:"One write can choose the next destination through any finite list of records. A gate program also controls first returns at every higher register. The operation can repeat on its own answer, but identifying that return still uses a growing region.",
     needs:[
       ["Encode programs and data", "Map a known universal machine into the available updates. Show how to read, change and revisit independently chosen operands."],
-      ["Reuse a command", "Recover the next instruction from the changed data. Preserve the remaining operands as the program runs beyond the initial list of commands."],
+      ["Reuse a command", "Use a result to select the next operation locally. Preserve the other operands and continue beyond the list of prepared commands."],
       ["Connect the detector", "Produce an exact halt signal on this same row. A different growing word already reports a turn at a fixed site."],
     ],
     groups:[
@@ -311,9 +311,9 @@ export const approaches=[
   {
     id:"memory", name:"Recurrent memory and control", short:"Recurrent memory",
     gap:"Choose and reuse any record",
-    summary:"A fixed row generates ever more registers. A one-tick update at each rank can depend on every lower bit. Different inputs repeatedly select different memory operations at common addresses, but the clock still determines the order of gates.",
+    summary:"One moving cell announces the first occupied record and a neighboring bit receives its data. Another layout sends a two-input gate result to arbitrarily many receivers. We still need to reuse records chosen by the running program.",
     needs:[
-      ["Choose an address", "Use a computed result to reach an earlier record or allocate a new one as storage grows."],
+      ["Choose an address", "Use a computed result to revisit a record or generate a new one. The priority reader currently searches slots prepared before the run."],
       ["Preserve the other records", "Change the addressed value and recover it after the next operation. Keep every other record accessible."],
       ["Run a universal machine", "Compile its instructions into the same loop. Show that each instruction finishes and that a fixed signal identifies exactly the halting runs."],
     ],

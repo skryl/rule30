@@ -15,7 +15,7 @@ output bit per instruction and groups the bits into seven characters.
 ## Run a program
 
 Try a [Boolean instruction](https://rule30.computer/#simulator?op=7&ab=11),
-[follow a generated bit](https://rule30.computer/#simulator?computer=bobbin&study=feedback)
+[send a bit to 44 receivers](https://rule30.computer/#proof?lab=fanout)
 or [step through a two-counter program](https://rule30.computer/#simulator?computer=universal&example=transfer&step=7&pop=591).
 The [example guide](guide/examples.md) explains which steps the cells
 perform and where the browser assists.

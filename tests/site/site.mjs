@@ -2,6 +2,7 @@
 import "./site_snapshot.mjs";
 import "./test_five_feedback.mjs";
 import "./test_bank_lab.mjs";
+import "./test_fanout_lab.mjs";
 import "./test_counter_feedback.mjs";
 import "./site_bobbin.mjs";
 import "./site_reader.mjs";
@@ -105,7 +106,7 @@ import {strikeStep,strikeTick,strikeLast} from "../../docs/strike-lab.mjs";
       }
     }
   }
-  assert.equal(titles.size,2215);
+  assert.equal(titles.size,2264);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
