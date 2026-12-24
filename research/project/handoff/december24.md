@@ -41,8 +41,9 @@ checkout. The draft is a snapshot of several concurrent lines of work.
    Recover a new length shift for arbitrary later appends. The
    [charged table](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED.md)
    puts both coefficients in the physical stock. [Four meetings](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_ROUTE.md)
-   now repeat that return. Test whether a moving boundary
-   can reproduce the observations for every fitting table.
+   now repeat that return. The [boundary comparison](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_WALL.md)
+   succeeds for every fitting table. Seek a physical transfer using
+   more than pulse timing.
 3. A [moving boundary](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_EDGE.md)
    replaces every sample used by the two-probe interpreter. Look past
    the initial low on the divider, where the boundary model has no
@@ -307,9 +308,10 @@ now give unbounded reuse of the same program for every fitting table.
 Changing one periodic payment turns a perpetual run into a halt. The
 [fixed 719-label interpreter](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_COUNTER.md)
 fits with divisor 4,314 and a western period of 21,816,705,755,327,184
-cells. The probe spacings remain unbounded. `ChargedWallProtocol`
-checks the first return against a different moving boundary for each
-table. Extend the comparison to all returns.
+cells. The probe spacings remain unbounded. A [solid half-line](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_CHARGED_WALL.md)
+with periodic motion can give all the same responses, even after
+arbitrarily many returns. One fixed such motion suffices for the
+719-label interpreter.
 
 [The periodic divider](../../bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_FLOW.md)
 restores the unused suffix. A first low followed by a bounded phase
