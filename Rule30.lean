@@ -9665,3 +9665,6 @@ import Rule30.BobbinLogicReturnCyclerTwinProductTail
 import Rule30.BobbinLogicReturnCyclerTwinProductDigit
 import Rule30.BobbinLogicReturnCyclerTwinProductProgram
 import Rule30.BobbinLogicReturnCyclerTwinProductCost
+
+import Rule30.BobbinRelayRailTwinStageTurnGatedDoubleFork
+import Rule30.BobbinRelayRailTwinStageTurnGatedDoubleForkRun

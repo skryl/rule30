@@ -54,10 +54,14 @@ read on a simple moving line. Recovering the entire rear from the
 earlier transfer uses exponentially late samples on the same orbit.
 The practical replay checks that value by inverse evolution.
 
-**Next test.** Use the changed front's zero test to control another
-operation. Keep the rear value accessible to the running controller
-through both operations. Prove that a return restores both operands
-for the next iteration.
+The [second branch](../../bobbin/relay/TWIN_GATED_DOUBLE_FORK.md)
+now turns the modified front's zero test into a physical control bit.
+If the result is positive a new register grows by one each visit.
+Otherwise it stays at zero. The branch consumes the front magnitude.
+
+**Next test.** Keep both counts accessible through the second branch.
+Restore their common representation and repeat the operation with
+the changed values, including when the subtraction crosses zero.
 
 ## 3. Reuse a routed instruction after the alarm
 
