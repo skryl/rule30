@@ -114,6 +114,8 @@ Even using all far clocks, two inputs with unbounded reads have
 the same finite space-time patterns. A [record tie](BANK_VOTE_STOP.md)
 now signals bounded depth exactly. The passive token checks two
 raw cells and a flag. It stays silent on all unbounded runs.
+[One probe at a time](BANK_VOTE_PAIR.md) also suffices. Compare
+two scans and retain the clock class of the deeper one.
 [One extra high](BANK_VOTE_LIMIT.md) can give an arbitrarily
 late first alarm. All reports then form one arithmetic progression.
 At [arbitrarily deep data slots](BANK_VOTE_PAYLOAD.md) a physical

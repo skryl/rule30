@@ -54,7 +54,8 @@ record token and a layer of flags with at most one at each site.
 The number of simultaneous flags has no fixed bound. Nothing is
 written to the automaton. The [shuttle](BANK_VOTE_BOUNCE.md)
 selects only certain clocks and cannot simply replace the flag
-layer here.
+layer here. A [serial comparison](BANK_VOTE_PAIR.md) now detects
+the same property with one probe at a time, using later clocks.
 
 ## Why a tie proves a global bound
 

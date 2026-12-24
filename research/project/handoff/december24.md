@@ -104,7 +104,10 @@ checkout. Work in this order.
    as every marker on the firing input. A [record tie](../../coupler/stripe_select/BANK_VOTE_STOP.md)
    now reports bounded depth exactly on every allowed western edit.
    It uses the external record token, orientation, flags and a pair
-   of raw cells. Unbounded runs stay silent. [One extra high](../../coupler/stripe_select/BANK_VOTE_LIMIT.md)
+   of raw cells. Unbounded runs stay silent. A [second observer](../../coupler/stripe_select/BANK_VOTE_PAIR.md)
+   can wait for each reply with just one probe in flight. It keeps
+   the deeper clock class and signals once at the first tie. Its
+   heads use unbounded separation and speed two. [One extra high](../../coupler/stripe_select/BANK_VOTE_LIMIT.md)
    can choose an arbitrarily late first alarm. On every bounded
    input the successive reports form a single arithmetic progression.
    [A physical write](../../coupler/stripe_select/BANK_VOTE_PAYLOAD.md)
