@@ -13723,3 +13723,5 @@ import Rule30.SuccinctTernaryMeterBoard
 import Rule30.SuccinctBalanceCheckBand
 
 import Rule30.SuccinctBalanceCheckSupply
+
+import Rule30.SuccinctBalanceCheckRelay
