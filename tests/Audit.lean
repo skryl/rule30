@@ -177675,3 +177675,18 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Double.Carry.installed
 #print axioms Rule30.Succinct.Charge.Double.Carry.adder
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.result
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.columns
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.checkpoint
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.atSite
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.beats
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.output
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.side
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.launch
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.outside
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.clean
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.same
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.feeds
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.control
+}

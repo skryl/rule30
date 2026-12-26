@@ -13441,3 +13441,7 @@ import Rule30.SuccinctWestCubeCounterShift
 import Rule30.SuccinctBalanceOperandSeed
 
 import Rule30.SuccinctBalanceAdder
+
+import Rule30.SuccinctWestCubeCounterFrame
+import Rule30.SuccinctWestCubeCounterBeat
+import Rule30.SuccinctWestCubeCounterClean
