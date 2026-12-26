@@ -12934,3 +12934,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerRead
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerBoard
 
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveByteCode
+
+import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveByte
