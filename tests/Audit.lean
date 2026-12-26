@@ -179048,3 +179048,8 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Stream.independent
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Stream.periodic
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.chargeLaw
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.tailMatch
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.localPair
+}
