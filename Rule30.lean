@@ -13840,3 +13840,5 @@ import Rule30.SuccinctBalanceCheckPairGate
 import Rule30.SuccinctBalanceCheckPairStart
 
 import Rule30.GridRevisitMajorityHigherScanStripe
+
+import Rule30.GridRevisitMajorityHigherScanStripeBoard

@@ -179197,3 +179197,8 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.wake
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.Blocked.excludes
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.regular
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.obstruction
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.noStrip
+}
