@@ -7,6 +7,11 @@ circuits with shared gates and [a uniform compiler](UNIFORM.md)
 from alternating logarithmic time. A cell address determines just
 one path through the source computation.
 
+[Compact starting words](SUCCINCT.md) allow nested repetitions on a
+fixed western controller. The first r selector visits need at most
+21r eastern cells, regardless of the full input width. This is a
+different input format from the address tables below.
+
 What can one predict from one row, and what does the input encoder
 have to do first? The answer changes when a physical row is replaced
 by a program, a symbolic pattern, or a family of possible initial rows.
