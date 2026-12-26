@@ -175296,3 +175296,14 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.execution
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.switch
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.layout
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.step
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.sample
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.allValid
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.trace
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.round
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.launch
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.always
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.finite
+}
