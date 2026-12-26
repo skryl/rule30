@@ -176084,3 +176084,10 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Dock.cruise
 #print axioms Rule30.Succinct.West.Wave.Dock.gate
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Dock.fires
+#print axioms Rule30.Succinct.West.Wave.Dock.forbidden
+#print axioms Rule30.Succinct.West.Wave.Dock.dark
+#print axioms Rule30.Succinct.West.Wave.Dock.prior
+#print axioms Rule30.Succinct.West.Wave.Dock.muted
+}

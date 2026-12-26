@@ -13045,3 +13045,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnClock
 import Rule30.SuccinctWestDockCode
 
 import Rule30.SuccinctWestDockLoop
+
+import Rule30.SuccinctWestDockQuiet
