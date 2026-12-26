@@ -178089,3 +178089,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.reads
 #print axioms Rule30.Succinct.Charge.Check.program
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.five
+#print axioms Rule30.Succinct.Charge.Check.line
+#print axioms Rule30.Succinct.Charge.Check.gather
+}
