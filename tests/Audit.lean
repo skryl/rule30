@@ -178341,3 +178341,6 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Machine.each
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Machine.program
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.stages
+}
