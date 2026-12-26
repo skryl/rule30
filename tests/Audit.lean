@@ -178211,3 +178211,11 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.ThreeBit.nand
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.ThreeBit.nandOutput
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Compact.length
+#print axioms Rule30.Succinct.Charge.Check.Compact.weight
+#print axioms Rule30.Succinct.Charge.Check.Compact.cost
+#print axioms Rule30.Succinct.Charge.Check.Compact.stage
+#print axioms Rule30.Succinct.Charge.Check.Compact.allowance
+#print axioms Rule30.Succinct.Charge.Check.Compact.aligned
+}
