@@ -175147,3 +175147,16 @@ audit_batch {
 #print axioms Rule30.Succinct.Word.copies_bit
 #print axioms Rule30.Succinct.Word.zeros_expand
 }
+audit_batch {
+#print axioms Rule30.Succinct.blank_read
+#print axioms Rule30.Succinct.Seed.before
+#print axioms Rule30.Succinct.Seed.inside
+#print axioms Rule30.Succinct.Seed.after
+#print axioms Rule30.Succinct.Seed.tail
+#print axioms Rule30.Succinct.Loader.equal
+#print axioms Rule30.Succinct.Loader.orbit
+#print axioms Rule30.Succinct.Loader.event
+#print axioms Rule30.Succinct.Loader.recover
+#print axioms Rule30.Succinct.Loader.preserve
+#print axioms Rule30.Succinct.Loader.correct
+}
