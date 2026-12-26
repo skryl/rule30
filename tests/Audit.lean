@@ -177650,3 +177650,19 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.steer
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.marks
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.display
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.unpack
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.period
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.round
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.repeatTable
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.update
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.masks
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.signed
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.selected
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.pins
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.step
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.motion
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.digits
+}
