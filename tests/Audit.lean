@@ -176519,3 +176519,9 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.adjacent
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.editedClock
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.span
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.literalAt
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.view
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.packed
+}
