@@ -13754,3 +13754,5 @@ import Rule30.BobbinLogicTailTrioSteering
 import Rule30.SuccinctComplexPulse
 import Rule30.SuccinctComplexCost
 import Rule30.SuccinctComplexEnd
+
+import Rule30.SuccinctBalanceCheckBoard

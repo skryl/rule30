@@ -178867,3 +178867,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Nor.offset
 #print axioms Rule30.Succinct.Complex.Nor.single
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.ends
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.arriveHere
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.actual
+}
