@@ -19,6 +19,11 @@ two tables. Three stationary receivers report each sum without a
 supplied clock. A separate two-site input adds a carry at one
 selected record. The expanded counter has exponential length.
 
+[A sequence of full additions](TRIO.md) uses three independent
+compact inputs. Every 32,915 ticks adjacent sites contain the two
+sum digits. The next step tests for zero and one. Each record starts
+in the same phase, and the inputs advance in a predetermined order.
+
 [Two adjacent input cells](PACKET.md) on a single period-67 background
 give NAND at a fixed five-cell detector. A list of such pairs reports
 the first one containing a zero. Binary repeats can put this event
