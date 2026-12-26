@@ -13756,3 +13756,6 @@ import Rule30.SuccinctComplexCost
 import Rule30.SuccinctComplexEnd
 
 import Rule30.SuccinctBalanceCheckBoard
+
+import Rule30.BobbinLogicTailTrioToggle
+import Rule30.BobbinLogicTailTrioMotion
