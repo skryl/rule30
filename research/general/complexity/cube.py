@@ -86,6 +86,9 @@ def check(row, u, v, e, q, k, backend, diagnostics=True, repeat=False):
     pins = [(t+12+j+r, 5+j+r, 23)
             for r in ((0, STRIDE) if repeat else (0,)) for j in (306, 322, 440, 490, 734)]
     probes.extend(pins)
+    if a:
+        probes.extend((t-65+j, -66-j, 2) for j in range(4))
+        probes.append((t-62, -72, 152))
     probes.sort()
     engine, windows = sample(row, probes, backend)
     values = dict(zip(probes, windows))
@@ -113,6 +116,18 @@ def check(row, u, v, e, q, k, backend, diagnostics=True, repeat=False):
         x = values[slot]
         if x[0]+x[12]+x[20]+x[22] != inputs(states[i % 5], u, v, e):
             raise ArithmeticError(("register", engine, slot, x))
+    if negated[9:11] != '11' or contact[7:9] != inputs(a, 0):
+        raise ArithmeticError(("product transition", engine, negated, contact))
+    if a:
+        pairs = [values[t-65+j, -66-j, 2] for j in range(4)]
+        if pairs != ['11', '00', '01', inputs(1-q, 0)]:
+            raise ArithmeticError(("clock", engine, pairs))
+        if diagnostics and not q:
+            window = values[t-62, -72, 152]
+            alternate = Row(window[:3]+'0'+window[4:], -72)
+            _, raw = sample(alternate, [(72, 0, 1), (74, 5, 1)], backend)
+            if raw != ['1', '0']:
+                raise ArithmeticError(("clock sensitivity", engine, raw))
     if diagnostics:
         diagnostic(negated, 13, q ^ a, backend)
         diagnostic(contact, 12, q ^ a, backend)

@@ -77,6 +77,30 @@ A list consisting entirely of 1111, including the empty list,
 remains silent forever. The proof gives no execution guarantee for
 entries after the first failure.
 
+## Two westbound pair observations
+
+The [Grid clock](../../../Rule30/GridRevisitMajorityHigherScanBreak.lean)
+tests one westward step of a pair. Its ordinary successor is 01
+from 00, and 00 from any other pair.
+
+With u, v and e all high, start observing at T − 65 and move one
+site west per tick. The pair starts at sites −66 and −65. The
+[four readings](../../../Rule30/SuccinctWestCubeBeat.lean) are
+11, 00, 01, (NOT q)0. The first two transitions follow the ordinary
+rhythm. A break on the third transition is equivalent to eventual
+detection. On that branch, changing just the emitted high at site
+−69 to zero in a [local cone test](../../../Rule30/SuccinctWestCubeBeatCause.lean)
+prevents the report at T + 10 and reverses the target at T + 12.
+This is a finite clock on the new packet. The original weighted
+oscillator and its unbounded valuation problem remain separate.
+
+A [single transition](../../../Rule30/SuccinctWestCubeBeatProduct.lean)
+at the decision works for every assignment. Sites 1 and 2 read
+11 at T − 1. Sites 0 and 1 then read A, 0 at T. A break occurs
+exactly when the target flips relative to q. An ordinary transition
+gives the alarm at T. There is no assertion of an earlier
+uninterrupted rhythm at these sites.
+
 ## What continues
 
 Let y be the actual result at site 5 at T + 12. A ray starting
@@ -109,6 +133,12 @@ for each setting of the three controls.
 | 440 | s | u, v, e |
 | 490 | s XOR v | u, v, e |
 | 734 | s XOR v XOR (u AND v) | u, v, e |
+
+[Independence holds at every tick](../../../Rule30/SuccinctWestCubeBankTrack.lean).
+Changing q toggles the bit on its ray and preserves every site
+strictly east of that ray, including every other control. In particular
+at delay 440 either target value can occur with the entire eastern
+half fixed. Both initial rows can have arbitrary western continuations.
 
 These register relations use the encoded family, with its other
 sites correlated. They do not establish that arbitrary surrounding
