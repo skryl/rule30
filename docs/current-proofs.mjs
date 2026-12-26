@@ -152,8 +152,20 @@ const threeWaySum=(file,name,line)=>[file,name,"80447fa4a9baab772a31046052189027
 
 const carryContact=(file,name,line)=>[file,name,"914c468663c2b0abfe4f6a23102ef782659980bb",line];
 
+const zeroChoice=(file,name,line)=>[file,name,"0cbc7c2a039262ca80104e8223d97ef4b400970f",line];
+
 export const currentProofs={
   complexity:[
+    ["Can a count change an instruction in a running register bank?",[
+      ["Run two mechanisms on the same row","An alternating signal lets the western controller run undisturbed until the first contact. One local step prepares the controller. On a disabled launch it runs forever.",zeroChoice("SuccinctBalanceCheckLink","history",56)],
+      ["Read every earlier register reply","The panel chooses an address and reads it every 8192 ticks. Input length fixes how many full rounds elapse. Fewer than 1024 low pads suffice for any finite input.",zeroChoice("SuccinctBalanceCheckRun","program",73)],
+      ["Choose a write at a common clock","A zero word flips E by A. A nonzero word flips E by the product of A and B. The three bits are independent of the word. Five adjacent cells produce the result two ticks after the zero test. The next instruction remains open.",zeroChoice("SuccinctBalanceCheckWrite","execute",58)],
+      ["Bound the physical input","The finite patch has linear length between an all-zero west and a fixed period-35 east. This is an explicit construction with an external read at a known time.",zeroChoice("SuccinctBalanceCheckRun","extent",28)],
+    ]],
+    ["What can three compact input words control?",[
+      ["Identify the start from a local signal","The start detector eventually responds exactly on the enabled rows. This detects startup. The clock for reading subsequent sums is external.",zeroChoice("SuccinctBalanceThirdStream","enabled",46)],
+      ["Use adjacent digits of every sum","Each triple produces both digits of its sum every 32,915 ticks. The next step tests whether the sum is zero or one. The three input tables advance in a fixed order.",zeroChoice("SuccinctBalanceThirdStream","stream",57)],
+    ]],
     ["What arithmetic survives after a physical table lookup?",[
       ["Find all sixteen Boolean gates at once","When one of the three sum receivers fires first, sixteen other cells give all binary truth tables on the selected pair. Nearby gates then compute OR, XOR and NOR. The observation time depends on the sum.",carryContact("SuccinctBalanceConsume","clockFree",79)],
       ["Read two digits at a common time","After the start signal, both the sum digit and its carry occupy adjacent cells at a time independent of either table. Their next update produces OR. This holds for every record.",carryContact("SuccinctBalanceHalf","add",70)],
@@ -1736,6 +1748,11 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Can three fixed sites recognize the output of the signed counter?",[
+      ["Report fifteen cases and remain silent on one","The pattern 001 at sites 0, 24 and 91 appears exactly on the accepted four-bit inputs. The shared guard grows with the delay.",zeroChoice("SuccinctWestCubeCounterSelectAlarm","alarm",112)],
+      ["Pin down the first detection","Accepted branches report at the designated time or one or two ticks later. The station needs no external clock to recognize the pattern.",zeroChoice("SuccinctWestCubeCounterSelectAlarm","first",66)],
+      ["Deliver a disturbance across a finite alternating strip","A wrong bit at distance d behind a clean strip gives the first fixed eleven-site mark after exactly d ticks for d at least 45. Both outer regions are arbitrary.",zeroChoice("SuccinctWestCubeBreakStripe","arrive",14)],
+    ]],
     ["Can a moving clock report a decision at a stationary receiver?",[
       ["Deliver a clock break to a fixed detector","After two ordinary steps, a clock break places the command bit at −382. In the increment experiment starting at three, five zeros at sites 0 through 4 eventually appear exactly when the command is high.",carryContact("SuccinctWestCubeCounterAlarm","linked",79)],
       ["Exclude every late false report","On rejection the site at zero stays high from the proposed arrival onward. A finite guard prepared from a fixed reference is shared by both inputs. Its size grows with the delay.",carryContact("SuccinctWestCubeCounterAlarm","pinned",39)],
@@ -2265,6 +2282,11 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["Does the arrival of a computed product affect a register?",[
+      ["Change the timing of the count","A converter holds its internal phase for 58 ticks. A product computed on the orbit can reach any aligned higher level. The layout grows exponentially in the chosen level.",zeroChoice("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerStock","command",84)],
+      ["Update the low two digits","Two independent bits supply a product to add to a population count. Two cells one tick apart give the next two-bit value modulo four.",zeroChoice("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerCompute","outputs",78)],
+      ["Calibrate a separate five-phase register","In the five-phase construction a generated zero bit and an independent timing choice now determine the absolute register value on each visit. The operation repeats every twelve ticks.",zeroChoice("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionCalibrate","disclose",40)],
+    ]],
     ["What can a generated carry do in the eight-phase machine?",[
       ["Add three independent bits in 656 ticks","The carry appears at tick 400 on site −47 and the low digit at tick 656 on site −79. Their weighted sum equals the sum of the three inputs.",carryContact("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchSerialRun","fullAdder",54)],
       ["Carry into a second pair of digits","Two independent two-bit operands and a carry input produce both carries in complemented form at ticks 272 and 528. This gives overflow without yet reading both low digits.",carryContact("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchSerialTwoRun","overflow",49)],
