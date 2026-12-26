@@ -176391,3 +176391,8 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Pair.compile
 #print axioms Rule30.Succinct.West.Wave.Pair.size
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Pair.sizes
+#print axioms Rule30.Succinct.West.Wave.Pair.place
+#print axioms Rule30.Succinct.West.Wave.Pair.trigger
+}
