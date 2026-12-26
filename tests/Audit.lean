@@ -177806,3 +177806,9 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.Feedback.respond
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.Feedback.readMark
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Trio.exactRow
+#print axioms Rule30.Succinct.Charge.Trio.limit
+#print axioms Rule30.Succinct.Charge.Trio.left
+#print axioms Rule30.Succinct.Charge.Trio.same
+}
