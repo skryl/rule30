@@ -13414,3 +13414,7 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchE
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchChoice
 
 import Rule30.SuccinctBalanceCarry
+
+import Rule30.BobbinLogicTailTrioCountdown
+import Rule30.BobbinLogicTailTrioSupply
+import Rule30.BobbinLogicTailTrioController
