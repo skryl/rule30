@@ -178553,3 +178553,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.ordinary
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.panelHistory
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.cell
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.earliest
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.strip
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.out
+}
