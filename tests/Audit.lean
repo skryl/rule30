@@ -175816,3 +175816,10 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Station.west
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Station.stationary
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Packet.table
+#print axioms Rule30.Succinct.West.Wave.Packet.start
+#print axioms Rule30.Succinct.West.Wave.Packet.drift
+#print axioms Rule30.Succinct.West.Wave.Packet.further
+#print axioms Rule30.Succinct.West.Wave.Packet.step
+}
