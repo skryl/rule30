@@ -13149,3 +13149,5 @@ import Rule30.BobbinLogicTailTrioSchedule
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnPatch
 
 import Rule30.SuccinctWestLatch
+
+import Rule30.SuccinctWestLatchWindow

@@ -176509,3 +176509,8 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Latch.recurrence
 #print axioms Rule30.Succinct.West.Latch.explicit
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Latch.localRun
+#print axioms Rule30.Succinct.West.Latch.replay
+#print axioms Rule30.Succinct.West.Latch.retained
+}
