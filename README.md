@@ -45,6 +45,12 @@ in polynomial space and time. Each initial cell holds a constant or a copy
 of an input bit. A [fixed 15-cell alarm](research/bobbin/logic_return/Prime.md)
 can report a true result and stay silent forever on false.
 
+Prediction on explicit rows is NC¹-hard and in P. Two compact
+descriptions can install an exponentially long row. On prescribed
+layouts, both a [timed read](research/general/complexity/SUCCINCT_GATE.md)
+and the [first local report](research/general/complexity/SUCCINCT_FIRST.md)
+are PSPACE-complete prediction problems. [Compare the input models](guide/prediction.md#compact-rows).
+
 A [signed counter](research/bobbin/relay/TWIN_GATED_RUN.md) can grow without
 bound. Its control bit chooses whether to add or subtract. Lean verifies
 every legal step and the first attempted subtraction at zero.
@@ -72,7 +78,7 @@ The [eight-rule queue](research/track/spool/forecast.md) has a physical
 alarm for one rewrite. Repeating it still takes an external reload.
 
 <a name="other-routes-to-universality"></a>
-[Research priorities · 24 December](research/project/handoff/december24.md) ·
+[Research priorities · 25 December](research/project/handoff/december25.md) ·
 [Queues and halting](guide/simulation-status.md) ·
 [Original research plan](research/project/proof_plan/README.md)
 

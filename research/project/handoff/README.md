@@ -1,5 +1,13 @@
 # Rule 30 universality research handoff
 
+**[25 December priorities](december25.md)** · Universality remains open.
+A computed product changes a physical register. The [new low digit](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortForward.lean)
+controls the same digit 628 ticks later. Seek a second independent
+arithmetic instruction that consumes it. For compact inputs,
+[the first of two words](../../general/complexity/SUCCINCT_FIRST.md)
+solves a PSPACE-complete prediction problem on a prescribed layout.
+The expanded program can be exponentially long.
+
 **[24 December priorities](december24.md)** · Universality remains open.
 Start with the [two transfers](../../coupler/stripe_select/BANK_RELAY.md)
 on a growing register. The next target is to use their result as

@@ -1,6 +1,6 @@
 # Programs, queues and the halt signal
 
-[Project overview](../README.md) · [Reading guide](README.md) · [Research priorities](../research/project/handoff/december24.md)
+[Project overview](../README.md) · [Reading guide](README.md) · [Research priorities](../research/project/handoff/december25.md)
 
 The [universality guide](universality.md) compares the approaches. Here the question is which steps the Rule 30 cells perform on one row and where an external reader or another program takes over.
 
@@ -202,7 +202,7 @@ on a mixed-input family. Lean now [decides its halting problem](../research/trac
 for every Weave input at phase 0 or 4. That rules out a universal
 halting reduction to these starts. The [199-ray bridge](../research/general/lamp_stop/CARRIER29_RIM_DUET_BRIDGE.md)
 now uses a zero decision to start the next count. The
-[research priorities](../research/project/handoff/december24.md) focus on
+[research priorities](../research/project/handoff/december25.md) focus on
 reusing a stored result to control later memory operations.
 
 [Compare the constructions](universality.md#where-does-the-computation-happen) ·

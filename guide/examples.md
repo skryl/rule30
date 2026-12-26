@@ -1,6 +1,6 @@
 # Run a program
 
-[Project overview](../README.md) · [Reading guide](README.md) · [Research priorities](../research/project/handoff/december24.md)
+[Project overview](../README.md) · [Reading guide](README.md) · [Research priorities](../research/project/handoff/december25.md)
 
 Choose a computer from the selector at the top of the simulator. Each
 example has playback controls and a shareable link.

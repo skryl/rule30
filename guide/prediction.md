@@ -1,6 +1,6 @@
 # Predicting a cell and simulating other rules
 
-[Project overview](../README.md) · [Reading guide](README.md) · [Research priorities](../research/project/handoff/december24.md)
+[Project overview](../README.md) · [Reading guide](README.md) · [Research priorities](../research/project/handoff/december25.md)
 
 How much computation can a finite row do? The first two sections give constructions. The last section asks whether one can transfer a universal rule to Rule 30 by grouping cells.
 
@@ -65,6 +65,31 @@ row. Predicting one bit on this template is P-complete reading addresses
 high bit first and PSPACE-complete reading low bit first. Both use one
 Rule 30 orbit. [Ordinary prediction](../research/general/complexity/README.md)
 on explicit binary rows still has a gap between NC¹-hardness and P.
+
+## Compact rows
+
+A repetition tree joins literal strings and repeats them by counts
+written in binary. A short tree can print an exponentially long input.
+[Looking up one bit](../research/general/complexity/SUCCINCT_GATE.md)
+at a binary index is P-complete even at tick zero. The lookup itself
+can account for the difficulty.
+
+Two trees can describe disjoint sets of high cells. Combine them once
+and run Rule 30. In the prescribed layout a five-state computation
+uses one stream as data and the other to enable commands. A timed
+read and a [first report](../research/general/complexity/SUCCINCT_FIRST.md)
+at sixteen fixed sites are each PSPACE-complete under polynomial-time
+reductions. In the second problem the observer supplies no clock.
+The answer concerns a finite formula. Later reports are unrestricted.
+
+If [one tree already prints the merged timed layout](../research/general/complexity/SUCCINCT_SINGLE.md),
+the prescribed question is in deterministic logspace. The two-tree
+compiler can require exponentially many bits to merge exactly. For
+arbitrary rows with a supplied binary site and time, one tree gives
+a P-hard lower bound and two give a PSPACE-hard lower bound.
+Both problems are in EXPTIME. The tight bounds remain open.
+[Book pages 329–331](https://rule30.computer/rule30-computer.pdf#page=329)
+illustrate these differences.
 
 ## Can Rule 30 compute every Boolean function?
 

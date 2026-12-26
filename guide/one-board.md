@@ -1,6 +1,6 @@
 # What can already run on one board?
 
-[Project overview](../README.md) · [Reading guide](README.md) · [Research priorities](../research/project/handoff/december24.md)
+[Project overview](../README.md) · [Reading guide](README.md) · [Research priorities](../research/project/handoff/december25.md)
 
 Each link leads to a construction or its Lean statement. The program may specify a finite list of commands in advance. Check which later operations depend on earlier results and how the answer is read.
 
