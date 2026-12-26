@@ -178225,3 +178225,7 @@ audit_batch {
 #print axioms Rule30.Succinct.Ternary.trit
 #print axioms Rule30.Succinct.Ternary.arithmetic
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Compact.spares
+#print axioms Rule30.Succinct.Charge.Check.Compact.layout
+}
