@@ -178135,3 +178135,9 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.ThreeBit.execute
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.ThreeBit.outputs
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.literal
+#print axioms Rule30.Succinct.Charge.Check.expanded
+#print axioms Rule30.Succinct.Charge.Check.literalAt
+#print axioms Rule30.Succinct.Charge.Check.exactRow
+}
