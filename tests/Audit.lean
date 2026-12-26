@@ -176968,3 +176968,12 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.spanSeed
 #print axioms Rule30.Succinct.Charge.same
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.beginAt
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.atSite
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.beats
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.reports
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.table
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.active
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.suppressed
+}
