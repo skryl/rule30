@@ -177702,3 +177702,27 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.atContact
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.contactLimit
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.early
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.arrival
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.stripe
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.last
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.cell
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.approach
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.read
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.band
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.west
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.east
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.start
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.literals
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.lock
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.arrive
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.quiet
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.report
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.first
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.pinned
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.never
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.alarm
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.handoff
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Receiver.linked
+}
