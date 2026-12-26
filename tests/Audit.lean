@@ -176514,3 +176514,8 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Latch.replay
 #print axioms Rule30.Succinct.West.Latch.retained
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.twin
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.adjacent
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.editedClock
+}

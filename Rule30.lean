@@ -13151,3 +13151,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnPatch
 import Rule30.SuccinctWestLatch
 
 import Rule30.SuccinctWestLatchWindow
+
+import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnTwin
