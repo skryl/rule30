@@ -138,6 +138,8 @@ const compactGateProof=(file,name,line)=>[file,name,"130538a9396d2d4b0e9a5add4af
 
 const driftClassification=(file,name,line)=>[file,name,"dd838839e0faf0c8bb81c81898a22822bed84398",line];
 
+const chargedFeedback=(file,name,line)=>[file,name,"f236b0ab9c47b8511281b782d940df9573c9c043",line];
+
 export const currentProofs={
   complexity:[
     ["When can a rigid moving background deliver data?",[
@@ -444,9 +446,13 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Use a remote packet in consecutive physical gates",[
+      ["Apply an independent enable to a moving NAND","A 29-site western patch brings two operands and an enable to a running gate. NAND and the inverted enable arrive side by side. One tick later a raw cell gives the AND of all three inputs.",chargedFeedback("BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleRun","firing",46)],
+      ["Locate the first possible effect of the enable","The rightmost difference between the two enable settings moves east exactly one cell per tick. It reaches the neighbor of the NAND result precisely when that result is ready.",chargedFeedback("BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleRun","cause",71)],
+    ]],
     ["Cross four gate rounds and deliver a remote operand",[
       ["Use five independent input sites over four rounds","The first NAND output reaches another selector. At tick 176 the contact is high precisely when the first three inputs are high and the final pair are not both high. Later data beyond the proved input region is arbitrary.",driftClassification("BobbinRelayRailTwinStageTurnGatedWestEightLogicFifth","cascade",62)],
-      ["Send an AND or NAND packet from arbitrarily far west","Four variable sites in a 27-cell patch provide the two operands and the operation. A periodic controller runs until the patch arrives. The proved spacings grow in a large fixed stride. The result is guaranteed through the gate.",driftClassification("BobbinRelayRailTwinStageTurnGatedWestEightLinkShortRun","firing",103)],
+      ["Send an AND or NAND packet from arbitrarily far west","Four variable sites in a 27-cell patch provide the two operands and the operation. A periodic controller runs until the patch arrives. The first result arrives at tick 1,097,744. The spacing can increase in steps of 137,216 turns.",chargedFeedback("BobbinRelayRailTwinStageTurnGatedWestEightLinkShortRun","firing",103)],
       ["Determine exactly which digits the five-rule input accepts","The installed quotient table accepts precisely residues 1, 3 and 4 under the stated phase-history condition. This reaches the bound for that source encoding. Regenerating the table remains open.",driftClassification("BobbinLogicReturnCyclerTwinProductInletSharp","sharp",51)],
     ]],
     ["A selector supplies the next gate on a repeating six-command cycle",[
@@ -1027,6 +1033,12 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["When does a count change the next instruction?",[
+      ["Test a previous count before writing again","A marker tests whether the previous count exceeds zero or one. Later writes use this marker and can charge another counter. A finite list of such blocks ends at a fixed detector that tests the final count for zero.",chargedFeedback("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerAlarm","alarm",76)],
+      ["Separate two histories at one stationary detector","The words 1100 and 1010 each contain two ones. Different accumulated counts give opposite physical writes at tick 19,581. On the first board the detector stays silent forever. On the second it fires only at tick 2,057,977.",chargedFeedback("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerWitness","distinguish",112)],
+      ["Repeat the conditional program indefinitely","A periodic western supply repeats any fixed nonempty list of these tests and writes on one orbit. The thresholds discard larger magnitudes. The moving tests use fresh space and the repeated program has finite control.",chargedFeedback("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerInfinite","testAt",100)],
+      ["Alternate between one and two on a single orbit","Both counts are positive. A physical test distinguishes them, writes the other value, and repeats every 10,175 ticks. The moving guard reveals the alternating results.",chargedFeedback("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerToggle","polarity",56)],
+    ]],
     ["The history of physical charges selects the next instruction",[
       ["Carry a changing marker through indefinitely many writes","A live marker and the next stored bit set the next charge. The finite word has a periodic continuation and charges accumulate on the same orbit. The continuation eventually alternates the marker.",driftClassification("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerLoop","endless",61)],
       ["Act on a selected pair of physical bits","When the accumulated index fits the table, a fixed station recognizes the selected entry. Its first bit supplies a marker 445 ticks later. At a further physical gate the second bit is accepted only when the first bit is low.",driftClassification("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerRead","execute",131)],
