@@ -176376,3 +176376,10 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Pair.before
 #print axioms Rule30.Succinct.West.Wave.Pair.after
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Pair.split
+#print axioms Rule30.Succinct.West.Wave.Pair.widthAt
+#print axioms Rule30.Succinct.West.Wave.Pair.empty
+#print axioms Rule30.Succinct.West.Wave.Pair.single
+#print axioms Rule30.Succinct.West.Wave.Pair.Holds.join
+}
