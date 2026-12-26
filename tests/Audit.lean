@@ -175239,3 +175239,14 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Mux.replay
 #print axioms Rule30.Succinct.West.Mux.fixed
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.update
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Suffix.one
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Suffix.after
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.period
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.orbit
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.allStates
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.returnEight
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.load
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.bounds
+}
