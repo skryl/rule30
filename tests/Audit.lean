@@ -176501,3 +176501,11 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.patch
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.toggles
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Latch.sizes
+#print axioms Rule30.Succinct.West.Latch.packed
+#print axioms Rule30.Succinct.West.Latch.install
+#print axioms Rule30.Succinct.West.Latch.chain
+#print axioms Rule30.Succinct.West.Latch.recurrence
+#print axioms Rule30.Succinct.West.Latch.explicit
+}

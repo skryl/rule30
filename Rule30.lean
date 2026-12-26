@@ -13147,3 +13147,5 @@ import Rule30.BobbinLogicTailTrioTimer
 import Rule30.BobbinLogicTailTrioSchedule
 
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnPatch
+
+import Rule30.SuccinctWestLatch
