@@ -179160,3 +179160,15 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Offset.sensitivity
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Offset.diagnostic
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Windows.size
+#print axioms Rule30.Succinct.Complex.Windows.crossing
+#print axioms Rule30.Succinct.Complex.Windows.early
+#print axioms Rule30.Succinct.Complex.Windows.late
+#print axioms Rule30.Succinct.Complex.Windows.cover
+#print axioms Rule30.Succinct.Complex.Windows.capacity
+#print axioms Rule30.Succinct.Complex.Windows.bound
+#print axioms Rule30.Succinct.Complex.Windows.channel
+#print axioms Rule30.Succinct.Complex.Windows.physical
+#print axioms Rule30.Succinct.Complex.Windows.agrees
+}

@@ -13829,3 +13829,6 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortLoad
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortCompact
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortAction
+
+import Rule30.SuccinctComplexWindows
+import Rule30.SuccinctComplexPhases
