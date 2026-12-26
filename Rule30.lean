@@ -13405,3 +13405,5 @@ import Rule30.SuccinctBalancePins
 
 import Rule30.BobbinLogicTailTrioGuard
 import Rule30.BobbinLogicTailTrioTransition
+
+import Rule30.SuccinctBalancePatch
