@@ -13578,3 +13578,5 @@ import Rule30.SuccinctTernaryPanel
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerNand
 
 import Rule30.SuccinctBalanceCheckGroups
+
+import Rule30.SuccinctTernaryRead

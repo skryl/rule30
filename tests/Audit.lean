@@ -178219,3 +178219,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Compact.allowance
 #print axioms Rule30.Succinct.Charge.Check.Compact.aligned
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.bitAt
+#print axioms Rule30.Succinct.Ternary.sum
+#print axioms Rule30.Succinct.Ternary.trit
+#print axioms Rule30.Succinct.Ternary.arithmetic
+}
