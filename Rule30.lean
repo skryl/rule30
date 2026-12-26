@@ -13134,3 +13134,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnRanks
 import Rule30.BobbinLogicTailTrioPort
 
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchAdder
+
+import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchTable
