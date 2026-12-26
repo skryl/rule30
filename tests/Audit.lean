@@ -178263,3 +178263,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Ternary.finish
 #print axioms Rule30.Succinct.Ternary.complete
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Compact.outer
+#print axioms Rule30.Succinct.Charge.Check.Compact.edgePhase
+#print axioms Rule30.Succinct.Charge.Check.Compact.physically
+}
