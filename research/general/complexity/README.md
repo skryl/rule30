@@ -30,6 +30,12 @@ compact inputs. Every 32,915 ticks adjacent sites contain the two
 sum digits. The next step tests for zero and one. Each record starts
 in the same phase, and the inputs advance in a predetermined order.
 
+[A three-word adder with carry](TERNARY.md) propagates a trit
+between records. A second layout counts carries of two and uses
+the count to control later gates. For one encoding a single cell
+reports the first triple intersection, with no further hits even
+on the infinite blank suffix. Its observation site moves.
+
 [Two adjacent input cells](PACKET.md) on a single period-67 background
 give NAND at a fixed five-cell detector. A list of such pairs reports
 the first one containing a zero. Binary repeats can put this event

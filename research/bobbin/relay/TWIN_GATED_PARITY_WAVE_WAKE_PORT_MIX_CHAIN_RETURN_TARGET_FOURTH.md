@@ -91,6 +91,37 @@ These results give repeated generated control on a fixed finite
 instruction schedule. They do not supply a writable program counter,
 unbounded conditional branching, or an intrinsic halt signal.
 
+## A separate fourth-bit choice
+
+With m ≥ 11474105, [four launch times](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionQuartet.lean)
+now realize every pair of third and fourth digits. Begin the very
+same command at t + 195 + 20m + 60(1−i) + 120(1−j). Use the common
+bank and settling dates above with m+9 in place of m+3.
+Both original inputs and the fixed backgrounds stay unchanged.
+The third digit is (NOT i) XOR h(u,v). For each i, changing j
+complements F at every tick starting at this common date.
+For the [direct NOR program](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionFourZero.lean),
+the high branch always launches (NOT i) XOR NOR(u,v) from E.
+This controls the next remote write into either version of F.
+All four versions agree on the entire initial data half-line.
+The initial polarity of F for j = 0 remains unspecified. Choosing j
+does not require computing that polarity.
+
+The reason a longer startup works is a second periodicity.
+A [kernel-checked extension](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionLongWord.lean)
+of the 30002 precharge returns after forty ticks through 5733976
+rays. At an additional guard, D + 842374, the usual one-ray growth
+argument cannot force the unknown following bit. Instead the
+[alignment proof](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionSlit.lean)
+waits twenty ticks. If the actual following bit is low, the row has
+reached the reference phase through that bit. If it is high, the
+row matches the twenty-tick phase through that bit, so twenty more
+ticks suffice. The remaining live lanes synchronize by growth.
+As a result 120 ticks of extra precharge preserve the entire
+relevant input to the command. That same 120-tick difference in the
+302 clock represents twenty visits. It leaves C, B, E unchanged
+and [reverses F](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionToggle.lean).
+
 ## Reproduction
 
 From the repository root, with `make orbit_fast` complete, run
