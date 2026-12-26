@@ -178344,3 +178344,11 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.stages
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.bounded
+#print axioms Rule30.Succinct.Charge.Check.Switching.weight
+#print axioms Rule30.Succinct.Charge.Check.Switching.delay
+#print axioms Rule30.Succinct.Charge.Check.Switching.quiet
+#print axioms Rule30.Succinct.Charge.Check.Switching.early
+#print axioms Rule30.Succinct.Charge.Check.Switching.late
+}
