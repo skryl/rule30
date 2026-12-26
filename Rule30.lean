@@ -13819,3 +13819,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortALU
 import Rule30.BobbinLogicTailTrioMeterNext
 
 import Rule30.SuccinctBalanceCheckPins
+
+import Rule30.BobbinLogicTailTrioMeterFeed
