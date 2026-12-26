@@ -12,6 +12,11 @@ fixed western controller. The first r selector visits need at most
 21r eastern cells, regardless of the full input width. This is a
 different input format from the address tables below.
 
+[Rigid eight-tick waves](RIGID.md) have only 205 possible phases.
+On a command phase, keeping 14 eastern sites protects the moving
+contact indefinitely. Keeping 17 protects the entire gate window.
+Both bounds are sharp for these whole-row backgrounds.
+
 What can one predict from one row, and what does the input encoder
 have to do first? The answer changes when a physical row is replaced
 by a program, a symbolic pattern, or a family of possible initial rows.

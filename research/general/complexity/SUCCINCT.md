@@ -65,6 +65,11 @@ this one extra cell. The theorem `West.Mux.replay` gives exact equality
 of all those observations with the full orbit. It says nothing about
 later visits or the rest of the full register.
 
+[Rigid eight-tick waves](RIGID.md) have only 205 possible phases.
+On a command phase, keeping 14 eastern sites protects the moving
+contact indefinitely. Keeping 17 protects the entire gate window.
+Both bounds are sharp for these whole-row backgrounds.
+
 ## Reproduce
 
 ~~~sh
