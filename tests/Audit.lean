@@ -178332,3 +178332,12 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.Mix.Chain.Return.Target.Binary.Countdown.Fusion.Fourth.unchanged
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.Mix.Chain.Return.Target.Binary.Countdown.Fusion.Fourth.halfAdder
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Machine.table
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Machine.options
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Machine.phase
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Machine.four
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Machine.eight
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Machine.each
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Machine.program
+}
