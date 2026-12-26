@@ -178720,3 +178720,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Band.due
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Band.dispatch
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.high
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.background
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.supply
+}
