@@ -13192,3 +13192,6 @@ import Rule30.ComplexityBellRace
 import Rule30.BobbinLogicTailTrioLatch
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerDirect
+
+import Rule30.SuccinctWestCubeFour
+import Rule30.SuccinctWestCubeFourRead

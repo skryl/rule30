@@ -176678,3 +176678,19 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.continueAfter
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.common
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.drop
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.literals
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.disjoint
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.idle
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.anchor
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.set
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.launch
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.triple
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.turns
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.dates
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.sample
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.delayed
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.first
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.nand
+}
