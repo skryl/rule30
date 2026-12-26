@@ -72,6 +72,25 @@ is (NOT a) OR (C AND D AND E AND NOT F). The physical proof
 uses the generated AND as a. This identifies an actual conditional
 dependence without requiring a reset between rounds.
 
+## A fourth round
+
+A [five-site packet](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicFifth.lean)
+runs one round longer on the same 346635 controller, still with
+one positive launch cell per bit.
+
+```text
+W = 0x1fce18998664d5 + 2^5 C + 2^11 D + 2^29 E + 2^38 F + 2^63 G + 2^155 v
+```
+
+Write H for C AND D AND E. At ticks 32, 80 and 128 the contact
+values are NAND(C,D), H and NAND(H,F). The next round gives
+**H AND NOT (F AND G)** at tick 176. The new bit G can change
+this output only when all four previous inputs are high. The
+complete eight-cell input to the tick-160 multiplexer is
+independent of G. In the all-high case, the final command result
+as a function of the tick-128 contact a is a OR NOT G. These
+properties hold for every higher suffix v.
+
 ## Why the selection works
 
 On every eastern word, commands 3 and 4 in succession restrict the
@@ -120,7 +139,7 @@ is ultimately periodic for each chosen cycle. The tests generate
 only the prefix of that fixed west inside the exact observation cone.
 Both AVX-512 and AVX2 checked all register bits through 256 rounds on
 the blank launch, reaching 13,824 bits. The [replay](bobbin_relay_rail_twin_gated_west_eight_logic.py)
-also checks every input case of both branches.
+also checks all 8, 16 and 32 assignments of the three successive input formats.
 
 The conditional gate law holds indefinitely. The independent
 input computations cover a bounded number of rounds. It
@@ -130,7 +149,7 @@ test. Recovering stored history by external inversion would not
 supply that missing access.
 
 ```sh
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicVisit Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicFourRun
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicVisit Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicFifth
 python3 -m unittest tests.python.bobbin.test_bobbin_relay_rail_twin_gated_west_eight_logic
 make orbit_fast
 python3 -m research.bobbin.relay.bobbin_relay_rail_twin_gated_west_eight_logic --deep --backend avx512

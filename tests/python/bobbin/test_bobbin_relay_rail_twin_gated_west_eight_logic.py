@@ -54,3 +54,10 @@ class LogicTests(unittest.TestCase):
                 self.assertEqual(a[15] & 255, 224)
                 self.assertEqual(b[15] & 255, 192)
                 self.assertEqual((a[16] & 1, b[16] & 1), (1, 0))
+
+    def test_fifth(self):
+        for c, d, e, f in product(range(2), repeat=4):
+            a, b = [logic.check_fifth(c, d, e, f, g, 123, "python")[1] for g in range(2)]
+            self.assertEqual(a[0] ^ b[0], 1 << 63)
+            self.assertEqual(a[20] & 255, b[20] & 255)
+            self.assertEqual((a[22] ^ b[22]) & 1, c & d & e & f)

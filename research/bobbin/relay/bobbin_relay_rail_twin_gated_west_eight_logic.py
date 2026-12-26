@@ -149,6 +149,28 @@ def check_four(c, d, e, f, tail=0, backend="auto"):
     return name, w
 
 
+def fifth_word(c, d, e, f, g, tail=0):
+    return (0x1fce18998664d5 + (c << 5) + (d << 11) + (e << 29) + (f << 38)
+            + (g << 63) + (tail << 155))
+
+
+def check_fifth(c, d, e, f, g, tail=0, backend="auto"):
+    """Compare fourth-round use of a fifth independent launch cell."""
+    name, w = replay(RETURN, fifth_word(c, d, e, f, g, tail), 24, backend)
+    b = c & d & e
+    observed = tuple(w[t] & 1 for t in (4, 10, 16, 22))
+    if observed != (1-(c & d), b, 1-(b & f), b & (1-(f & g))):
+        raise ArithmeticError(("four rounds", observed))
+    if b & f:
+        for arg in (0, 1):
+            v = (w[16] & ~1) | arg
+            for op in (3, 5, 3, 4, 6, 6):
+                v = transfer(op, v)
+            if v & 1 != (arg | (1-g)):
+                raise ArithmeticError("third return function")
+    return name, w
+
+
 def check_cycle(cycles, backend):
     name, w = replay(CLOCK, 0, 6*cycles, backend)
     muxes = set()
@@ -184,6 +206,9 @@ def main():
     for c, d, e, f in product(range(2), repeat=4):
         check_four(c, d, e, f, backend=opt.backend)
     print("verified all 16 four-site launches")
+    for c, d, e, f, g in product(range(2), repeat=5):
+        check_fifth(c, d, e, f, g, backend=opt.backend)
+    print("verified all 32 five-site launches")
 
 
 if __name__ == "__main__":
