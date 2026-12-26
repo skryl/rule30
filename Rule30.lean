@@ -13445,3 +13445,5 @@ import Rule30.SuccinctBalanceAdder
 import Rule30.SuccinctWestCubeCounterFrame
 import Rule30.SuccinctWestCubeCounterBeat
 import Rule30.SuccinctWestCubeCounterClean
+
+import Rule30.BobbinLogicTailTrioReader
