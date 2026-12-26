@@ -176908,3 +176908,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.silent
 #print axioms Rule30.Succinct.Charge.selected
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.pair
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.chain
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.pins
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.register
+}

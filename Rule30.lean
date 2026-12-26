@@ -13241,3 +13241,5 @@ import Rule30.BobbinLogicTailTrioDelay
 import Rule30.SuccinctBalanceEast
 
 import Rule30.SuccinctBalanceRead
+
+import Rule30.SuccinctWestCubeBankPins
