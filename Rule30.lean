@@ -13600,3 +13600,5 @@ import Rule30.SuccinctBalanceCheckInstall
 import Rule30.SuccinctBalanceCheckCost
 
 import Rule30.SuccinctTernaryWires
+
+import Rule30.SuccinctBalanceCheckProgram

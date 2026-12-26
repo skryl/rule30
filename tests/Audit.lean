@@ -178282,3 +178282,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Ternary.literal
 #print axioms Rule30.Succinct.Ternary.fixed
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Compact.compiled
+#print axioms Rule30.Succinct.Charge.Check.Compact.bounded
+#print axioms Rule30.Succinct.Charge.Check.Compact.installed
+#print axioms Rule30.Succinct.Charge.Check.Compact.runProgram
+}
