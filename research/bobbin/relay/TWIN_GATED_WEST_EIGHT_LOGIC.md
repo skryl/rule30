@@ -1,0 +1,106 @@
+# A computed NAND controls the next multiplexer
+
+A fixed six-command [WestEight cycle](TWIN_GATED_WEST_EIGHT_LOOP.md)
+routes the result of one round to two physical inputs of the next.
+Three initial sites carry independent positive bits. The third lies
+outside the light cone of the first result. All later operations
+take place on the same Rule 30 orbit.
+
+## The two-round branch
+
+Use the cycle **3, 4, 6, 6, 3, 5** forever. Write the finite eastern
+word low bit first, starting at site zero. For Boolean inputs C, D,
+E and any nonnegative integer v, load
+
+```text
+W = 0x9baca4d5 + 2^5 C + 2^11 D + 2^35 E + 2^63 v.
+```
+
+Changing one input changes exactly one initial cell. The western
+controller is fixed. At tick 8t, pin i means site i−t. Let Z denote
+NAND(C,D).
+
+| Tick | Physical cells | Result |
+| ---: | --- | --- |
+| 16 | pins 0, 4, 6 | 1, 1, C |
+| 24 | pins 0, 2, 5 | C, 1, D |
+| 32 | pin 0 at −4 | Z |
+| 64 | pins 0 and 6 | both NOT Z |
+| 64 | pin 4 | C AND D AND NOT E |
+| 72 | pin 0 at −9 | 1 if Z, otherwise NOT E |
+
+The last bit is NAND(C,D,E). The cone of site −4 at tick 32
+ends at initial site +28. Input E at +35 cannot affect that result.
+
+The [return proof](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicBranch.lean)
+checks more than equality between observations. Take the actual
+higher cells of the tick-32 word. As a Boolean function of the low
+cell a, the next four transfers produce **NOT a** on pins 0 and 6
+for either argument. The physical proof substitutes the actual low
+cell using `Return.unchanged`. No intervention, readout or additional
+input is part of the run.
+
+## Why the selection works
+
+On every eastern word, commands 3 and 4 in succession restrict the
+low byte to a set of 31 possibilities. The next command 6 is
+exactly the following multiplexer on this set.
+
+```text
+A = pin 0     B = pin 4     C = pin 6
+Y = if C then B else NOT A
+```
+
+Eight ticks later, Y is the new pin 0. The following command 6 reads
+it and two other cells. If the new pin 2 is high, this command computes
+NAND(Y, pin 5). High A and B guarantee the enable. The full action
+when disabled is also [proved](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicEnable.lean).
+The [kernel certificate](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogic.lean)
+allows every assignment on the unseen eastern cells at each step,
+so these identities apply at all rounds. They also apply when
+additional data remain in v.
+
+## All assignments on a single orbit
+
+The distinct cycle **3, 4, 6, 6, 7, 5** provides a short test of both
+modes after startup. Give this cycle a completely blank east. The
+[visit theorem](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicVisit.lean)
+checks that the same row exhibits all eight triples (A,B,C) in
+rounds 1 through 26, with round zero omitted. It also exhibits
+all eight combinations of Y, the second operand and the enable
+in rounds 1 through 20. At ticks 696 and 2904 the complete command
+input bytes are 183 and 182. They agree on seven inputs. Only the
+returned Y differs. The physical outputs eight ticks later are
+zero and one.
+
+[Positive inputs](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicPins.lean)
+can separately load any triple in the first round of this cycle.
+The word is 58640 + 5A + 576B + 32C with arbitrary data beyond
+the first 21 sites. A second loader uses 3285 + 32C + 4096D and
+permits an arbitrary suffix after 29 sites. For D high a change to
+initial site +5 alters just Y within the eight inputs to the NAND.
+
+## Scope and reproduction
+
+Both [controllers](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicClock.lean)
+gain 54 cells per round, preserving the launch information. The west
+is ultimately periodic for each chosen cycle. The tests generate
+only the prefix of that fixed west inside the exact observation cone.
+Both AVX-512 and AVX2 checked all register bits through 256 rounds on
+the blank launch, reaching 13,824 bits. The [replay](bobbin_relay_rail_twin_gated_west_eight_logic.py)
+also checks every input case of the two-round branch.
+
+The conditional gate law holds indefinitely. The independent
+three-input computation covers a bounded number of rounds. It
+remains open how to supply arbitrarily many independently selected
+future operands to this mechanism and to implement a physical halt
+test. Recovering stored history by external inversion would not
+supply that missing access.
+
+```sh
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicVisit Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicBranch
+python3 -m unittest tests.python.bobbin.test_bobbin_relay_rail_twin_gated_west_eight_logic
+make orbit_fast
+python3 -m research.bobbin.relay.bobbin_relay_rail_twin_gated_west_eight_logic --deep --backend avx512
+python3 -m research.bobbin.relay.bobbin_relay_rail_twin_gated_west_eight_logic --deep --backend avx2
+```
