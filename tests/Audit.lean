@@ -176553,3 +176553,9 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Pair.cruiseSlot
 #print axioms Rule30.Succinct.West.Wave.Pair.both
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Pair.execute
+#print axioms Rule30.Succinct.West.Wave.Pair.load
+#print axioms Rule30.Succinct.West.Wave.Pair.standard
+#print axioms Rule30.Succinct.West.Wave.Pair.output
+}
