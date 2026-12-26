@@ -12,6 +12,11 @@ fixed western controller. The first r selector visits need at most
 21r eastern cells, regardless of the full input width. This is a
 different input format from the address tables below.
 
+[Binary addressing by a physical counter](CHARGE.md) retrieves a bit
+from an independent compact table and feeds the next gate. A second
+installation takes a common address into two tables and continues with
+their pointwise NOR. The expanded counter has exponential length.
+
 [Two adjacent input cells](PACKET.md) on a single period-67 background
 give NAND at a fixed five-cell detector. A list of such pairs reports
 the first one containing a zero. Binary repeats can put this event
