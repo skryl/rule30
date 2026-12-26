@@ -13439,3 +13439,5 @@ import Rule30.SuccinctWestCubeCounterSixRun
 import Rule30.SuccinctWestCubeCounterShift
 
 import Rule30.SuccinctBalanceOperandSeed
+
+import Rule30.SuccinctBalanceAdder

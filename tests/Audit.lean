@@ -177670,3 +177670,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Double.Carry.enough
 #print axioms Rule30.Succinct.Charge.Double.Carry.install
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Double.Carry.cost
+#print axioms Rule30.Succinct.Charge.Double.Carry.installed
+#print axioms Rule30.Succinct.Charge.Double.Carry.adder
+}
