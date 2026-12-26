@@ -13157,3 +13157,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnTwin
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnPack
 
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnCost
+
+import Rule30.BobbinLogicTailTrioCost
