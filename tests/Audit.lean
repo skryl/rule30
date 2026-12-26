@@ -178786,3 +178786,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Sheet.loaded
 #print axioms Rule30.Succinct.Complex.Sheet.linear
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.quietTrace
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.contents
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.accurate
+}
