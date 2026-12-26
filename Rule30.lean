@@ -13521,3 +13521,5 @@ import Rule30.SuccinctWestCubeCounterSelectTap
 import Rule30.SuccinctWestCubeCounterSelectAlarm
 
 import Rule30.SuccinctBalanceCheckField
+
+import Rule30.BobbinLogicTailTrioRecharge
