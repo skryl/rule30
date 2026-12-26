@@ -134,8 +134,15 @@ const fanProof=(file,name,line)=>[file,name,"4a73b919c53d42d067f7ec02fbf180ac530
 
 const joinProof=(file,name,line)=>[file,name,"2be01510ba961b8ff1a78e51aa3f0a240343bc7d",line];
 
+const compactGateProof=(file,name,line)=>[file,name,"130538a9396d2d4b0e9a5add4afb3f72e824fe8e",line];
+
 export const currentProofs={
   complexity:[
+    ["Compact inputs on one ordinary Rule 30 orbit",[
+      ["Read an exponential word by address","A binary code for a block repeated two to the n times costs another 2n + 5 bits. The parser and cell reader both work without printing the full word.",compactGateProof("SuccinctCode","exponent",117)],
+      ["Keep the same detector at every tick","Replacing a compact input by the finite patch it spells leaves every detector observation unchanged. The two background periods are fixed for the whole machine.",compactGateProof("SuccinctSeed","event",82)],
+      ["Bound the cells needed for a selector replay","The first r selector visits use at most 21r eastern input sites, even if the rest of the word is exponentially longer. The selectors eliminate the last cell of the usual output cone.",compactGateProof("SuccinctWestMux","replay",89)],
+    ]],
     ["Which moving zero columns can admit variable commands?",[
       ["Space two zero columns eight cells apart","Pulses two or three ticks apart propagate through this strip. Its next cell toggles at each pulse.",pulseRoute("ComplexityGap","read",69)],
       ["Issue a command every six ticks","Two different six-tick patterns give a hold or toggle. The instruction and the running parity are visible at fixed offsets on the same orbit.",pulseRoute("ComplexityGapStock","execute",111)],
@@ -430,6 +437,12 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["A selector supplies the next gate on a repeating six-command cycle",[
+      ["Feed a selected value into NAND","Three cells of a growing register supply the selector. When the two source cells are high, the selection bit passes through and enables a NAND with another register cell eight ticks later.",compactGateProof("BobbinRelayRailTwinStageTurnGatedWestEightLogicClock","feed",95)],
+      ["Exercise all selector inputs on one orbit","With blank data on the east, all eight triples of input values occur under one fixed cycle. The proof gives a visit for each triple. Supplying a chosen sequence remains open.",compactGateProof("BobbinRelayRailTwinStageTurnGatedWestEightLogicVisit","allMux",48)],
+      ["Isolate the returned bit in the next instruction","At ticks 696 and 2904 the eight input cells of the second gate differ only in the selector result. The physical outputs eight ticks later are zero and one.",compactGateProof("BobbinRelayRailTwinStageTurnGatedWestEightLogicVisit","singleChange",76)],
+      ["Distinguish every marked input after any number of turns","An end bit records trailing zeroes. The growing eastern register still distinguishes every pair of distinct words at every turn of an arbitrary fixed cycle. An instruction for reading any chosen bit is still missing.",compactGateProof("SuccinctWest","retained",93)],
+    ]],
     ["From the first head to the second append",[
       ["Two complete writes of the eight-rule source","The first tape supplies the head and length used by the next step, including a second nonempty append. The result holds for every nonempty initial queue of the fixed universal program.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReturnFixed","Return.fixed",71)],
       ["Change the whole cyclic tag table","For any cyclic tag program the construction gives the tape and phase through two steps, including exhaustion. The prepared shift bank depends on the initial length and appendants.",arrayProof("BobbinRelayRailTwinStageTurnGatedBundleChoiceChainTagReturnFixed","Return.stepsTwo",60)],
@@ -1619,6 +1632,10 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["An address bit controls a recurring write",[
+      ["Choose which address allows a toggle","Seventeen sites return every 32 ticks with updated data. A stored bit chooses the low address that allows a write when the high address is zero. The new accumulator controls the next handoff.",compactGateProof("CouplerStripeSelectBankVoteEastRulerProgramDriveBoard","execution",61)],
+      ["Change a physical handoff with a single site","At zero address, the mode and accumulator occupy independent sites. Changing either reverses the decision to pass the signal immediately.",compactGateProof("CouplerStripeSelectBankVoteEastRulerProgramDriveBoard","switch",68)],
+    ]],
     ["Computed choices reach deeper records",[
       ["Reuse both the operand and the enable","Three moving cells run a conditional write every 2,048 ticks. Two newly computed bits return directly as inputs to the next round.",joinProof("CouplerStripeSelectBankVoteResult","Vote.forever",46)],
       ["Recognize each round on all eight inputs","A 38-cell spatial test identifies the start of every round without an external tick count.",joinProof("CouplerStripeSelectBankVoteClockResult","Clock.every",63)],

@@ -107,7 +107,7 @@ import {strikeStep,strikeTick,strikeLast} from "../../docs/strike-lab.mjs";
       }
     }
   }
-  assert.equal(titles.size,2332);
+  assert.equal(titles.size,2341);
   assert.equal(roadmap().match(/class="proof-item"/g).length,titles.size);
 }
 
