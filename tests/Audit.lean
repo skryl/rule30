@@ -176301,3 +176301,11 @@ audit_batch {
 #print axioms Rule30.WriteChain.Switch.Register.Cycle.triple
 #print axioms Rule30.WriteChain.Switch.Register.Cycle.blocks
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Pair.initial
+#print axioms Rule30.Succinct.West.Wave.Pair.pins
+#print axioms Rule30.Succinct.West.Wave.Pair.unchanged
+#print axioms Rule30.Succinct.West.Wave.Pair.steps
+#print axioms Rule30.Succinct.West.Wave.Pair.early
+#print axioms Rule30.Succinct.West.Wave.Pair.later
+}
