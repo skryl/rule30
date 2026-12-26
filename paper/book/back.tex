@@ -14,7 +14,7 @@ The queue simulator includes two kinds of playback. In the assisted view, 26-cel
 \sectiontitle{Read the formal statement}
 A Lean link takes you to a source file. Look at the parameters and hypotheses before reading the conclusion. In particular, a theorem that assumes every returned bit arrives in order still needs a physical proof of that assumption. A measured return is useful evidence for a particular row.
 
-The Rule 30 sources are pinned to revision \proofpin. For a small check using the repository's Lean toolchain, run the following commands at that revision. The first module checks a register. The second checks the result with an external verifier.
+The source links use pinned revisions. The following examples use \proofpin. For a small check using the repository's Lean toolchain, run the following commands at that revision. The first module checks a register. The second checks the result with an external verifier.
 \begin{quote}\small\ttfamily
 lake build Rule30.Register\\
 lake build Rule30.TrackPairReadSnapshotTheorem

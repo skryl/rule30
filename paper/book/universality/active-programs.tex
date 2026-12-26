@@ -1,0 +1,198 @@
+\study{blankmeter}{SOURCE PROGRAMS \quad / \quad FIVE RULES}{Two counts choose different instructions}
+A useful test for a branch is to arrange for the \emph{same} number to reach the next instruction on both paths. If the next answers differ, look for the extra information that survived. In the \readat{proofnext}{five-rule queue} a short population of marks carries that information.
+
+\sectiontitle{Start with no marks}
+Use a field made of copies of label 1 followed by a single 2. Start with the 2 alone. Three consecutive visits at phase 4 insert one mark. Three visits at phase 1 leave the empty field unchanged. The preceding calculation decides which of these triples comes first. The next nine visits all use phase 4.
+
+Write $z$ for any nonnegative integer. Both inputs below are transformed into $10z+1$ on the same sweep schedule. The field is still growing.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lcrrr@{}}
+\toprule
+Input & First triple & Marks at 300 & Marks at 336 & Result at 901\\
+\midrule
+$25z+1$ & \code{111} & 3 & 15 & $6z+3$\\
+$25z+3$ & \code{444} & 4 & 16 & $4z+1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Times in this table count complete sweeps of the binary queue. The labels abbreviate fixed parts of the queue encoding.}
+
+\sectiontitle{Use the remainder}
+Each group of five marks disappears while preserving the phase history used to read it. The remaining zero or one marks before the 2 select different exit histories. Reading the field consumes ten sweeps. The control then reconstructs the operand and starts another calculation.
+
+\trial{Try $z=1$.}Inputs 26 and 28 both deliver 11. The first route writes 15 marks and eventually returns 9. The second writes 16 marks and returns 5. The source table never changes.
+
+\aside{The preceding computation supplies the choice. The initial queue still supplies the time of the read and a finite store of control material. The proof concerns the queue itself. Transferring this behavior to one Rule 30 orbit is a further requirement.}
+
+\evidence{\proofat{Rule30/BobbinLogicTailTrioMeter.lean}{Meter}\quad
+\proofat{Rule30/BobbinLogicTailTrioMeterNext.lean}{Reentry}\quad
+\proofat{Rule30/BobbinLogicTailTrioMeterFeed.lean}{Generated choice}\quad
+\proofat{research/bobbin/logic_return/TrioMeter.md}{Binary replays}}
+
+\study{delayedlow}{PHYSICAL CONTROL \quad / \quad ARITHMETIC}{Where did the low digit go?}
+Take two independent input bits $p,q$ and compute $a=p\land q$ in Rule 30. On one board this bit acts on four stored digits. It selects a displacement $d$ between 0 and 15, in the sense that a fixed choice of $d$ adds $d$ on a high command and zero on a low one.
+
+\sectiontitle{Look before and after the write}
+For an input word $w$ and nonnegative $j$ let $m$ be the number of ones in $w$ plus $427j$. At a time common to both commands, four cells display $m$ modulo 16 and a fifth displays $a$. Four ticks later the low digit of $m+a$ and the complement of the next digit are available. A later read gives four digits of $m+da$ modulo 16. Its time can depend on $a$.
+
+Choose $d=1$, an empty $w$, $j=0$ and two high inputs. The product, first low digit and delayed low digit on the ordinary orbit are all high.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrll@{}}
+\toprule
+Tick & Site & Quantity & Bit\\
+\midrule
+13,709 & $-5{,}265$ & Command & 1\\
+13,713 & $-5{,}267$ & Low digit after adding & 1\\
+14,341 & $-4{,}639$ & Low digit at the later read & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sectiontitle{Test dependence separately}
+The last two positions differ by 628 sites and 628 ticks. A difference at the rightmost changed site propagates one site east on every tick. This makes the diagonal a precise diagnostic.
+
+In a comparison run, replace only the first low digit by $b$. The later low digit becomes $b$. This holds for either value forced at the earlier command site. On the original high-command path with $d=1$ the two low digits agree for every $w$ and $j$.
+
+\aside{The ordinary run has no interventions. The comparisons tell us which cell transmits the value. A later instruction still needs to use it while keeping access to the rest of the number.}
+
+\evidence{\proofat{Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortApply.lean}{Register}\quad
+\proofat{Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortAction.lean}{Displacement}\quad
+\proofat{Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortMemory.lean}{Two dates}\quad
+\proofat{Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortForward.lean}{Causal test}\quad
+\proofat{tests/python/general/test_lamp_stop_carrier29_rim_duet_memory.py}{Replay}}
+
+\study{sixmoving}{PHYSICAL CONTROL \quad / \quad TWO REGISTERS}{Six cells run a list of gates}
+Count the ones in $w$ and add one for each position where two other words $x,y$ are both high. Let $A$ say whether the total is positive. This bit is computed on the row. Supply a separate bit $B$ and a finite list of two-input Boolean functions.
+
+\sectiontitle{Read the same six places in a moving frame}
+At the beginning of a command the sites from east to west hold
+\[
+                 A\quad 0\quad 1\quad 1\quad B\quad 0 .
+\]
+Three fresh cells to the west direct a turn. Each turn takes two ticks and shifts the six sites one place west. A command takes between two and ten turns. It restores the format above with new register values.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llccr@{}}
+\toprule
+Operation & Incoming triples & New $A$ & New $B$ & Ticks\\
+\midrule
+Equality & \code{77} & $[A=B]$ & $B$ & 4\\
+Complement & \code{7171} & $\neg A$ & $B$ & 8\\
+Exclusive OR & \code{717177} & $A\oplus B$ & $B$ & 12\\
+AND & \code{717527177} & $A\land B$ & 0 & 18\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{For three cells $b,c,d$ in order from east to west the printed digit is $b+2c+4d$. The same string works for all four register states.}
+
+All sixteen functions can be installed. In this instruction set the eight tables with an even number of ones preserve $B$. The other eight clear it. The proof identifies the two actual output sites of each command with the input sites of the next.
+
+\sectiontitle{Follow a short run}
+Take $w=0$, $x=y=1$ and $B=1$. At tick 9669, $A$ is at site 1078. Exclusive OR gives $(0,1)$ at tick 9681 with the first site at 1072. Complement then gives $(1,1)$ at tick 9689 with the first site at 1068.
+
+\aside{With program and $B$ fixed, each initial cell depends on at most one digit of $w,x,y$. Preparing the command field can use earlier commands. The list runs once and has finite length.}
+
+\evidence{\proofat{Rule30/SuccinctBalanceCheckSocket.lean}{Count}\quad
+\proofat{Rule30/SuccinctBalanceCheckPairText.lean}{Commands}\quad
+\proofat{Rule30/SuccinctBalanceCheckPairProgram.lean}{Installation}\quad
+\proofat{Rule30/SuccinctBalanceCheckPairRead.lean}{Every step}\quad
+\proofat{research/general/complexity/DOT_PROGRAM.md}{Replay}}
+
+\study{recurringpair}{PHYSICAL CONTROL \quad / \quad REUSE}{Which part of a program returns?}
+The \readat{sixmoving}{six-cell register} accepts any finite list. A different construction answers a question about reuse. Can one row run the same instructions on both input values, again and again?
+
+\sectiontitle{Two visits to the same tables}
+Choose any two one-bit functions $u,v$. Prepare 45 sites from $-44$ through 0 on a blank line. A ray $r$ at tick $t$ means the ordinary site $t+r$. Put $P=1{,}048{,}576m$ for any nonnegative integer $m$.
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Start $t$ & Ray $-38$ at $t$ & Ray $-41$ at $t+3$ & Ray $-44$ at completion\\
+\midrule
+$P+988$ & 1 & $u(1)$ & $v(u(1))$\\
+$P+9180$ & 0 & $u(0)$ & $v(u(0))$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first result is the physical argument to the next function. For example, taking both functions to be complementation gives the successive values $1,0,1$ on one visit and $0,1,0$ on the other. The same initial row supplies both visits for every $m$.
+
+An extra list of $n$ unary operations needs $3n$ more cells. One can tune this extension to either visit. Its prescribed actions then recur on that visit every $1{,}048{,}576\cdot4^n$ ticks. The other visit reaches the extension too, but may encounter different actions.
+
+\sectiontitle{A separate counter with a distant fourth bit}
+In the five-phase construction a selector chooses the locations of three bits $B,E,F$. After initialization each six-tick visit gives
+\[
+ B'=\neg B,\qquad E'=E\oplus B,\qquad F'=F\oplus\neg(B\lor E).
+\]
+The last update can occur at offset 5,733,981. Changing the launch delay by 120 ticks reverses $F$ while preserving the selector, $B$ and $E$. Its absolute starting value remains undetermined.
+
+\aside{Repetition supplies more visits. A general computer must also let the results of those visits change the future program or its data.}
+
+\evidence{\proofat{Rule30/CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchRelayDualPair.lean}{Repeated reads}\quad
+\proofat{Rule30/CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchRelayDualTape.lean}{Extension}\quad
+\proofat{Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionExecution.lean}{Counter}\quad
+\proofat{research/bobbin/relay/TWIN_GATED_PARITY_WAVE_WAKE_PORT_MIX_CHAIN_RETURN_TARGET_FOURTH.md}{Fourth bit}}
+
+\study{threecarry}{PHYSICAL CONTROL \quad / \quad CARRY}{Which addition first made a carry of two?}
+Add three binary words from the low end. The carry $c$ entering a position can be 0, 1 or 2. For incoming digits $x,y,z$ write
+\[
+ N=c+x+y+z,\quad s=N\bmod 2,\quad c'=\lfloor N/2\rfloor .
+\]
+The next physical record receives $c'$. After $k$ records the low $k$ sum digits plus $2^k$ times the carry equal the sum of the low $k$ digits of the three inputs.
+
+\sectiontitle{Turn the carry into a test}
+A second layout adds one pulse to a stored count whenever an outgoing carry equals two. To detect a common high, replace each input position by a group of four records. For three positions that are present in the words, the group is as follows.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lccc l@{}}
+\toprule
+Record & First & Second & Third & Effect\\
+\midrule
+$4k$ & $x$ & $y$ & 0 & Write $x\land y$ into the carry\\
+$4k+1$ & 1 & 1 & $z$ & A carry of two requires $x=y=z=1$\\
+$4k+2$ & 0 & 0 & 0 & Reduce the carry to at most one\\
+$4k+3$ & 0 & 0 & 0 & Restore the carry to zero\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The counter survives the zeros. A gate uses the old count to pass the new triple product only when no previous position has passed. With two consecutive common highs the reports are 1 and 0, although the count rises from zero to two. The proof also handles inputs of unequal length. Missing digits contribute entire zero groups.
+
+\sectiontitle{One site per group}
+Put $j=4k+1$ and $t=116{,}796+137{,}904j$. At tick $t$ the ordinary site $t-165{,}293-195{,}134j$ is high exactly at the first common high. All later samples, including those beyond the finite words, are low.
+
+\aside{The counter controls the gate in the cells. An external observer still moves to the prescribed site for each record. The question on the next page is how to bring a moving event to a fixed place.}
+
+\evidence{\proofat{Rule30/SuccinctTernaryStream.lean}{Addition}\quad
+\proofat{Rule30/SuccinctTernaryMeterCycle.lean}{Four records}\quad
+\proofat{Rule30/SuccinctTernaryMeterFlash.lean}{First common high}\quad
+\proofat{research/general/complexity/TERNARY.md}{Replays}}
+
+\study{missedstripe}{OBSERVATION LIMITS \quad / \quad RECEPTION}{A moving event misses a fixed receiver}
+A pair of cells moves one site west on every tick. After startup it alternates between \code{00} and \code{01} until a memory bit breaks the rhythm. The first break reveals that a weighted count is positive. Can a stationary observer receive this event?
+
+\sectiontitle{What the receiver accepts}
+Set out an alternating strip ending at site zero, with a 1 at zero. Make the first error at site $-d$, where $d\ge45$. Sites $-d+1$ through 0 must agree with the strip. Both exterior continuations are arbitrary.
+
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.65cm]
+\foreach \i in {0,...,10} {
+  \pgfmathtruncatemacro{\b}{mod(\i,2)==0 && \i>0 ? 1 : 0}
+  \ifnum\b=1 \fill[teal] (\i,0) rectangle +(0.96,1);\else \fill[navy] (\i,0) rectangle +(0.96,1);\fi
+  \node[text=white,font=\ttfamily] at (\i+.48,.5) {\b};
+  \node[font=\scriptsize\sffamily,text=graytext] at (\i+.48,-.37) {\i};
+}
+\draw[rust,very thick] (0,1.18)--(.96,1.18);
+\end{tikzpicture}
+\end{center}
+\captext{The eleven fixed sites at tick $d$. The first bit differs from the alternating reference. Lean excludes this report at all earlier ticks.}
+
+\sectiontitle{Compare the two ends of the proposed connection}
+Follow either member of the oscillator's first broken pair east at one site per tick. The required alternating strip must begin immediately to its east. For a sufficiently late break two adjacent sites there are already equal. Reversing the local update through a small number of steps extends the exclusion.
+
+For every positive count on the weighted board with a low marker and enough memory to reach the break, neither ray works at delays 0 through 6. When the first changed memory offset is at least six, this holds through delay 13.
+
+\aside{The fixed receiver has a proof for every $d\ge45$. The emitter fails its input condition on these early rays. A receiver that recognizes the actual pattern left by the moving pair, or an intervening circuit that prepares the strip, could escape this obstruction.}
+
+\evidence{\proofat{Rule30/SuccinctWestCubeBreakStripe.lean}{Receiver}\quad
+\proofat{Rule30/GridRevisitMajorityHigherScanStripeEarly.lean}{Every break}\quad
+\proofat{Rule30/GridRevisitMajorityHigherScanStripeDelay.lean}{Delay}\quad
+\proofat{research/general/grid_revisit/MAJORITY_SCAN_STRIPE.md}{Coordinates and checks}}

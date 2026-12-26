@@ -7,6 +7,15 @@
 \liststudy{proofbounded}{Why the tested span must grow}
 \liststudy{proofalternatives}{Other ways to recognize a halt}
 \liststudy{proofnext}{Five rules and direct transfers}
+\liststudy{blankmeter}{Two counts choose different instructions}
+\liststudy{delayedlow}{Where did the low digit go?}
+\liststudy{sixmoving}{Six cells run a list of gates}
+\liststudy{recurringpair}{Which part of a program returns?}
+\liststudy{threecarry}{Which addition first made a carry of two?}
+\liststudy{missedstripe}{A moving event misses a fixed receiver}
+\liststudy{inputsize}{What counts as one input?}
+\liststudy{firstsheets}{Two words and the first report}
+\liststudy{onerepeat}{Why the two words are hard to merge}
 \liststudy{finish}{What remains to be discovered?}
 \finishlist
 
@@ -114,6 +123,10 @@ The pairs give $(1,0)\longrightarrow(0,1)\longrightarrow(0,2)$. The first schedu
 
 \evidence{\source{BobbinHingeResult}{Delayed choice}\quad\href{\site\#simulator?computer=bobbin\&study=feedback}{Five-rule simulation}\quad\notes{PENTA_TOLL_SWIFT_RIPPLE}{Measured returns}\\
 \source{PentaTollSwiftBootSoloRippleCapacity}{Finite transfer}\quad\href{\site\#simulator?computer=universal\&study=transfer}{Two-counter simulation}}
+
+\newcommand{\proofat}[2]{\href{\repo/blob/54b635f2df8f1c7fc49937fcaff606e4d91c32f8/#1}{#2}}
+\input{universality/active-programs.tex}
+\input{universality/compact-inputs.tex}
 
 \study{finish}{THE COMMON GOAL}{What remains to be discovered?}
 The six approaches share a question. After the initial row is prepared, which part of the computation is still being supplied from outside? A reader can recognize a local event, reconstruct a sequence of commands or check a proposed history. Those activities need different resources.

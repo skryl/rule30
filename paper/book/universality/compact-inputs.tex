@@ -1,0 +1,84 @@
+\study{inputsize}{PREDICTION \quad / \quad INPUT SIZE}{What counts as one input?}
+Write \code{01} a million times. The result has two million bits. An instruction to repeat the pair needs only the pair, a count and a little syntax. Both descriptions start the same Rule 30 orbit. Their lengths give quite different measures of the cost of prediction.
+
+\sectiontitle{An explicit cone}
+Supply $2t+1$ consecutive bits and ask for the middle cell after $t$ ticks. No exterior cells can affect the answer. The successive row lengths are $2t+1,2t-1,\ldots,1$, so the direct algorithm takes $t^2$ updates. This puts the problem in polynomial time.
+
+Every bounded fan-in circuit of logarithmic depth and polynomial size can be compiled into a polynomial-length row. A starting cell is constant or copies one input bit. The uniform compiler can name the bit from the length and address in logarithmic time. This gives the lower bound $\mathsf{NC}^1$-hard. The next target is hardness for deterministic logarithmic space, $\mathsf{L}$.
+
+\sectiontitle{A compact word}
+Make a tree of literal strings, concatenations and repetitions with binary counts. Each operation uses its own children. No shared references are needed. Even asking for a bit at a binary index \emph{at tick zero} is $\mathsf{P}$-complete under logarithmic-space reductions.
+
+For the upper bound, compute the width of each subtree and descend to the requested bit. At a join, subtract the left width if going right. At a repetition, reduce the index modulo the child width. Test the range before dividing. For the lower bound a nested word can route the index through a circuit of NOR gates. Here the decoding itself evaluates the circuit.
+
+\aside{The distinction applies to every rung of the hierarchy
+\[
+\mathsf{NC}^1\subseteq\mathsf{L}\subseteq\mathsf{NL}\subseteq\mathsf{P}
+\subseteq\mathsf{NP}\subseteq\mathsf{PSPACE}\subseteq\mathsf{EXPTIME}.
+\]
+Hardness gives a lower bound under a stated reduction. Completeness also requires a matching upper bound on the same input problem. The inclusions shown here need not all be strict.}
+
+\evidence{\proofat{research/general/complexity/UNIFORM.md}{Uniform reduction}\quad
+\proofat{Rule30/SuccinctWord.lean}{Lookup}\quad
+\proofat{Rule30/SuccinctComplexNor.lean}{NOR circuit}\quad
+\proofat{research/general/complexity/SUCCINCT_GATE.md}{Cost and reductions}}
+
+\study{firstsheets}{PREDICTION \quad / \quad COMPACT INPUTS}{Two words and the first report}
+Use two \readat{inputsize}{repetition trees}. One prints data and fixed controller cells. The other prints enables at disjoint sites. Combine the bits by OR once, with blank exteriors. One ordinary Rule 30 row then evolves without changes from outside.
+
+\sectiontitle{How a record works}
+A record contains ten fields of 9,586 physical cells each. Each field has one command bit. The ten bits read
+\[
+                       0\ 0\ 0\ 0\ b\ s\ s\ s\ s\ b .
+\]
+When $s=0$ the record preserves each of five possible states for either data bit $b$. When $s=1$ it performs one of two permutations selected by $b$. Grouping enabled records in eights gives the operations used to evaluate a fully quantified Boolean formula.
+
+\sectiontitle{Wait at sixteen fixed sites}
+In the first-report layout the data tree also prints a receiver. Watch sites $-10{,}985$ through $-10{,}970$ from time zero. Stop at the first of these two words.
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\toprule
+Word & Decision & Site $-10{,}984$ one tick later\\
+\midrule
+\code{0010100011111001} & Accept & 1\\
+\code{1010100011111001} & Reject & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+On one record with $b=1$, switching $s$ from 0 to 1 changes the first tick from 255,766 to 255,598 and the following bit from 0 to 1. No input clock tells the observer when to look.
+
+\sectiontitle{Why the specified layout is PSPACE-complete}
+The reduction from quantified Boolean formulas prints two polynomial-size codes. The physical row and elapsed time can be exponential. Conversely, stream both trees, reject malformed layouts and update one five-state label. The stacks of binary counters take polynomial space. A separate layout with a prescribed final read has the same classification. Both lower bounds use polynomial-time reductions.
+
+\aside{Only the first report decides the answer. Later appearances are unrestricted. A local report for a finite formula does not yet detect halting of an unbounded computation.}
+
+\evidence{\proofat{Rule30/SuccinctComplexCompiled.lean}{Timed result}\quad
+\proofat{Rule30/SuccinctComplexFirst.lean}{First report}\quad
+\proofat{research/general/complexity/SUCCINCT_FIRST.md}{Template and replay}\quad
+\proofat{research/general/complexity/SUCCINCT_GATE.md}{Size bounds}}
+
+\study{onerepeat}{PREDICTION \quad / \quad DESCRIPTION LENGTH}{Why the two words are hard to merge}
+Could a single repetition tree simply print the OR of the \readat{firstsheets}{two compact inputs}? It always can if we allow a literal as long as the whole row. The issue is how many bits the new description must use.
+
+\sectiontitle{Count different windows}
+A tree with $L$ bits of code has at most $kL$ distinct contiguous windows of length $k>0$. A literal contributes at most its own length. A join contributes the windows in the two children and at most $k$ starts crossing the join. For a repetition, move the start back by whole copies. If the window exceeds the first copy, its reduced start lies within $k$ positions of that copy's end. This argument also covers a window spanning many copies.
+
+\sectiontitle{Two short periods}
+Take $p=2^m$ and $q=p+1$. Print $3pq$ records. Make the data bit high at multiples of $p$ and the enable high at multiples of $q$. Each instruction just repeats a high and a run of zeros. After substitution of the physical fields the two tree descriptions together still have length linear in $m$.
+
+Consider the first $pq$ record boundaries. Starting at each one, read $2q$ whole records. There is a data pulse and an enable pulse in every such interval. Their offsets recover the starting position modulo $p$ and modulo $q$. As the periods are coprime, all $pq$ windows differ.
+
+A physical window here has length $2q\cdot95{,}860$. A single code for this exact row must therefore satisfy
+\[
+        pq\le 191{,}720qL,\qquad L\ge 2^m/191{,}720.
+\]
+
+\sectiontitle{What the bound covers}
+A separate Lean proof gives $191{,}720L\ge 2^m-1$ on every timed row made by the NOR compiler with $m$ address bits. The proof identifies the displacement of each assignment block. A different row computing the same answer may admit a shorter description.
+
+\aside{On a single tree already printing the prescribed timed layout, a finite-state summary gives a logspace algorithm. For two arbitrary trees, binary time and site, prediction is PSPACE-hard and in EXPTIME. The matching upper bound is open here.}
+
+\evidence{\proofat{Rule30/SuccinctComplexWindows.lean}{Windows}\quad
+\proofat{Rule30/SuccinctComplexSeparation.lean}{Two periods}\quad
+\proofat{Rule30/SuccinctComplexIncompressible.lean}{Compiler}\quad
+\proofat{research/general/complexity/SUCCINCT_SINGLE.md}{Logspace argument}}

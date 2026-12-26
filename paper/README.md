@@ -13,6 +13,10 @@ different kinds of evidence. [Chapter 19](book/universality/19-routes.tex)
 compares the approaches. Whether Rule 30 can perform universal computation
 remains open.
 
+Chapter 21 follows [the reuse of computed data](book/universality/active-programs.tex)
+on pages 323–328. The [input models on pages 329–331](book/universality/compact-inputs.tex)
+explain how the size of a description changes the cost of prediction.
+
 ## Find a chapter
 
 | Part | Chapters | Contents |

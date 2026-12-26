@@ -11,6 +11,8 @@ physical implementation performs.
 
 | Construction | Universal source | Input and feedback in Rule 30 | Reusable memory | Fixed physical alarm |
 | --- | --- | --- | --- | --- |
+| [A delayed low digit](https://rule30.computer/rule30-computer.pdf#page=324) | A computed product selects an increment. | The new low digit controls the same digit 628 ticks later. | Four digits can be read together. A second independent instruction using the delayed result remains open. | A finite version has a stationary detector. The continuing version uses a moving observation. |
+| [Two repetition trees](https://rule30.computer/rule30-computer.pdf#page=330) | Every fully quantified Boolean formula. | Two descriptions install one finite row. Each enabled record updates a five-state computation. | The prepared row can be exponentially long and supplies the full program. | The first of two 16-cell words reports the answer at a fixed location. Later occurrences are unrestricted. |
 | [Two independent readers](../research/bobbin/relay/TWIN_GATED_BUNDLE_CHAIN_ESCORT_MATE.md) | Every two-counter program and input through a fixed 719-label interpreter. | Each probe reacts only to the cells it reads. They synchronize on coincident pulses. | The distance between probes can grow without bound. They choose each next visit. | Exact at their meetings. A [nonhalting run](https://rule30.computer/rule30-computer.pdf#page=308) copies every fixed neighborhood of a terminal meeting. |
 | [A chain of transfers](https://rule30.computer/rule30-computer.pdf#page=284) | Every two transfers compute a [Toffoli target](https://rule30.computer/rule30-computer.pdf#page=285) from the current cells. | A prior output affects the next wait. [A finite patch](https://rule30.computer/#proof?lab=join) can [join eight paths](https://rule30.computer/rule30-computer.pdf#page=286) forever. | [Two computed results](https://rule30.computer/rule30-computer.pdf#page=287) can select a deeper record. [One word](https://rule30.computer/rule30-computer.pdf#page=288) survives repeated scans. | [One probe at a time](https://rule30.computer/rule30-computer.pdf#page=310) can signal bounded access. A program halt remains open. |
 | [A west-moving gate](https://rule30.computer/rule30-computer.pdf#page=291) | A nonlinear six-input gate every eight ticks. | Its answer supplies the first input on the next visit. | The growing word preserves every initial bit. A change 1,024 cells away reaches the feedback input. | No test for program termination. |
@@ -741,7 +743,7 @@ a four-rule queue empties or grows forever.
 
 The [reader construction](https://rule30.computer/rule30-computer.pdf#page=295) follows the
 [comparison of approaches](https://rule30.computer/rule30-computer.pdf#page=252).
-The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=323)
+The [local proof obligations](https://rule30.computer/rule30-computer.pdf#page=332)
 describe the stronger goal. The first column links to the Lean results for each approach. The [online index](https://rule30.computer/#proof) groups them by research priority.
 
 | Approach | What works | Next step toward local detection |
