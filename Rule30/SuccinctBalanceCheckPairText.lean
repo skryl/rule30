@@ -44,7 +44,7 @@ def letter (d : Nat) : Script.Letter :=
 
 def text (g : Nat) : List Nat :=
   let code := [72114771,777527177,7527177,7211417171,7327177,7171,717177,71752177,
-    717527177,77,71717171,732177,7211417777,752177,77752177,72114177][g]?.getD 0
+    717527177,77,7777,732177,7211417777,752177,77752177,72114177][g]?.getD 0
   (List.range (table g).1).reverse.map (fun i => code/10^i%10)
 
 def validSteps (y : Nat) : List Nat → Nat → Bool
