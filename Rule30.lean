@@ -13145,3 +13145,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnBitControl
 import Rule30.BobbinLogicTailTrioRelease
 import Rule30.BobbinLogicTailTrioTimer
 import Rule30.BobbinLogicTailTrioSchedule
+
+import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnPatch
