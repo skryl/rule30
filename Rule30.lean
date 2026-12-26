@@ -13184,3 +13184,5 @@ import Rule30.ComplexityBellContact
 import Rule30.SuccinctWestCubeTransport
 import Rule30.SuccinctWestCubeCode
 import Rule30.SuccinctWestCubeRead
+
+import Rule30.SuccinctWestCubeAlarm

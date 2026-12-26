@@ -176639,3 +176639,10 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Cube.receive
 #print axioms Rule30.Succinct.West.Wave.Cube.registers
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.idle
+#print axioms Rule30.Succinct.West.Wave.Cube.set
+#print axioms Rule30.Succinct.West.Wave.Cube.launch
+#print axioms Rule30.Succinct.West.Wave.Cube.first
+#print axioms Rule30.Succinct.West.Wave.Cube.nand
+}
