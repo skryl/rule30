@@ -12914,3 +12914,5 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLink
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkRun
 
 import Rule30.SuccinctWestSharp
+
+import Rule30.SuccinctWestPort

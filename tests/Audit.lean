@@ -175505,3 +175505,14 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.necessity
 #print axioms Rule30.Succinct.West.Wave.sharp
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Port.stable
+#print axioms Rule30.Succinct.West.Wave.Port.starts
+#print axioms Rule30.Succinct.West.Wave.Port.high
+#print axioms Rule30.Succinct.West.Wave.Port.clipped
+#print axioms Rule30.Succinct.West.Wave.Port.byte
+#print axioms Rule30.Succinct.West.Wave.Port.read
+#print axioms Rule30.Succinct.West.Wave.Port.start
+#print axioms Rule30.Succinct.West.Wave.Port.signal
+#print axioms Rule30.Succinct.West.Wave.Port.holds
+}
