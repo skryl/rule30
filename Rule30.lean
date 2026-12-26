@@ -13453,3 +13453,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerResetLimit
 import Rule30.SuccinctWestCubeCounterRead
 import Rule30.SuccinctWestCubeCounterLaunch
 import Rule30.SuccinctWestCubeCounterAlarm
+
+import Rule30.SuccinctBalanceThirdPad
