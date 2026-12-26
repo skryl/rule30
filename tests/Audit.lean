@@ -179129,3 +179129,9 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.Feedback.Steering.Meter.Feed.perpetual
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.Feedback.Steering.Meter.Feed.arithmetic
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.matchWest
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.matchEast
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.matchSlots
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.single
+}

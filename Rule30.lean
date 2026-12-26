@@ -13821,3 +13821,5 @@ import Rule30.BobbinLogicTailTrioMeterNext
 import Rule30.SuccinctBalanceCheckPins
 
 import Rule30.BobbinLogicTailTrioMeterFeed
+
+import Rule30.SuccinctBalanceCheckAddress
