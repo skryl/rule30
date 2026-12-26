@@ -19,6 +19,12 @@ two tables. Three stationary receivers report each sum without a
 supplied clock. A separate two-site input adds a carry at one
 selected record. The expanded counter has exponential length.
 
+[A population test selects an instruction](CLOCK_SELECT.md) on an
+explicit row. After repeated register reads, a zero word selects
+E XOR A while any high bit selects E XOR (A AND B). The final
+clock and site depend only on the length. This proves one such
+selection on the running panel.
+
 [A sequence of full additions](TRIO.md) uses three independent
 compact inputs. Every 32,915 ticks adjacent sites contain the two
 sum digits. The next step tests for zero and one. Each record starts
