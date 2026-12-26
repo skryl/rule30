@@ -179263,3 +179263,9 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Offset.rawCommand
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Offset.carryChanges
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.precursor
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.before
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.early
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.everyBreak
+}
