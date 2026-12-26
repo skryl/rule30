@@ -178608,3 +178608,6 @@ audit_batch {
 #print axioms Rule30.Succinct.Ternary.Meter.Cycle.Bank.selector
 #print axioms Rule30.Succinct.Ternary.Meter.Cycle.Bank.retain
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.execute
+}
