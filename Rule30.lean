@@ -13791,3 +13791,5 @@ import Rule30.SuccinctComplexCompiled
 import Rule30.BobbinLogicTailTrioReissue
 
 import Rule30.SuccinctBalanceCheckSocket
+
+import Rule30.SuccinctBalanceCheckMoving
