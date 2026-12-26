@@ -13706,3 +13706,5 @@ import Rule30.SuccinctTernaryMeterWires
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchRelayMachine
 
 import Rule30.SuccinctBalanceCheckLaunch
+
+import Rule30.SuccinctBalanceCheckCompute

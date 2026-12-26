@@ -178674,3 +178674,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.extent
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.launch
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Result.move
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.sameRay
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.compute
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.report
+}
