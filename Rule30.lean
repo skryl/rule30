@@ -12967,3 +12967,5 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleData
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleRun
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerToggle
+
+import Rule30.BobbinLogicTailTrioHold
