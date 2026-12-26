@@ -175454,3 +175454,10 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.execute
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.forever
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.length
+#print axioms Rule30.Succinct.West.Wave.tables
+#print axioms Rule30.Succinct.West.Wave.congruent
+#print axioms Rule30.Succinct.West.Wave.actual
+#print axioms Rule30.Succinct.West.Wave.member_drifts
+}
