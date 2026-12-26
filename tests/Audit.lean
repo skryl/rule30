@@ -178273,3 +178273,12 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Compact.copiesCode
 #print axioms Rule30.Succinct.Charge.Check.Compact.wire
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.lower
+#print axioms Rule30.Succinct.Ternary.locate
+#print axioms Rule30.Succinct.Ternary.table
+#print axioms Rule30.Succinct.Ternary.exactPins
+#print axioms Rule30.Succinct.Ternary.recordBit
+#print axioms Rule30.Succinct.Ternary.literal
+#print axioms Rule30.Succinct.Ternary.fixed
+}
