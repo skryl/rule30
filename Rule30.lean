@@ -13834,3 +13834,5 @@ import Rule30.SuccinctComplexWindows
 import Rule30.SuccinctComplexPhases
 
 import Rule30.SuccinctComplexSeparation
+
+import Rule30.SuccinctBalanceCheckPairGate

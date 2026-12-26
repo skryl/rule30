@@ -179181,3 +179181,7 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Windows.burstCost
 #print axioms Rule30.Succinct.Complex.Windows.separation
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.reach
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.gates
+}
