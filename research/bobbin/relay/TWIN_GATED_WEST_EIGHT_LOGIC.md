@@ -2,7 +2,7 @@
 
 A fixed six-command [WestEight cycle](TWIN_GATED_WEST_EIGHT_LOOP.md)
 routes the result of one round to two physical inputs of the next.
-Three initial sites carry independent positive bits. The third lies
+The first launch uses three independent positive bits. The third lies
 outside the light cone of the first result. All later operations
 take place on the same Rule 30 orbit.
 
@@ -39,6 +39,38 @@ cell a, the next four transfers produce **NOT a** on pins 0 and 6
 for either argument. The physical proof substitutes the actual low
 cell using `Return.unchanged`. No intervention, readout or additional
 input is part of the run.
+
+## A fourth operand on the same cycle
+
+A [second launch](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicFour.lean)
+uses the same controller. One additional input site suffices for a
+third round of operation.
+
+```text
+W = 0x124998664d5 + 2^5 C + 2^11 D + 2^29 E + 2^52 F + 2^113 v.
+```
+
+The [cascade theorem](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicFourRun.lean)
+gives the following observations.
+
+| Tick | Physical cell | Value |
+| ---: | --- | --- |
+| 32 | −4 | NAND(C,D) |
+| 64 | −2 | C AND D, the selector |
+| 72 | −9 | NAND(C,D,E) |
+| 80 | −10 | C AND D AND E |
+| 112 | −8 | C AND D AND E, the selector |
+| 120 | −13 | NAND(C,D,E), the enable |
+| 128 | −16 | NAND(C,D,E,F) |
+
+The complete eight input cells of the commands starting at ticks 24
+and 72 are independent of F. For C=D=E=1, changing F alone changes
+the input byte at tick 120 from 224 to 192. They differ solely on
+pin 5. The earlier enable is low in this case. As a Boolean function
+of the tick-80 contact a, fixing all higher cells, the tick-128 result
+is (NOT a) OR (C AND D AND E AND NOT F). The physical proof
+uses the generated AND as a. This identifies an actual conditional
+dependence without requiring a reset between rounds.
 
 ## Why the selection works
 
@@ -88,17 +120,17 @@ is ultimately periodic for each chosen cycle. The tests generate
 only the prefix of that fixed west inside the exact observation cone.
 Both AVX-512 and AVX2 checked all register bits through 256 rounds on
 the blank launch, reaching 13,824 bits. The [replay](bobbin_relay_rail_twin_gated_west_eight_logic.py)
-also checks every input case of the two-round branch.
+also checks every input case of both branches.
 
 The conditional gate law holds indefinitely. The independent
-three-input computation covers a bounded number of rounds. It
+input computations cover a bounded number of rounds. It
 remains open how to supply arbitrarily many independently selected
 future operands to this mechanism and to implement a physical halt
 test. Recovering stored history by external inversion would not
 supply that missing access.
 
 ```sh
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicVisit Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicBranch
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicVisit Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicFourRun
 python3 -m unittest tests.python.bobbin.test_bobbin_relay_rail_twin_gated_west_eight_logic
 make orbit_fast
 python3 -m research.bobbin.relay.bobbin_relay_rail_twin_gated_west_eight_logic --deep --backend avx512

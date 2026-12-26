@@ -127,6 +127,28 @@ def check_return(c, d, e, tail=0, backend="auto"):
     return name, w
 
 
+def four_word(c, d, e, f, tail=0):
+    return 0x124998664d5 + (c << 5) + (d << 11) + (e << 29) + (f << 52) + (tail << 113)
+
+
+def check_four(c, d, e, f, tail=0, backend="auto"):
+    """Three rounds, one wire per input, with arbitrary higher data."""
+    name, w = replay(RETURN, four_word(c, d, e, f, tail), 18, backend)
+    a = c & d
+    b = a & e
+    observed = (w[4] & 1, bit(w[8], 6), w[9] & 1, w[10] & 1,
+                bit(w[14], 6), bit(w[15], 2), w[16] & 1)
+    if observed != (1-a, a, 1-b, b, b, 1-b, 1-(b & f)):
+        raise ArithmeticError(("cascade", observed))
+    for arg in (0, 1):
+        v = (w[10] & ~1) | arg
+        for op in (3, 5, 3, 4, 6, 6):
+            v = transfer(op, v)
+        if v & 1 != ((1-arg) | (b & (1-f))):
+            raise ArithmeticError("second return function")
+    return name, w
+
+
 def check_cycle(cycles, backend):
     name, w = replay(CLOCK, 0, 6*cycles, backend)
     muxes = set()
@@ -159,6 +181,9 @@ def main():
         engine, v = check_return(a, b, c, backend=opt.backend)
         print(engine, "inputs", a, b, c, "NAND, selector, answer",
               v[4] & 1, bit(v[8], 6), v[9] & 1)
+    for c, d, e, f in product(range(2), repeat=4):
+        check_four(c, d, e, f, backend=opt.backend)
+    print("verified all 16 four-site launches")
 
 
 if __name__ == "__main__":

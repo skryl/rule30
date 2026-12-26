@@ -42,3 +42,15 @@ class LogicTests(unittest.TestCase):
                 self.assertEqual(a[4] & 127, b[4] & 127)
                 self.assertEqual(a[9] & 1, 1)
                 self.assertEqual(b[9] & 1, 1-(c & d))
+
+    def test_four(self):
+        for c, d, e in product(range(2), repeat=3):
+            tail = (1 << 65) + 13
+            a, b = [logic.check_four(c, d, e, f, tail, "python")[1] for f in range(2)]
+            self.assertEqual(a[0] ^ b[0], 1 << 52)
+            for t in (3, 9):
+                self.assertEqual(a[t] & 255, b[t] & 255)
+            if c and d and e:
+                self.assertEqual(a[15] & 255, 224)
+                self.assertEqual(b[15] & 255, 192)
+                self.assertEqual((a[16] & 1, b[16] & 1), (1, 0))
