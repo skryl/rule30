@@ -177896,3 +177896,12 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.linked
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.decision
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Control.Population.beginGrowth
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Control.Population.write
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Control.Population.always
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Control.Population.size
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Control.Population.enter
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Control.Population.infinite
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Control.Population.drains
+}

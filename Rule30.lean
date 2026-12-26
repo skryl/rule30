@@ -13492,3 +13492,5 @@ import Rule30.SuccinctWestCubeCounterTripleLaunch
 
 import Rule30.SuccinctWestCubeCounterTripleAlarm
 import Rule30.SuccinctWestCubeCounterTripleLink
+
+import Rule30.BobbinLogicTailTrioPopulation
