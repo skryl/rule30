@@ -13569,3 +13569,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerFourBoard
 import Rule30.SuccinctBalanceCheckSubstitute
 
 import Rule30.SuccinctTernaryRecord
+
+import Rule30.SuccinctBalanceCheckTape
