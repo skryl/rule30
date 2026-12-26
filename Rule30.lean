@@ -13437,3 +13437,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchS
 
 import Rule30.SuccinctWestCubeCounterSixRun
 import Rule30.SuccinctWestCubeCounterShift
+
+import Rule30.SuccinctBalanceOperandSeed

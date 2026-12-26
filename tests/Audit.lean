@@ -177666,3 +177666,7 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.motion
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.digits
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Double.Carry.enough
+#print axioms Rule30.Succinct.Charge.Double.Carry.install
+}
