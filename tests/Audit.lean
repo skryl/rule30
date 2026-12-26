@@ -175638,3 +175638,8 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.Tail.Inlet.capacity
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.Tail.Inlet.saturated
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.Tail.Inlet.profile
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.Tail.Inlet.routes
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Cycler.Twin.Product.Tail.Inlet.sharp
+}

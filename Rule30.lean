@@ -12941,3 +12941,5 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkShort
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkShortRun
 
 import Rule30.BobbinLogicReturnCyclerTwinProductInlet
+
+import Rule30.BobbinLogicReturnCyclerTwinProductInletSharp
