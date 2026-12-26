@@ -178742,3 +178742,15 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.Dual.selected
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.Dual.switches
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.total
+#print axioms Rule30.Succinct.Complex.passive
+#print axioms Rule30.Succinct.Complex.filtered
+#print axioms Rule30.Succinct.Complex.letter
+#print axioms Rule30.Succinct.Complex.count
+#print axioms Rule30.Succinct.Complex.effect
+#print axioms Rule30.Succinct.Complex.label
+#print axioms Rule30.Succinct.Complex.answer
+#print axioms Rule30.Succinct.Complex.alarm
+#print axioms Rule30.Succinct.Complex.quantified
+}

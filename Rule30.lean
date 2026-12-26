@@ -13728,3 +13728,5 @@ import Rule30.SuccinctBalanceCheckRelay
 
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchRelayDualLiteral
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchRelayDualTiming
+
+import Rule30.SuccinctComplexGate
