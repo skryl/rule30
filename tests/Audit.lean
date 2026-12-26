@@ -175400,3 +175400,8 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Barrier.unreachable
 #print axioms Rule30.Succinct.West.Barrier.fixed_readers
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.certificate
+#print axioms Rule30.Succinct.West.Wave.same
+#print axioms Rule30.Succinct.West.Wave.classify
+}
