@@ -13787,3 +13787,5 @@ import Rule30.SuccinctComplexDigits
 import Rule30.SuccinctComplexReader
 import Rule30.SuccinctComplexPrinter
 import Rule30.SuccinctComplexCompiled
+
+import Rule30.BobbinLogicTailTrioReissue
