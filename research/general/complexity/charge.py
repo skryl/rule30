@@ -123,3 +123,31 @@ class Machine:
                                 (ref+14090, -5442-dx, 1)])
         _, states = sample(row, windows, engine)
         return engine, t, states
+
+    def race(self, j=0, backend="auto"):
+        """Scan the three designated ports from tick zero and return the first.
+
+        The finite replay bound depends on the address width and record
+        number alone. Neither table contents nor the address value are
+        consulted to choose a time, a site, or the replay bound.
+        """
+        if len(self.tables) != 2 or j < 0:
+            raise ValueError("expected two tables and a nonnegative record number")
+        row = self.row()
+        through = 11805+29332*27*self.w.width+21618*j+58
+        hits = []
+        for k in range(3):
+            site = -4366-7714*j+29*k
+            engine, t = first(row, balance.ALARM, through, backend, site=site)
+            if engine not in ("avx512", "avx2"):
+                raise RuntimeError("native AVX runner required")
+            if t is not None:
+                hits.append((t, k))
+        if not hits:
+            if self.enable:
+                raise AssertionError("no sum signal")
+            return engine, None
+        hits.sort()
+        if not self.enable or (len(hits) > 1 and hits[0][0] == hits[1][0]):
+            raise AssertionError(("unexpected or ambiguous sum signal", hits))
+        return engine, hits[0]

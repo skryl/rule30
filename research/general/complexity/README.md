@@ -14,8 +14,9 @@ different input format from the address tables below.
 
 [Binary addressing by a physical counter](CHARGE.md) retrieves a bit
 from an independent compact table and feeds the next gate. A second
-installation takes a common address into two tables and continues with
-their pointwise NOR. The expanded counter has exponential length.
+installation computes the sum and NOR of corresponding entries in
+two tables. Three stationary receivers report each sum without a
+supplied clock. The expanded counter has exponential length.
 
 [Two adjacent input cells](PACKET.md) on a single period-67 background
 give NAND at a fixed five-cell detector. A list of such pairs reports

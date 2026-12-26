@@ -70,3 +70,15 @@ class ChargeTest(TestCase):
             if expected == "1":
                 self.assertEqual(first(x, charge.balance.ALARM, event, engine,
                                        site=-4366-7714*j)[1], event)
+
+    @skipUnless(EXE.is_file(), "build orbit_fast")
+    def test_race(self):
+        tables = (Lit("0011"), Lit("0110"))
+        m = charge.Machine(tables, "")
+        for j, k in enumerate((0, 1, 2, 1, 0)):
+            self.assertEqual(m.race(j)[1], (11805+21618*j+29*k, k))
+        self.assertIsNone(charge.Machine(tables, "", False).race()[1])
+        with self.assertRaises(ValueError):
+            m.race(-1)
+        with self.assertRaises(ValueError):
+            charge.Machine(tables[:1], "").race()

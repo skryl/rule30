@@ -1,10 +1,10 @@
-# One binary address, two independent tables and a live NOR
+# One binary address, two independent tables and a physical sum
 
 A compact input gives a table and an address. A physical counter
 reaches zero at a time determined by the address. That selects a bit
 from the table and feeds the bit to the next gate. With two tables,
-the machine selects an entry of each, computes NOR, then continues at
-the next address. All sites below belong to the same ordinary Rule 30
+the machine selects an entry of each, computes their sum and NOR,
+then continues at the next address. All sites below belong to the same ordinary Rule 30
 orbit. Neither the counter nor the table needs input from a reader.
 
 ## Where the address goes
@@ -86,6 +86,45 @@ these later signals serve different purposes. See the
 [underlying paired-charge construction](../lamp_stop/CARRIER29_RIM_DUET_BALANCE.md)
 for entry, arithmetic and causal checks.
 
+## A sum without a supplied clock
+
+Fix the record number j before choosing either table or the address.
+Monitor the same word `010111000011` at three stationary twelve-cell
+intervals, starting at −4366−7714j, −4337−7714j and −4308−7714j.
+Use the index of the first interval to match as the answer.
+[The sum theorem](../../../Rule30/SuccinctBalanceSum.lean) proves
+that the answer on the enabled board is the sum m of the two bits
+at address A+j. The first match is unique. The disabled board
+remains silent on all three intervals for all time.
+
+With N = 2ⁿ−1 the first match occurs at
+
+    11805 + 29332 (26 N + A) + 21618 j + 29 m.
+
+The formula is a conclusion. Neither the initial detector at −480
+nor a predicted duration is needed to read this race. A single
+stationary observation area suffices at j = 0. Watching all j
+requires different areas.
+
+The proof [protects all three intervals](../../../Rule30/SuccinctBalanceShield.lean)
+across the initial countdown, earlier records and the two additions.
+Subtracting a possible sum from the actual sum leaves five relative
+positions. The [strip checker](../../../Rule30/SuccinctBalanceLane.lean)
+and [gate calculation](../../../Rule30/SuccinctBalanceRace.lean)
+follow all five tracks through the final contact.
+[Uniqueness](../../../Rule30/SuccinctBalanceContact.lean) excludes
+any match at the wrong interval through the tick of the true hit.
+It gives no restriction on later matches. The spacing matters.
+For two zero bits at address zero with an empty address string,
+an AVX scan of *every* start in that area can find a match 55 sites
+right of the first interval, 144 ticks too soon.
+
+The word is a local physical signal. Interpreting which of three
+locations fired gives an external readout of the sum. The orbit
+continues, and this signal does not by itself indicate a halt.
+
+## Scope
+
 There is no finite horizon in the stream theorem. Once the finite
 tables end, the inputs to the NOR are fixed zeros. The read position
 advances by one, independent of the previous result. This still lacks
@@ -98,7 +137,7 @@ for explicit prediction would each require further work.
 
 ~~~sh
 make orbit_fast
-lake build Rule30.SuccinctBalanceLoader Rule30.SuccinctBalanceDoubleEnd
+lake build Rule30.SuccinctBalanceSum
 python -m unittest tests.python.general.test_complexity_charge
 ~~~
 
@@ -108,3 +147,10 @@ address 1, both AVX-512 and AVX2 found the first report at 792,989
 and read 0, 1, 0, 1 at all three successive sites for each of four
 visits. The separate large-index test checks addressing without
 expanding the 155-bit address into physical slots.
+
+
+For a timing-independent test use `Machine((Lit("0011"), Lit("0110")), "").race(j)`.
+Both AVX-512 and AVX2 found sums 0, 1, 2, 1, 0 at ticks 11,805,
+33,452, 55,099, 76,688 and 98,277. The last read falls beyond the
+end of both tables. The finite test bound uses only j and the
+address width. Each replay starts from the same row, with no edits.
