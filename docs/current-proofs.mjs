@@ -136,8 +136,15 @@ const joinProof=(file,name,line)=>[file,name,"2be01510ba961b8ff1a78e51aa3f0a2403
 
 const compactGateProof=(file,name,line)=>[file,name,"130538a9396d2d4b0e9a5add4afb3f72e824fe8e",line];
 
+const driftClassification=(file,name,line)=>[file,name,"dd838839e0faf0c8bb81c81898a22822bed84398",line];
+
 export const currentProofs={
   complexity:[
+    ["When can a rigid moving background deliver data?",[
+      ["Classify every eight-tick westward wave","If the entire row shifts one site west in eight ticks, it is one of exactly 205 phases of five patterns. The periods are 1, 5, 65, 67 and 67. Only whole rows obeying that drift equation are classified.",driftClassification("SuccinctWestWaves","exact_list",54)],
+      ["Find the sharp bound for the full gate window","On a rigid wave carrying a command, preserving the west and the first 17 eastern cells protects all eight input pins forever. Changing just site 16 can reach the last pin at tick 40.",driftClassification("SuccinctWestSharp","sharp",35)],
+      ["Find the sharp bound for the contact alone","Only 14 matching eastern sites are needed at the contact on gate ticks. A single edit at site 13 reaches it at tick 48. Western packets and controllers with a nonperiodic eastern register remain possible.",driftClassification("SuccinctWestContact","contact_exact",66)],
+    ]],
     ["Compact inputs on one ordinary Rule 30 orbit",[
       ["Read an exponential word by address","A binary code for a block repeated two to the n times costs another 2n + 5 bits. The parser and cell reader both work without printing the full word.",compactGateProof("SuccinctCode","exponent",117)],
       ["Keep the same detector at every tick","Replacing a compact input by the finite patch it spells leaves every detector observation unchanged. The two background periods are fixed for the whole machine.",compactGateProof("SuccinctSeed","event",82)],
@@ -437,6 +444,11 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Cross four gate rounds and deliver a remote operand",[
+      ["Use five independent input sites over four rounds","The first NAND output reaches another selector. At tick 176 the contact is high precisely when the first three inputs are high and the final pair are not both high. Later data beyond the proved input region is arbitrary.",driftClassification("BobbinRelayRailTwinStageTurnGatedWestEightLogicFifth","cascade",62)],
+      ["Send an AND or NAND packet from arbitrarily far west","Four variable sites in a 27-cell patch provide the two operands and the operation. A periodic controller runs until the patch arrives. The proved spacings grow in a large fixed stride. The result is guaranteed through the gate.",driftClassification("BobbinRelayRailTwinStageTurnGatedWestEightLinkShortRun","firing",103)],
+      ["Determine exactly which digits the five-rule input accepts","The installed quotient table accepts precisely residues 1, 3 and 4 under the stated phase-history condition. This reaches the bound for that source encoding. Regenerating the table remains open.",driftClassification("BobbinLogicReturnCyclerTwinProductInletSharp","sharp",51)],
+    ]],
     ["A selector supplies the next gate on a repeating six-command cycle",[
       ["Feed a selected value into NAND","Three cells of a growing register supply the selector. When the two source cells are high, the selection bit passes through and enables a NAND with another register cell eight ticks later.",compactGateProof("BobbinRelayRailTwinStageTurnGatedWestEightLogicClock","feed",95)],
       ["Exercise all selector inputs on one orbit","With blank data on the east, all eight triples of input values occur under one fixed cycle. The proof gives a visit for each triple. Supplying a chosen sequence remains open.",compactGateProof("BobbinRelayRailTwinStageTurnGatedWestEightLogicVisit","allMux",48)],
@@ -1015,6 +1027,11 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["The history of physical charges selects the next instruction",[
+      ["Carry a changing marker through indefinitely many writes","A live marker and the next stored bit set the next charge. The finite word has a periodic continuation and charges accumulate on the same orbit. The continuation eventually alternates the marker.",driftClassification("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerLoop","endless",61)],
+      ["Act on a selected pair of physical bits","When the accumulated index fits the table, a fixed station recognizes the selected entry. Its first bit supplies a marker 445 ticks later. At a further physical gate the second bit is accepted only when the first bit is low.",driftClassification("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerRead","execute",131)],
+      ["Distinguish two histories with the same final marker","The words 1100 and 1010 each have two ones and leave the same marker. Their different accumulated charges select different instructions, giving opposite physical outputs. This uses a finite table.",driftClassification("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerBoard","history",79)],
+    ]],
     ["Physical tests after changing a count",[
       ["Any digit can choose a write","After a conditional debit, any selected digit of the remaining count can enable a local hold or toggle.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWriteAny","Contrast.any",15)],
       ["Unequal answers separate at a common delay","At a digit where the results differ, the old targets agree and the new targets differ at the same delay from the respective alerts.",joinProof("BobbinRelayRailTwinStageTurnGatedParityWritePhysical","Contrast.distinguish",33)],
@@ -1632,6 +1649,10 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Program the order of recurring writes",[
+      ["Repeat four arbitrary operations on a pair of bits","Each of four positions independently selects any of eight reversible operations. All 4,096 programs return the control strip in 64 ticks, with two independent data bits. Each result reaches a western cell.",driftClassification("CouplerStripeSelectBankVoteEastRulerProgramDriveLoop","forever",91)],
+      ["Repeat eight binary instructions in order","One byte selects a repeating sequence of two operations whose order affects the result. A fixed pair of rays carries the data. The 437 control cells return every 128 ticks. Program length and storage width are still bounded.",driftClassification("CouplerStripeSelectBankVoteEastRulerProgramDriveByte","execute",96)],
+    ]],
     ["An address bit controls a recurring write",[
       ["Choose which address allows a toggle","Seventeen sites return every 32 ticks with updated data. A stored bit chooses the low address that allows a write when the high address is zero. The new accumulator controls the next handoff.",compactGateProof("CouplerStripeSelectBankVoteEastRulerProgramDriveBoard","execution",61)],
       ["Change a physical handoff with a single site","At zero address, the mode and accumulator occupy independent sites. Changing either reverses the decision to pass the signal immediately.",compactGateProof("CouplerStripeSelectBankVoteEastRulerProgramDriveBoard","switch",68)],
