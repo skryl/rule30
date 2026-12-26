@@ -13823,3 +13823,6 @@ import Rule30.SuccinctBalanceCheckPins
 import Rule30.BobbinLogicTailTrioMeterFeed
 
 import Rule30.SuccinctBalanceCheckAddress
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortOffset
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortLoad
