@@ -178651,3 +178651,10 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.Mix.Chain.Return.Target.Binary.Countdown.Fusion.Long.quartet
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.Mix.Chain.Return.Target.Binary.Countdown.Fusion.Long.gate
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.projection
+#print axioms Rule30.Succinct.Ternary.Meter.offset
+#print axioms Rule30.Succinct.Ternary.Meter.pins
+#print axioms Rule30.Succinct.Ternary.Meter.constant
+#print axioms Rule30.Succinct.Ternary.Meter.inputBit
+}
