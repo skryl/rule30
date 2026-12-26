@@ -13489,3 +13489,6 @@ import Rule30.BobbinLogicTailTrioEvent
 import Rule30.SuccinctWestCubeCounterTriple
 import Rule30.SuccinctWestCubeCounterTripleRead
 import Rule30.SuccinctWestCubeCounterTripleLaunch
+
+import Rule30.SuccinctWestCubeCounterTripleAlarm
+import Rule30.SuccinctWestCubeCounterTripleLink

@@ -177880,3 +177880,19 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.literals
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.lock
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.arrive
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.quiet
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.report
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.first
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.second
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.pinned
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.never
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.alarm
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.before
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.generated
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.pulse
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.arithmetic
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.linked
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.decision
+}
