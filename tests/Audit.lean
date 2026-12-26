@@ -178907,3 +178907,22 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.band
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.further
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Nor.Mux.append
+#print axioms Rule30.Succinct.Complex.Nor.Mux.grow
+#print axioms Rule30.Succinct.Complex.Nor.Mux.extra
+#print axioms Rule30.Succinct.Complex.Nor.Mux.newest
+#print axioms Rule30.Succinct.Complex.Nor.Mux.stable
+#print axioms Rule30.Succinct.Complex.Nor.Mux.select
+#print axioms Rule30.Succinct.Complex.Nor.Mux.count
+#print axioms Rule30.Succinct.Complex.Nor.Mux.pos
+#print axioms Rule30.Succinct.Complex.Nor.Mux.size
+#print axioms Rule30.Succinct.Complex.Nor.Mux.keep
+#print axioms Rule30.Succinct.Complex.Nor.Mux.output
+#print axioms Rule30.Succinct.Complex.Nor.Mux.input
+#print axioms Rule30.Succinct.Complex.Nor.Mux.full
+#print axioms Rule30.Succinct.Complex.Nor.Mux.cut
+#print axioms Rule30.Succinct.Complex.Nor.Mux.persist
+#print axioms Rule30.Succinct.Complex.Nor.Mux.bankSize
+#print axioms Rule30.Succinct.Complex.Nor.Mux.fetch
+}

@@ -13764,3 +13764,6 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPort
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortJoint
 
 import Rule30.SuccinctBalanceCheckFour
+
+import Rule30.SuccinctComplexMux
+import Rule30.SuccinctComplexBank
