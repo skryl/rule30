@@ -178388,3 +178388,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Ternary.Meter.active
 #print axioms Rule30.Succinct.Ternary.Meter.report
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.compare
+#print axioms Rule30.Succinct.Charge.Check.Switching.walk
+#print axioms Rule30.Succinct.Charge.Check.Switching.strip
+#print axioms Rule30.Succinct.Charge.Check.Switching.used
+}
