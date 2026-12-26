@@ -13463,3 +13463,7 @@ import Rule30.SuccinctBalanceThirdStock
 import Rule30.SuccinctBalanceThirdRun
 
 import Rule30.SuccinctBalanceThirdBit
+
+import Rule30.SuccinctWestCubeCounterSpan
+import Rule30.SuccinctWestCubeCounterProduct
+import Rule30.SuccinctWestCubeCounterProductRead
