@@ -12870,3 +12870,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveBoard
 
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveDualCode
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveDual
+
+import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicPins
