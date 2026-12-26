@@ -177855,3 +177855,28 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.Feedback.three
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.Feedback.routes
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.verified
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.columns
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.slices
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.shift
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.bridge
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.packet
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.move
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.cruise
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.early
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.table
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.last
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.approach
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.cell
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.contact
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.read
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.write
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.copies
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.delayed
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.west
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.east
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.start
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.literals
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.lock
+}
