@@ -175227,3 +175227,15 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.access
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.visible
 }
+audit_batch {
+#print axioms Rule30.Succinct.Word.prefix_bit
+#print axioms Rule30.Succinct.Word.prefix_run
+#print axioms Rule30.Succinct.Word.marked_cost
+#print axioms Rule30.Succinct.West.Mux.operand_size
+#print axioms Rule30.Succinct.West.Mux.packed
+#print axioms Rule30.Succinct.West.Mux.install
+#print axioms Rule30.Succinct.West.Mux.first
+#print axioms Rule30.Succinct.West.Mux.all
+#print axioms Rule30.Succinct.West.Mux.replay
+#print axioms Rule30.Succinct.West.Mux.fixed
+}
