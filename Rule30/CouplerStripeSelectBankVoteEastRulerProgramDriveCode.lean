@@ -45,13 +45,15 @@ def count (u k : Nat) : Nat → Nat
   | n+1 => if u.testBit k then count (hop u) k n+1 else 0
 
 /-- Packed word and elapsed time after i successive transfers.
-Transfer i uses the guard at offset 15-i for 0 ≤ i ≤ 15. -/
-def traverse (u : Nat) : Nat → Nat × Nat
+With first source p, transfer i uses guard p+1-i until i=p+1. -/
+def stages (p u : Nat) : Nat → Nat × Nat
   | 0 => (u,0)
   | i+1 =>
-    let p := traverse u i
-    let d := count p.1 (15-i) (i+1)+1
-    (walk p.1 d,p.2+d)
+    let q := stages p u i
+    let d := count q.1 (p+1-i) (i+1)+1
+    (walk q.1 d,q.2+d)
+
+def traverse := stages 14
 
 def tap (u i : Nat) := (traverse u i).1.testBit (14-i)
 
