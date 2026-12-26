@@ -62,3 +62,24 @@ class SuccinctTest(TestCase):
             _, short = sample(s.launch(word, 21*n), s.windows(n))
             _, full = sample(s.launch(word, word.width), s.windows(n))
             self.assertEqual(short, full)
+
+    @skipUnless(EXE.is_file(), "build orbit_fast for the physical test")
+    def test_latch(self):
+        tail = s.Copies(1 << 128, s.Lit("01011001"))
+        for u, v, d, e in product(range(2), repeat=4):
+            x = s.latch_input(u, v, d, e, tail)
+            self.assertEqual(len(s.encode(x)), 201+len(s.encode(tail)))
+            self.assertEqual(x.width, tail.width+180)
+            _, visits = s.latch_replay(s.decode(s.encode(x)), 24)
+            y = u & v
+            z = (1-y) & d
+            self.assertEqual((visits[0].a, visits[0].out, visits[1].out),
+                             (y, z, (1-z) & e))
+
+    @skipUnless(EXE.is_file(), "build orbit_fast for the physical test")
+    def test_latch_clip(self):
+        x = s.latch_input(1, 0, 1, 0, s.Copies(10000, s.Lit("1001011")))
+        for k in (1, 2, 3, 16, 47):
+            _, limited = sample(s.latch_row(x, k), s.latch_windows(k))
+            _, longer = sample(s.latch_row(x, k, extra=256), s.latch_windows(k))
+            self.assertEqual(limited, longer)

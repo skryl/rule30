@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import NamedTuple
 
+from research.bobbin.relay import bobbin_relay_rail_twin_gated_west_eight_logic_latch as latch
 from research.bobbin.relay import bobbin_relay_rail_twin_gated_west_eight_loop as loop
 from research.general.orbits.orbits import EXE, sample
 from research.general.rule30.rule30 import Row, binary
@@ -180,6 +181,49 @@ def replay(word: Word, rounds: int, backend="auto"):
         v = Visit(int(block[0]), int(block[4]), int(block[6]), int(result))
         if v.out != (v.b if v.c else 1-v.a):
             raise ArithmeticError(("selector", k, v))
+        visits.append(v)
+    return engine, visits
+
+
+def latch_input(u: int, v: int, d: int, e: int, word: Word) -> Join:
+    """Four independent literals in the launch prefix of West.Latch.input."""
+    if any(i not in (0, 1) for i in (u, v, d, e)):
+        raise ValueError("binary latch inputs required")
+    return Join(Lit(format(latch.inputs(u, v, d, e), "0180b")[::-1]), word)
+
+
+def latch_row(word: Word, rounds: int, extra=0) -> Row:
+    """Finite cone for rounds visits, including each following register bit."""
+    if rounds <= 0 or extra < 0:
+        raise ValueError("expected positive visits and nonnegative extra width")
+    n = 180+112*max(0, rounds-2)+extra
+    west = latch.logic.prefix(latch.LOAD, 15+144*rounds)[0]
+    return Row(west[::-1]+prefix(word, n), -len(west))
+
+
+def latch_windows(rounds: int):
+    for k in range(rounds):
+        t, p = 16+128*k, 1-16*k
+        yield t, p, 1
+        yield t+48, p-9, 12
+        yield t+64, p-6, 1
+        yield t+128, p-16, 1
+
+
+def latch_replay(word: Word, rounds: int, backend="auto"):
+    """Check register, two live inputs and feedback at every observed visit."""
+    row = latch_row(word, rounds)
+    if backend not in ("auto", "avx2", "avx512") or not EXE.is_file():
+        raise ValueError("build orbit_fast and choose a native backend")
+    engine, cells = sample(row, latch_windows(rounds), backend)
+    if engine not in ("avx2", "avx512"):
+        raise RuntimeError("native AVX runner required")
+    visits = []
+    for k in range(rounds):
+        reg, bus, update, nxt = cells[4*k:4*k+4]
+        v = Visit(int(reg), int(bus[8]), int(bus[11]), int(update))
+        if bus[0] != reg or nxt != update or v.out != ((1-v.a) & (v.b | v.c)):
+            raise ArithmeticError(("latch", k, v))
         visits.append(v)
     return engine, visits
 
