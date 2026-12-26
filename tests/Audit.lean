@@ -178172,3 +178172,10 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.execute
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.outputs
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Compact.duplicate
+#print axioms Rule30.Succinct.Charge.Check.Compact.reverse
+#print axioms Rule30.Succinct.Charge.Check.Compact.names
+#print axioms Rule30.Succinct.Charge.Check.Compact.flatSize
+#print axioms Rule30.Succinct.Charge.Check.Compact.linear
+}
