@@ -178094,3 +178094,10 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.line
 #print axioms Rule30.Succinct.Charge.Check.gather
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.reduce
+#print axioms Rule30.Succinct.Charge.Check.result
+#print axioms Rule30.Succinct.Charge.Check.useCells
+#print axioms Rule30.Succinct.Charge.Check.finish
+#print axioms Rule30.Succinct.Charge.Check.execute
+}
