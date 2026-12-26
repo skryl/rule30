@@ -13130,3 +13130,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnMount
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnCross
 
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnRanks
+
+import Rule30.BobbinLogicTailTrioPort
