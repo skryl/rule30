@@ -177943,3 +177943,10 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.matchCone
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.control
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.localLoad
+#print axioms Rule30.Succinct.Charge.Check.west
+#print axioms Rule30.Succinct.Charge.Check.alternate
+#print axioms Rule30.Succinct.Charge.Check.wire
+#print axioms Rule30.Succinct.Charge.Check.history
+}

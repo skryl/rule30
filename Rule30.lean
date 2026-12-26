@@ -13503,3 +13503,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerDetect
 
 import Rule30.SuccinctWestCubeCounterTriplePhase
 import Rule30.SuccinctWestCubeCounterTripleClean
+
+import Rule30.SuccinctBalanceCheckLink
