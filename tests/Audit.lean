@@ -178524,3 +178524,28 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.execute
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.run
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.length
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.linear
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.size
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.shape
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.expand
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.find
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.bit
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.available
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.layout
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.advance
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.pass
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.entry
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.transfer
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.logic
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.issue
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.installed
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.nonempty
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.branches
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.addressed
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.matchBit
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.first
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.earlier
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.detection
+}
