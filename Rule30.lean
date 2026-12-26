@@ -13633,3 +13633,5 @@ import Rule30.SuccinctTernaryMeterFlow
 import Rule30.SuccinctTernaryMeterState
 
 import Rule30.SuccinctBalanceCheckSwitch
+
+import Rule30.SuccinctBalanceCheckChange

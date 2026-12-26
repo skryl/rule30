@@ -178394,3 +178394,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.strip
 #print axioms Rule30.Succinct.Charge.Check.Switching.used
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.difference
+#print axioms Rule30.Succinct.Charge.Check.Switching.effect
+#print axioms Rule30.Succinct.Charge.Check.Switching.act
+#print axioms Rule30.Succinct.Charge.Check.Switching.nextWrite
+}
