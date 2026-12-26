@@ -178976,3 +178976,28 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Station.result
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Station.complete
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Nor.split
+#print axioms Rule30.Succinct.Complex.Nor.concat
+#print axioms Rule30.Succinct.Complex.Nor.list
+#print axioms Rule30.Succinct.Complex.Nor.digitOrder
+#print axioms Rule30.Succinct.Complex.Nor.octets
+#print axioms Rule30.Succinct.Complex.Nor.Mux.driveSize
+#print axioms Rule30.Succinct.Complex.Nor.Mux.respond
+#print axioms Rule30.Succinct.Complex.Nor.Mux.known
+#print axioms Rule30.Succinct.Complex.Nor.Mux.seedSize
+#print axioms Rule30.Succinct.Complex.Nor.Mux.sizeOfCircuit
+#print axioms Rule30.Succinct.Complex.Nor.Mux.formula
+#print axioms Rule30.Succinct.Complex.Nor.Mux.initialized
+#print axioms Rule30.Succinct.Complex.Nor.Mux.one
+#print axioms Rule30.Succinct.Complex.Nor.Mux.prints
+#print axioms Rule30.Succinct.Complex.Nor.QBF.all
+#print axioms Rule30.Succinct.Complex.Nor.QBF.stateCount
+#print axioms Rule30.Succinct.Complex.Nor.QBF.wide
+#print axioms Rule30.Succinct.Complex.Nor.QBF.fitsSlots
+#print axioms Rule30.Succinct.Complex.Nor.QBF.gateCount
+#print axioms Rule30.Succinct.Complex.Nor.QBF.dimensions
+#print axioms Rule30.Succinct.Complex.Nor.QBF.printed
+#print axioms Rule30.Succinct.Complex.Nor.QBF.compact
+#print axioms Rule30.Succinct.Complex.Nor.QBF.correct
+}

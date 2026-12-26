@@ -13782,3 +13782,8 @@ import Rule30.SuccinctBalanceCheckFront
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortStation
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortPhase
+
+import Rule30.SuccinctComplexDigits
+import Rule30.SuccinctComplexReader
+import Rule30.SuccinctComplexPrinter
+import Rule30.SuccinctComplexCompiled
