@@ -178791,3 +178791,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.contents
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.accurate
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.earliestLow
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.executeStage
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.fired.step
+}
