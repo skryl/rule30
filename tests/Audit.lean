@@ -176161,3 +176161,10 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Trio.Latch.growth
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Trio.Latch.retained
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Dock.west
+#print axioms Rule30.Succinct.West.Wave.Dock.east
+#print axioms Rule30.Succinct.West.Wave.Dock.start
+#print axioms Rule30.Succinct.West.Wave.Dock.literals
+#print axioms Rule30.Succinct.West.Wave.Dock.lock
+}
