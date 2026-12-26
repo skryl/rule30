@@ -23,7 +23,9 @@ selected record. The expanded counter has exponential length.
 explicit row. After repeated register reads, a zero word selects
 E XOR A while any high bit selects E XOR (A AND B). The final
 clock and site depend only on the length. This proves one such
-selection on the running panel.
+selection on the running panel. A [five-register version](LIVE_SELECT.md)
+chooses between two live operands. The result affects another
+register on the next tick.
 
 [A sequence of full additions](TRIO.md) uses three independent
 compact inputs. Every 32,915 ticks adjacent sites contain the two
