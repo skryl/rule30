@@ -178680,3 +178680,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.compute
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.report
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.clipped
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.convert
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.rule
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.branch
+}

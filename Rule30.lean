@@ -13708,3 +13708,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchR
 import Rule30.SuccinctBalanceCheckLaunch
 
 import Rule30.SuccinctBalanceCheckCompute
+
+import Rule30.SuccinctTernaryMeterFeedback
