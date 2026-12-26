@@ -175169,3 +175169,13 @@ audit_batch {
 #print axioms Rule30.Succinct.Word.canonical
 #print axioms Rule30.Succinct.Word.exponent
 }
+audit_batch {
+#print axioms Rule30.Succinct.Tail.width
+#print axioms Rule30.Succinct.Tail.header_bit
+#print axioms Rule30.Succinct.Tail.reduce
+#print axioms Rule30.Succinct.Tail.west_bit
+#print axioms Rule30.Succinct.Tail.initial
+#print axioms Rule30.Succinct.Tail.exact
+#print axioms Rule30.Succinct.Tail.runs
+#print axioms Rule30.Succinct.Tail.budget
+}

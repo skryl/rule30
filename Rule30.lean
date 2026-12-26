@@ -12843,3 +12843,5 @@ import Rule30.SuccinctWord
 import Rule30.SuccinctSeed
 
 import Rule30.SuccinctCode
+
+import Rule30.SuccinctStrip
