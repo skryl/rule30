@@ -64,3 +64,35 @@ The command uses all eight settings of A, B and the raw last
 pin with one word per branch. Each run samples 488 windows on
 one unmodified orbit. The last three samples have widths five,
 three and one. The expected values are computed only after replay.
+
+## A compact code for the physical patch
+
+[Check.Compact.runProgram](../../../Rule30/SuccinctBalanceCheckProgram.lean)
+implements the same choice with a word given by literals,
+concatenations and binary repetitions. This version has its own
+alignment. Each source bit gets a group of 29 slots, one literal
+and 28 low slots. The group advances the clock by a whole number
+of periods, so there are just two physical group patterns. The
+alignment formula above now uses n equal to 29 times the expanded
+source length.
+
+The compiler reverses concatenations as it substitutes these
+patterns in physical site order. It preserves the count of every
+nested repetition. A separate run of blank groups provides the
+remaining alignment. Its binary count costs at most the source
+code length plus a constant in binary digits.
+
+[Check.Compact.bounded](../../../Rule30/SuccinctBalanceCheckProgram.lean)
+bounds the actual encoded patch by 62,207 times the number of input
+bits, including the three data pins. The bound is deliberately loose.
+[Check.Compact.physically](../../../Rule30/SuccinctBalanceCheckInstall.lean)
+identifies every site of its installation, including both tails.
+The physical row can still be exponentially longer than its code.
+
+    python -m research.general.complexity.clock_compact
+    python -m unittest tests.python.general.test_complexity_clock_compact
+
+The example constructs the encoded row for two zeros repeated
+2¹²⁰ times followed by one high bit. It reports the external read
+coordinates without simulating to that date. The tests also check
+the code at individual distant sites against the raw slot patterns.
