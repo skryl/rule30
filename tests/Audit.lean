@@ -176899,3 +176899,12 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.atSlot
 #print axioms Rule30.Succinct.Charge.eastAt
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.exactRow
+#print axioms Rule30.Succinct.Charge.outside
+#print axioms Rule30.Succinct.Charge.fixed
+#print axioms Rule30.Succinct.Charge.index
+#print axioms Rule30.Succinct.Charge.first
+#print axioms Rule30.Succinct.Charge.silent
+#print axioms Rule30.Succinct.Charge.selected
+}
