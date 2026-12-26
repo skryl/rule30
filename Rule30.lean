@@ -13775,3 +13775,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortStream
 import Rule30.SuccinctBalanceCheckUnary
 
 import Rule30.SuccinctBalanceCheckUnaryRun
+
+import Rule30.BobbinLogicTailTrioEcho
