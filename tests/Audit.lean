@@ -179089,3 +179089,16 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Report.together
 #print axioms Rule30.Succinct.Complex.Report.budget
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Report.wide
+#print axioms Rule30.Succinct.Complex.Report.entry
+#print axioms Rule30.Succinct.Complex.Report.fixed
+#print axioms Rule30.Succinct.Complex.Report.loaded
+#print axioms Rule30.Succinct.Complex.Report.board
+#print axioms Rule30.Succinct.Complex.Report.first
+#print axioms Rule30.Succinct.Complex.Report.result
+#print axioms Rule30.Succinct.Complex.Report.codeSize
+#print axioms Rule30.Succinct.Complex.Report.formula
+#print axioms Rule30.Succinct.Complex.Report.compact
+#print axioms Rule30.Succinct.Complex.Report.correct
+}
