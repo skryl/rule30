@@ -178190,3 +178190,18 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Compact.tapeJoin
 #print axioms Rule30.Succinct.Charge.Check.Compact.congruent
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.width
+#print axioms Rule30.Succinct.Ternary.partialWidth
+#print axioms Rule30.Succinct.Ternary.joinLayout
+#print axioms Rule30.Succinct.Ternary.extend
+#print axioms Rule30.Succinct.Ternary.address
+#print axioms Rule30.Succinct.Ternary.agrees
+#print axioms Rule30.Succinct.Ternary.full
+#print axioms Rule30.Succinct.Ternary.early
+#print axioms Rule30.Succinct.Ternary.joinPanels
+#print axioms Rule30.Succinct.Ternary.propagation
+#print axioms Rule30.Succinct.Ternary.addition
+#print axioms Rule30.Succinct.Ternary.installed
+#print axioms Rule30.Succinct.Ternary.raw
+}

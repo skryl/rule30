@@ -13571,3 +13571,6 @@ import Rule30.SuccinctBalanceCheckSubstitute
 import Rule30.SuccinctTernaryRecord
 
 import Rule30.SuccinctBalanceCheckTape
+
+import Rule30.SuccinctTernaryPrefix
+import Rule30.SuccinctTernaryPanel
