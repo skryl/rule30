@@ -177013,3 +177013,10 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Double.exactRow
 #print axioms Rule30.Succinct.Charge.Double.fixed
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Double.addressAt
+#print axioms Rule30.Succinct.Charge.Double.firstAt
+#print axioms Rule30.Succinct.Charge.Double.silent
+#print axioms Rule30.Succinct.Charge.Double.stream
+#print axioms Rule30.Succinct.Charge.Double.signal
+}
