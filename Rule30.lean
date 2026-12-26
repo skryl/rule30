@@ -12841,3 +12841,5 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightEntryProgram
 import Rule30.SuccinctWord
 
 import Rule30.SuccinctSeed
+
+import Rule30.SuccinctCode

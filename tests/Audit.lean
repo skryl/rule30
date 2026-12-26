@@ -175160,3 +175160,12 @@ audit_batch {
 #print axioms Rule30.Succinct.Loader.preserve
 #print axioms Rule30.Succinct.Loader.correct
 }
+audit_batch {
+#print axioms Rule30.Succinct.unary_ok
+#print axioms Rule30.Succinct.number_ok
+#print axioms Rule30.Succinct.number_length
+#print axioms Rule30.Succinct.Word.parse_ok
+#print axioms Rule30.Succinct.Word.roundtrip
+#print axioms Rule30.Succinct.Word.canonical
+#print axioms Rule30.Succinct.Word.exponent
+}
