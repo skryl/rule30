@@ -13199,3 +13199,5 @@ import Rule30.SuccinctWestCubeFourRead
 import Rule30.ComplexityBellSupply
 
 import Rule30.ComplexityBellTable
+
+import Rule30.ComplexityBellEnd

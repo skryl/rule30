@@ -176708,3 +176708,8 @@ audit_batch {
 #print axioms Rule30.Complexity.Packed.Binary.Patch.Race.physical
 #print axioms Rule30.Complexity.Packed.Binary.Patch.Race.wins
 }
+audit_batch {
+#print axioms Rule30.Complexity.Packed.Binary.Patch.Race.result
+#print axioms Rule30.Complexity.Packed.Binary.Patch.Race.circuit
+#print axioms Rule30.Complexity.Packed.Binary.Patch.Race.quantified
+}
