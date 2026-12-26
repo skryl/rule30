@@ -142,8 +142,16 @@ const chargedFeedback=(file,name,line)=>[file,name,"f236b0ab9c47b8511281b782d940
 
 const stationaryNand=(file,name,line)=>[file,name,"7389685ae91d449c415b634db4ac753efd94512f",line];
 
+const adjacentAlarm=(file,name,line)=>[file,name,"928dd9dd68e44628700b4a1ebb1e3175f553736a",line];
+
 export const currentProofs={
   complexity:[
+    ["Two adjacent cells and a detector that needs no clock",[
+      ["Remove the growing western prefix","A single period-67 wave and two adjacent input cells suffice. For 00, 01 and 10 the fixed detector first sees 00000 at tick 245 + 8,576k. For 11 the wave stays undisturbed and the detector stays silent forever.",adjacentAlarm("SuccinctWestPairAlarm","nand",50)],
+      ["Find the first pair containing a zero","Place any finite list of pairs on that same wave. Each preceding 11 delays the first firing by 8,576 ticks. Arbitrary pairs beyond the first failure cannot interfere.",adjacentAlarm("SuccinctWestPairScan","locate",64)],
+      ["Install repeated words on fixed backgrounds","Binary repetitions and joins preserve the exact physical layout and the detector decision. The decoder prepares one ordinary initial row.",adjacentAlarm("SuccinctWestPairTape","Holds.detector",57)],
+      ["Count the bits of an exponential delay","A code of length 2n + 381 inserts 2^n undisturbed slots before one pair. The delay is travel across periodic background, so it gives no stronger complexity lower bound.",adjacentAlarm("SuccinctWestPairDelay","sizes",16)],
+    ]],
     ["Can one stationary detector recognize a computed bit?",[
       ["Two gates on a seven-cell packet","At tick 536 a raw cell contains the XOR of a stored bit with the AND of two operands. The next update uses this new value. Two updates restore the first bit and send the product into a second bit.",stationaryNand("SuccinctWestPacketRun","handoff",29)],
       ["A moving packet reports its arrival","A seven-cell word at sites 6 through 12 appears for the first time after 1,072 + 2,144k ticks. At that moment site zero holds the answer. The word reports completion on both outcomes.",stationaryNand("SuccinctWestPacketMark","arrival",68)],
@@ -455,6 +463,12 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["What can a fixed latch do with distant data?",[
+      ["Run three gates from four positive literals","Two literals first give AND. Each subsequent bit enables the complement of the previous result. Arbitrary data beyond the input field are allowed. The latch continues to update after the third result.",adjacentAlarm("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchChain","chain",55)],
+      ["Read a serial half adder from two remote inputs","Two literal cells at sites 1,079 and 1,084 supply the inputs. The returning register holds their carry at visit 49, their sum at visit 52 and its complement one visit later.",adjacentAlarm("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchAdder","halfAdder",17)],
+      ["See all sixteen tables at fixed observation times","The same launch gives each two-input Boolean function within 141 visits to the returning register. The external choice of observation time picks the function.",adjacentAlarm("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchTable","allGates",38)],
+      ["Return the same binary field after scaling","In 100 sweeps of the five-rule source one controller maps 5n + 3 to 2n + 1 and 5n + 1 to 3n + 3. Both branches preserve an arbitrary binary field and can place new words on either side.",adjacentAlarm("BobbinLogicTailTrioPort","live",80)],
+    ]],
     ["Which operations can run on returned data?",[
       ["Feed a three-input product to another instruction","A western packet supplies three inputs. The command following the contact chooses the product or its complement, with any remaining command list and eastern word.",stationaryNand("BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleSelect","select",92)],
       ["Update a latch from three live sites every 128 ticks","The old bit and two operands are present at the same tick. The next bit is high exactly when the old bit is low and at least one operand is high. The latch returns with this bit for another round.",stationaryNand("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchRun","autonomous",85)],
@@ -1680,6 +1694,10 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["How far can one input literal reach?",[
+      ["Flip a later addressed write","A single XOR operand can reverse a later write at arbitrary distance. A keep instruction retains its original data. The intervening record sequence is prepared at launch.",adjacentAlarm("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnBitControl","control",61)],
+      ["Feed a growing hierarchy from every record","A finite register bank on blank backgrounds supplies the initial data and guard of an unbounded chain at every entry. The chains share a clock. Independent writes at arbitrary ranks remain open.",adjacentAlarm("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnRanks","together",87)],
+    ]],
     ["How do neighboring registers pass control?",[
       ["Visit each register on its own fixed schedule","The next register receives a signal selected from preceding writes. Its read time depends on the slot number and a repetition index, independently of input values or the rest of the list. The dates grow exponentially.",stationaryNand("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnArray","scheduled",55)],
     ]],
@@ -2180,6 +2198,10 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["What happens when both digits are zero?",[
+      ["Let a zero flag participate in the next write","The free-running two-bit counter exposes a physical zero flag every five ticks from tick 120. One tick later the rule uses that flag in a neighboring update.",adjacentAlarm("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetClockOutputs","autonomousPort",25)],
+      ["Read every Boolean function of two digits simultaneously","After twenty decrements sixteen fixed offsets from the moving counter give all sixteen truth tables at once. The counter itself has only four states.",adjacentAlarm("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetClockDecoder","autonomousOutputs",69)],
+    ]],
     ["From a computed operand to repeated updates",[
       ["Compose arbitrary binary gates with a generated result","A selected arithmetic signal feeds a finite script of binary gates. The next operation takes the previous output as an operand. After the last operation the result remains available at periodic reads.",stationaryNand("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetBinaryAssembly","selectableAssembly",59)],
       ["Count down forever in two bits","A finite launch between fixed tails stores a literal and an arbitrary binary function of that literal and a new input. From tick 100 the pair decrements modulo four every five ticks.",stationaryNand("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetClockAuto","autonomous",70)],
