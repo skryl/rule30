@@ -13209,3 +13209,8 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerFront
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerOnset
 
 import Rule30.BobbinLogicTailTrioDispatch
+
+import Rule30.SuccinctWestCubeWire
+import Rule30.SuccinctWestCubeRoll
+import Rule30.SuccinctWestCubeRollStep
+import Rule30.SuccinctWestCubeRollRun

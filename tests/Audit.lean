@@ -176754,3 +176754,21 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.resume
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.branched
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.wires
+#print axioms Rule30.Succinct.West.Wave.Cube.pairDrives
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.returned
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.reindex
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.moving
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.tailBit
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.pass
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.keep
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.step
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.sweep
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.lap
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.rounds_step
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.spin
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.sectionStep
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.bridge
+#print axioms Rule30.Succinct.West.Wave.Cube.Roll.cruise
+}
