@@ -13400,3 +13400,5 @@ import Rule30.SuccinctBalanceHistory
 import Rule30.SuccinctWestCubeCounterStep
 import Rule30.SuccinctWestCubeCounterTable
 import Rule30.SuccinctWestCubeCounterLoop
+
+import Rule30.SuccinctBalancePins
