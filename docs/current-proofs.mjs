@@ -154,8 +154,20 @@ const carryContact=(file,name,line)=>[file,name,"914c468663c2b0abfe4f6a23102ef78
 
 const zeroChoice=(file,name,line)=>[file,name,"0cbc7c2a039262ca80104e8223d97ef4b400970f",line];
 
+const routedSum=(file,name,line)=>[file,name,"994089cfc5112f9f513e2651d2734eb06c433181",line];
+
 export const currentProofs={
   complexity:[
+    ["Can a result computed on the row control later reads?",[
+      ["Keep the starting word compact","Binary repetitions survive compilation into a complete starting patch. The code has a linear size bound. The expanded row and its clock can still be exponential.",routedSum("SuccinctBalanceCheckProgram","bounded",28)],
+      ["Run the register panel before the signal arrives","Every 8192 ticks the machine forms an address, reads two registers and updates its operands. A computed zero changes the source of a product on a later visit.",routedSum("SuccinctBalanceCheckVisits","execute",57)],
+      ["Exchange two reads","The device adds a population count and a dot product. Testing the sum for zero changes the order of two reads. The first read controls a later write. The positions and dates depend only on input lengths.",routedSum("SuccinctBalanceCheckCompute","compute",45)],
+      ["Use the write as a new selector","The written bit selects between two current values. Each resulting bit directly selects again three rays farther west. The sequence continues indefinitely. The later tables depend on the evolving row.",routedSum("SuccinctBalanceCheckRelay","chain",42)],
+    ]],
+    ["How can two small descriptions share a single physical input?",[
+      ["Enable individual records","One bit supplies data and a second enables it. Disabled records preserve all five physical states. The enabled records can implement a quantified formula when their sequence has the required form.",routedSum("SuccinctComplexGate","quantified",103)],
+      ["Put the two inputs on separate pins","The two sets of varying cells are disjoint. Combining the sheets installs one finite row between blank backgrounds. The observer reads one cell at a prescribed time.",routedSum("SuccinctComplexInstall","result",95)],
+    ]],
     ["Can a count change an instruction in a running register bank?",[
       ["Run two mechanisms on the same row","An alternating signal lets the western controller run undisturbed until the first contact. One local step prepares the controller. On a disabled launch it runs forever.",zeroChoice("SuccinctBalanceCheckLink","history",56)],
       ["Read every earlier register reply","The panel chooses an address and reads it every 8192 ticks. Input length fixes how many full rounds elapse. Fewer than 1024 low pads suffice for any finite input.",zeroChoice("SuccinctBalanceCheckRun","program",73)],
@@ -1748,6 +1760,11 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Can two opposite inputs run the same pair of instructions?",[
+      ["Store two complete tables in 45 cells","Choose either output for each possible input to each table. On one orbit the two tables run on a high and then a low input. The same two visits repeat every 1,048,576 ticks.",routedSum("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchRelayDualPair","program",73)],
+      ["Select a launch with one address pin","One initial bit decides which launch reads a second pin. A third pin complements both replies. The two output dates are fixed.",routedSum("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchRelayDualTiming","switches",74)],
+      ["Extend a chosen visit","An arbitrary finite list of unary operations can follow either visit. The extension uses earlier physical histories to set its phases. Reusing the same extension for both inputs remains open.",routedSum("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchRelayDualTape","repeated",55)],
+    ]],
     ["Can three fixed sites recognize the output of the signed counter?",[
       ["Report fifteen cases and remain silent on one","The pattern 001 at sites 0, 24 and 91 appears exactly on the accepted four-bit inputs. The shared guard grows with the delay.",zeroChoice("SuccinctWestCubeCounterSelectAlarm","alarm",112)],
       ["Pin down the first detection","Accepted branches report at the designated time or one or two ticks later. The station needs no external clock to recognize the pattern.",zeroChoice("SuccinctWestCubeCounterSelectAlarm","first",66)],
@@ -2282,6 +2299,16 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["How far can a carry travel on its own?",[
+      ["Add three words","The carry between successive digits can be zero, one or two. It drives the next record of the same computation. After the inputs end, the remaining digits complete the sum.",routedSum("SuccinctTernaryStream","complete",93)],
+      ["Detect the first triple intersection","A pulse count selects the first position where three input words are all high. The moving test stays low at all later positions, including the infinite blank suffix.",routedSum("SuccinctTernaryMeterFlash","signal",76)],
+      ["Use a generated zero to add again","An active receiver clips the count at five and increments it on a zero count with a high operand. A finite list of these operations runs from a prepared continuation.",routedSum("SuccinctTernaryMeterBoard","continued",46)],
+    ]],
+    ["What can one computed product do to a count?",[
+      ["Recover four sum bits","The product of two independent bits contributes to the population count. Four digits of the result are available together at a time that depends on the input.",routedSum("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerFourBoard","outputs",80)],
+      ["Change the next arithmetic gate","In a separate three-digit layout the generated product selects a NAND or a masked test on the two low digits one tick later.",routedSum("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerNand","nandOutput",48)],
+      ["Control a fourth register in the five-phase machine","Four launch timings preserve the arithmetic data and independently select one register value and the polarity of the next. The absolute fourth-register value is still unknown.",routedSum("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionFourZero","gate",16)],
+    ]],
     ["Does the arrival of a computed product affect a register?",[
       ["Change the timing of the count","A converter holds its internal phase for 58 ticks. A product computed on the orbit can reach any aligned higher level. The layout grows exponentially in the chosen level.",zeroChoice("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerStock","command",84)],
       ["Update the low two digits","Two independent bits supply a product to add to a population count. Two cells one tick apart give the next two-bit value modulo four.",zeroChoice("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerCompute","outputs",78)],
