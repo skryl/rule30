@@ -178247,3 +178247,19 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Compact.exponentBound
 #print axioms Rule30.Succinct.Charge.Check.Compact.reserveBound
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.atRing
+#print axioms Rule30.Succinct.Ternary.outside
+#print axioms Rule30.Succinct.Ternary.direct
+#print axioms Rule30.Succinct.Ternary.right
+#print axioms Rule30.Succinct.Ternary.left
+#print axioms Rule30.Succinct.Ternary.exactRow
+#print axioms Rule30.Succinct.Ternary.cost
+#print axioms Rule30.Succinct.Ternary.installedRow
+#print axioms Rule30.Succinct.Ternary.stream
+#print axioms Rule30.Succinct.Ternary.prefixSum
+#print axioms Rule30.Succinct.Ternary.doneAfter
+#print axioms Rule30.Succinct.Ternary.padded
+#print axioms Rule30.Succinct.Ternary.finish
+#print axioms Rule30.Succinct.Ternary.complete
+}
