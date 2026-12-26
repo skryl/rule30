@@ -178549,3 +178549,7 @@ audit_batch {
 #print axioms Rule30.Succinct.Ternary.Meter.Cycle.earlier
 #print axioms Rule30.Succinct.Ternary.Meter.Cycle.detection
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.ordinary
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.panelHistory
+}
