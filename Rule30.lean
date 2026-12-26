@@ -13469,3 +13469,5 @@ import Rule30.SuccinctWestCubeCounterProduct
 import Rule30.SuccinctWestCubeCounterProductRead
 
 import Rule30.SuccinctBalanceThirdBoard
+
+import Rule30.BobbinLogicTailTrioFeedback
