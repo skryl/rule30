@@ -176068,3 +176068,10 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.upper
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.incoming
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Dock.sheetBit
+#print axioms Rule30.Succinct.West.Wave.Dock.initial
+#print axioms Rule30.Succinct.West.Wave.Dock.pins
+#print axioms Rule30.Succinct.West.Wave.Dock.seven
+#print axioms Rule30.Succinct.West.Wave.Dock.steps
+}
