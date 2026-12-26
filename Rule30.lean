@@ -13324,3 +13324,5 @@ import Rule30.SuccinctBalanceRace
 
 import Rule30.SuccinctBalanceShield
 import Rule30.SuccinctBalanceContact
+
+import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchFull
