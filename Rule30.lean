@@ -13321,3 +13321,6 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnT
 import Rule30.SuccinctBalanceLane
 
 import Rule30.SuccinctBalanceRace
+
+import Rule30.SuccinctBalanceShield
+import Rule30.SuccinctBalanceContact
