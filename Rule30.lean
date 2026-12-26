@@ -13058,3 +13058,5 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchGate
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchRun
 
 import Rule30.SuccinctWestDockLaunch
+
+import Rule30.SuccinctWestDockAlarm

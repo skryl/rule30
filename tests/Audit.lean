@@ -176168,3 +176168,12 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Dock.literals
 #print axioms Rule30.Succinct.West.Wave.Dock.lock
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Dock.finalView
+#print axioms Rule30.Succinct.West.Wave.Dock.quiet
+#print axioms Rule30.Succinct.West.Wave.Dock.arrive
+#print axioms Rule30.Succinct.West.Wave.Dock.first
+#print axioms Rule30.Succinct.West.Wave.Dock.pinned
+#print axioms Rule30.Succinct.West.Wave.Dock.never
+#print axioms Rule30.Succinct.West.Wave.Dock.nand
+}
