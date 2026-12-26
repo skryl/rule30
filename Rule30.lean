@@ -13461,3 +13461,5 @@ import Rule30.SuccinctBalanceThirdDigits
 import Rule30.SuccinctBalanceThirdStock
 
 import Rule30.SuccinctBalanceThirdRun
+
+import Rule30.SuccinctBalanceThirdBit
