@@ -179213,3 +179213,7 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Summary.loop
 #print axioms Rule30.Succinct.Complex.Summary.correct
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.actions
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.turn
+}
