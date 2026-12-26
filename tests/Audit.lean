@@ -175392,3 +175392,11 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Return.Four.line
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Return.Four.cascade
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Barrier.installed
+#print axioms Rule30.Succinct.West.Barrier.size
+#print axioms Rule30.Succinct.West.Barrier.exposed
+#print axioms Rule30.Succinct.West.Barrier.start
+#print axioms Rule30.Succinct.West.Barrier.unreachable
+#print axioms Rule30.Succinct.West.Barrier.fixed_readers
+}
