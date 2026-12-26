@@ -177484,3 +177484,23 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.reserve
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.priorPlate
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.ray
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.supply
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.step
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.sweep
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.lap
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.spin
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.first
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.second
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.third
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.fourth
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.verified
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.middle
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.finish
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.small
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.part
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.rotate
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.bridge
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.advance
+}
