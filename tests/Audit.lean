@@ -176075,3 +176075,12 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Dock.seven
 #print axioms Rule30.Succinct.West.Wave.Dock.steps
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Dock.covers
+#print axioms Rule30.Succinct.West.Wave.Dock.probe
+#print axioms Rule30.Succinct.West.Wave.Dock.pass
+#print axioms Rule30.Succinct.West.Wave.Dock.rotate
+#print axioms Rule30.Succinct.West.Wave.Dock.lap
+#print axioms Rule30.Succinct.West.Wave.Dock.cruise
+#print axioms Rule30.Succinct.West.Wave.Dock.gate
+}
