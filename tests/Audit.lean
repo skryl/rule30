@@ -176325,3 +176325,10 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Pair.wordAt
 #print axioms Rule30.Succinct.West.Wave.Pair.receive
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Pair.idle
+#print axioms Rule30.Succinct.West.Wave.Pair.set
+#print axioms Rule30.Succinct.West.Wave.Pair.launch
+#print axioms Rule30.Succinct.West.Wave.Pair.first
+#print axioms Rule30.Succinct.West.Wave.Pair.nand
+}
