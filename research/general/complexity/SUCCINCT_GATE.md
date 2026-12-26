@@ -218,11 +218,11 @@ bound here is exponential time by explicit cone simulation. An
 arbitrary decoded row need not admit the five-state summary.
 
 The enable mask is an additional word. There is no claim that the OR
-of both has a polynomial-size **single** repetition tree. A separate
-stationary alarm theorem for the command sequence uses a growing
-inverse guard, outside this two-sheet template. None of the timed
-results proves physical feedback, unbounded halting or L-hardness
-for polynomial-size explicit cones.
+of both has a polynomial-size **single** repetition tree. A [separate two-sheet construction](SUCCINCT_FIRST.md) supplies
+a complete stationary receiver. Its **first** report is PSPACE-complete
+on that checked layout. Later reports remain unrestricted. These
+results leave open physical feedback for an unbounded computation,
+halting detection and L-hardness for polynomial-size explicit cones.
 
 ## Reproduction
 
