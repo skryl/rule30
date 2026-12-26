@@ -38,6 +38,12 @@ class MeterTest(unittest.TestCase):
             a = replay(0, 13, m, 3)
             self.assertEqual((a.bits, a.commands, a.final_highs), (size, commands, marks))
 
+    def test_feed(self):
+        for n in (3, 4):
+            h = ('111' if n == 3 else '444')+'4'*9
+            self.assertEqual(run(h, '2'), (h, '1'*n+'2'))
+            self.assertEqual(run(h+'4'*36, '2'), (h+'4'*36, '1'*(n+12)+'2'))
+
     def test_blank(self):
         for t, marks in ((3, 1847), (4, 169)):
             self.assertEqual(replay(t, 13, 0, 3).final_highs, marks)

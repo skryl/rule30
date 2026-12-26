@@ -47,6 +47,27 @@ cases.
 * In `continueWith` the same reconstruction can start a supplied
   finite sequence of instructions from the selected state.
 
+## Letting the preceding instruction decide
+
+[MeterFeed](../../../Rule30/BobbinLogicTailTrioMeterFeed.lean)
+lets a digit extracted during arithmetic determine how many marks
+to write. Both routes start with a single 2, no marks, the same
+surrounding texts and the same total duration. There is no
+externally supplied delay choice between the instructions.
+
+| Input | Last twelve phases during first instruction | Marks at sweep 300 | Marks at sweep 336 | Next arithmetic result at sweep 901 |
+|---|---|---:|---:|---|
+| 25z+1 | 111444444444 | 3 | 15 | 6z+3 |
+| 25z+3 | 444444444444 | 4 | 16 | 4z+1 |
+
+The initial 111 leaves the single 2 unchanged. All remaining
+triples write one mark each. On both routes, the first arithmetic
+step gives 10z+1. The controller observes the count through its
+effect on the rear phase, consumes the field in ten sweeps and
+reconstructs the same 10z+1 operand with distinct control bits.
+The next instruction therefore sees exactly the same digit and
+quotient. Only its control selects the scale and bias.
+
 ## A second use and binary checks
 
 With a different pair of continuations the meter instead selects
@@ -69,8 +90,10 @@ in advance. A controller that generates its own release times
 and a transfer to one Rule 30 trajectory remain open.
 
 ~~~sh
-lake build Rule30.BobbinLogicTailTrioMeterNext
+lake build Rule30.BobbinLogicTailTrioMeterFeed
 python3 -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_trio_meter
 python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_meter --start 3
 python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_meter --start 4
+python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_meter --feed 31
+python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_meter --feed 33
 ~~~
