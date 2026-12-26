@@ -29,7 +29,9 @@ give NAND at a fixed five-cell detector. A list of such pairs reports
 the first one containing a zero. Binary repeats can put this event
 exponentially far away using a short description.
 A [four-input version](CUBE.md) also uses a generated product to flip
-a target bit on the same wave.
+a target bit on the same wave. A [signed counter](CUBE_COUNTER.md)
+uses a moving clock break to control a second break and a stationary
+alarm. Its shared guard grows linearly in the chosen delay.
 
 [A fixed first report](RACE.md) at sixteen adjacent sites classifies
 an entire initial-row template without an input clock. The question
