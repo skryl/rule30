@@ -178669,3 +178669,8 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.execution
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.programmed
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.size
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.extent
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.launch
+}
