@@ -178070,3 +178070,12 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.ready
 #print axioms Rule30.Succinct.Charge.Check.strike
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.bounds
+#print axioms Rule30.Succinct.Charge.Check.size
+#print axioms Rule30.Succinct.Charge.Check.mass
+#print axioms Rule30.Succinct.Charge.Check.early
+#print axioms Rule30.Succinct.Charge.Check.late
+#print axioms Rule30.Succinct.Charge.Check.branch
+#print axioms Rule30.Succinct.Charge.Check.noSignal
+}
