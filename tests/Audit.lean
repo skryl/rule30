@@ -175600,3 +175600,8 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.signal
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.history
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Byte.choice
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Byte.order
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Byte.verified
+}
