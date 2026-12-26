@@ -176297,3 +176297,7 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.sequence
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.run
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Switch.Register.Cycle.triple
+#print axioms Rule30.WriteChain.Switch.Register.Cycle.blocks
+}
