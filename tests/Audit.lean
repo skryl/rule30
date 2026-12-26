@@ -177634,3 +177634,10 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.reconstruct
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.wireCost
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Double.costRank
+#print axioms Rule30.Succinct.Charge.Double.extraRow
+#print axioms Rule30.Succinct.Charge.Double.withDigit
+#print axioms Rule30.Succinct.Charge.Double.full
+#print axioms Rule30.Succinct.Charge.Double.begins
+}
