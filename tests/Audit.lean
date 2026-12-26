@@ -178796,3 +178796,17 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.executeStage
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.fired.step
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Nor.space
+#print axioms Rule30.Succinct.Complex.Nor.pos
+#print axioms Rule30.Succinct.Complex.Nor.small
+#print axioms Rule30.Succinct.Complex.Nor.bound
+#print axioms Rule30.Succinct.Complex.Nor.light
+#print axioms Rule30.Succinct.Complex.Nor.assigned
+#print axioms Rule30.Succinct.Complex.Nor.subtract
+#print axioms Rule30.Succinct.Complex.Nor.fill_width
+#print axioms Rule30.Succinct.Complex.Nor.fill_bit
+#print axioms Rule30.Succinct.Complex.Nor.width
+#print axioms Rule30.Succinct.Complex.Nor.atStage
+#print axioms Rule30.Succinct.Complex.Nor.accessible
+}
