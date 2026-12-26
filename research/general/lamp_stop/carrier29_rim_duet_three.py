@@ -16,6 +16,7 @@ class Reading(NamedTuple):
     word: str
     sum_bits: str
     next_write: int
+    nand: int
 
 
 def board(bits, p, q):
@@ -45,7 +46,7 @@ def observe(bits, p, q, *, backend="auto"):
              for i in range(len(bits)+1)]
     dates = [boot+24023+1624*i+1502*a for i in range(len(bits)+1) for a in (0, 1)]
     keys = sorted(slots+[(t, t-33411, 8) for t in dates]
-                  + [(t+1, t-33408, 1) for t in dates])
+                  + [(t+1, t-33409, 2) for t in dates])
     engine, cells = sample(x, keys, backend)
     values = dict(zip(keys, cells, strict=True))
     m = bits.count("1")
@@ -55,12 +56,14 @@ def observe(bits, p, q, *, backend="auto"):
     t = dates[2*m+a]
     word = values[t, t-33411, 8]
     result = word[0]+word[2:4]
-    update = int(values[t+1, t-33408, 1])
+    nand, update = map(int, values[t+1, t-33409, 2])
     if int(result, 2) != (m+a) % 8 or int(word[4]) != a:
         raise AssertionError((word, m, a))
     if update != int(result[1]) ^ (int(result[2]) | a):
         raise AssertionError((word, update))
-    return Reading(engine, slots[m][0], a, t, t-33411, word, result, update)
+    if nand != int((result[1:] == "10") if a else (result[1:] != "11")):
+        raise AssertionError((word, nand))
+    return Reading(engine, slots[m][0], a, t, t-33411, word, result, update, nand)
 
 
 def main():
