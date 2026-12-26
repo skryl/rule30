@@ -177046,3 +177046,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Double.spanSeed
 #print axioms Rule30.Succinct.Charge.Double.same
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Double.cost
+#print axioms Rule30.Succinct.Charge.Double.installed
+#print axioms Rule30.Succinct.Charge.Double.enabled
+#print axioms Rule30.Succinct.Charge.Double.receivers
+}
