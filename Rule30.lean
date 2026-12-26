@@ -13746,3 +13746,5 @@ import Rule30.SuccinctComplexNor
 import Rule30.SuccinctBalanceCheckSequence
 
 import Rule30.SuccinctComplexAddress
+
+import Rule30.SuccinctBalanceCheckCards

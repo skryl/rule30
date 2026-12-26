@@ -178828,3 +178828,6 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Nor.tableSize
 #print axioms Rule30.Succinct.Complex.Nor.access
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.checked
+}
