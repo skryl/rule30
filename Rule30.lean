@@ -13235,3 +13235,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerBalancePeriod
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerBalanceBit
 
 import Rule30.SuccinctWestCubeBankUse
+
+import Rule30.BobbinLogicTailTrioDelay
