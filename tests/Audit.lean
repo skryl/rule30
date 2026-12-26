@@ -176383,3 +176383,11 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Pair.single
 #print axioms Rule30.Succinct.West.Wave.Pair.Holds.join
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Pair.Holds.same
+#print axioms Rule30.Succinct.West.Wave.Pair.Holds.repeat
+#print axioms Rule30.Succinct.West.Wave.Pair.Holds.install
+#print axioms Rule30.Succinct.West.Wave.Pair.Holds.detector
+#print axioms Rule30.Succinct.West.Wave.Pair.compile
+#print axioms Rule30.Succinct.West.Wave.Pair.size
+}
