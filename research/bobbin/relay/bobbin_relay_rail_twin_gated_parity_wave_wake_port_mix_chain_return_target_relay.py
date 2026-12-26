@@ -38,11 +38,16 @@ def schedule(t, operands):
 def prepare(row, h, start, operands, goal, backend):
     """Work west on the material rays. Independent of every debit and computed bit."""
     end = start+27*len(operands)
+    return compile_west(row, h, end, schedule(start, operands), goal, backend)
+
+
+def compile_west(row, h, end, events, goal, backend):
+    """Compile material assignments and attach the recurring register."""
     _, stream = sample(row, [(i, h+i, 2) for i in range(end)], backend=backend)
     first, second = (chain.state("".join(q[j] for q in stream)) for j in (0, 1))
     mask = (1 << end)-1
     bits = []
-    for t, value in schedule(start, operands):
+    for t, value in events:
         delta = chain.prefix(first | second, end)
         bit = value ^ ((delta >> t) & 1)
         bits.append(str(bit))
