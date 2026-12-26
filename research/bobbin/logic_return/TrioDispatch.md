@@ -69,6 +69,24 @@ erases the remaining operand, leaving either one persistent high or
 no high. The binary queue drains on the second path exactly. The
 first remains live at every command date.
 
+## The selected command can wait through live arithmetic
+
+The [delayed version](../../../Rule30/BobbinLogicTailTrioDelay.lean)
+puts a common schedule between selecting the command and running it.
+The initial selector field is independent of the delay and of this
+intervening program. Its output stores the selected command in the
+two-label alphabet preserved by both arithmetic histories. The common
+schedule includes a timer on either side of that field. They release
+the command on the last common call.
+
+For example, insert m positive steps of `5x + 3 → 5x + 8` into both
+rows of the table. Each adds five, giving a common operand
+`90k + 33 + 5m`. The remembered choice now produces `36k + 13 + 2m`
+or `54k + 21 + 3m`. The theorem `separated` uses m = n + 1.
+The literal length bound `delayedSize` has a fixed term for the
+selector and cubic dependence on m for the surrounding controls.
+The enclosing schedule still needs m in advance.
+
 ## Independent replay
 
 The [binary replay](bobbin_logic_return_tail_trio_dispatch.py) checks
@@ -89,7 +107,7 @@ is an intrinsic property of the five-rule queue. A physical Rule 30
 realization and an intrinsic Rule 30 halt signal remain open.
 
 ~~~sh
-lake build Rule30.BobbinLogicTailTrioDecision
+lake build Rule30.BobbinLogicTailTrioDecision Rule30.BobbinLogicTailTrioDelay
 python3 -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_trio_dispatch
 python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_dispatch --operand 128
 python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_dispatch --operand 81
