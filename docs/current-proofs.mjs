@@ -150,8 +150,15 @@ const pairedStreams=(file,name,line)=>[file,name,"b758416166ab97bd15ed48ab7c23a2
 
 const threeWaySum=(file,name,line)=>[file,name,"80447fa4a9baab772a3104605218902764e561f7",line];
 
+const carryContact=(file,name,line)=>[file,name,"914c468663c2b0abfe4f6a23102ef782659980bb",line];
+
 export const currentProofs={
   complexity:[
+    ["What arithmetic survives after a physical table lookup?",[
+      ["Find all sixteen Boolean gates at once","When one of the three sum receivers fires first, sixteen other cells give all binary truth tables on the selected pair. Nearby gates then compute OR, XOR and NOR. The observation time depends on the sum.",carryContact("SuccinctBalanceConsume","clockFree",79)],
+      ["Read two digits at a common time","After the start signal, both the sum digit and its carry occupy adjacent cells at a time independent of either table. Their next update produces OR. This holds for every record.",carryContact("SuccinctBalanceHalf","add",70)],
+      ["Supply one more input","Two initial sites supply an independent carry. The programmed record adds it to two selected bits. Both output digits can be read at once. The proof covers one designated record per installation.",carryContact("SuccinctBalanceAdder","adder",43)],
+    ]],
     ["Which receiver reports the sum of two addressed bits?",[
       ["Wait for the first matching word","At the first record the three twelve-cell intervals start at −4366, −4337 and −4308. Which one sees 010111000011 first gives the sum of the two addressed bits. The observation needs no timer.",threeWaySum("SuccinctBalanceSum","result",89)],
       ["Exclude wrong signals through the true arrival","The three intervals are 29 sites apart. All three stay clear up to the answer and only the correct one fires then. The statement leaves later hits unrestricted.",threeWaySum("SuccinctBalanceContact","uniqueHit",78)],
@@ -440,6 +447,11 @@ export const currentProofs={
     ]],
   ],
   simulation:[
+    ["How far does the five-rule source run without a new input?",[
+      ["Run every prefix from one seed","The finite supply serves every prefix through its chosen limit. State changes and arithmetic do not alter how much supply remains at each step.",carryContact("BobbinLogicTailTrioController","everyPrefix",31)],
+      ["Choose a continuation from the regenerated state","The source itself uses the state to select the continuation. The supply still depends on a finite budget.",carryContact("BobbinLogicTailTrioReader","handoff",29)],
+      ["Recognize a finite-state language","For a base-five numeral encoding a binary word, the source can drain precisely on acceptance. The unary representation can be exponentially long. This statement concerns the source rules.",carryContact("BobbinLogicTailTrioReader","accepts",80)],
+    ]],
     ["How long can identical copies survive?",[
       ["An exact cutoff at each starting width","At tick t ≥ 17, some seed of width B splits into multiple disjoint copies if and only if 2t ≤ B, with two extra ticks when B has remainder 2 modulo 3. The copies may have unequal gaps.",receiverProof("BlankCodeExactSpan","exactSpan",67)],
       ["Only two exceptional seed families","For t ≥ 17 and 2t > B every surviving seed, up to translation, has one of two forms. Repeat 100 and append 11, or repeat 101110 and append 11000001110011001. Each family has its own deadline.",receiverProof("BlankCodeTerminal","classify",31)],
@@ -1724,6 +1736,16 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["Can a moving clock report a decision at a stationary receiver?",[
+      ["Deliver a clock break to a fixed detector","After two ordinary steps, a clock break places the command bit at −382. In the increment experiment starting at three, five zeros at sites 0 through 4 eventually appear exactly when the command is high.",carryContact("SuccinctWestCubeCounterAlarm","linked",79)],
+      ["Exclude every late false report","On rejection the site at zero stays high from the proposed arrival onward. A finite guard prepared from a fixed reference is shared by both inputs. Its size grows with the delay.",carryContact("SuccinctWestCubeCounterAlarm","pinned",39)],
+      ["Advance a register with that bit","The same command at tick 30,611 suffices for the later counter operation. All other cells in the required region agree for both commands. The two-bit register can count up or down.",carryContact("SuccinctWestCubeCounterClean","control",60)],
+    ]],
+    ["Can one register read choose a second address?",[
+      ["Choose between two register writes","Two input bits select a register at tick 2048. At tick 2240 ray −33 gives its old value XOR an independent bit. The same operation recurs every 8192 ticks.",carryContact("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchExecute","ongoing",91)],
+      ["Change the next selection","A first readout can determine whether the next address holds or alternates. Two farther registers undergo complementary updates. The control follows a finite cycle.",carryContact("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchNext","nextAddress",68)],
+      ["Program later choices independently","Each additional literal can reverse the output and the next choice without affecting earlier outputs or the dates through that handoff. Finding the initial sites may require exponential work.",carryContact("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchSteer","steer",15)],
+    ]],
     ["How can a growing register bank accept new inputs?",[
       ["Keep track of moving register locations","After a finite edit the deeper markers can move. The counter and transfer laws hold again at the recalculated locations.",threeWaySum("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineLane","Field.follow",74)],
       ["Load a finite list of bits","An inductive loader places the bits at consecutive ranks. Each coordinate is known before that bit or the rest of the input is read. Its computation can still be expensive.",threeWaySum("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineLoad","markerPin",99)],
@@ -2243,6 +2265,11 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["What can a generated carry do in the eight-phase machine?",[
+      ["Add three independent bits in 656 ticks","The carry appears at tick 400 on site −47 and the low digit at tick 656 on site −79. Their weighted sum equals the sum of the three inputs.",carryContact("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchSerialRun","fullAdder",54)],
+      ["Carry into a second pair of digits","Two independent two-bit operands and a carry input produce both carries in complemented form at ticks 272 and 528. This gives overflow without yet reading both low digits.",carryContact("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchSerialTwoRun","overflow",49)],
+      ["Use both results in later gates","The complemented carries reach later sites at ticks 320 and 576. A computation between them combines the first carry with the next operands.",carryContact("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchSerialTwoRun","forward",59)],
+    ]],
     ["How much control can two computed digits exert?",[
       ["Choose both the address and the data","On the five-phase machine each of two outputs can be any Boolean function of two live digits. All 256 function pairs have the same duration. The selected address receives further updates.",threeWaySum("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionFunctions","functions",14)],
       ["Repeat a zero-controlled operation","One setting uses a zero test on two digits in a repeated XOR update every twelve ticks. The updated value drives a following copy and reset. The alternating input phase is unspecified.",threeWaySum("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionZero","programs",52)],
