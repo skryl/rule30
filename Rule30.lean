@@ -13526,3 +13526,5 @@ import Rule30.BobbinLogicTailTrioRecharge
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerCases
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerStock
+
+import Rule30.SuccinctBalanceCheckCircuit
