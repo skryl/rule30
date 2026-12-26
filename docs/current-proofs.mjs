@@ -148,8 +148,15 @@ const localBellRace=(file,name,line)=>[file,name,"dd8bb637901f56561983d3fc029c2c
 
 const pairedStreams=(file,name,line)=>[file,name,"b758416166ab97bd15ed48ab7c23a2c92b30c58c",line];
 
+const threeWaySum=(file,name,line)=>[file,name,"80447fa4a9baab772a3104605218902764e561f7",line];
+
 export const currentProofs={
   complexity:[
+    ["Which receiver reports the sum of two addressed bits?",[
+      ["Wait for the first matching word","At the first record the three twelve-cell intervals start at −4366, −4337 and −4308. Which one sees 010111000011 first gives the sum of the two addressed bits. The observation needs no timer.",threeWaySum("SuccinctBalanceSum","result",89)],
+      ["Exclude wrong signals through the true arrival","The three intervals are 29 sites apart. All three stay clear up to the answer and only the correct one fires then. The statement leaves later hits unrestricted.",threeWaySum("SuccinctBalanceContact","uniqueHit",78)],
+      ["Advance to the next record","Each succeeding sum has its own set of three stationary intervals 7,714 sites farther west. The stream continues with zeros after the finite data. The next address is still predetermined.",threeWaySum("SuccinctBalanceSum","summed",78)],
+    ]],
     ["Can a binary address start a stream of physical operations?",[
       ["Load an ordinary binary address","Each digit occupies a block equal to its binary weight, including zeros. The length is 2ⁿ − 1 slots for n digits. The table is independent of the address, and the physical population count selects one entry.",pairedStreams("SuccinctBalanceIndex","firstAt",57)],
       ["Feed the selected bit to the following gate","One enable bit, a table code and an address determine a finite patch between two fixed periodic backgrounds. A first stationary pulse precedes the selected raw bit, which supplies the next zero test.",pairedStreams("SuccinctBalanceLoader","read",72)],
@@ -1717,6 +1724,11 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["How can a growing register bank accept new inputs?",[
+      ["Keep track of moving register locations","After a finite edit the deeper markers can move. The counter and transfer laws hold again at the recalculated locations.",threeWaySum("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineLane","Field.follow",74)],
+      ["Load a finite list of bits","An inductive loader places the bits at consecutive ranks. Each coordinate is known before that bit or the rest of the input is read. Its computation can still be expensive.",threeWaySum("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineLoad","markerPin",99)],
+      ["Transfer a bit across a blank gap","At a doubling pulse a westward front reaches the destination after half the gap rounded up. With the indicated guard, the destination becomes the complement of its initial bit XOR the source. That bit then drives the next operation.",threeWaySum("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineWrite","deliver",47)],
+    ]],
     ["From a missed beat to a stationary signal",[
       ["Watch the moving pair across four ticks","With three controls high the pair reads 11, 00, 01, then either 10 or 00. A break on the last transition agrees with eventual firing of the stationary five-cell detector. This clock has a finite approach.",pairedStreams("SuccinctWestCubeBeat","reports",59)],
       ["Relate a broken transition to a later write","For all sixteen inputs a separate transition at the detector breaks the ordinary beat exactly when the target bit changes twelve ticks later.",pairedStreams("SuccinctWestCubeBeatProduct","switch",34)],
@@ -2231,6 +2243,12 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["How much control can two computed digits exert?",[
+      ["Choose both the address and the data","On the five-phase machine each of two outputs can be any Boolean function of two live digits. All 256 function pairs have the same duration. The selected address receives further updates.",threeWaySum("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionFunctions","functions",14)],
+      ["Repeat a zero-controlled operation","One setting uses a zero test on two digits in a repeated XOR update every twelve ticks. The updated value drives a following copy and reset. The alternating input phase is unspecified.",threeWaySum("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionZero","programs",52)],
+      ["Add three independent inputs","On the eight-phase machine the bit at tick 27,136 and site −3389 is the sum digit. The bit at tick 31,232 and site −3901 is the carry. Both feed subsequent gates on this orbit.",threeWaySum("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchFull","fullAdder",50)],
+      ["Replay longer histories from one launch","An increasing number of disjoint windows display previous gate operations together at sparse dates. Their data remain correlated.",threeWaySum("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchArchiveRun","parallel",62)],
+    ]],
     ["A second zero test on the selected data",[
       ["Select two bits after the first signal","A four-instruction record adds the two selected bits. If their sum is zero, a new twelve-cell word appears 10,780 ticks after the first signal. Its last bit supplies a further gate.",pairedStreams("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadGate","output",87)],
       ["Exclude false early pulses at each positive receiver","There is a separate receiver every 7,714 sites west. When a NOR result is high, its receiver has never fired before the predicted tick. For a low result, later hits are unconstrained.",pairedStreams("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadReceivers","fresh",69)],
