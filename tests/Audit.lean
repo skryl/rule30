@@ -178288,3 +178288,11 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Compact.installed
 #print axioms Rule30.Succinct.Charge.Check.Compact.runProgram
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Keep.initial
+#print axioms Rule30.Succinct.Ternary.Keep.middle
+#print axioms Rule30.Succinct.Ternary.Keep.finalRecord
+#print axioms Rule30.Succinct.Ternary.Keep.holds
+#print axioms Rule30.Succinct.Ternary.Keep.branch
+#print axioms Rule30.Succinct.Ternary.Keep.physical
+}
