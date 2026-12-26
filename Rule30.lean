@@ -12972,3 +12972,5 @@ import Rule30.BobbinLogicTailTrioHold
 
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkTriplePrepare
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleContinue
+
+import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleSelect
