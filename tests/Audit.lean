@@ -176231,3 +176231,10 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Visit.blocked
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.seen
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Dock.sensitive
+#print axioms Rule30.Succinct.West.Wave.Dock.fed
+#print axioms Rule30.Succinct.West.Wave.Dock.transfer
+#print axioms Rule30.Succinct.West.Wave.Dock.receiver
+#print axioms Rule30.Succinct.West.Wave.Dock.path
+}
