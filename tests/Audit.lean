@@ -178365,3 +178365,26 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Burst.brief
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Burst.whileLive
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.leadSize
+#print axioms Rule30.Succinct.Ternary.Meter.tailSize
+#print axioms Rule30.Succinct.Ternary.Meter.groupSize
+#print axioms Rule30.Succinct.Ternary.Meter.count
+#print axioms Rule30.Succinct.Ternary.Meter.fieldSize
+#print axioms Rule30.Succinct.Ternary.Meter.extendFields
+#print axioms Rule30.Succinct.Ternary.Meter.address
+#print axioms Rule30.Succinct.Ternary.Meter.agrees
+#print axioms Rule30.Succinct.Ternary.Meter.full
+#print axioms Rule30.Succinct.Ternary.Meter.early
+#print axioms Rule30.Succinct.Ternary.Meter.neutral
+#print axioms Rule30.Succinct.Ternary.Meter.watch
+#print axioms Rule30.Succinct.Ternary.Meter.increment
+#print axioms Rule30.Succinct.Ternary.Meter.receive
+#print axioms Rule30.Succinct.Ternary.Meter.arrival
+#print axioms Rule30.Succinct.Ternary.Meter.digit
+#print axioms Rule30.Succinct.Ternary.Meter.transfer
+#print axioms Rule30.Succinct.Ternary.Meter.beforeTest
+#print axioms Rule30.Succinct.Ternary.Meter.staged
+#print axioms Rule30.Succinct.Ternary.Meter.active
+#print axioms Rule30.Succinct.Ternary.Meter.report
+}
