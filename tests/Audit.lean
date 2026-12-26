@@ -177592,3 +177592,21 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Control.sizeLevel
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Control.cubic
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.marks
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.display
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.unpack
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.period
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.add_twice
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.count
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.increment
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.verified
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.small
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.slices
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.shift
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.endSlice
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.part
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.rotate
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.bridge
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.advance
+}

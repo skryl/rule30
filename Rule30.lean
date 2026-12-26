@@ -13418,3 +13418,7 @@ import Rule30.SuccinctBalanceCarry
 import Rule30.BobbinLogicTailTrioCountdown
 import Rule30.BobbinLogicTailTrioSupply
 import Rule30.BobbinLogicTailTrioController
+
+import Rule30.SuccinctWestCubeCounterRun
+import Rule30.SuccinctWestCubeCounterSix
+import Rule30.SuccinctWestCubeCounterSixStep
