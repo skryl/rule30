@@ -166,8 +166,10 @@ proved in Lean. Supply 100 or 160 more ticks before the command.
 For selector 1 and NOR, in input order 00,01,10,11, AVX-512 observed
 E columns 1000 and 0111 for the early and late choices at the common
 bank date. Every tested next write therefore put 0 or 1 respectively
-at 6185. This absolute calibration is experimental. Lean proves the
-complement relationship independently of the calibration.
+at 6185. The [absolute calibration and transfer to a fourth digit](TWIN_GATED_PARITY_WAVE_WAKE_PORT_MIX_CHAIN_RETURN_TARGET_FOURTH.md)
+are now proved in Lean. A second family of 16 calibrated commands
+keeps both lower inputs and selects an arbitrary binary function for
+the next third-register write.
 
 ```sh
 python3 -m research.bobbin.relay.bobbin_relay_rail_twin_gated_parity_wave_wake_port_mix_chain_return_target_fusion --phase --bank
