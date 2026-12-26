@@ -13186,3 +13186,5 @@ import Rule30.SuccinctWestCubeCode
 import Rule30.SuccinctWestCubeRead
 
 import Rule30.SuccinctWestCubeAlarm
+
+import Rule30.ComplexityBellRace
