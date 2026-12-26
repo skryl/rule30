@@ -176091,3 +176091,11 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Dock.prior
 #print axioms Rule30.Succinct.West.Wave.Dock.muted
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Dock.early
+#print axioms Rule30.Succinct.West.Wave.Dock.later
+#print axioms Rule30.Succinct.West.Wave.Dock.evolve_add
+#print axioms Rule30.Succinct.West.Wave.Dock.last
+#print axioms Rule30.Succinct.West.Wave.Dock.approach
+#print axioms Rule30.Succinct.West.Wave.Dock.read
+}
