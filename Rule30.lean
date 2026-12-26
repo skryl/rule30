@@ -13710,3 +13710,5 @@ import Rule30.SuccinctBalanceCheckLaunch
 import Rule30.SuccinctBalanceCheckCompute
 
 import Rule30.SuccinctTernaryMeterFeedback
+
+import Rule30.SuccinctTernaryMeterSeries

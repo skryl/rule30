@@ -178686,3 +178686,7 @@ audit_batch {
 #print axioms Rule30.Succinct.Ternary.Meter.Feedback.rule
 #print axioms Rule30.Succinct.Ternary.Meter.Feedback.branch
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.many
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.handoff
+}
