@@ -175423,3 +175423,19 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Return.Fifth.cascade
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Return.Fifth.kernel
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.masks
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.slot_zero
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.slot_or
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.slot_and
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.slot_xor
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.shifted
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.project
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.stripeBits
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.checked
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.wideBits
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.column
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.step
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.pins
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.size
+}
