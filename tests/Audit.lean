@@ -176922,3 +176922,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.firstAt
 #print axioms Rule30.Succinct.Charge.result
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.edgeBit
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.sameEast
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.independent
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.free
+}
