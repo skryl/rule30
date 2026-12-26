@@ -27,6 +27,17 @@ class PacketTest(TestCase):
                     self.assertEqual(x[i], {j: u, j+1: v}.get(i, idle[i]))
                 self.assertEqual(cone(x, -23, 89), cone(idle, -23, 89))
 
+    def test_register(self):
+        for k in (0, 2**80):
+            for u, v, b, z in product(range(2), repeat=4):
+                x = packet.program(u, v, b, z, k)
+                y = packet.pair(u, v, k)
+                a = y.start-11
+                for j in range(a-69, a+83):
+                    self.assertEqual(x[j], {a: b, a+1: z}.get(j, y[j]))
+                if (b, z) == (0, 1):
+                    self.assertEqual(cone(x, a-80, a+80), cone(y, a-80, a+80))
+
     def test_concatenation(self):
         s = '1101100010'
         x = packet.tape(s)

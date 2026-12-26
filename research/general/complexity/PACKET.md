@@ -46,6 +46,25 @@ the detector stays silent forever. [The scan proof](../../../Rule30/SuccinctWest
 derives both statements on the unmodified orbit. No scan of the list is
 required to construct the initial row.
 
+## The product drives another update
+
+At time T the first two cells of the detector both contain u AND v.
+On the original two-input row, [the next bit at zero](../../../Rule30/SuccinctWestPairExecute.lean)
+equals NAND. Thus the actual bit agrees with the truth of the
+all-time event proposition. Another tick gives u AND NOT v.
+
+Place two more independent inputs b, z at −T−2 and −T−1 before
+launch. At T the cells at −2 and −1 give b XOR (if z then u else
+NOT v) and z. The same trajectory gives
+
+    cell(0, T+1) = z XOR (u AND v)
+    cell(0, T+2) = b XOR ((NOT v) AND ((NOT z) OR u)).
+
+The two extra literals do not change the detector through T. Later
+silence on the rejected pair is guaranteed here for the original
+setting b=0 and z=1. For other settings these two formulas specify
+timed observations.
+
 ## What is succinct here
 
 Each [slot](../../../Rule30/SuccinctWestPairBlock.lean) has 8,576 physical
@@ -102,5 +121,5 @@ The search alone does not establish a return period.
 The [physical replay](packet.py) uses orbit_fast throughout and
 preload_fast for the 20-cell prefix. Both vector backends agree on
 all 32 seven-cell assignments for k = 0, 1, 3, all four 20-cell cases
-for k = 0, 1, and all four sparse cases for k = 0, 1, 2, plus list
-examples. The all-time conclusions use induction in Lean.
+for k = 0, 1, all four sparse cases and all sixteen two-update
+programs for k = 0, 1, 2, plus list examples. The all-time conclusions use induction in Lean.

@@ -102,6 +102,27 @@ def pair(u, v, k):
     return Row(inputs(u, v), -236-8576*k, s[::-1], rotate(s, 2))
 
 
+def program(u, v, b, z, k):
+    """Add independent literals b,z to the same wave as the sparse pair."""
+    if k < 0:
+        raise ValueError("negative delay")
+    s = rotate(supply(), 12)
+    return Row(inputs(b, z)+s[:9]+inputs(u, v), -247-8576*k,
+               rotate(s, -2)[::-1], rotate(s, 11))
+
+
+def execute(u, v, b, z, k, backend):
+    """The product is a local argument of the next two physical updates."""
+    row = program(u, v, b, z, k)
+    t = 245+8576*k
+    engine, raw = sample(row, [(t, -2, 4), (t+1, 0, 1), (t+2, 0, 1)], backend)
+    expected = [inputs(b ^ (u if z else 1-v), z, u & v, u & v),
+                inputs(z ^ (u & v)), inputs(b ^ ((1-v) & ((1-z) | u)))]
+    if raw != expected:
+        raise ArithmeticError(("product update", k, row.data, raw, expected))
+    return engine
+
+
 def tape(bits, k=0):
     """Explicit expansion of the pair grammar in physical site order."""
     binary(bits)
@@ -134,6 +155,8 @@ def replay(backend='auto', deep=False):
     for k in ([0, 1, 2] if deep else [0]):
         for u, v in product(range(2), repeat=2):
             scan(inputs(u, v), k, backend)
+            for b, z in product(range(2), repeat=2):
+                execute(u, v, b, z, k, backend)
     for bits in ('', '0011', '110100', '11111001', '111111'):
         engine = scan(bits, 0, backend)
     return engine
