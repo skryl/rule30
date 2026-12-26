@@ -178599,3 +178599,12 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.independent
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.timeBound
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.Bank.firstBits
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.Bank.finalBit
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.Bank.later
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.Bank.loaded
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.Bank.written
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.Bank.selector
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.Bank.retain
+}
