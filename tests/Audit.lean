@@ -178179,3 +178179,7 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Compact.flatSize
 #print axioms Rule30.Succinct.Charge.Check.Compact.linear
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.sizes
+#print axioms Rule30.Succinct.Ternary.transition
+}
