@@ -178079,3 +178079,6 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.branch
 #print axioms Rule30.Succinct.Charge.Check.noSignal
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Stripe.arrive
+}
