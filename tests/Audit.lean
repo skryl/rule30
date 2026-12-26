@@ -178400,3 +178400,12 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.act
 #print axioms Rule30.Succinct.Charge.Check.Switching.nextWrite
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.ready
+#print axioms Rule30.Succinct.Charge.Check.Switching.initial
+#print axioms Rule30.Succinct.Charge.Check.Switching.recorded
+#print axioms Rule30.Succinct.Charge.Check.Switching.loop
+#print axioms Rule30.Succinct.Charge.Check.Switching.currentState
+#print axioms Rule30.Succinct.Charge.Check.Switching.before
+#print axioms Rule30.Succinct.Charge.Check.Switching.ends
+}
