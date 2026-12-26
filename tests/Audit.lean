@@ -178559,3 +178559,19 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.strip
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.out
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.cutSize
+#print axioms Rule30.Succinct.Ternary.Meter.cutBit
+#print axioms Rule30.Succinct.Ternary.Meter.widthCut
+#print axioms Rule30.Succinct.Ternary.Meter.earlyCut
+#print axioms Rule30.Succinct.Ternary.Meter.cutPanel
+#print axioms Rule30.Succinct.Ternary.Meter.cutState
+#print axioms Rule30.Succinct.Ternary.Meter.flashTime
+#print axioms Rule30.Succinct.Ternary.Meter.lit
+#print axioms Rule30.Succinct.Ternary.Meter.unlit
+#print axioms Rule30.Succinct.Ternary.Meter.selected
+#print axioms Rule30.Succinct.Ternary.Meter.absent
+#print axioms Rule30.Succinct.Ternary.Meter.initialHit
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.signal
+#print axioms Rule30.Succinct.Ternary.Meter.Cycle.unique
+}

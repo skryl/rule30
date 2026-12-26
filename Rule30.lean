@@ -13673,3 +13673,6 @@ import Rule30.SuccinctTernaryMeterRun
 import Rule30.SuccinctBalanceCheckTrack
 
 import Rule30.SuccinctBalanceCheckWindow
+
+import Rule30.SuccinctTernaryMeterCut
+import Rule30.SuccinctTernaryMeterFlash
