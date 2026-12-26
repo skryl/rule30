@@ -13455,3 +13455,5 @@ import Rule30.SuccinctWestCubeCounterLaunch
 import Rule30.SuccinctWestCubeCounterAlarm
 
 import Rule30.SuccinctBalanceThirdPad
+
+import Rule30.SuccinctBalanceThirdDigits
