@@ -175349,3 +175349,16 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Return.routed
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Return.branch
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.size
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.checked
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.add
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.consume
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.order
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.exactWord
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.pins
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.read
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.sizeBound
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.execute
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.use
+}
