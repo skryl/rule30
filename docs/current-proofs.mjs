@@ -156,8 +156,25 @@ const zeroChoice=(file,name,line)=>[file,name,"0cbc7c2a039262ca80104e8223d97ef4b
 
 const routedSum=(file,name,line)=>[file,name,"994089cfc5112f9f513e2651d2734eb06c433181",line];
 
+const pairSheets=(file,name,line)=>[file,name,"fa4511a5bc2587efec298bc29fff948ec7b63c3c",line];
+
 export const currentProofs={
   complexity:[
+    ["Can two short inputs answer a quantified question?",[
+      ["Print a quantified formula as two words","One word specifies data, the other enables selected commands. Combine them once. A single cell of the resulting Rule 30 orbit gives the truth value at a prescribed time.",pairSheets("SuccinctComplexCompiled","correct",87)],
+      ["Wait for the first local answer","Watch sixteen fixed sites from tick zero. The first of two distinct words tells whether the formula is true. One tick later a single site gives the same answer. Later appearances are unrestricted.",pairSheets("SuccinctComplexFirst","correct",51)],
+      ["Count the description of the receiver","The two descriptions include the whole receiver. Repeating a short tail keeps the code small even when the physical row and the wait grow exponentially.",pairSheets("SuccinctComplexFirst","compact",45)],
+    ]],
+    ["Can one repetition tree replace two?",[
+      ["Count distinct windows from two periods","Two short patterns repeat with consecutive periods. Their superposition contains so many distinct windows that printing it exactly with one repetition tree requires exponentially many code bits.",pairSheets("SuccinctComplexSeparation","separation",112)],
+      ["Apply the window bound to the compiler","For m address bits, every single tree printing the exact timed NOR layout needs at least (2ᵐ−1)/191720 code bits. A different layout computing the same answer could avoid the bound.",pairSheets("SuccinctComplexIncompressible","compiler",84)],
+      ["Summarize a whole repetition","In the prescribed timed layout a fixed finite machine can summarize a piece of the combined word. Products of the summaries handle joins, and a bounded exponent suffices for repetitions. This leads to a logspace algorithm.",pairSheets("SuccinctComplexSummary","correct",99)],
+    ]],
+    ["How much control fits in six moving cells?",[
+      ["Choose any binary gate at each step","A population count plus a dot product supplies the first input. A second bit and a list of gates complete the program. Two moving sites give the register pair after each prefix.",pairSheets("SuccinctBalanceCheckPairRead","physical",88)],
+      ["Track which second inputs survive","All sixteen binary functions are available. The eight affine gates preserve the second bit. The remaining gates clear it.",pairSheets("SuccinctBalanceCheckPairText","actions",59)],
+      ["Limit the input to each initial cell","Fix the program, lengths and second register. Each site of the initial row then depends on at most one input bit. An encoder need never compute a product of two input bits.",pairSheets("SuccinctBalanceCheckPairRead","single",40)],
+    ]],
     ["Can a result computed on the row control later reads?",[
       ["Keep the starting word compact","Binary repetitions survive compilation into a complete starting patch. The code has a linear size bound. The expanded row and its clock can still be exponential.",routedSum("SuccinctBalanceCheckProgram","bounded",28)],
       ["Run the register panel before the signal arrives","Every 8192 ticks the machine forms an address, reads two registers and updates its operands. A computed zero changes the source of a product on a later visit.",routedSum("SuccinctBalanceCheckVisits","execute",57)],
@@ -471,6 +488,11 @@ export const currentProofs={
     ]],
   ],
   simulation:[
+    ["What can a stationary receiver hear from the moving oscillator?",[
+      ["Time the first error in a stripe","An error d sites west of zero and a clean alternating strip of at least 45 sites produce the first 00101010101 at tick d. The other starting cells are arbitrary.",pairSheets("SuccinctWestCubeBreakStripe","arrive",14)],
+      ["Test both cells of the broken pair","For every positive count with a low marker and sufficient memory, neither eastbound ray has the required clean strip during the first seven possible delays.",pairSheets("GridRevisitMajorityHigherScanStripeEarly","everyBreak",66)],
+      ["Extend the exclusion through delay thirteen","When the first changed memory offset is at least six, the preceding oscillations force two equal neighbors. A short inverse calculation rules out the strip on both rays through delay thirteen.",pairSheets("GridRevisitMajorityHigherScanStripeDelay","noDelayedStrip",66)],
+    ]],
     ["How far does the five-rule source run without a new input?",[
       ["Run every prefix from one seed","The finite supply serves every prefix through its chosen limit. State changes and arithmetic do not alter how much supply remains at each step.",carryContact("BobbinLogicTailTrioController","everyPrefix",31)],
       ["Choose a continuation from the regenerated state","The source itself uses the state to select the continuation. The supply still depends on a finite budget.",carryContact("BobbinLogicTailTrioReader","handoff",29)],
@@ -522,6 +544,10 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Can the five-rule queue write its own next instruction?",[
+      ["Read a count generated from a blank field","In the source queue, two inputs produce the same next operand. One writes fifteen marks, the other sixteen. The meter selects two different arithmetic results at sweep 901.",pairSheets("BobbinLogicTailTrioMeterFeed","arithmetic",84)],
+      ["Choose a persistent clock","A computed digit in the five-rule source selects a repeating sequence of four phases or a growing population. Each selected mode can continue indefinitely on its own queue. A physical simulation remains open.",pairSheets("BobbinLogicTailTrioFork","modes",89)],
+    ]],
     ["How long can a stored instruction wait?",[
       ["Run a common arithmetic schedule before choosing the multiplier","In the five-rule source a fixed command selector survives an arbitrary number of intervening additions of five. The schedule length is still chosen at initialization.",pairedStreams("BobbinLogicTailTrioDelay","separated",65)],
     ]],
@@ -2299,6 +2325,13 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["Can a calculated instruction change a later digit?",[
+      ["Read four bits and change the low pair","A product of two independent inputs controls an increment. The next two low digits appear four ticks later, the second complemented. A selected multiple of the product then changes the four-bit register.",pairSheets("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortApply","readModify",48)],
+      ["Follow the low bit for 628 more ticks","For unit displacement with both inputs high, the new low bit reappears after 628 ticks. Separate one-cell interventions confirm that the later copy depends on that earlier bit.",pairSheets("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortForward","forwarded",51)],
+      ["Run a second program to the west","The zero comparison starts a stream of instructions while the four arithmetic digits develop on the same orbit. Bringing the two paths back together remains open.",pairSheets("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortChannel","parallel",80)],
+      ["Fix the periodic supply","For a fixed word length, displacement and eventually periodic command stream the same two exterior patterns serve every count and pair of input bits.",pairSheets("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortForever","periodic",90)],
+      ["End a finite list at a fixed detector","For a finite program, a stationary word appears exactly once if the computed result is high. It never appears for a low result. This proof uses a separate ending for the finite list.",pairSheets("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortPhase","result",76)],
+    ]],
     ["How far can a carry travel on its own?",[
       ["Add three words","The carry between successive digits can be zero, one or two. It drives the next record of the same computation. After the inputs end, the remaining digits complete the sum.",routedSum("SuccinctTernaryStream","complete",93)],
       ["Detect the first triple intersection","A pulse count selects the first position where three input words are all high. The moving test stays low at all later positions, including the infinite blank suffix.",routedSum("SuccinctTernaryMeterFlash","signal",76)],
