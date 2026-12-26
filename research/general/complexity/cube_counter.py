@@ -82,6 +82,31 @@ def board(up, q, c, k=0, backend='auto'):
     return Row(data, -4*t-1, '10', right())
 
 
+def selector(up, q, c, r, k=0, backend='auto'):
+    """The final guard cell is the fourth input. One is its original value."""
+    inputs(up, q, c, r)
+    x = board(up, q, c, 2*k, backend)
+    if x.data[-36] != '1':
+        raise ArithmeticError("unexpected reference guard")
+    return Row(x.data[:-36]+inputs(r)+x.data[-35:], x.start, x.left, x.right)
+
+
+def check_selector(up, q, c, r, backend):
+    row = selector(up, q, c, r, backend=backend)
+    t = TRIPLE
+    a = up & q
+    probes = [(j, 0, 92) for j in range(t+3)]
+    engine, raw = sample(row, probes, backend)
+    first = next((j for j, s in enumerate(raw) if s[0]+s[24]+s[91] == '001'), None)
+    expected = t if not a else t+1 if c else t+2 if not r else None
+    if first != expected:
+        raise ArithmeticError(("three taps", up, q, c, r, first))
+    writes = ''.join(s[0] for s in raw[t:])
+    if writes != inputs(a, c ^ a, r ^ ((1-q) if up else c)):
+        raise ArithmeticError(("selector", up, q, c, r, writes))
+    return engine
+
+
 def check_pair(bits, m, backend):
     data = packet(*bits, m)
     row = Row(data, -2, '0', right())
@@ -126,7 +151,7 @@ def check_triple(up, q, c, backend, deep):
     a = up & q
     probes = [(j, 0, 5) for j in range(t+2)]
     probes += [(CLOCK-i, -60334+i, 2) for i in reversed(range(4))]
-    probes += [(53230, -37727, 35), (t-1, 1, 2), (t, -1, 6),
+    probes += [(53228, -37713, 2), (53229, -37714, 2), (53230, -37727, 35), (t-1, 1, 2), (t, -1, 6),
                (t, -100, 101), (t+73, -20, 21)]
     if deep:
         probes.append((ROUND, ROUND-90951, 29))
@@ -147,7 +172,8 @@ def check_triple(up, q, c, backend, deep):
     if deep and values[ROUND, ROUND-90951, 29] != register(up, q, (2*up-1)*q % 4):
         raise ArithmeticError(("same-orbit arithmetic", up, q, c))
     frame = values[53230, -37727, 35]
-    if frame[12] != inputs(q):
+    if (frame[12:14] != inputs(q, 1) or values[53228, -37713, 2] != '11' or
+            values[53229, -37714, 2] != '00' or (up and frame[0] != inputs(1-c))):
         raise ArithmeticError(("enable", frame))
     return engine, frame[:12]+frame[13:]
 
@@ -183,6 +209,9 @@ def replay(backend='auto', deep=False):
             count += 2
         if up and frames[0] != frames[1]:
             raise ArithmeticError(("clean product input", c))
+    for bits in product(range(2), repeat=4):
+        check_selector(*bits, backend)
+        count += 1
     if deep:
         for bits in product(range(2), repeat=4):
             for m in range(4):

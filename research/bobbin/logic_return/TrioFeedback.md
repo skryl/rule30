@@ -69,8 +69,40 @@ The suffix is used up by this decision. The preceding arithmetic
 schedule has a finite length. A recurring decision mechanism and
 a physical Rule 30 halt signal remain open.
 
+## A reusable part and the position of the cut
+
+There is a [recurrent piece](../../../Rule30/BobbinLogicTailTrioRecharge.lean)
+of the expansion. The short interior `20` becomes `3323331` on
+the active write. Under the four interior histories for an old and
+new digit, either spelling is rewritten to the requested one. Any
+number of copies can be placed just before the 17-label interior.
+The theorem `rewind` proves arbitrary sequences of overwrites for the
+pieces alone, provided the enclosing histories are produced.
+
+Simply retaining the sides of the stored-bit cell conceals this
+change. With k pieces, the whole cell is k + 1 copies of `02`
+or k + 1 copies of `3331332`. In one sweep the two blocks have
+exactly the same output and phase change at every incoming phase.
+The theorem `identical` extends the equality to every nonempty
+phase history.
+
+Instead, two steering words can disappear at the end of the write.
+The exposed pieces now start at `20` or `3323331`. At phase zero
+their images are `10` and `32`. On the next sweep each `32`
+advances the cursor by one. The theorem `controlled` starts on the
+five-appendant binary queue with operand 1 or 3 and k pieces. At
+sweep 102 the outcomes are as follows.
+
+| Operand | Rear cursor | Remaining high labels |
+|---|---|---|
+| 1 | 0 | k copies of `20` |
+| 3 | k modulo 5 | first k labels of repeating `23401` |
+
+The steering words are consumed. Regenerating them while retaining
+the exposed cut is open.
+
 ~~~sh
-lake build Rule30.BobbinLogicTailTrioEvent
+lake build Rule30.BobbinLogicTailTrioRecharge
 python3 -m unittest tests.python.bobbin.test_bobbin_logic_return_tail_trio_feedback
 python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_feedback --operand 8
 python3 -m research.bobbin.logic_return.bobbin_logic_return_tail_trio_feedback --operand 3

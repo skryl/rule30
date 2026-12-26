@@ -60,6 +60,16 @@ do not inspect a time stamp inside the detector. Later firings on
 accepted assignments are allowed. A detector occurrence leaves the
 automaton running. The readouts of the moving register are external.
 
+There is also an intermediate [two-site input](../../../Rule30/SuccinctWestCubeCounterTripleClean.lean)
+for the increment command d = 1. At T−37726 the input values at
+−37727 and −37715 are NOT c and q. The entire half-line from −37727
+east is otherwise independent of both inputs. Any row with the same
+other sites suffices for the subsequent product, XOR and increment,
+regardless of the western continuation. The [local clock](../../../Rule30/SuccinctWestCubeCounterTriplePhase.lean)
+reads 11, 00 and (q,1) ending at this phase. This statement makes
+no assertion about earlier or later detector silence for arbitrary
+western continuations.
+
 ## Why a common guard suffices
 
 The launch with (d,q,c) = (1,1,0) is the only rejected one. Run the
@@ -82,6 +92,47 @@ cell operations and O(T) working bits by a direct inverse scan. A binary
 delay index can therefore require exponentially many printed sites.
 No compact repetition grammar or small-depth compiler for these guard
 bits is asserted. The large return spacing is a sufficient period.
+
+## A fourth input and a three-site detector
+
+There is a [second use of the product](../../../Rule30/SuccinctWestCubeCounterSelectWrite.lean)
+on the very next tick. For this result use every other packet spacing,
+so **T = 90956 + 281018368k**. Put an additional independent bit r
+at p−1, replacing the final cell of the guard. With r = 1 this is
+exactly the original initialization. All other cells, including the
+first 3T−1 guard cells, remain unchanged. The same 3T+35 sites
+suffice for four inputs.
+
+At T site −2 holds B = r XOR (c OR (d AND NOT q)). The update at
+site zero two ticks later is B XOR (c AND A). This follows directly
+from site −1 holding c and sites 0 through 2 all holding A. Thus the
+[16 launches](../../../Rule30/SuccinctWestCubeCounterSelect.lean)
+have the following three consecutive results at site zero.
+
+| Date | Site zero |
+|---|---|
+| T | A = d AND q |
+| T+1 | c XOR A |
+| T+2 | r XOR (if d then NOT q else c) |
+
+The intrinsic receiver for these launches looks for the **single
+pattern 001 at fixed sites 0, 24 and 91**. The last two taps are
+one spatial period apart. They agree up to the last ten ticks of
+the approach. The [last windows](../../../Rule30/SuccinctWestCubeCounterSelectTap.lean)
+then qualify each of the three results in turn.
+
+| Product A | c | r | First 001 at the three sites |
+|---|---|---|---|
+| 0 | either | either | T |
+| 1 | 1 | either | T+1 |
+| 1 | 0 | 0 | T+2 |
+| 1 | 0 | 1 | never |
+
+The [complete decision](../../../Rule30/SuccinctWestCubeCounterSelectAlarm.lean)
+uses no tick counter. The sole rejected row still has the original
+guard, so the permanent pin at zero proves silence for this detector
+as well. The five-consecutive-zero guarantee above applies to the
+original guard. The three-site predicate handles the free fourth bit.
 
 ## The register underneath the tests
 
@@ -132,14 +183,22 @@ following tick is (NOT c) XOR A.
 ## Replay and scope
 
 With `orbit_fast` and `preload_fast` built, replay all eight launches
-at k = 0 and the companion checks. The deep option also covers the
-64 two-ray returns and subsequent signed operations on the original
-orbits.
+at k = 0 and the companion checks. The replay includes all sixteen
+assignments of the fourth-input variant. The deep option also covers
+the 64 two-ray returns and subsequent signed operations on the
+original orbits.
 
 ```sh
 python -m research.general.complexity.cube_counter --backend avx512 --deep
 python -m research.general.complexity.cube_counter --backend avx2 --deep
 ```
+
+The expected counts are 50 launches per backend, or 114 with
+`--deep`. The script checks every receiver tick through T+2 for the
+four-input case. The proof of silence at all later times is in Lean.
+The Python row constructors materialize the exceptional interval.
+At k = 0 both variants use 272903 cells. For k = 1 the four-input
+variant already uses 843328007, so the replay uses the first phase.
 
 The clock tests are finite instances of the Grid predicate. The
 original weighted oscillator of unbounded valuation remains separate.

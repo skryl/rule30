@@ -51,6 +51,17 @@ class CounterTest(TestCase):
         self.assertEqual(len(counter.receiver(0).data), 3*30993+29)
 
     @skipUnless(EXE.is_file() and INVERSE_EXE.is_file(), 'build orbit_fast and preload_fast')
+    def test_selector(self):
+        x = counter.selector(1, 1, 0, 1)
+        y = counter.selector(1, 1, 0, 0)
+        self.assertEqual(x, counter.board(1, 1, 0))
+        self.assertEqual(x.data[:-36], y.data[:-36])
+        self.assertEqual(x.data[-35:], y.data[-35:])
+        self.assertEqual((x.data[-36], y.data[-36]), ('1', '0'))
+        for bits in ((0, 1, 0, 0), (1, 1, 1, 0), (1, 1, 0, 0), (1, 1, 0, 1)):
+            counter.check_selector(*bits, 'auto')
+
+    @skipUnless(EXE.is_file() and INVERSE_EXE.is_file(), 'build orbit_fast and preload_fast')
     def test_both_decisions(self):
         for c in (0, 1):
             counter.check_receiver(c, 'auto')
