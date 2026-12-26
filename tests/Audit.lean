@@ -175500,3 +175500,8 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Link.run
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Link.every
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.sample
+#print axioms Rule30.Succinct.West.Wave.necessity
+#print axioms Rule30.Succinct.West.Wave.sharp
+}

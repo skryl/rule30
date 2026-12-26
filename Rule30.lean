@@ -12912,3 +12912,5 @@ import Rule30.SuccinctWestCut
 
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLink
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkRun
+
+import Rule30.SuccinctWestSharp
