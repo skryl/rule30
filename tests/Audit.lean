@@ -175362,3 +175362,14 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.execute
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Octet.use
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Barrier.first
+#print axioms Rule30.Succinct.West.Barrier.second
+#print axioms Rule30.Succinct.West.Barrier.left
+#print axioms Rule30.Succinct.West.Barrier.right
+#print axioms Rule30.Succinct.West.Barrier.cover
+#print axioms Rule30.Succinct.West.Barrier.advance
+#print axioms Rule30.Succinct.West.Barrier.forever
+#print axioms Rule30.Succinct.West.Barrier.agree
+#print axioms Rule30.Succinct.West.Barrier.isolation
+}
