@@ -178810,3 +178810,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Nor.atStage
 #print axioms Rule30.Succinct.Complex.Nor.accessible
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.correctScan
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.performs.output
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Series.startFour
+}

@@ -13742,3 +13742,5 @@ import Rule30.SuccinctBalanceCheckTrace
 import Rule30.SuccinctBalanceCheckStage
 
 import Rule30.SuccinctComplexNor
+
+import Rule30.SuccinctBalanceCheckSequence
