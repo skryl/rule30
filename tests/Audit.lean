@@ -178063,3 +178063,10 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.execute
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.outputs
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.neighbor
+#print axioms Rule30.Succinct.Charge.Check.atClock
+#print axioms Rule30.Succinct.Charge.Check.pending
+#print axioms Rule30.Succinct.Charge.Check.ready
+#print axioms Rule30.Succinct.Charge.Check.strike
+}
