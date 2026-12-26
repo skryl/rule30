@@ -45,6 +45,9 @@ class LatchTests(unittest.TestCase):
         self.assertEqual(latch.distant("python")[1], (
             [(0, 1, 0), (1, 0, 1)], [(0, 0, 0), (0, 0, 1)]))
 
+    def test_distant_pair(self):
+        self.assertEqual(latch.distant_pair("python")[1], (0, 0, 1, 0))
+
     def test_self_driven(self):
         _, w = latch.logic.replay(latch.CYCLE, 41918, 16*5, "python")
         self.assertEqual(latch.triples(w), [

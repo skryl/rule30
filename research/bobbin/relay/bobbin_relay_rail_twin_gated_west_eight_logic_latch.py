@@ -158,6 +158,27 @@ def distant(backend="auto"):
     return name, tuple(seq[-2:] for seq in runs)
 
 
+def distant_pair(backend="auto"):
+    """Independent distant operands appear on consecutive operations."""
+    observations = []
+    results = []
+    for d, e in product(range(2), repeat=2):
+        word = 805041854 + (d << 1079) + (e << 1084)
+        name, w = logic.replay(CYCLE, word, 16*48, backend)
+        seq = triples(w)
+        operands = tuple((x, a | b) for x, a, b in seq[-2:])
+        if operands != ((0, 1-d), (1-d, 1-e)):
+            raise ArithmeticError(("distant pair", d, e))
+        value = d & (1-e)
+        if (bit(w[-9], 5), bit(w[-1], 3)) != (value, value):
+            raise ArithmeticError(("returned pair", d, e))
+        observations.append(seq[:-2])
+        results.append(value)
+    if any(prefix != observations[0] for prefix in observations[1:]):
+        raise ArithmeticError("earlier pair signal")
+    return name, tuple(results)
+
+
 def check(deep=False, backend="auto"):
     print("register and front sizes", certificates())
     for x, d in product(range(2), repeat=2):
@@ -170,6 +191,7 @@ def check(deep=False, backend="auto"):
     print(name, "script markers", "".join(map(str, states)))
     if deep:
         print("site 1165", distant(backend))
+        print("sites 1079 and 1084", distant_pair(backend))
     n = 128 if deep else 8
     name, w = logic.replay(CYCLE, 41918, 16*n, backend)
     seen = triples(w)

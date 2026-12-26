@@ -104,6 +104,22 @@ uses one unchanged Rule 30 run for each initial value. Other
 cells can differ too. This proves a specific long-range response
 and its immediate reuse. Unbounded selective access remains open.
 
+## Two distant sites supply consecutive operands
+
+Keep the same phase and replace the eastern word by
+
+~~~text
+W = 805041854 + 2^1079 d + 2^1084 e.
+~~~
+
+The [second launch](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchDual.lean)
+changes exactly two sites when both inputs vary. All four rows
+agree on the sampled triples for the first 46 operations. At
+operation 46 the register is low and the disjunction is NOT d.
+At operation 47 the register holds NOT d and the independently
+generated disjunction is NOT e. At tick 6144 site −765 holds
+**d AND (NOT e)**. The same autonomous controller remains active.
+
 ## How the register closes
 
 There are three [sets of seventeen-bit prefixes](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLogicTrio.lean).
@@ -156,7 +172,7 @@ an intrinsic halt signal. All reported pins are moving observations.
 
 The native checks cover all four signed assignments, all sixteen
 positive assignments with a nonzero upper tail and 32 scripted NOR
-steps. Both engines verified the two distant launches through tick
+steps. Both engines verified the six distant launches through tick
 6144 and 128 autonomous operations starting
 from 41918. They gave 40 high register readings at operation starts
 and an eastern width of 18,448 bits after the last operation.
