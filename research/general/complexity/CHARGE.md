@@ -123,6 +123,54 @@ The word is a local physical signal. Interpreting which of three
 locations fired gives an external readout of the sum. The orbit
 continues, and this signal does not by itself indicate a halt.
 
+## Reusing the selected bits
+
+On the ordinary two-table board write p, q for the selected bits,
+X = −4355−7714j and R for the time of the first of the three reports.
+At R, [sixteen physical cells](../../../Rule30/SuccinctBalanceGate.lean)
+give all Boolean functions of p and q. For truth tables in binary
+order, with the most significant digit corresponding to 00, the
+distances west of X are
+
+    2  5  1424  1379  1383  1376  14  3  0  10  1392  1390  1382  1377  1  7
+
+The time R can depend on the data. [Subsequent updates](../../../Rule30/SuccinctBalanceConsume.lean)
+combine the neighboring XOR and AND into OR at X−367 at R+1.
+A separate triple of cells produces XOR at X−1488 at R+2, and
+another produces NOR at X−1809 at R+3.
+
+There is also a [common time](../../../Rule30/SuccinctBalanceHalf.lean)
+independent of p and q. At t+21618j+10783 the four cells from X+47
+through X+50 contain zero, XOR, AND and NOR in that order. One more
+tick gives OR at X+48. These facts hold at every record on the same
+trajectory. Both results use ordinary Rule 30 updates.
+
+## Adding an independent carry at one designated record
+
+A [separate installation](../../../Rule30/SuccinctBalanceAdder.lean)
+puts a bit c and the self-delimiting record number j before the two
+table codes and the address. Their combined overhead is
+2 floor(log₂(max(1,j)))+4 bits. Both backgrounds are unchanged.
+Let K = 26N+A, n = 16098+29332(K+j), V = 11762+29332K+21618j.
+Only the two initial sites −n−7 and −n−6 may differ from the ordinary
+two-table board. A [phase calculation](../../../Rule30/SuccinctBalancePins.lean)
+uses c and V modulo 29. Neither replacement depends on any table
+entry. This loader uses the numeric address to position its carry
+input. It leaves the original physical lookup and first report intact.
+
+At t+21618j+10775, [the pair](../../../Rule30/SuccinctBalanceOperand.lean)
+with low digit at −4304−7714j and high digit one site west reads p+q+c.
+This includes j beyond the table ends. More generally, the same two
+sites at launch can supply any residue modulo four to add to p+q.
+
+The additional input has a cost. Changing the two sites can destroy
+the quiet phase needed for later visits. In particular, with both
+tables equal to 001 and an empty address, setting c=0 for j=0 leaves
+no match at any of the three expected times and places for record 1
+in both native runners. The one-addition theorem makes no assertion
+about later records on the changed board. The original stream theorem
+still applies to the original board.
+
 ## Scope
 
 There is no finite horizon in the stream theorem. Once the finite
@@ -137,7 +185,7 @@ for explicit prediction would each require further work.
 
 ~~~sh
 make orbit_fast
-lake build Rule30.SuccinctBalanceSum
+lake build Rule30.SuccinctBalanceAdder
 python -m unittest tests.python.general.test_complexity_charge
 ~~~
 
@@ -154,3 +202,11 @@ Both AVX-512 and AVX2 found sums 0, 1, 2, 1, 0 at ticks 11,805,
 33,452, 55,099, 76,688 and 98,277. The last read falls beyond the
 end of both tables. The finite test bound uses only j and the
 address width. Each replay starts from the same row, with no edits.
+
+
+The methods `gates` and `half` replay the unmodified two-table board.
+`Addition(machine, j, c).replay()` uses the two extra input cells.
+AVX-512 and AVX2 agreed on all eight triples of inputs, and on both
+extra carry values at address 0 and 1 in the tables 01 and 11. The
+two first reports for the one-digit addresses were at 763,657 and
+792,989 ticks.

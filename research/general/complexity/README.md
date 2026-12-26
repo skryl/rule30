@@ -16,7 +16,8 @@ different input format from the address tables below.
 from an independent compact table and feeds the next gate. A second
 installation computes the sum and NOR of corresponding entries in
 two tables. Three stationary receivers report each sum without a
-supplied clock. The expanded counter has exponential length.
+supplied clock. A separate two-site input adds a carry at one
+selected record. The expanded counter has exponential length.
 
 [Two adjacent input cells](PACKET.md) on a single period-67 background
 give NAND at a fixed five-cell detector. A list of such pairs reports

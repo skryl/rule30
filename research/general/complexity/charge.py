@@ -8,10 +8,12 @@ from dataclasses import dataclass
 from functools import cache, cached_property
 
 from research.general.lamp_stop import carrier29_rim_duet_balance as balance
+from research.general.lamp_stop.carrier29_rim import CLOCK
 from research.general.orbits.orbits import first, sample
 from research.general.rule30.rule30 import Row, binary
-from .succinct import Copies, Join, Lit, Word, bit, prefix
+from .succinct import Copies, Join, Lit, Word, _number, bit, encode, prefix
 
+TAPS = (2, 5, 1424, 1379, 1383, 1376, 14, 3, 0, 10, 1392, 1390, 1382, 1377, 1, 7)
 STEP = 14666
 SLOT = 715
 
@@ -151,3 +153,81 @@ class Machine:
         if not self.enable or (len(hits) > 1 and hits[0][0] == hits[1][0]):
             raise AssertionError(("unexpected or ambiguous sum signal", hits))
         return engine, hits[0]
+
+    def gates(self, j=0, backend="auto"):
+        """Ordinary board. Read sixteen cells on the first of the three signals."""
+        engine, hit = self.race(j, backend)
+        if hit is None:
+            return engine, None
+        t, m = hit
+        x = -4355-7714*j
+        windows = [(t, x-i, 1) for i in TAPS]
+        windows.extend([(t, x-368, 3), (t+1, x-367, 1), (t+2, x-1488, 1),
+                        (t+3, x-1809, 1)])
+        _, values = sample(self.row(), windows, engine)
+        return engine, (m, "".join(values[:16]), values[16:])
+
+    def half(self, j=0, backend="auto"):
+        """Ordinary board. Read at the same date for all table contents."""
+        if len(self.tables) != 2 or not self.enable or j < 0:
+            raise ValueError("expected two enabled tables and a nonnegative index")
+        t = 11808+29332*(self.padding+int(self.digits or "0", 2))+21618*j
+        x = -4308-7714*j
+        return sample(self.row(), [(t, x, 4), (t+1, x+1, 1)], backend)
+
+
+@dataclass(frozen=True)
+class Addition:
+    """One extra input at one specified record. No promise for later records."""
+    machine: Machine
+    index: int
+    carry: int
+
+    def __post_init__(self):
+        if len(self.machine.tables) != 2 or not self.machine.enable:
+            raise ValueError("expected two enabled tables")
+        if self.index < 0 or self.carry not in (0, 1):
+            raise ValueError("expected a nonnegative record number and a carry bit")
+
+    def code(self):
+        return (str(int(self.carry))+_number(self.index)
+                +"".join(encode(v) for v in self.machine.tables)+self.machine.digits)
+
+    @cached_property
+    def change(self):
+        """Return the lower site and two new bits in left-to-right order."""
+        k = self.machine.padding+int(self.machine.digits or "0", 2)
+        v = 11762+29332*k+21618*self.index
+        n = 16098+29332*(k+self.index)
+        # Low eight bits of Pilot.plate true at phase zero, then Pins.patch.
+        p = 0xc8 ^ ((0 if self.carry else 3) << 6)
+        for q in CLOCK[:(-v) % 29]:
+            p ^= (p << 1) | (p << 2) | (0, 1, 3)[int(q)]
+        return -n-7, format((p >> 6) & 3, "02b")
+
+    def at(self, p):
+        x, bits = self.change
+        if x <= p < x+2:
+            return int(bits[p-x])
+        return self.machine.at(p)
+
+    def row(self):
+        """The Carry.seed literal margin ends on a whole period."""
+        row = self.machine.row()
+        m = max(max(v.width for v in self.machine.program),
+                27*self.machine.w.width+self.index+1)
+        start = -1-len(row.left)*((m+28)//29)
+        data = row.left[::-1]*((row.start-start)//len(row.left))+row.data
+        x, bits = self.change
+        i = x-start
+        return Row(data[:i]+bits+data[i+2:], start, row.left, row.right)
+
+    def replay(self, backend="auto"):
+        row = self.row()
+        through = 1025+29332*27*self.machine.w.width
+        engine, t = first(row, balance.ALARM, through, backend, site=-480)
+        if engine not in ("avx512", "avx2") or t is None:
+            raise RuntimeError("expected a physical start event on an AVX runner")
+        _, values = sample(row, [(t+21618*self.index+10775, -4305-7714*self.index, 2)],
+                           engine)
+        return engine, t, int(values[0], 2)
