@@ -175478,3 +175478,11 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.classify_row
 #print axioms Rule30.Succinct.West.Wave.exact_list
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.bounds
+#print axioms Rule30.Succinct.West.Wave.cuts
+#print axioms Rule30.Succinct.West.Wave.filters
+#print axioms Rule30.Succinct.West.Wave.safe
+#print axioms Rule30.Succinct.West.Wave.tiles
+#print axioms Rule30.Succinct.West.Wave.window
+}
