@@ -178082,3 +178082,10 @@ audit_batch {
 audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Cube.Stripe.arrive
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.extent
+#print axioms Rule30.Succinct.Charge.Check.lower
+#print axioms Rule30.Succinct.Charge.Check.controls
+#print axioms Rule30.Succinct.Charge.Check.reads
+#print axioms Rule30.Succinct.Charge.Check.program
+}
