@@ -13589,3 +13589,5 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnT
 import Rule30.BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionSelect
 
 import Rule30.SuccinctBalanceCheckCells
+
+import Rule30.SuccinctBalanceCheckExponent

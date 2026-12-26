@@ -178243,3 +178243,7 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Compact.midBit
 #print axioms Rule30.Succinct.Charge.Check.Compact.lastBit
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Compact.exponentBound
+#print axioms Rule30.Succinct.Charge.Check.Compact.reserveBound
+}
