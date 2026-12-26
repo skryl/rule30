@@ -100,7 +100,7 @@ to verify them without writing. The [Makefile](../Makefile) target
 | Topic | Studies | Scripts |
 | --- | ---: | ---: |
 | [Research status, open questions and proof strategy](project/README.md) | 3 | 0 |
-| [Rule 30 dynamics, gates and small programs](general/README.md) | 179 | 503 |
+| [Rule 30 dynamics, gates and small programs](general/README.md) | 179 | 504 |
 | [Reading a cyclic tag queue at successive returns](compass_queue/README.md) | 78 | 73 |
 | [Compiling two counters into eight cyclic tag rules](double_relay_bobbin_track/README.md) | 155 | 150 |
 | [Reading the eight-rule system from moving cells and fixed columns](track_pair_read/README.md) | 7 | 11 |

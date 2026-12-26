@@ -13,6 +13,9 @@ prediction on a specified timed layout and on a separate
 bits, concatenation and binary repeats. The high cells of the two
 words are disjoint. Even looking up an initial bit in a single tree
 is P-complete. This latter result concerns decoding alone.
+[Printing both tracks with one tree](SUCCINCT_SINGLE.md) can cost
+exponentially more bits, including on the timed formula compiler.
+The prescribed timed scan on one merged tree is in logspace.
 
 [Compact starting words](SUCCINCT.md) allow nested repetitions on a
 fixed western controller. The first r selector visits need at most
@@ -33,6 +36,12 @@ clock and site depend only on the length. This proves one such
 selection on the running panel. A [five-register version](LIVE_SELECT.md)
 chooses between two live operands. The result affects another
 register on the next tick.
+
+[A two-register program](DOT_PROGRAM.md) receives the nonzero bit
+of a population count plus a dot product. Each instruction applies
+any binary Boolean function to two physical registers. The eight
+affine tables preserve the second input and the others clear it.
+The finite program is installed before launch.
 
 [A sequence of full additions](TRIO.md) uses three independent
 compact inputs. Every 32,915 ticks adjacent sites contain the two
