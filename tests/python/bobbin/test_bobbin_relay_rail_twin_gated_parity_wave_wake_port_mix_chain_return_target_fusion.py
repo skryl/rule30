@@ -31,6 +31,11 @@ class FusionTests(unittest.TestCase):
     def test_complete_library(self):
         self.assertEqual(fusion.verify_library()[1], 1024)
 
+    @unittest.skipUnless(ORBIT, "make orbit_fast")
+    def test_charged_switch(self):
+        self.assertEqual(fusion.verify_phase(0, 1)[1], ("0000", "1111"))
+        self.assertEqual(fusion.verify_phase(15, 1)[1], ("1000", "0111"))
+
     @unittest.skipUnless(ORBIT and PRELOAD, "make preload_fast orbit_fast")
     def test_generated(self):
         x = fusion.verify(gate=8, w=1, pair=(1, 15), rounds=8)

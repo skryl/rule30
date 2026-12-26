@@ -122,3 +122,54 @@ python3 -m unittest tests.python.bobbin.test_bobbin_relay_rail_twin_gated_parity
 
 Each hexadecimal argument specifies truth-table bit 2u+v for the
 two inputs in their displayed order.
+
+## A separate input controlling the third digit
+
+A [second launch](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionPaired.lean)
+keeps the debit, operand, both gates and both exteriors, and adds one
+binary timing choice. Let m ≥ 6153. Begin the 44-pair command at
+t + 195 + 20m for timing bit 1, or sixty ticks later for timing bit 0.
+Until then the `30002` pairs continue. Both rows use the same physical
+origin and agree on the entire initial half-line starting at
+o + D − 2t. For each choice the two debit alternatives agree strictly
+west of that point.
+
+The [synchronization proof](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionFill.lean)
+starts at the 27 known lanes at t + 95. Each full twenty-tick cycle
+restores the two digits. In a checked periodic extension, every ray
+from D+26 through D+6178 goes high during the cycle. That high bit
+overwrites the unknown successor using only the known prefix. This
+extends the synchronized region by at least one ray per cycle to
+6180 lanes. Thus the two launches have identical command inputs all
+the way through the more distant third digit, whatever was originally
+farther east.
+
+At the shared date T = t + 395 + 20(m+3) + 213900 the early launch
+has undergone ten extra six-tick updates. This preserves C and B
+and complements E. The
+[physical zero gate](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionBit.lean)
+therefore has the following law at T + 12j for all j and timing bits i.
+For each arithmetic input there is a common phase e such that
+
+- 6183 contains z = NOR(u,v), the same value as D+30 at t+195.
+- 6185 contains e XOR i XOR (j mod 2).
+- The next tick writes e XOR i XOR (j mod 2) XOR z at 6185,
+  followed by the copy and conditional reset.
+
+This gives a separate bit that reverses the third input and result.
+The baseline e may depend on the live arithmetic pair and the program.
+One timing choice leaves both commands intact and does not create
+an additional independently programmable Boolean function.
+
+For a shorter native replay, start at the exact synchronized word
+proved in Lean. Supply 100 or 160 more ticks before the command.
+For selector 1 and NOR, in input order 00,01,10,11, AVX-512 observed
+E columns 1000 and 0111 for the early and late choices at the common
+bank date. Every tested next write therefore put 0 or 1 respectively
+at 6185. This absolute calibration is experimental. Lean proves the
+complement relationship independently of the calibration.
+
+```sh
+python3 -m research.bobbin.relay.bobbin_relay_rail_twin_gated_parity_wave_wake_port_mix_chain_return_target_fusion --phase --bank
+python3 -m research.bobbin.relay.bobbin_relay_rail_twin_gated_parity_wave_wake_port_mix_chain_return_target_fusion --phase --pair 0 1 --bank --backend avx2
+```

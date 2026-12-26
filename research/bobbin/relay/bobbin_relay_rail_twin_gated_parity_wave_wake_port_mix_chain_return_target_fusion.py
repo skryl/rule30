@@ -233,6 +233,50 @@ def rebuild(path):
     return len(pairs)
 
 
+def charged_words():
+    """Canonical prefixes after settling, bit 0 at D."""
+    src = transfer.wave.REPO_ROOT / "Rule30" / "BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFusionCharge.lean"
+    values = re.findall(r"=> 0x([0-9a-f]+)", src.read_text())
+    if len(values) != 4:
+        raise AssertionError("missing charged prefix")
+    return tuple(f"{int(value, 16):06180b}"[::-1] for value in values)
+
+
+def verify_phase(g=15, h=1, backend="auto", bank=False):
+    """Start at the proved synchronized prefix, then compare both timing choices."""
+    phases = ["", ""]
+    anchor = -12*204
+    for n in (0, 1):
+        west = autonomous_prefix("30002"*(12*n)+commands(g, h))
+        for b, v in product(range(2), repeat=2):
+            seed = charged_words()[2*b+v]
+            row = join(Row(seed), 0, west, -6-anchor)
+            switch = 144+60*n
+            c, d = (clock.binary.apply(cmd, b, v) for cmd in (g, h))
+            high = 6185 if c else 1706
+            base = 360+(213900 if bank else 12*(high-122))
+            probes = [(switch-44, anchor+6-switch+44, 6180),
+                      (switch, anchor-switch-36, 42), (360, anchor-360, 122)]
+            visits = range(base, base+48, 12)
+            probes += [(t, anchor-t+high-2, 3) for t in visits]
+            if bank:
+                probes += [(t+1, anchor-t-1+high, 1) for t in visits]
+            engine, out = clock.probe(row, probes, backend)
+            if out[:2] != [seed, TILE+"001111"] or chain.state(out[2]) != FMT[c][d]:
+                raise AssertionError(("synchronization", b, v, n))
+            phases[n] += out[3][-1]
+            for k, line in enumerate(out[3:7]):
+                if int(line[-1]) != (int(out[3][-1]) ^ (k % 2)):
+                    raise AssertionError("third digit failed to flip")
+                if bank and line[:2] != f"{c & d}0":
+                    raise AssertionError("third-digit write inputs")
+                if bank and int(out[7+k]) != (int(line[-1]) ^ (c & d)):
+                    raise AssertionError("third-digit write output")
+    if any(i == j for i, j in zip(*phases, strict=True)):
+        raise AssertionError("timing change did not reverse phase")
+    return engine, tuple(phases)
+
+
 def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("--gate", type=lambda a: int(a, 16), default=10)
@@ -241,6 +285,7 @@ def main():
     p.add_argument("--deep", action="store_true")
     p.add_argument("--far", action="store_true")
     p.add_argument("--rounds", type=int, default=32)
+    p.add_argument("--phase", action="store_true")
     p.add_argument("--library", action="store_true")
     p.add_argument("--bank", action="store_true")
     p.add_argument("--pair", nargs=2, metavar=("ADDRESS", "PAYLOAD"), type=lambda x: int(x, 16))
@@ -248,6 +293,9 @@ def main():
     a = p.parse_args()
     if a.rebuild:
         print(rebuild(a.rebuild))
+        return
+    if a.phase:
+        print(verify_phase(*(a.pair or (15, 1)), backend=a.backend, bank=a.bank))
         return
     if a.library:
         print(verify_library(a.backend))
