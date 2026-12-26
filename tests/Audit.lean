@@ -175213,3 +175213,9 @@ audit_batch {
 #print axioms Rule30.Succinct.West.growth
 #print axioms Rule30.Succinct.West.retained
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.pins
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.idle
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.cycle
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.channels
+}
