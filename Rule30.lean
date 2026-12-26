@@ -13734,3 +13734,5 @@ import Rule30.SuccinctComplexGate
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineSwitchRelayDualTape
 
 import Rule30.SuccinctComplexSheet
+
+import Rule30.SuccinctComplexInstall

@@ -178776,3 +178776,13 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Sheet.merge
 #print axioms Rule30.Succinct.Complex.Sheet.disjoint
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Sheet.tapeSize
+#print axioms Rule30.Succinct.Complex.Sheet.elem
+#print axioms Rule30.Succinct.Complex.Sheet.atField
+#print axioms Rule30.Succinct.Complex.Sheet.atTape
+#print axioms Rule30.Succinct.Complex.Sheet.exactRow
+#print axioms Rule30.Succinct.Complex.Sheet.result
+#print axioms Rule30.Succinct.Complex.Sheet.loaded
+#print axioms Rule30.Succinct.Complex.Sheet.linear
+}
