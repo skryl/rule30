@@ -179283,3 +179283,14 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Offset.Channel.east
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.Offset.Channel.periodic
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Windows.zeroLow
+#print axioms Rule30.Succinct.Complex.Windows.inside
+#print axioms Rule30.Succinct.Complex.Windows.hot
+#print axioms Rule30.Succinct.Complex.Windows.spread
+#print axioms Rule30.Succinct.Complex.Windows.ordered
+#print axioms Rule30.Succinct.Complex.Windows.apart
+#print axioms Rule30.Succinct.Complex.Windows.pulseSize
+#print axioms Rule30.Succinct.Complex.Windows.pulseHigh
+#print axioms Rule30.Succinct.Complex.Windows.trainHigh
+}

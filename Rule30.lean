@@ -13866,3 +13866,6 @@ import Rule30.GridRevisitMajorityHigherScanStripeEarly
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortChannel
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortForever
+
+import Rule30.SuccinctComplexBlocks
+import Rule30.SuccinctComplexMarkers
