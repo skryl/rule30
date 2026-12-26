@@ -179172,3 +179172,12 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Windows.physical
 #print axioms Rule30.Succinct.Complex.Windows.agrees
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Windows.width
+#print axioms Rule30.Succinct.Complex.Windows.seen
+#print axioms Rule30.Succinct.Complex.Windows.coincide
+#print axioms Rule30.Succinct.Complex.Windows.unique
+#print axioms Rule30.Succinct.Complex.Windows.lower
+#print axioms Rule30.Succinct.Complex.Windows.burstCost
+#print axioms Rule30.Succinct.Complex.Windows.separation
+}
