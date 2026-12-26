@@ -189,6 +189,27 @@ and site −18,921 is low at tick 4,565,570. The pulse passes through
 the earlier records. Selection identifies which complete operation
 reaches the indicated sites, without suppressing those other visits.
 
+## Returning the old magnitude after a debit
+
+A [returning instruction](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerAdd.lean)
+reads the old zero bit without consuming the count k. After a list
+of charged writes the full counter is available again. A fixed debit
+d gives k + Σpq − d when the sum before subtraction is at least d.
+The [repeated supply](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerReserve.lean)
+can balance the clock period against the spatial advance, keeping the
+zero read at one physical site.
+
+In the [7,333-tick example](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerSpend.lean),
+the old count starts at 17,688m. Each visit computes pq, charges that
+bit and debits 67. The next count is k − 67 + pq. For each fixed
+controller p, q the two exteriors have fixed absolute phases across m.
+Read site −469 at ticks 1,025 + 7,333j. It stays low until the first
+high at j = 264m for pq = 0 or j = 268m for pq = 1.
+
+These are clocked observations. The result covers the full interval
+through exact depletion. The debit theorem requires sufficient funds.
+There is no automatic branch from underflow to a new instruction.
+
 ## Scope
 
 The feedback guard consumes all but one threshold bit of its input.
@@ -209,6 +230,7 @@ RULE30_FEEDBACK_DOCK=1 python3 -m unittest tests.python.general.test_lamp_stop_c
 RULE30_RUNNER_WIDE=1 python3 -m unittest tests.python.general.test_lamp_stop_carrier29_rim_duet_runner
 RULE30_PRODUCT_WIDE=1 python3 -m unittest tests.python.general.test_lamp_stop_carrier29_rim_duet_product
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerDot
+lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerSpend
 RULE30_STATION_WIDE=1 python3 -m unittest tests.python.general.test_lamp_stop_carrier29_rim_duet_station
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerStationTable
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerWitness
