@@ -177618,3 +177618,19 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.dynamic
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.nextAddress
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.eastern
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.valid
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.outside
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.fresh
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.installAll
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.intact
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.pinsDown
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.unchanged
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.repeating
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.panelExact
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.aligned
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.compact
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.reconstruct
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.wireCost
+}
