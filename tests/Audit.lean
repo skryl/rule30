@@ -178445,3 +178445,15 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Burst.independent
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Burst.pin
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.along
+#print axioms Rule30.Succinct.Ternary.Meter.before
+#print axioms Rule30.Succinct.Ternary.Meter.decode
+#print axioms Rule30.Succinct.Ternary.Meter.firstFailure
+#print axioms Rule30.Succinct.Ternary.Meter.sum
+#print axioms Rule30.Succinct.Ternary.Meter.direct
+#print axioms Rule30.Succinct.Ternary.Meter.right
+#print axioms Rule30.Succinct.Ternary.Meter.left
+#print axioms Rule30.Succinct.Ternary.Meter.exactRow
+#print axioms Rule30.Succinct.Ternary.Meter.installedRow
+}
