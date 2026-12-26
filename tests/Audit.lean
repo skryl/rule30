@@ -179191,3 +179191,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.ready
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.applyGate
 }
+audit_batch {
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.wakeTwo
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.wakeThree
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.wake
+#print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.Blocked.excludes
+}
