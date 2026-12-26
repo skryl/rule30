@@ -178419,3 +178419,8 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.Mix.Chain.Return.Target.Binary.Countdown.Fusion.Fourth.independent
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.Parity.Recovery.Bank.Wave.Wake.Port.Mix.Chain.Return.Target.Binary.Countdown.Fusion.Fourth.programmed
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.relay
+#print axioms Rule30.Succinct.Charge.Check.Switching.visits
+#print axioms Rule30.Succinct.Charge.Check.Switching.execute
+}
