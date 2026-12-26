@@ -175280,3 +175280,12 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Clock.byte
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Clock.singleChange
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Move.immediate
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Move.continue
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.low
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.search
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.track
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.physical
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.read
+}
