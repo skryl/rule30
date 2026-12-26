@@ -13519,3 +13519,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerLaunch
 
 import Rule30.SuccinctWestCubeCounterSelectTap
 import Rule30.SuccinctWestCubeCounterSelectAlarm
+
+import Rule30.SuccinctBalanceCheckField

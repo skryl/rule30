@@ -178013,3 +178013,9 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.never
 #print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.alarm
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.covers.step
+#print axioms Rule30.Succinct.Charge.Check.covers.after
+#print axioms Rule30.Succinct.Charge.Check.fromStrip
+#print axioms Rule30.Succinct.Charge.Check.extract
+}
