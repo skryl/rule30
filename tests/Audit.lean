@@ -176332,3 +176332,12 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Pair.first
 #print axioms Rule30.Succinct.West.Wave.Pair.nand
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Pair.past
+#print axioms Rule30.Succinct.West.Wave.Pair.future
+#print axioms Rule30.Succinct.West.Wave.Pair.ready
+#print axioms Rule30.Succinct.West.Wave.Pair.skip
+#print axioms Rule30.Succinct.West.Wave.Pair.skipAll
+#print axioms Rule30.Succinct.West.Wave.Pair.locate
+#print axioms Rule30.Succinct.West.Wave.Pair.scan
+}

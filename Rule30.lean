@@ -13104,3 +13104,5 @@ import Rule30.SuccinctWestPairLoop
 import Rule30.SuccinctWestPairRead
 
 import Rule30.SuccinctWestPairAlarm
+
+import Rule30.SuccinctWestPairScan
