@@ -13762,3 +13762,5 @@ import Rule30.BobbinLogicTailTrioMotion
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPort
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortJoint
+
+import Rule30.SuccinctBalanceCheckFour
