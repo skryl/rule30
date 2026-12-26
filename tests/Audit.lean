@@ -175137,3 +175137,13 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Entry.forever
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Entry.compare
 }
+audit_batch {
+#print axioms Rule30.Succinct.Word.repeated_length
+#print axioms Rule30.Succinct.Word.repeated_lookup
+#print axioms Rule30.Succinct.Word.length
+#print axioms Rule30.Succinct.Word.exact_lookup
+#print axioms Rule30.Succinct.Word.in_range
+#print axioms Rule30.Succinct.Word.outside
+#print axioms Rule30.Succinct.Word.copies_bit
+#print axioms Rule30.Succinct.Word.zeros_expand
+}
