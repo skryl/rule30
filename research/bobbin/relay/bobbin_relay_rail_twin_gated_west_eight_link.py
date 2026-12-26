@@ -121,6 +121,86 @@ def series(count, word, backend):
     return engine, len(seq), w[-1].bit_length()
 
 
+def triple_body(u, v, e):
+    """Variable sites 9, 13, 15, 18, 28, 29 in the wider packet."""
+    return 0x4D5DF09 ^ (u * 0x5100) ^ (v << 17) ^ (e * 0x18000000)
+
+
+def triple_row(d, u, v, e, word):
+    return west_row(duration(d)-1, triple_body(u, v, e), 29, word)
+
+
+def check_triple(d, u, v, e, word, backend):
+    n = duration(d)-1
+    row = triple_row(d, u, v, e, word)
+    turns = [(8*t, -t-9, 17) for t in range(n-1, n+4)]
+    next_tick = (8*(n+3)+1, -n-4, 1)
+    engine, observations = sample(row, turns+[next_tick], backend)
+    codes = tuple(int(s[:9][::-1], 2) for s in observations[:4])
+    if codes != tuple(map(command.token, packet(u, v, 1))):
+        raise ArithmeticError(("NAND commands", codes))
+    x, y, r = (int(s[9:][::-1], 2) for s in observations[2:-1])
+    if (x & 1, y & 1, y >> 3 & 1, r & 1) != (u, v, 1-u, 1-(u & v)):
+        raise ArithmeticError(("NAND", x, y, r))
+    trio = observations[-2][7:10]
+    result = int(observations[-1])
+    if trio != f"1{1-e}{1-(u & v)}" or result != (u & v & e):
+        raise ArithmeticError(("last step", trio, result))
+    return engine, (x, y, r), trio, result
+
+
+def previous(a, b, last, ticks):
+    """Temporal edge running east at unit speed, reconstructed from its neighbors."""
+    x = a | b
+    shift = 1
+    while shift < ticks:
+        x ^= x >> shift
+        shift *= 2
+    return x ^ (last * ((1 << ticks)-1))
+
+
+def continuation(d, u, v, e, word, code, backend):
+    """Prepare only the extra western cells in the requested observation cone."""
+    from research.general.orbits.orbits import rays
+    n = duration(d)-1
+    ticks = 8*(n+3)+1
+    site = -n-4
+    original = triple_row(d, u, v, e, word)
+    if not code:
+        raise ValueError("empty continuation")
+    traces = []
+    for j in (0, 1):
+        engine, dates = rays(original, '1', ticks-1, backend, site=original.start+j)
+        bits = bytearray(b'0')*ticks
+        for t in dates:
+            bits[t] = 49
+        traces.append(int(bits[::-1], 2))
+    a, b = traces
+    target = command.profile(code)
+    target += command.baseline(9*len(code))[len(target):]
+    extension = []
+    for x in target[:9*len(code)]:
+        a, b = previous(a, b, int(x), ticks), a
+        extension.append(str(a & 1))
+    if len(extension) != 9*len(code):
+        raise ArithmeticError("missing controller cells")
+    start = original.start-len(extension)
+    row = Row(''.join(extension[::-1])+original.data, start)
+    windows = [(ticks+8*k, site-k-9, 17) for k in range(len(code)+1)]
+    name, samples = sample(row, windows, backend)
+    for i, op in enumerate(code):
+        raw = int(samples[i][:9][::-1], 2)
+        register = int(samples[i][9:][::-1], 2)
+        if raw != command.token(op) or command.transfer(op, register) & 1 != int(samples[i+1][9]):
+            raise ArithmeticError(("continuation", i, raw, register))
+    trace = ''.join(s[9] for s in samples)
+    if engine != name or int(trace[0]) != (u & v & e):
+        raise ArithmeticError(("starting signal", engine, name, trace))
+    if code[0] in (6, 7) and int(trace[1]) != ((u & v & e) ^ (7-code[0])):
+        raise ArithmeticError(("post-product transfer", code, trace))
+    return name, trace
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--backend", default="auto")
@@ -138,6 +218,15 @@ def main():
         for u, v, z in product(range(2), repeat=3):
             e, observed = check(launch(args.index, u, v, z, 129), n, u, v, z, args.backend)
             print(e, "gap", n, "tick", 8*(n+3), "input", u, v, z, "bytes", observed, flush=True)
+
+        for u, v, e in product(range(2), repeat=3):
+            name, observed, trio, answer = check_triple(args.index, u, v, e, 129, args.backend)
+            print(name, "gap", n-1, "tick", 8*(n+2)+1, "input", u, v, e,
+                  "bytes", observed, "last step", trio, answer, flush=True)
+
+        for e, op in ((1, 6), (0, 7)):
+            name, trace = continuation(args.index, 1, 1, e, 129, (op, 3, 4, 6, 6, 3, 5), args.backend)
+            print(name, "continuation", e, op, trace, flush=True)
 
 
 if __name__ == "__main__":

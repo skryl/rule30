@@ -85,6 +85,59 @@ is compatible with barriers to influence from the east.
    return. The extra western material of the original compiler
    lies outside the cone and can be replaced by the common stock.
 
+## The computed NAND controls a third operand
+
+A [29-site packet](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleBoard.lean)
+uses the same western period. For this construction put
+n = 137216(d+1)−2, one turn earlier. Following 9n cells of stock,
+put these 29 bits in the same order from east to west.
+
+```text
+0x4d5df09 XOR (u * 0x5100) XOR (v << 17) XOR (e * 0x18000000)
+```
+
+At offsets 9, 13 and 15 the initial bit is NOT u. Offset 18
+holds v. Offsets 28 and 29 both hold e. All other bits are fixed.
+The [period check](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleLoop.lean)
+carries the 29 cells to the [last four turns](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleData.lean).
+Again every finite eastern word works.
+
+Write p = −n−3 and t = 8(n+3). Commands u, 2+v and 5 follow the
+n waiting commands. The contact now holds NAND(u,v).
+
+| Tick | p−2 | p−1 | p |
+|---|---|---|---|
+| t | 1 | NOT e | NAND(u,v) |
+| t+1 | | u AND v AND e | |
+
+The [last step](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleRun.lean)
+uses the NAND directly as its right input. Flipping e changes the
+two westernmost sites of this packet. Its rightmost effect travels
+at speed one from −9n−28. At t it is exactly at p−1, so every site
+from p eastward still agrees between the two assignments of e.
+
+## Continuing from the product
+
+The 29-site construction can run a chosen list of commands after
+this last step. A further [western preparation](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLinkTriplePrepare.lean)
+changes only the sites strictly west of −9n−29, leaving the patch
+and the eastern data exactly as above. Its contents can depend
+jointly on the inputs and the desired commands. The resulting
+**full** initial row therefore has a coupled encoding. Its far
+west is period 65 with one fixed phase for all inputs, spacings
+and scripts.
+
+The first new contact is at p−1, tick t+1. It is the generated
+three-input product. Choose command 6 to negate it or 7 to keep it.
+[Both laws](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleSelect.lean)
+hold for every choice of eastern data. On the all-high assignment,
+the [gate table](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLinkTriplePin.lean)
+changes value if its low argument alone changes while its seven
+other arguments are fixed. This sensitivity check involves no
+edits to the physical run. Any [remaining commands](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleContinue.lean)
+execute on the growing register. The ordinary WestEight controller
+then runs forever on the same row.
+
 ## What can be repeated
 
 For the original period-65 command encoder, the
@@ -101,15 +154,16 @@ for one packet and the whole preceding wait. The proof ends at the
 last read and its eastern cone. It gives no schedule for subsequent
 operations. A [second alignment](../../../Rule30/BobbinRelayRailTwinStageTurnGatedWestEightLinkSend.lean)
 has a 72-site patch with more literals and a small n=2 example.
-The next challenge is to use a computed result together with
-another independently delivered operand on the same running gate.
+The three-operand extension leaves open how to deliver fresh
+independent inputs repeatedly while keeping a literal projection
+of the complete initial configuration.
 
 ## Reproduction
 
 [Tests](../../../tests/python/bobbin/test_bobbin_relay_rail_twin_gated_west_eight_link.py)
 regenerate the masks, the period witnesses, the literal launch and
 the shorter example. At d=0 the packet begins beyond 1,234,935
-sites of periodic stock. A direct AVX-512 replay on w=129 through
+sites of periodic stock. AVX-512 and AVX2 replays on w=129 through
 tick 1,097,744 gave the following bytes at turns n+1, n+2 and
 n+3. The final site is −137218.
 
@@ -120,8 +174,24 @@ n+3. The final site is −137218.
 | 1 | 0 | 213 | 70 | 88 | 89 |
 | 1 | 1 | 213 | 71 | 183 | 182 |
 
+Both engines also checked the eight 29-site launches at d=0
+through tick 1,097,737. For the coupled continuation, the native
+runner sampled the two required speed-one traces on this launch.
+Reversing adjacent columns reconstructed exactly the additional
+63 initial sites in the cone of seven subsequent commands. A
+fresh replay from that prepared initial interval gave the same
+contacts on both engines, beginning with the product.
+
+| u,v,e | Commands | Contacts |
+|---|---|---|
+| 1,1,1 | 6346635 | 10101011 |
+| 1,1,0 | 7346635 | 00101111 |
+
+The finite replays omit the portion of the prepared west outside
+the cone. Lean covers that portion and the infinite continuation.
+
 ```sh
-lake build Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkShortRun
+lake build Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLinkTriplePin
 make orbit_fast
 python3 -m unittest tests.python.bobbin.test_bobbin_relay_rail_twin_gated_west_eight_link
 python3 -m research.bobbin.relay.bobbin_relay_rail_twin_gated_west_eight_link --deep --backend avx512

@@ -36,6 +36,20 @@ class LinkTests(unittest.TestCase):
             self.assertEqual(x ^ link.body(u, 1-v, z), 0x220000)
             self.assertEqual(x ^ link.body(u, v, 1-z), 1 << 26)
 
+    def test_third_operand(self):
+        for u, v, e in product(range(2), repeat=3):
+            x = link.triple_body(u, v, e)
+            self.assertEqual(tuple(x >> i & 1 for i in (8, 12, 14, 17, 27, 28)),
+                             (1-u, 1-u, 1-u, v, e, e))
+            self.assertEqual(x ^ link.triple_body(u, v, 1-e), 3 << 27)
+        self.assertEqual(8*(link.duration(0)+2)+1, 1097737)
+
+    def test_backward_column(self):
+        for t in range(1, 7):
+            for a, b, y in product(range(2**t), range(2**t), range(2)):
+                c = link.previous(a, b, y, t)
+                self.assertEqual(c ^ (a | b), (c >> 1) | (y << (t-1)))
+
     def test_trajectory(self):
         self.assertEqual(len(link.cycle()), 32)
 
