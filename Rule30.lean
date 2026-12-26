@@ -13350,3 +13350,5 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchSerialAdd
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchSerialRun
 
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnSpineStable
+
+import Rule30.SuccinctBalanceGate
