@@ -179185,3 +179185,9 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.reach
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.gates
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.unchanged
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.extent
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.ready
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.PairGate.applyGate
+}
