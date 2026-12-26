@@ -177007,3 +177007,9 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.single
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.cause
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Double.copies
+#print axioms Rule30.Succinct.Charge.Double.pins
+#print axioms Rule30.Succinct.Charge.Double.exactRow
+#print axioms Rule30.Succinct.Charge.Double.fixed
+}

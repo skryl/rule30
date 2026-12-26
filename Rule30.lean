@@ -13265,3 +13265,5 @@ import Rule30.SuccinctBalanceLoader
 import Rule30.SuccinctWestCubeBeatProduct
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadNext
+
+import Rule30.SuccinctBalanceDouble
