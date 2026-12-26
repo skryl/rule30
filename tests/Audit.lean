@@ -178457,3 +178457,10 @@ audit_batch {
 #print axioms Rule30.Succinct.Ternary.Meter.exactRow
 #print axioms Rule30.Succinct.Ternary.Meter.installedRow
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.cycle
+#print axioms Rule30.Succinct.Charge.Check.Switching.pointState
+#print axioms Rule30.Succinct.Charge.Check.Switching.output
+#print axioms Rule30.Succinct.Charge.Check.Switching.both
+#print axioms Rule30.Succinct.Charge.Check.Switching.sample
+}
