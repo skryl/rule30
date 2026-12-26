@@ -13178,3 +13178,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerProbe
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerTrigger
 
 import Rule30.ComplexityBellEdge
+
+import Rule30.ComplexityBellContact
