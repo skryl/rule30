@@ -13169,3 +13169,7 @@ import Rule30.SuccinctWestPairFlow
 import Rule30.SuccinctWestPairExecute
 
 import Rule30.BobbinLogicTailTrioCarry
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerRoll
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCarriers
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerPerpetual
