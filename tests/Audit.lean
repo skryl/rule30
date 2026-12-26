@@ -175314,3 +175314,18 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Clock.nested
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.Clock.isolated
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.complete
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.cells
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.action
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.returns
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.distinct
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.Loaded.upper
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.Loaded.lower
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.Loaded.after
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.every
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.execute
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.outside
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.unbounded
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Dual.programmable
+}
