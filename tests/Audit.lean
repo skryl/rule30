@@ -179102,3 +179102,11 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Report.compact
 #print axioms Rule30.Succinct.Complex.Report.correct
 }
+audit_batch {
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.ALU.table
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.ALU.verified
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.ALU.Bus.input
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.ALU.Bus.changed
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.ALU.Bus.drive
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.ALU.Bus.live
+}
