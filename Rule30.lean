@@ -13243,3 +13243,5 @@ import Rule30.SuccinctBalanceEast
 import Rule30.SuccinctBalanceRead
 
 import Rule30.SuccinctWestCubeBankPins
+
+import Rule30.SuccinctBalanceIndex

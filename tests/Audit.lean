@@ -176914,3 +176914,11 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.pins
 #print axioms Rule30.Succinct.West.Wave.Cube.Four.Bank.register
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.valid
+#print axioms Rule30.Succinct.Charge.width
+#print axioms Rule30.Succinct.Charge.lengths
+#print axioms Rule30.Succinct.Charge.weighted
+#print axioms Rule30.Succinct.Charge.firstAt
+#print axioms Rule30.Succinct.Charge.result
+}
