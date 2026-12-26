@@ -13862,3 +13862,5 @@ import Rule30.SuccinctBalanceCheckPairRead
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortApply
 
 import Rule30.GridRevisitMajorityHigherScanStripeEarly
+
+import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortChannel
