@@ -176618,3 +176618,24 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Rotor.Bell.unmodified
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Rotor.Bell.delivered
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Transport.covers
+#print axioms Rule30.Succinct.West.Wave.Transport.probe
+#print axioms Rule30.Succinct.West.Wave.Transport.east
+#print axioms Rule30.Succinct.West.Wave.Transport.pass
+#print axioms Rule30.Succinct.West.Wave.Transport.rotate
+#print axioms Rule30.Succinct.West.Wave.Transport.lap
+#print axioms Rule30.Succinct.West.Wave.Transport.cruise
+#print axioms Rule30.Succinct.West.Wave.Cube.initial
+#print axioms Rule30.Succinct.West.Wave.Cube.steps
+#print axioms Rule30.Succinct.West.Wave.Cube.literals
+#print axioms Rule30.Succinct.West.Wave.Cube.disjoint
+#print axioms Rule30.Succinct.West.Wave.Cube.early
+#print axioms Rule30.Succinct.West.Wave.Cube.later
+#print axioms Rule30.Succinct.West.Wave.Cube.align
+#print axioms Rule30.Succinct.West.Wave.Cube.result
+#print axioms Rule30.Succinct.West.Wave.Cube.quiet
+#print axioms Rule30.Succinct.West.Wave.Cube.wordAt
+#print axioms Rule30.Succinct.West.Wave.Cube.receive
+#print axioms Rule30.Succinct.West.Wave.Cube.registers
+}
