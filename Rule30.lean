@@ -13188,3 +13188,5 @@ import Rule30.SuccinctWestCubeRead
 import Rule30.SuccinctWestCubeAlarm
 
 import Rule30.ComplexityBellRace
+
+import Rule30.BobbinLogicTailTrioLatch
