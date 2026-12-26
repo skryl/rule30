@@ -13596,3 +13596,5 @@ import Rule30.SuccinctTernarySeed
 import Rule30.SuccinctTernaryStream
 
 import Rule30.SuccinctBalanceCheckInstall
+
+import Rule30.SuccinctBalanceCheckCost

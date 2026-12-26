@@ -178268,3 +178268,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Compact.edgePhase
 #print axioms Rule30.Succinct.Charge.Check.Compact.physically
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Compact.joinCode
+#print axioms Rule30.Succinct.Charge.Check.Compact.copiesCode
+#print axioms Rule30.Succinct.Charge.Check.Compact.wire
+}
