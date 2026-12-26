@@ -179202,3 +179202,14 @@ audit_batch {
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.obstruction
 #print axioms Rule30.Grid.Revisit.Majority.Higher.Lever.Sweep.Patch.noStrip
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Summary.positive
+#print axioms Rule30.Succinct.Complex.Summary.divisor
+#print axioms Rule30.Succinct.Complex.Summary.bound
+#print axioms Rule30.Succinct.Complex.Summary.add
+#print axioms Rule30.Succinct.Complex.Summary.cycle
+#print axioms Rule30.Succinct.Complex.Summary.periodic
+#print axioms Rule30.Succinct.Complex.Summary.reduce
+#print axioms Rule30.Succinct.Complex.Summary.loop
+#print axioms Rule30.Succinct.Complex.Summary.correct
+}
