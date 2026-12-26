@@ -176700,3 +176700,11 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Rotor.Bell.supply
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.TwentyThree.ArrayBit.Parallel.Field.Pair.Prime.Rotor.Bell.read
 }
+audit_batch {
+#print axioms Rule30.Complexity.Packed.Binary.Patch.Race.fits
+#print axioms Rule30.Complexity.Packed.Binary.Patch.Race.fields
+#print axioms Rule30.Complexity.Packed.Binary.Patch.Race.room
+#print axioms Rule30.Complexity.Packed.Binary.Patch.Race.emitted
+#print axioms Rule30.Complexity.Packed.Binary.Patch.Race.physical
+#print axioms Rule30.Complexity.Packed.Binary.Patch.Race.wins
+}
