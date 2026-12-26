@@ -176541,3 +176541,8 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Pair.identity
 #print axioms Rule30.Succinct.West.Wave.Pair.intake
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.dark
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.range
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.linear
+}
