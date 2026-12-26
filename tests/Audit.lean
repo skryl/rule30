@@ -178760,3 +178760,19 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.Dual.both
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.Dual.repeated
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Sheet.base_size
+#print axioms Rule30.Succinct.Complex.Sheet.field_size
+#print axioms Rule30.Succinct.Complex.Sheet.tile_size
+#print axioms Rule30.Succinct.Complex.Sheet.print
+#print axioms Rule30.Succinct.Complex.Sheet.width
+#print axioms Rule30.Succinct.Complex.Sheet.subcost
+#print axioms Rule30.Succinct.Complex.Sheet.cost
+#print axioms Rule30.Succinct.Complex.Sheet.mergeBase
+#print axioms Rule30.Succinct.Complex.Sheet.mergeField
+#print axioms Rule30.Succinct.Complex.Sheet.zipField
+#print axioms Rule30.Succinct.Complex.Sheet.mergeTile
+#print axioms Rule30.Succinct.Complex.Sheet.mergeTiles
+#print axioms Rule30.Succinct.Complex.Sheet.merge
+#print axioms Rule30.Succinct.Complex.Sheet.disjoint
+}
