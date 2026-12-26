@@ -176892,3 +176892,10 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.separated
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.delayedSize
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.layout
+#print axioms Rule30.Succinct.Charge.span
+#print axioms Rule30.Succinct.Charge.one
+#print axioms Rule30.Succinct.Charge.atSlot
+#print axioms Rule30.Succinct.Charge.eastAt
+}
