@@ -194,6 +194,11 @@ evolution. The **whole-row table** construction above is for the
 timed installation only. We have no corresponding small table for
 the guard.
 
+A [second whole-row template](RACE.md) uses just one extra cell beside
+an uncapped receiver. Both complexities hold for the first of two
+fixed words on sixteen sites. This observation needs no supplied time
+and makes no claim about later matches.
+
 ## Reproduction and scope
 
 ~~~sh

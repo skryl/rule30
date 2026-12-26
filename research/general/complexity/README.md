@@ -17,6 +17,11 @@ give NAND at a fixed five-cell detector. A list of such pairs reports
 the first one containing a zero. Binary repeats can put this event
 exponentially far away using a short description.
 
+[A fixed first report](RACE.md) at sixteen adjacent sites classifies
+an entire initial-row template without an input clock. The question
+is P-complete with high-first address tables and PSPACE-complete with
+low-first tables. Later appearances are unconstrained.
+
 [Rigid eight-tick waves](RIGID.md) have only 205 possible phases.
 On a command phase, keeping 14 eastern sites protects the moving
 contact indefinitely. Keeping 17 protects the entire gate window.
@@ -63,7 +68,7 @@ only by adding a constant and emitting a count-independent bit.
 | Evaluate a CNF or DNF | [Linear physical time and space](../../bobbin/relay/TWENTY_THREE_LOGIC.md). One unsigned pin per literal occurrence, unbounded fan-in at both layers, a single raw bit at site zero. | The [depth-three compiler](../../bobbin/relay/TWENTY_THREE_LOGIC_DEEP.md) also has linear cost. Can we retain this at every fixed depth? |
 | Compare a count to a threshold | [One literal cell per vote](../grid_revisit/MAJORITY.md). A fixed two-sample event signals at least k votes. This includes strict majority and an all-time rejection guarantee. | Compose threshold gates at polynomial cost. A single threshold does not implement all of TC⁰. |
 | Quantify symbolic starts | [SAT, counting and quantified prediction](#questions-about-many-starts) preserve answers under a linear-symbol compilation. | Each assignment starts its own orbit. The quantifiers are part of the question. |
-| Predict one physical run from address tables | [P-complete reading high digits first, PSPACE-complete reading low digits first](ADDRESSED.md) on four specified fields. [Binary decision diagrams](BINARY.md) suffice even when printing every raw cell of the timed template. | The expanded physical row and clock can be exponential in the description. |
+| Predict one physical run from address tables | [P-complete reading high digits first, PSPACE-complete reading low digits first](ADDRESSED.md) on four specified fields. [Binary decision diagrams](BINARY.md) suffice even when printing every raw cell of the timed template or the [first-report template](RACE.md). | The expanded physical row and clock can be exponential in the description. |
 | Predict explicit five-rule Bobbin | [P-complete for queue emptiness after a unary number of commands](../../bobbin/logic_return/Processor.md). Eventual exhaustion is P-hard. | Transfer these circuits to a raw Rule 30 answer at polynomial cost. |
 | Predict compressed five-rule Bobbin | [A PSPACE-complete source problem](../../bobbin/logic_return/Complexity.md) with a grammar for the starting queue and a unary sweep count. | The expanded queue may be exponentially long. Transferring a compressed source is a separate task. |
 | Execute a width-five branching program | [Every pair of five-state maps](MERGE.md) works with unsigned input sites, including irreversible merges and resets. One bit selects the map per instruction. | Can the state set scale while keeping this wiring? |
