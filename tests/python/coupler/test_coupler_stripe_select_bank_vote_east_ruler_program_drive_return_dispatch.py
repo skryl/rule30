@@ -38,3 +38,8 @@ class DispatchTest(TestCase):
     @skipUnless(EXE.is_file(), "build orbit_fast")
     def test_paired_orbit(self):
         self.assertEqual(dispatch.check_pairs()[1:], (16, 2))
+
+    @skipUnless(EXE.is_file(), "build orbit_fast")
+    def test_extended_pair(self):
+        result = dispatch.check_tapes([2, 1, 0, 3, 1, 2, 1, 1])
+        self.assertEqual(result[1:3], (16, 8))

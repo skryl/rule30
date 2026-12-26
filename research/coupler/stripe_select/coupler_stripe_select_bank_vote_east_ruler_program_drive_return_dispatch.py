@@ -65,12 +65,12 @@ def history(row, launches, length, backend):
     return engine, {t: int(s, 2) for t, s in zip(dates, rows)}
 
 
-def follow(hist, start, stages):
+def follow(hist, start, stages, ray=38):
     """Read each real launch, guard, decoded pair and physical output."""
     now = start
     records = []
     for n in range(stages):
-        i = 38 + 3*n
+        i = ray + 3*n
         s, a, b, d = ((hist[now] >> j) & 1 for j in range(i, i+4))
         wait = 0
         while hist[now+wait] >> (i-1) & 1:
@@ -157,14 +157,18 @@ def calibrate(values, tables, backend="auto"):
     if not tables:
         raise ValueError("nonempty table list required")
     width = 3*len(tables)
-    bits = list(machine(*values, extra="0"*(width-1)+"1").data[::-1])
+    row = machine(*values, extra="0"*(width-1)+"1")
+    return calibrate_from(row, 988, 38, tables, backend)
+
+
+def calibrate_from(row, now, ray, tables, backend):
+    bits = list(row.data[::-1])
 
     def image():
         return Row("".join(bits[::-1]), start=1-len(bits))
 
-    now = 988
     for n, table in enumerate(tables):
-        i = 38+3*n
+        i = ray+3*n
         _, hist = history(image(), [now], i+1, backend)
         wait = 0
         while hist[now+wait] >> (i-1) & 1:
@@ -194,6 +198,36 @@ def check_program(tables, backend="auto"):
     return engine, len(tables), end
 
 
+def check_tapes(tables, backend="auto"):
+    """Calibrate either launch and check both launch pairs on each final orbit."""
+    last = []
+    for i, a, b, choice in product(range(2), repeat=4):
+        original = paired(36+8*i+2*a+b)
+        width = 3*len(tables)
+        row = Row("0"*width+original.data, start=original.start-width)
+        begin = 993 if choice else 9186
+        row, end = calibrate_from(row, begin, 44, tables, backend)
+        if row.data[width:] != original.data:
+            raise AssertionError("changed controller")
+        engine, hist = history(row, [988, 9180], end-begin+10, backend)
+        high, low = (follow(hist, t, 2) for t in (988, 9180))
+        for s, pair in enumerate((low, high)):
+            finish = 993 if s else 9186
+            result = 1 ^ b ^ (int(s == i) & (a ^ i))
+            if (pair[0][0], pair[1][2], pair[1][3]) != (s, 1-s, result):
+                raise AssertionError("address or timing")
+            if s == choice:
+                records = follow(hist, finish, len(tables), 44)
+                if [r[1] for r in records] != tables:
+                    raise AssertionError("suffix command")
+                if end != finish+sum(2+r[2] for r in records):
+                    raise AssertionError("suffix date")
+        if [r[1] for r in high] != [r[1] for r in low]:
+            raise AssertionError("first two tables changed")
+        last.append(end)
+    return engine, len(last), len(tables), max(last)
+
+
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--backend", default="auto")
@@ -205,3 +239,4 @@ if __name__ == "__main__":
     print("Calibrated relay", check_program([0, 1, 1, 2, 3, 0, 2, 1]*2, args.backend))
     print("Repeated pairs found", discover(args.backend))
     print("Paired launches", check_pairs(args.backend))
+    print("Extended tapes", check_tapes([2, 1, 0, 3, 1, 2, 1, 1], args.backend))
