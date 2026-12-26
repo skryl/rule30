@@ -13803,3 +13803,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortIsolate
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortPeriod
 
 import Rule30.SuccinctBalanceCheckDisjoint
+
+import Rule30.BobbinLogicTailTrioMeter
