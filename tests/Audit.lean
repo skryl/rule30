@@ -178487,3 +178487,11 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Burst.origin
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Burst.cost
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.interim
+#print axioms Rule30.Succinct.Ternary.Meter.alongGate
+#print axioms Rule30.Succinct.Ternary.Meter.suppress
+#print axioms Rule30.Succinct.Ternary.Meter.emit
+#print axioms Rule30.Succinct.Ternary.Meter.select
+#print axioms Rule30.Succinct.Ternary.Meter.fixed
+}
