@@ -13219,3 +13219,5 @@ import Rule30.SuccinctWestCubeLatch
 import Rule30.SuccinctWestCubeRun
 
 import Rule30.BobbinLogicTailTrioDecision
+
+import Rule30.SuccinctWestCubeScan

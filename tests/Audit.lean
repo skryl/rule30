@@ -176794,3 +176794,12 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.computed
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.drains
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.future
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.past
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.ready
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.skip
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.skipAll
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.locate
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.scan
+}
