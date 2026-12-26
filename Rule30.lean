@@ -13744,3 +13744,5 @@ import Rule30.SuccinctBalanceCheckStage
 import Rule30.SuccinctComplexNor
 
 import Rule30.SuccinctBalanceCheckSequence
+
+import Rule30.SuccinctComplexAddress
