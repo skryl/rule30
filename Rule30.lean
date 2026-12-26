@@ -13477,3 +13477,5 @@ import Rule30.SuccinctBalanceThirdSeed
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerChecker
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerLow
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerHigh
+
+import Rule30.SuccinctBalanceThirdStream

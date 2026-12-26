@@ -177819,3 +177819,9 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.certifiedLow
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.certifiedHigh
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Trio.cost
+#print axioms Rule30.Succinct.Charge.Trio.installed
+#print axioms Rule30.Succinct.Charge.Trio.enabled
+#print axioms Rule30.Succinct.Charge.Trio.stream
+}
