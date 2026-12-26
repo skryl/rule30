@@ -175823,3 +175823,12 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Packet.further
 #print axioms Rule30.Succinct.West.Wave.Packet.step
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Packet.pins
+#print axioms Rule30.Succinct.West.Wave.Packet.handoff
+#print axioms Rule30.Succinct.West.Wave.Packet.twice
+#print axioms Rule30.Succinct.West.Wave.Packet.repeatFour
+#print axioms Rule30.Succinct.West.Wave.Packet.support
+#print axioms Rule30.Succinct.West.Wave.Packet.ready
+#print axioms Rule30.Succinct.West.Wave.Packet.receive
+}
