@@ -179017,3 +179017,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.bounds
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.loaded
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.locate
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.execute
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.reads
+}
