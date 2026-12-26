@@ -13750,3 +13750,7 @@ import Rule30.SuccinctComplexAddress
 import Rule30.SuccinctBalanceCheckCards
 
 import Rule30.BobbinLogicTailTrioSteering
+
+import Rule30.SuccinctComplexPulse
+import Rule30.SuccinctComplexCost
+import Rule30.SuccinctComplexEnd

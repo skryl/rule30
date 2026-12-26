@@ -178838,3 +178838,32 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.Feedback.Steering.ports
 #print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.Latch.Feedback.Steering.route
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Nor.length
+#print axioms Rule30.Succinct.Complex.Nor.first
+#print axioms Rule30.Succinct.Complex.Nor.skip
+#print axioms Rule30.Succinct.Complex.Nor.take
+#print axioms Rule30.Succinct.Complex.Nor.all
+#print axioms Rule30.Succinct.Complex.Nor.digits
+#print axioms Rule30.Succinct.Complex.Nor.order
+#print axioms Rule30.Succinct.Complex.Nor.alignment
+#print axioms Rule30.Succinct.Complex.Nor.sampled
+#print axioms Rule30.Succinct.Complex.Nor.limit
+#print axioms Rule30.Succinct.Complex.Nor.logBound
+#print axioms Rule30.Succinct.Complex.Nor.copiesCost
+#print axioms Rule30.Succinct.Complex.Nor.zerosCost
+#print axioms Rule30.Succinct.Complex.Nor.joinCost
+#print axioms Rule30.Succinct.Complex.Nor.fillCost
+#print axioms Rule30.Succinct.Complex.Nor.logicCost
+#print axioms Rule30.Succinct.Complex.Nor.feedCost
+#print axioms Rule30.Succinct.Complex.Nor.trainCost
+#print axioms Rule30.Succinct.Complex.Nor.quadratic
+#print axioms Rule30.Succinct.Complex.Nor.cells
+#print axioms Rule30.Succinct.Complex.Nor.codeSize
+#print axioms Rule30.Succinct.Complex.Nor.selected
+#print axioms Rule30.Succinct.Complex.Nor.physical
+#print axioms Rule30.Succinct.Complex.Nor.quantified
+#print axioms Rule30.Succinct.Complex.Nor.noInputs
+#print axioms Rule30.Succinct.Complex.Nor.offset
+#print axioms Rule30.Succinct.Complex.Nor.single
+}
