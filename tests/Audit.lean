@@ -178946,3 +178946,7 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.firstHalf
 #print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.secondHalf
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.feed
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Scroll.program
+}
