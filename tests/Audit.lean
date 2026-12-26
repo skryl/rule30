@@ -177966,3 +177966,19 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.Ready.even
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.Ready.odd
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.verified
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.columns
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.slices
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.shift
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.bridge
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.packet
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.move
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.cycle
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.input
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.localWrite
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.second
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.select
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.guard
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Selector.sameOrbit
+}
