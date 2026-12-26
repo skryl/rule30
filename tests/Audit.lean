@@ -178716,3 +178716,7 @@ audit_batch {
 #print axioms Rule30.Succinct.Ternary.Meter.Feedback.signal
 #print axioms Rule30.Succinct.Ternary.Meter.Feedback.observe
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Band.due
+#print axioms Rule30.Succinct.Charge.Check.Switching.Router.Band.dispatch
+}
