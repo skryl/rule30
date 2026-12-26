@@ -175202,3 +175202,14 @@ audit_batch {
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.cycle
 #print axioms Rule30.ForwardLoom.Bobbin.Relay.Rail.Profile.Fifteen.Branch.Pick.Short.Twin.Stage.Turn.Gated.WestEight.Command.Logic.retained
 }
+audit_batch {
+#print axioms Rule30.Succinct.Word.packed_bit
+#print axioms Rule30.Succinct.Word.marked_width
+#print axioms Rule30.Succinct.Word.marked_content
+#print axioms Rule30.Succinct.Word.marked_injective
+#print axioms Rule30.Succinct.West.boot
+#print axioms Rule30.Succinct.West.common
+#print axioms Rule30.Succinct.West.turns
+#print axioms Rule30.Succinct.West.growth
+#print axioms Rule30.Succinct.West.retained
+}

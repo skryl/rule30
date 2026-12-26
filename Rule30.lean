@@ -12849,3 +12849,5 @@ import Rule30.SuccinctStrip
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogic
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicGate
 import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicLoop
+
+import Rule30.SuccinctWest
