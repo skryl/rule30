@@ -177466,3 +177466,21 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Spine.origin
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Spine.quadratic
 }
+audit_batch {
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.Rest.shift
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.Rest.next
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.Rest.record
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.singleCross
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.hold
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.together
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.cutQuiet
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.mid
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.Rest.pulse
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.padsAgree
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.settle
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.Rest.align
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.preceded
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.along
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.reserve
+#print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.priorPlate
+}
