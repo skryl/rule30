@@ -175470,3 +175470,11 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.earlier_label
 #print axioms Rule30.Succinct.West.Wave.distinct
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.west_equal
+#print axioms Rule30.Succinct.West.Wave.multiple
+#print axioms Rule30.Succinct.West.Wave.common
+#print axioms Rule30.Succinct.West.Wave.rigid
+#print axioms Rule30.Succinct.West.Wave.classify_row
+#print axioms Rule30.Succinct.West.Wave.exact_list
+}
