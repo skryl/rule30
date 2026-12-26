@@ -13214,3 +13214,6 @@ import Rule30.SuccinctWestCubeWire
 import Rule30.SuccinctWestCubeRoll
 import Rule30.SuccinctWestCubeRollStep
 import Rule30.SuccinctWestCubeRollRun
+
+import Rule30.SuccinctWestCubeLatch
+import Rule30.SuccinctWestCubeRun

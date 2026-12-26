@@ -176772,3 +176772,20 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Cube.Roll.bridge
 #print axioms Rule30.Succinct.West.Wave.Cube.Roll.cruise
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.fed
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.controls
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.delivered
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.update
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.input
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.upstream
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.downstream
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.lanes
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.aboard
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.last
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.timing
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.flip
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.control
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.previous
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.execute
+}
