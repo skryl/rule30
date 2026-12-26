@@ -13869,3 +13869,5 @@ import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortForever
 
 import Rule30.SuccinctComplexBlocks
 import Rule30.SuccinctComplexMarkers
+
+import Rule30.SuccinctComplexIncompressible

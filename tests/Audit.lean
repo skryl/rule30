@@ -179294,3 +179294,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Complex.Windows.pulseHigh
 #print axioms Rule30.Succinct.Complex.Windows.trainHigh
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Windows.distinguish
+#print axioms Rule30.Succinct.Complex.Windows.singleCost
+#print axioms Rule30.Succinct.Complex.Windows.compiler
+}
