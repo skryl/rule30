@@ -175516,3 +175516,10 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Port.signal
 #print axioms Rule30.Succinct.West.Wave.Port.holds
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.cutoff
+#print axioms Rule30.Succinct.West.Wave.certified
+#print axioms Rule30.Succinct.West.Wave.contact
+#print axioms Rule30.Succinct.West.Wave.received
+#print axioms Rule30.Succinct.West.Wave.contact_exact
+}
