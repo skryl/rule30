@@ -13807,3 +13807,6 @@ import Rule30.SuccinctBalanceCheckDisjoint
 import Rule30.BobbinLogicTailTrioMeter
 
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerCheckerPortFork
+
+import Rule30.SuccinctComplexCloser
+import Rule30.SuccinctComplexReport

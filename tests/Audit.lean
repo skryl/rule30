@@ -179071,3 +179071,21 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.disagree
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.Dial.FourBit.Port.fork
 }
+audit_batch {
+#print axioms Rule30.Succinct.Complex.Report.size
+#print axioms Rule30.Succinct.Complex.Report.strip
+#print axioms Rule30.Succinct.Complex.Report.span
+#print axioms Rule30.Succinct.Complex.Report.stripe
+#print axioms Rule30.Succinct.Complex.Report.printed
+#print axioms Rule30.Succinct.Complex.Report.cost
+#print axioms Rule30.Succinct.Complex.Report.flip
+#print axioms Rule30.Succinct.Complex.Report.flipCost
+#print axioms Rule30.Succinct.Complex.Report.front
+#print axioms Rule30.Succinct.Complex.Report.count
+#print axioms Rule30.Succinct.Complex.Report.bounds
+#print axioms Rule30.Succinct.Complex.Report.controlCost
+#print axioms Rule30.Succinct.Complex.Report.port
+#print axioms Rule30.Succinct.Complex.Report.tail
+#print axioms Rule30.Succinct.Complex.Report.together
+#print axioms Rule30.Succinct.Complex.Report.budget
+}
