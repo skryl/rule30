@@ -140,8 +140,17 @@ const driftClassification=(file,name,line)=>[file,name,"dd838839e0faf0c8bb81c818
 
 const chargedFeedback=(file,name,line)=>[file,name,"f236b0ab9c47b8511281b782d940df9573c9c043",line];
 
+const stationaryNand=(file,name,line)=>[file,name,"7389685ae91d449c415b634db4ac753efd94512f",line];
+
 export const currentProofs={
   complexity:[
+    ["Can one stationary detector recognize a computed bit?",[
+      ["Two gates on a seven-cell packet","At tick 536 a raw cell contains the XOR of a stored bit with the AND of two operands. The next update uses this new value. Two updates restore the first bit and send the product into a second bit.",stationaryNand("SuccinctWestPacketRun","handoff",29)],
+      ["A moving packet reports its arrival","A seven-cell word at sites 6 through 12 appears for the first time after 1,072 + 2,144k ticks. At that moment site zero holds the answer. The word reports completion on both outcomes.",stationaryNand("SuccinctWestPacketMark","arrival",68)],
+      ["A five-cell NAND detector with no clock","In a separate launch the fixed word 00000 at sites 0 through 4 occurs exactly when at least one input is low. First arrival is at tick 1,444 + 68,608k. With both inputs high it never occurs. The common western prefix grows with the delay.",stationaryNand("SuccinctWestDockAlarm","nand",65)],
+      ["Follow the product to site zero","At 908 ticks before the decision the AND is at site −894. At 372 ticks before the decision it is at −359. Each intervening light cone transmits the designated bit to the next site.",stationaryNand("SuccinctWestDockCause","path",93)],
+      ["Only three launch sites depend on the operands","Two sites carry the first input and one carries the second. All four assignments at each distance share the same prepared prefix and the same periodic tails.",stationaryNand("SuccinctWestDockLaunch","literals",45)],
+    ]],
     ["When can a rigid moving background deliver data?",[
       ["Classify every eight-tick westward wave","If the entire row shifts one site west in eight ticks, it is one of exactly 205 phases of five patterns. The periods are 1, 5, 65, 67 and 67. Only whole rows obeying that drift equation are classified.",driftClassification("SuccinctWestWaves","exact_list",54)],
       ["Find the sharp bound for the full gate window","On a rigid wave carrying a command, preserving the west and the first 17 eastern cells protects all eight input pins forever. Changing just site 16 can reach the last pin at tick 40.",driftClassification("SuccinctWestSharp","sharp",35)],
@@ -446,6 +455,11 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Which operations can run on returned data?",[
+      ["Feed a three-input product to another instruction","A western packet supplies three inputs. The command following the contact chooses the product or its complement, with any remaining command list and eastern word.",stationaryNand("BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleSelect","select",92)],
+      ["Update a latch from three live sites every 128 ticks","The old bit and two operands are present at the same tick. The next bit is high exactly when the old bit is low and at least one operand is high. The latch returns with this bit for another round.",stationaryNand("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchRun","autonomous",85)],
+      ["Preserve a binary field through two arithmetic cases","In the five-rule source, two fixed connectors carry an arbitrary binary field intact across a live arithmetic call for two residues. The call consumes the connectors.",stationaryNand("BobbinLogicTailTrioHold","stay",53)],
+    ]],
     ["Use a remote packet in consecutive physical gates",[
       ["Apply an independent enable to a moving NAND","A 29-site western patch brings two operands and an enable to a running gate. NAND and the inverted enable arrive side by side. One tick later a raw cell gives the AND of all three inputs.",chargedFeedback("BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleRun","firing",46)],
       ["Locate the first possible effect of the enable","The rightmost difference between the two enable settings moves east exactly one cell per tick. It reaches the neighbor of the NAND result precisely when that result is ready.",chargedFeedback("BobbinRelayRailTwinStageTurnGatedWestEightLinkTripleRun","cause",71)],
@@ -1033,6 +1047,11 @@ export const currentProofs={
     ]]
   ],
   counters:[
+    ["What can an accumulated count control?",[
+      ["Deplete a counter at a stationary read port","One fixed site reports zero at the end of a run of 264m or 268m rounds. The two-bit program determines the rate. The theorem covers the scheduled reads through depletion.",stationaryNand("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerSpend","spent",46)],
+      ["Read a selected command at fixed sites","The number of high input bits selects a record. The first departure from the background on a sampling schedule reports a read. Two other stationary cells later give the inverted first bit and the NAND of both bits.",stationaryNand("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerStationTable","stationary",82)],
+      ["Use a sum of products to select an instruction","An earlier population count and a sum of pairwise products jointly address a finite table. The selected bits then run through two physical gates.",stationaryNand("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerDot","execute",91)],
+    ]],
     ["When does a count change the next instruction?",[
       ["Test a previous count before writing again","A marker tests whether the previous count exceeds zero or one. Later writes use this marker and can charge another counter. A finite list of such blocks ends at a fixed detector that tests the final count for zero.",chargedFeedback("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerAlarm","alarm",76)],
       ["Separate two histories at one stationary detector","The words 1100 and 1010 each contain two ones. Different accumulated counts give opposite physical writes at tick 19,581. On the first board the detector stays silent forever. On the second it fires only at tick 2,057,977.",chargedFeedback("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerWitness","distinguish",112)],
@@ -1661,6 +1680,9 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["How do neighboring registers pass control?",[
+      ["Visit each register on its own fixed schedule","The next register receives a signal selected from preceding writes. Its read time depends on the slot number and a repetition index, independently of input values or the rest of the list. The dates grow exponentially.",stationaryNand("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnArray","scheduled",55)],
+    ]],
     ["Program the order of recurring writes",[
       ["Repeat four arbitrary operations on a pair of bits","Each of four positions independently selects any of eight reversible operations. All 4,096 programs return the control strip in 64 ticks, with two independent data bits. Each result reaches a western cell.",driftClassification("CouplerStripeSelectBankVoteEastRulerProgramDriveLoop","forever",91)],
       ["Repeat eight binary instructions in order","One byte selects a repeating sequence of two operations whose order affects the result. A fixed pair of rays carries the data. The 437 control cells return every 128 ticks. Program length and storage width are still bounded.",driftClassification("CouplerStripeSelectBankVoteEastRulerProgramDriveByte","execute",96)],
@@ -2158,6 +2180,10 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["From a computed operand to repeated updates",[
+      ["Compose arbitrary binary gates with a generated result","A selected arithmetic signal feeds a finite script of binary gates. The next operation takes the previous output as an operand. After the last operation the result remains available at periodic reads.",stationaryNand("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetBinaryAssembly","selectableAssembly",59)],
+      ["Count down forever in two bits","A finite launch between fixed tails stores a literal and an arbitrary binary function of that literal and a new input. From tick 100 the pair decrements modulo four every five ticks.",stationaryNand("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetClockAuto","autonomous",70)],
+    ]],
     ["Every finite word on one fixed run",[
       ["Three arbitrary words on three consecutive ticks","For each length, fixed widely separated moving sites display every triple of words infinitely often, alongside any chosen triangular gate. The required waiting time can be enormous.",arrayProof("BobbinRelayRailTwentyThreeStrikeWindow","Strike.enumerate",48)],
       ["Toggle a chosen mask and restore the data","On selected distant bits one tick applies a prescribed XOR mask and the next restores the input. The same times work for all data arrays.",arrayProof("BobbinRelayRailTwentyThreeStrikeRestore","Strike.restore",18)],
