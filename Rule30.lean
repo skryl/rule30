@@ -13261,3 +13261,5 @@ import Rule30.SuccinctWestCubeBeatCause
 import Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadPeriod
 
 import Rule30.SuccinctBalanceLoader
+
+import Rule30.SuccinctWestCubeBeatProduct

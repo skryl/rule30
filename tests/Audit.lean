@@ -176995,3 +176995,8 @@ audit_batch {
 #print axioms Rule30.Succinct.Charge.enabled
 #print axioms Rule30.Succinct.Charge.read
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.transition
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.generated
+#print axioms Rule30.Succinct.West.Wave.Cube.Four.Clock.switch
+}
