@@ -23,6 +23,9 @@ becomes y XOR (g' OR f'). When f' is low this copies g' by XOR.
 When f' is high it complements y independently of g'. The whole
 western input was free at launch.
 
+An [eight-instruction variant](BANK_VOTE_EAST_RULER_PROGRAM_DRIVE_BYTE.md)
+uses two noncommuting commands per position and at most 437 control cells.
+
 ## Finding and checking the controllers
 
 The [search](coupler_stripe_select_bank_vote_east_ruler_program_drive_loop.py)
