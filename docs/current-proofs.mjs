@@ -146,8 +146,16 @@ const adjacentAlarm=(file,name,line)=>[file,name,"928dd9dd68e44628700b4a1ebb1e31
 
 const localBellRace=(file,name,line)=>[file,name,"dd8bb637901f56561983d3fc029c2cec2b853475",line];
 
+const pairedStreams=(file,name,line)=>[file,name,"b758416166ab97bd15ed48ab7c23a2c92b30c58c",line];
+
 export const currentProofs={
   complexity:[
+    ["Can a binary address start a stream of physical operations?",[
+      ["Load an ordinary binary address","Each digit occupies a block equal to its binary weight, including zeros. The length is 2ⁿ − 1 slots for n digits. The table is independent of the address, and the physical population count selects one entry.",pairedStreams("SuccinctBalanceIndex","firstAt",57)],
+      ["Feed the selected bit to the following gate","One enable bit, a table code and an address determine a finite patch between two fixed periodic backgrounds. A first stationary pulse precedes the selected raw bit, which supplies the next zero test.",pairedStreams("SuccinctBalanceLoader","read",72)],
+      ["Read successive entries of two compact tables","Starting at the selected index, the machine computes NOR of successive pairs. Each positive result generates a first pulse at its own receiver. The next address advances by one independently of that result.",pairedStreams("SuccinctBalanceDoubleEnd","receivers",54)],
+      ["Distinguish unbounded reads from unbounded memory","The same three physical reads work on every visit. After both finite tables run out, both inputs are fixed zeros. This leaves open how to write and reuse data.",pairedStreams("SuccinctBalanceStream","stream",42)],
+    ]],
     ["Which word appears first at sixteen fixed sites?",[
       ["Put the decision beside the bell","One additional high at the western edge reaches the site beside a 15-cell report exactly on the late outcome. The early and late words have opposite first bits, which Rule 30 complements one tick later. Later appearances remain unrestricted.",localBellRace("ComplexityBellRace","response",63)],
       ["Print the receiver from the same address table","After the command fields come at most 20,668 special cells, a period-14 supply and the final high. Adding eighteen address bits suffices to describe the whole row on blank backgrounds.",localBellRace("ComplexityBellTable","physical",65)],
@@ -471,6 +479,9 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["How long can a stored instruction wait?",[
+      ["Run a common arithmetic schedule before choosing the multiplier","In the five-rule source a fixed command selector survives an arbitrary number of intervening additions of five. The schedule length is still chosen at initialization.",pairedStreams("BobbinLogicTailTrioDelay","separated",65)],
+    ]],
     ["Can two equal operands lead to different instructions?",[
       ["Recall a digit after the operands have merged","In the five-rule source, 128 and 81 both become 51, then 33. A saved digit selects the next multiplier and gives 13 or 21. The same construction works for an infinite family of inputs.",localBellRace("BobbinLogicTailTrioDispatch","branched",115)],
       ["Feed that result to a shared stop test","The selected third operation can make the binary queue drain on one path and stay live forever on the other. This is a source-machine stopping test. The controller still has a finite script.",localBellRace("BobbinLogicTailTrioDecision","drains",44)],
@@ -1706,6 +1717,11 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["From a missed beat to a stationary signal",[
+      ["Watch the moving pair across four ticks","With three controls high the pair reads 11, 00, 01, then either 10 or 00. A break on the last transition agrees with eventual firing of the stationary five-cell detector. This clock has a finite approach.",pairedStreams("SuccinctWestCubeBeat","reports",59)],
+      ["Relate a broken transition to a later write","For all sixteen inputs a separate transition at the detector breaks the ordinary beat exactly when the target bit changes twelve ticks later.",pairedStreams("SuccinctWestCubeBeatProduct","switch",34)],
+      ["Follow the register on four fixed offsets","The same four moving sites display a target and three controls before and after two successive XOR updates. These identities use the complete encoded family of inputs.",pairedStreams("SuccinctWestCubeBankPins","register",58)],
+    ]],
     ["A stationary alarm and a moving three-input control",[
       ["Watch four inputs at one five-site detector","On the period-67 background the first failure in a list of four-bit records triggers a five-zero word. If every record is 1111, the word never appears.",localBellRace("SuccinctWestCubeScan","scan",84)],
       ["Toggle a fourth bit with the computed product","A product of three bits appears at site zero. Twelve ticks later site five carries the XOR of that product with a fourth input. No change to the evolving row is needed.",localBellRace("SuccinctWestCubeRun","execute",64)],
@@ -2215,6 +2231,11 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["A second zero test on the selected data",[
+      ["Select two bits after the first signal","A four-instruction record adds the two selected bits. If their sum is zero, a new twelve-cell word appears 10,780 ticks after the first signal. Its last bit supplies a further gate.",pairedStreams("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadGate","output",87)],
+      ["Exclude false early pulses at each positive receiver","There is a separate receiver every 7,714 sites west. When a NOR result is high, its receiver has never fired before the predicted tick. For a low result, later hits are unconstrained.",pairedStreams("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadReceivers","fresh",69)],
+      ["Isolate the effect of one live bit","In a separate diagnostic, changing one high bit of the second zero signal changes the count at all later record boundaries. The normal run uses no intervention.",pairedStreams("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadNext","cause",89)],
+    ]],
     ["How does a physical zero choose the next operation?",[
       ["Recognize depletion at every tick","A 12-site word first appears at tick 1,025 + 14,666n for n equal to 26 times the input length plus its number of ones. Disabling one initial site keeps the same detector silent forever.",localBellRace("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerBalanceBoard","exactly",116)],
       ["Send a selected bit through two consecutive operations","At the first signal, n selects a bit of the stored sequence. That bit becomes the returned count. A second zero test gives its complement. Both paths then rejoin at count one.",localBellRace("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerBalanceSelect","select",51)],
