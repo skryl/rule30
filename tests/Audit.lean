@@ -178709,3 +178709,10 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.Dual.Visit.physical
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Return.Selector.Relay.Dual.program
 }
+audit_batch {
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.blank
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.continued
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.finished
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.signal
+#print axioms Rule30.Succinct.Ternary.Meter.Feedback.observe
+}
