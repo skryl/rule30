@@ -43,6 +43,30 @@ class Balance(TestCase):
         for program in (("1",), ("00",)):
             self.assertEqual(b.replay("", program, diagnostic=True)[1], 1025)
 
+    def test_fresh_receivers(self):
+        program = ("00", "11", "10", "01")
+        x = b.board("", program)
+        for j in range(8):
+            count = program[j % 4].count("1")
+            tick = 1025+21618*j+10780
+            site = -4366-7714*j
+            probes = [(tick+29*r, site+11+29*r, 1) for r in range(count+1)]
+            self.assertEqual(b.sample(x, probes)[1], ["0"]*count+["1"])
+            result = first(x, b.ALARM, tick+29*count, site=site+29*count)
+            self.assertEqual(result[1], tick+29*count)
+
+    def test_delayed_charge(self):
+        x = b.board("", ("01",))
+        tick, site = 1025+10780+29, -4355+29
+        for edit in (False, True):
+            charged = int(not edit)
+            visits = [(tick, site-11, 12), (tick+3310, site-1087, 1)]
+            for j in range(4):
+                visits.append((tick+5390+29*charged+21618*j, site-1943+29*charged-7714*j-11, 12))
+            flip = (tick, site) if edit else None
+            raw = b.sample(x, visits, flip=flip)[1]
+            self.assertEqual(raw, [b.ALARM, str(charged)]+[b.ALARM]*4)
+
     def test_control(self):
         x = b.board("", ("00",), fire=False)
         self.assertIsNone(first(x, b.ALARM, 100000, site=-480)[1])

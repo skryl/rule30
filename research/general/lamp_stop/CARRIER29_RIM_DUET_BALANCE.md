@@ -115,6 +115,27 @@ zero. On the disabled trajectory no such receiver ever fires. On
 a false NOR with an active launch the proof rules out the specified
 hit. Arbitrarily late noise at that site remains possible.
 
+The [three arrival choices](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadChoice.lean)
+also cover positive sums. Write `k = A + B`. Add `29 k` to both the
+receiver position and the observation tick above. This displaced
+receiver sees its own first occurrence at that tick. At every smaller
+scheduled offset the raw gate is low. For instance, the repeating
+records `00, 11, 10, 01` with empty input give the following first hits.
+
+| Address | Sum | Sites | First tick |
+| --- | --- | --- | --- |
+| 0 | 0 | −4,366 through −4,355 | 11,805 |
+| 1 | 2 | −12,022 through −12,011 | 33,481 |
+| 2 | 1 | −19,765 through −19,754 | 55,070 |
+| 3 | 1 | −27,479 through −27,468 | 76,688 |
+
+[Execution after the selected pulse](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadDrive.lean)
+starts from the actual time of this receiver. The last two charges
+are `!A, !B`. If `A = 0`, flipping only the rightmost bit of the pulse
+in a separate diagnostic suppresses the first of those charges and
+changes the recovered count at every later quartet boundary. This
+includes the positive branch `A = 0, B = 1`.
+
 ## Fixed backgrounds and scope
 
 For a program period `d`, the raw western tail has a period of
@@ -145,6 +166,6 @@ compare the literal loads with inverse preloads, check the stationary
 first alarm, and verify the moving gates and causal diagnostics.
 
 ```sh
-lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadReceivers
+lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerQuadDrive
 python -m unittest discover -s tests/python/general -p 'test_lamp_stop_carrier29_rim_duet_balance.py'
 ```
