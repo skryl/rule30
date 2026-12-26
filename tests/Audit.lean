@@ -175439,3 +175439,18 @@ audit_batch {
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.pins
 #print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.size
 }
+audit_batch {
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.small
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.here
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.select
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.choice
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.same
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.transfer
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.width
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.finite
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.run
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.data
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.returns
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.execute
+#print axioms Rule30.WriteChain.Select.Bank.Vote.East.Ruler.Program.Drive.Loop.forever
+}
