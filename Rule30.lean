@@ -13167,3 +13167,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveReturnBound
 import Rule30.SuccinctWestPairFlow
 
 import Rule30.SuccinctWestPairExecute
+
+import Rule30.BobbinLogicTailTrioCarry

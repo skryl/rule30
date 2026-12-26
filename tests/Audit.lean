@@ -176559,3 +176559,9 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.Pair.standard
 #print axioms Rule30.Succinct.West.Wave.Pair.output
 }
+audit_batch {
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.preserve
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.carried
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.carriedSize
+#print axioms Rule30.ForwardLoom.Bobbin.Fifo.Return.Calls.Tail.Trio.Hold.two
+}
