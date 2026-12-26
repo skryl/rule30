@@ -176960,3 +176960,11 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.tested
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Balance.Quad.output
 }
+audit_batch {
+#print axioms Rule30.Succinct.Charge.atRing
+#print axioms Rule30.Succinct.Charge.limit
+#print axioms Rule30.Succinct.Charge.leftBit
+#print axioms Rule30.Succinct.Charge.rightBit
+#print axioms Rule30.Succinct.Charge.spanSeed
+#print axioms Rule30.Succinct.Charge.same
+}
