@@ -177932,3 +177932,14 @@ audit_batch {
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.first
 #print axioms Rule30.LampStop.Carrier29.Rim.Adjust.Quarter.Duet.Bridge.Rings.Pilot.Route.Runner.Product.Checker.dark
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.atPhase
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.midway
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.probe
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.beats
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.support
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.clean
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.feeds
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.matchCone
+#print axioms Rule30.Succinct.West.Wave.Cube.Counter.Six.Triple.control
+}
