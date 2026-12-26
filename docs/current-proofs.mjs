@@ -144,8 +144,16 @@ const stationaryNand=(file,name,line)=>[file,name,"7389685ae91d449c415b634db4ac7
 
 const adjacentAlarm=(file,name,line)=>[file,name,"928dd9dd68e44628700b4a1ebb1e3175f553736a",line];
 
+const localBellRace=(file,name,line)=>[file,name,"dd8bb637901f56561983d3fc029c2cec2b853475",line];
+
 export const currentProofs={
   complexity:[
+    ["Which word appears first at sixteen fixed sites?",[
+      ["Put the decision beside the bell","One additional high at the western edge reaches the site beside a 15-cell report exactly on the late outcome. The early and late words have opposite first bits, which Rule 30 complements one tick later. Later appearances remain unrestricted.",localBellRace("ComplexityBellRace","response",63)],
+      ["Print the receiver from the same address table","After the command fields come at most 20,668 special cells, a period-14 supply and the final high. Adding eighteen address bits suffices to describe the whole row on blank backgrounds.",localBellRace("ComplexityBellTable","physical",65)],
+      ["Decide a layered circuit without a supplied clock","Reading each address high bit first makes the first-report problem P-complete for this template. The proof connects the circuit to the physical report and its next raw bit.",localBellRace("ComplexityBellEnd","circuit",28)],
+      ["Read the result of a quantified formula","Low-bit-first tables give a PSPACE-complete first-report problem for the same template. Both results measure the table size. The physical width and time may be exponential, and ordinary explicit prediction remains NC¹-hard and in P.",localBellRace("ComplexityBellEnd","quantified",37)],
+    ]],
     ["Two adjacent cells and a detector that needs no clock",[
       ["Remove the growing western prefix","A single period-67 wave and two adjacent input cells suffice. For 00, 01 and 10 the fixed detector first sees 00000 at tick 245 + 8,576k. For 11 the wave stays undisturbed and the detector stays silent forever.",adjacentAlarm("SuccinctWestPairAlarm","nand",50)],
       ["Find the first pair containing a zero","Place any finite list of pairs on that same wave. Each preceding 11 delays the first firing by 8,576 ticks. Arbitrary pairs beyond the first failure cannot interfere.",adjacentAlarm("SuccinctWestPairScan","locate",64)],
@@ -463,6 +471,10 @@ export const currentProofs={
     ]],
   ],
   tags:[
+    ["Can two equal operands lead to different instructions?",[
+      ["Recall a digit after the operands have merged","In the five-rule source, 128 and 81 both become 51, then 33. A saved digit selects the next multiplier and gives 13 or 21. The same construction works for an infinite family of inputs.",localBellRace("BobbinLogicTailTrioDispatch","branched",115)],
+      ["Feed that result to a shared stop test","The selected third operation can make the binary queue drain on one path and stay live forever on the other. This is a source-machine stopping test. The controller still has a finite script.",localBellRace("BobbinLogicTailTrioDecision","drains",44)],
+    ]],
     ["What can a fixed latch do with distant data?",[
       ["Run three gates from four positive literals","Two literals first give AND. Each subsequent bit enables the complement of the previous result. Arbitrary data beyond the input field are allowed. The latch continues to update after the third result.",adjacentAlarm("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchChain","chain",55)],
       ["Read a serial half adder from two remote inputs","Two literal cells at sites 1,079 and 1,084 supply the inputs. The returning register holds their carry at visit 49, their sum at visit 52 and its complement one visit later.",adjacentAlarm("BobbinRelayRailTwinStageTurnGatedWestEightLogicLatchAdder","halfAdder",17)],
@@ -1694,6 +1706,11 @@ export const currentProofs={
     ]]
   ],
   memory:[
+    ["A stationary alarm and a moving three-input control",[
+      ["Watch four inputs at one five-site detector","On the period-67 background the first failure in a list of four-bit records triggers a five-zero word. If every record is 1111, the word never appears.",localBellRace("SuccinctWestCubeScan","scan",84)],
+      ["Toggle a fourth bit with the computed product","A product of three bits appears at site zero. Twelve ticks later site five carries the XOR of that product with a fourth input. No change to the evolving row is needed.",localBellRace("SuccinctWestCubeRun","execute",64)],
+      ["Read every three-input correction on a moving ray","The updated target repeats along a ray. Within each cycle all 256 Boolean functions of the three controls occur XORed with that target. The observer chooses the function by where and when to look.",localBellRace("SuccinctWestCubeBankRead","bank",72)],
+    ]],
     ["How far can one input literal reach?",[
       ["Flip a later addressed write","A single XOR operand can reverse a later write at arbitrary distance. A keep instruction retains its original data. The intervening record sequence is prepared at launch.",adjacentAlarm("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnBitControl","control",61)],
       ["Feed a growing hierarchy from every record","A finite register bank on blank backgrounds supplies the initial data and guard of an unbounded chain at every entry. The chains share a clock. Independent writes at arbitrary ranks remain open.",adjacentAlarm("CouplerStripeSelectBankVoteEastRulerProgramDriveReturnRanks","together",87)],
@@ -2198,6 +2215,11 @@ export const currentProofs={
     ]]
   ],
   arithmetic:[
+    ["How does a physical zero choose the next operation?",[
+      ["Recognize depletion at every tick","A 12-site word first appears at tick 1,025 + 14,666n for n equal to 26 times the input length plus its number of ones. Disabling one initial site keeps the same detector silent forever.",localBellRace("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerBalanceBoard","exactly",116)],
+      ["Send a selected bit through two consecutive operations","At the first signal, n selects a bit of the stored sequence. That bit becomes the returned count. A second zero test gives its complement. Both paths then rejoin at count one.",localBellRace("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerBalanceSelect","select",51)],
+      ["Use a repeating program to compute parity","Alternating the stored bits makes the first returned bit equal the parity of the input. The operation depends on a count generated on the orbit.",localBellRace("LampStopCarrier29RimQuarterDuetBridgeRouteRunnerBalanceSelect","popcount",96)],
+    ]],
     ["What happens when both digits are zero?",[
       ["Let a zero flag participate in the next write","The free-running two-bit counter exposes a physical zero flag every five ticks from tick 120. One tick later the rule uses that flag in a neighboring update.",adjacentAlarm("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetClockOutputs","autonomousPort",25)],
       ["Read every Boolean function of two digits simultaneously","After twenty decrements sixteen fixed offsets from the moving counter give all sixteen truth tables at once. The counter itself has only four states.",adjacentAlarm("BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetClockDecoder","autonomousOutputs",69)],
