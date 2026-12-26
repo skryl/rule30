@@ -175461,3 +175461,12 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.actual
 #print axioms Rule30.Succinct.West.Wave.member_drifts
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.full
+#print axioms Rule30.Succinct.West.Wave.locate
+#print axioms Rule30.Succinct.West.Wave.covers
+#print axioms Rule30.Succinct.West.Wave.unique_table
+#print axioms Rule30.Succinct.West.Wave.present
+#print axioms Rule30.Succinct.West.Wave.earlier_label
+#print axioms Rule30.Succinct.West.Wave.distinct
+}

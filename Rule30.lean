@@ -12903,3 +12903,5 @@ import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveLoopProgram
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveLoop
 
 import Rule30.SuccinctWestProfiles
+
+import Rule30.SuccinctWestProfilesCheck
