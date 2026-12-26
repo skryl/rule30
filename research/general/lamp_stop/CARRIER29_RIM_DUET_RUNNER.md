@@ -47,7 +47,9 @@ The [guard](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerFeed
 uses the [Duet bridge](CARRIER29_RIM_DUET_BRIDGE.md). For a nonzero
 test it starts the Duet in phase one. To test for two or more it adds
 one to the incoming count and uses phase zero. The latter guard sees
-a pending count exactly when the original count reaches two or more. In both cases the physical high becomes the next program's initial marker. Each write
+a pending count exactly when the original count reaches two or more.
+In both cases the physical high becomes the next program's initial
+marker. Each write
 and charge operates on the current state. A release converts the new
 delay into another counter, with its continuation intact.
 
@@ -119,6 +121,30 @@ Their later command results are respectively zero and one. The
 every earlier tick. Additional unused entries cover every possible
 count of this input size.
 
+## Adding a sum of products to an earlier count
+
+For every literal pair p, q, load the four writes p, 1, q, 0.
+A low incoming state becomes p, !p, p AND q, 0. Charging every
+state gives exactly 1 + pq. The [sum-of-products proof](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerDot.lean)
+uses one dummy table entry per pair to absorb the fixed charge.
+For an earlier input word w the remaining command index is
+
+```
+2 weight(w) + Σ pᵢ qᵢ.
+```
+
+This works for arbitrary lengths of w and the operand vectors.
+The old count and all pairwise products enter the same physical
+delay. The selected command acts with the two fixed offsets above.
+
+To test the sum directly, charge only after the third write of each
+pair. The new counter now holds exactly the number of simultaneous
+ones. Either guard can drive a subsequent complement, charge and
+release. The final all-time detector fires exactly when the sum
+meets the chosen threshold of one or two. The [loader and replay](carrier29_rim_duet_product.py)
+accept separate operand vectors. Computing the dot product is only
+part of the check after the replay.
+
 ## A counter that survives the writes
 
 The [stationary version](../../../Rule30/LampStopCarrier29RimQuarterDuetBridgeRouteRunnerStation.lean)
@@ -181,6 +207,8 @@ python3 -m research.general.lamp_stop.carrier29_rim_duet_feedback '' 1:1+0+1+0+ 
 python3 -m research.general.lamp_stop.carrier29_rim_duet_feedback 0 --toggle 6
 RULE30_FEEDBACK_DOCK=1 python3 -m unittest tests.python.general.test_lamp_stop_carrier29_rim_duet_feedback
 RULE30_RUNNER_WIDE=1 python3 -m unittest tests.python.general.test_lamp_stop_carrier29_rim_duet_runner
+RULE30_PRODUCT_WIDE=1 python3 -m unittest tests.python.general.test_lamp_stop_carrier29_rim_duet_product
+lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerDot
 RULE30_STATION_WIDE=1 python3 -m unittest tests.python.general.test_lamp_stop_carrier29_rim_duet_station
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerStationTable
 lake build Rule30.LampStopCarrier29RimQuarterDuetBridgeRouteRunnerWitness
