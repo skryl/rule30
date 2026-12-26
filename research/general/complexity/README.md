@@ -7,6 +7,12 @@ circuits with shared gates and [a uniform compiler](UNIFORM.md)
 from alternating logarithmic time. A cell address determines just
 one path through the source computation.
 
+[Two repetition trees](SUCCINCT_GATE.md) suffice for PSPACE-complete
+prediction on a specified timed layout. Each tree uses only literal
+bits, concatenation and binary repeats. The high cells of the two
+words are disjoint. Even looking up an initial bit in a single tree
+is P-complete. This latter result concerns decoding alone.
+
 [Compact starting words](SUCCINCT.md) allow nested repetitions on a
 fixed western controller. The first r selector visits need at most
 21r eastern cells, regardless of the full input width. This is a
@@ -99,6 +105,8 @@ only by adding a constant and emitting a count-independent bit.
 | Compare a count to a threshold | [One literal cell per vote](../grid_revisit/MAJORITY.md). A fixed two-sample event signals at least k votes. This includes strict majority and an all-time rejection guarantee. | Compose threshold gates at polynomial cost. A single threshold does not implement all of TC⁰. |
 | Quantify symbolic starts | [SAT, counting and quantified prediction](#questions-about-many-starts) preserve answers under a linear-symbol compilation. | Each assignment starts its own orbit. The quantifiers are part of the question. |
 | Predict one physical run from address tables | [P-complete reading high digits first, PSPACE-complete reading low digits first](ADDRESSED.md) on four specified fields. [Binary decision diagrams](BINARY.md) suffice even when printing every raw cell of the timed template or the [first-report template](RACE.md). | The expanded physical row and clock can be exponential in the description. |
+| Read a single initial cell in a repetition tree | [P-complete under logspace reductions](SUCCINCT_GATE.md#why-one-bit-of-a-tree-is-p-complete). | No evolution is needed for this lower bound. |
+| Predict from the OR of two repetition trees | [PSPACE-complete on a checked timed layout](SUCCINCT_GATE.md), PSPACE-hard and in EXPTIME for arbitrary words, binary time and site. | The polynomial-space scan uses the layout. Its upper bound need not extend to other rows. |
 | Predict explicit five-rule Bobbin | [P-complete for queue emptiness after a unary number of commands](../../bobbin/logic_return/Processor.md). Eventual exhaustion is P-hard. | Transfer these circuits to a raw Rule 30 answer at polynomial cost. |
 | Predict compressed five-rule Bobbin | [A PSPACE-complete source problem](../../bobbin/logic_return/Complexity.md) with a grammar for the starting queue and a unary sweep count. | The expanded queue may be exponentially long. Transferring a compressed source is a separate task. |
 | Execute a width-five branching program | [Every pair of five-state maps](MERGE.md) works with unsigned input sites, including irreversible merges and resets. One bit selects the map per instruction. | Can the state set scale while keeping this wiring? |
