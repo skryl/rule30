@@ -12853,3 +12853,5 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicLoop
 import Rule30.SuccinctWest
 
 import Rule30.CouplerStripeSelectBankVoteEastRulerProgramDriveCode
+
+import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicInput
