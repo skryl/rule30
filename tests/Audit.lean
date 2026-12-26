@@ -175405,3 +175405,12 @@ audit_batch {
 #print axioms Rule30.Succinct.West.Wave.same
 #print axioms Rule30.Succinct.West.Wave.classify
 }
+audit_batch {
+#print axioms Rule30.Succinct.West.Wave.initial
+#print axioms Rule30.Succinct.West.Wave.edge
+#print axioms Rule30.Succinct.West.Wave.prepend
+#print axioms Rule30.Succinct.West.Wave.shift
+#print axioms Rule30.Succinct.West.Wave.earlier
+#print axioms Rule30.Succinct.West.Wave.western
+#print axioms Rule30.Succinct.West.Wave.periods
+}

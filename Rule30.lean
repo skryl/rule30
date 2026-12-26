@@ -12890,3 +12890,5 @@ import Rule30.BobbinRelayRailTwinStageTurnGatedWestEightLogicFourRun
 import Rule30.SuccinctWestRepeat
 
 import Rule30.SuccinctWestWaveCheck
+
+import Rule30.SuccinctWestWave
