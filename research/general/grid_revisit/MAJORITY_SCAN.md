@@ -2,6 +2,10 @@
 
 The [high-digit write](MAJORITY_LEVER.md) has an unbounded continuation on blank memory. The generated odd cell controls the next odd cell and the one after that. A neighboring pair physically oscillates until a nonzero count digit breaks the rhythm. **Both lines move one site west per tick.** Inspecting this construction still requires locating the launch and following its trajectory. It does not give a stationary alarm or establish universality.
 
+The [alternating-strip obstruction](MAJORITY_SCAN_STRIPE.md)
+rules out an immediate handoff from the first broken pair to one
+stationary receiver, including short delays along either eastbound ray.
+
 ## Try a finite board
 
 ```sh
