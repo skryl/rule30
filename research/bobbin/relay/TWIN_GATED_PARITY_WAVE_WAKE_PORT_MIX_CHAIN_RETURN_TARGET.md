@@ -2,9 +2,15 @@
 
 [Return to a growing register](TWIN_GATED_PARITY_WAVE_WAKE_PORT_MIX_CHAIN_RETURN.md)
 prepares an arithmetic-controlled accumulator on four consecutive lanes
-`110b`. Two finite experiments use that actual bit to write other storage.
-The numbers below come from native orbit replays. The full launch theorems for
-these extensions still await integration.
+`110b`. Two Lean constructions use that actual bit to write other storage.
+Both cover arbitrary finite programs on one orbit and the indefinite readout
+of the stored bit after the final instruction.
+
+[Independent targets](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetControl.lean) ·
+[Two-bit counter](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetCounter.lean) ·
+[Transfer](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetFlight.lean) ·
+[Moving chain](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetSeries.lean) ·
+[Launch and return](../../../Rule30/BobbinRelayRailTwinStageTurnGatedParityWaveWakePortMixChainReturnTargetAssembly.lean)
 
 ## A separately loaded target
 
@@ -46,6 +52,21 @@ patch for the other alternative. Each operation starts on its predecessor's
 actual output. Append up to three zero operands to make the number of slots
 divisible by four. The final landing then retains the same absolute period-28
 western background, the same tick phase and a blank eastern background.
+
+## Lean results
+
+`selectableProgram` chooses a pair of lower words for any one designated
+lower tap. It covers every finite unary program, every nonempty list of
+targets and every choice of counter duration n. The result includes the
+physical counter observations and both recurring reads on that same row.
+
+`selectableAssembly` uses the same arithmetic source and arbitrary unary
+program, then a multiple of four moving operations. The theorem records
+each incoming accumulator, all command pairs, every target before and after
+the XOR, and the next aligned accumulator. `arrival` proves the five-tick
+transport even with arbitrary data in the two following cells. `stageWest`
+and `anchorWest` show that the entire western extension for a fixed lower
+word is common to the two debit choices.
 
 ## Replay
 
